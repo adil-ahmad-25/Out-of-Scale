@@ -28,6 +28,14 @@ public class FPSController : MonoBehaviour
 
     private bool isGrounded;
 
+    [Tooltip("Set by CloneHop during the get-up animation: no look, move or jump.")]
+    public bool inputLocked;
+
+    public void ResetLook()
+    {
+        xRotation = 0f;
+    }
+
     // Read by PlayerAnimator and CameraHeadBob
     public bool IsGrounded => isGrounded;
     public Vector3 Velocity => rb.linearVelocity;
@@ -47,6 +55,9 @@ public class FPSController : MonoBehaviour
 
     void Update()
     {
+        if (inputLocked)
+            return;
+
         // Mouse Look
         Vector2 mouseDelta = Mouse.current.delta.ReadValue();
 
@@ -89,6 +100,8 @@ public class FPSController : MonoBehaviour
             move += transform.right;
 
         move.Normalize();
+        if (inputLocked)
+            move = Vector3.zero;
 
         // Ease toward the target speed instead of snapping, so starts and stops have weight
         Vector3 target = move * moveSpeed;

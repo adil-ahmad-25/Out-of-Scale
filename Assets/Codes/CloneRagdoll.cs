@@ -44,6 +44,44 @@ public class CloneRagdoll : MonoBehaviour
         SetRagdoll(false);
     }
 
+    // Every clone in the scene, so others can search without FindGameObjectsWithTag allocations
+    public static readonly System.Collections.Generic.List<CloneRagdoll> All = new System.Collections.Generic.List<CloneRagdoll>();
+
+    void OnEnable() => All.Add(this);
+    void OnDisable() => All.Remove(this);
+
+    // Nearest clone to a point within range (optionally only collapsed ones), or null
+    public static CloneRagdoll Nearest(Vector3 point, float range, bool ragdolledOnly)
+    {
+        CloneRagdoll best = null;
+        float bestSqr = range * range;
+        foreach (var clone in All)
+        {
+            if (ragdolledOnly && !clone.ragdolled)
+                continue;
+            Vector3 at = clone.hips != null ? clone.hips.position : clone.transform.position;
+            float sqr = (at - point).sqrMagnitude;
+            if (sqr <= bestSqr)
+            {
+                bestSqr = sqr;
+                best = clone;
+            }
+        }
+        return best;
+    }
+
+    public bool IsRagdolled => ragdolled;
+    public Transform Hips => hips;
+    public Animator Animator => animator;
+
+    // Go limp carrying a velocity, e.g. the momentum of a body the player just hopped out of
+    public void Collapse(Vector3 velocity)
+    {
+        SetRagdoll(true);
+        foreach (var body in bodies)
+            body.linearVelocity = velocity;
+    }
+
     void Start()
     {
         // Nobody is controlling the clone, so it collapses as soon as it exists

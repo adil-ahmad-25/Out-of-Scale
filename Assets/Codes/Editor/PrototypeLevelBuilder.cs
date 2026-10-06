@@ -79,6 +79,7 @@ public static class PrototypeLevelBuilder
         {
             if (fps.GetComponent<PlayerInteract>() == null)
                 fps.gameObject.AddComponent<PlayerInteract>();
+            SetupCloneHop(fps);
 
             var capsule = fps.GetComponent<CapsuleCollider>();
             float halfHeight = capsule != null ? capsule.height * 0.5f - capsule.center.y : 1f;
@@ -244,6 +245,70 @@ public static class PrototypeLevelBuilder
             EditorSceneManager.CloseScene(variant, true);
         }
         Debug.Log($"Built {EVariantScenePath} (E to clone).");
+    }
+
+    const string AnimFolder = "Assets/Animations/BananaMan";
+
+    // F to hop into the clone, with get-up clips if any are in AnimFolder
+    static void SetupCloneHop(FPSController fps)
+    {
+        var hop = fps.GetComponent<CloneHop>();
+        if (hop == null)
+            hop = fps.gameObject.AddComponent<CloneHop>();
+        hop.clonePrefab = AssetDatabase.LoadAssetAtPath<GameObject>(ClonePrefabPath);
+
+        var walk = fps.GetComponentInChildren<PlayerAnimator>();
+        if (walk == null)
+            return;
+        var getUp = walk.GetComponent<GetUpAnimator>();
+        if (getUp == null)
+            getUp = walk.gameObject.AddComponent<GetUpAnimator>();
+        getUp.getUpFromBack = FindGetUpClip("back");
+        getUp.getUpFromFront = FindGetUpClip("front");
+        Debug.Log($"Get-up clips: back={(getUp.getUpFromBack ? getUp.getUpFromBack.name : "none (procedural)")}, front={(getUp.getUpFromFront ? getUp.getUpFromFront.name : "none (procedural)")}");
+    }
+
+    // A one-shot Humanoid clip from a file named like "GetUp_Back.fbx" / "StandUp_Front.fbx"
+    static AnimationClip FindGetUpClip(string side)
+    {
+        if (!AssetDatabase.IsValidFolder(AnimFolder))
+            return null;
+
+        foreach (string guid in AssetDatabase.FindAssets("t:Model", new[] { AnimFolder }))
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            string file = Path.GetFileNameWithoutExtension(path).ToLowerInvariant().Replace(" ", "").Replace("_", "").Replace("-", "");
+            if (!(file.Contains("getup") || file.Contains("standup") || file.Contains("gettingup") || file.Contains("standingup")) || !file.Contains(side))
+                continue;
+
+            var importer = (ModelImporter)AssetImporter.GetAtPath(path);
+            if (importer.animationType != ModelImporterAnimationType.Human)
+            {
+                importer.animationType = ModelImporterAnimationType.Human;
+                importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+                importer.SaveAndReimport();
+            }
+            var clips = importer.clipAnimations.Length > 0 ? importer.clipAnimations : importer.defaultClipAnimations;
+            foreach (var clip in clips)
+            {
+                // Plays once; root motion baked into the pose so the capsule stays put
+                clip.name = Path.GetFileNameWithoutExtension(path);
+                clip.loopTime = false;
+                clip.lockRootRotation = true;
+                clip.lockRootHeightY = true;
+                clip.lockRootPositionXZ = true;
+                clip.keepOriginalOrientation = true;
+                clip.keepOriginalPositionY = true;
+                clip.keepOriginalPositionXZ = true;
+            }
+            importer.clipAnimations = clips;
+            importer.SaveAndReimport();
+
+            foreach (var asset in AssetDatabase.LoadAllAssetsAtPath(path))
+                if (asset is AnimationClip c && !c.name.StartsWith("__preview__"))
+                    return c;
+        }
+        return null;
     }
 
     // The clone needs the walk animation (without head hiding) and the walker for the device to drive

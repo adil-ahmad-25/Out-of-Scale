@@ -14,11 +14,7 @@ public class CloneSpawn : MonoBehaviour
 
     public void SpawnClone()
     {
-        // Only one clone at a time
-        var existing = GameObject.FindGameObjectWithTag("Clone");
-        if (existing != null)
-            Destroy(existing);
-
+        // Earlier clones stay where they fell
         GameObject clone = Instantiate(clonePrefab, spawnPoint.position, spawnPoint.rotation);
 
         // Set before the clone's Start runs, so it walks out instead of collapsing in the tube
