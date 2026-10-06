@@ -18,6 +18,10 @@ public class FPSController : MonoBehaviour
 
     private bool isGrounded;
 
+    public MoveableObject currentPlatform;
+
+    public MoveableObject objectUnderPlayer;
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -54,6 +58,18 @@ public class FPSController : MonoBehaviour
             groundCheckRadius,
             groundLayer
         );
+
+        objectUnderPlayer = null;
+
+        if (Physics.Raycast(
+            transform.position,
+            Vector3.down,
+            out RaycastHit hit,
+            2f))
+        {
+            objectUnderPlayer =
+                hit.collider.GetComponent<MoveableObject>();
+        }
 
         Vector3 move = Vector3.zero;
 
