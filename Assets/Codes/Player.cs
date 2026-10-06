@@ -8,6 +8,16 @@ public class FPSController : MonoBehaviour
     public float mouseSensitivity = 0.2f;
     public Transform cameraHolder;
 
+    [Header("Look Limits (degrees)")]
+    public float maxLookUp = 70f;
+    [Tooltip("Keep low enough that the camera never sees Banana Man's own torso.")]
+    public float maxLookDown = 25f;
+
+    [Header("Acceleration")]
+    public float acceleration = 20f;
+    public float deceleration = 25f;
+    [Range(0f, 1f)] public float airControl = 0.3f;
+
     private Rigidbody rb;
     private float xRotation;
 
@@ -18,10 +28,18 @@ public class FPSController : MonoBehaviour
 
     private bool isGrounded;
 
-    void Start()
+    // Read by PlayerAnimator and CameraHeadBob
+    public bool IsGrounded => isGrounded;
+    public Vector3 Velocity => rb.linearVelocity;
+    public Vector3 PlanarVelocity => new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
+
+    void Awake()
     {
         rb = GetComponent<Rigidbody>();
+    }
 
+    void Start()
+    {
         Cursor.lockState = CursorLockMode.Locked;
 
         rb.freezeRotation = true;
@@ -36,7 +54,8 @@ public class FPSController : MonoBehaviour
         float mouseY = mouseDelta.y * mouseSensitivity;
 
         xRotation -= mouseY;
-        xRotation = Mathf.Clamp(xRotation, -90f, 90f);
+        // Positive pitch looks down
+        xRotation = Mathf.Clamp(xRotation, -maxLookUp, maxLookDown);
 
         cameraHolder.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
         transform.Rotate(Vector3.up * mouseX);
@@ -71,8 +90,13 @@ public class FPSController : MonoBehaviour
 
         move.Normalize();
 
-        rb.MovePosition(
-            rb.position + move * moveSpeed * Time.fixedDeltaTime
-        );
+        // Ease toward the target speed instead of snapping, so starts and stops have weight
+        Vector3 target = move * moveSpeed;
+        float rate = move.sqrMagnitude > 0f ? acceleration : deceleration;
+        if (!isGrounded)
+            rate *= airControl;
+
+        Vector3 planar = Vector3.MoveTowards(PlanarVelocity, target, rate * Time.fixedDeltaTime);
+        rb.linearVelocity = new Vector3(planar.x, rb.linearVelocity.y, planar.z);
     }
 }

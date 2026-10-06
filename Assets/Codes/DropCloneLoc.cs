@@ -1,49 +1,57 @@
-using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+// Q: remove the clone. F: swap places with it.
+// With directSpawn on, E also drops a clone in front of the player (Prototype_EClone scene).
+// With it off, clones come from the cloning device (CloneSpawn) instead (Prototype scene).
 public class DropCloneLoc : MonoBehaviour
 {
-    GameObject clonee;
     public Transform player;
-    public Transform clone;
-    public Transform TPpos;
-    public Transform TCpos;
-    public GameObject clonepref;
-    private bool TPactive = false;
-    private float startTPcd;
-    private int cloneCount = 0;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public float swapCooldown = 2f;
 
-    // Update is called once per frame
+    [Header("Direct Spawn (E)")]
+    public bool directSpawn = false;
+    public GameObject clonepref;
+    [Tooltip("How far in front of the player the clone appears (metres).")]
+    public float spawnDistance = 1f;
+
+    private float lastSwapTime = float.NegativeInfinity;
+
     void Update()
     {
-        if (Keyboard.current.eKey.isPressed && cloneCount < 1)
+        if (directSpawn && Keyboard.current.eKey.wasPressedThisFrame)
+            SpawnInFront();
+
+        bool remove = Keyboard.current.qKey.wasPressedThisFrame;
+        bool swap = Keyboard.current.fKey.wasPressedThisFrame && Time.time >= lastSwapTime + swapCooldown;
+        if (!remove && !swap)
+            return;
+
+        // Only searched on a key press, not every frame
+        GameObject clone = GameObject.FindGameObjectWithTag("Clone");
+        if (clone == null)
+            return;
+
+        if (remove)
         {
-            Vector3 clonespawnpos = player.transform.position;
-            quaternion clonespawnrot = Quaternion.identity;
-            Instantiate(clonepref, clonespawnpos, clonespawnrot);
-            cloneCount++;
+            Destroy(clone);
+            return;
         }
-        if (Keyboard.current.qKey.isPressed && cloneCount > 0)
-        {
-            Object.Destroy(clonee);
-            cloneCount--;
-        }
-        Debug.Log(cloneCount);
-        clonee = GameObject.FindGameObjectWithTag("Clone");
-        clone = clonee.transform;
-        if (Keyboard.current.fKey.isPressed && startTPcd + 2 < Time.time)
-        {
-            startTPcd = Time.time;
-            TPpos.position = clone.position;
-            TCpos.position = player.position;
-            player.position = TPpos.position;
-            clone.position = TCpos.position;
-        }
+
+        lastSwapTime = Time.time;
+        Vector3 playerPos = player.position;
+        player.position = clone.transform.position;
+        clone.transform.position = playerPos;
+    }
+
+    void SpawnInFront()
+    {
+        // One clone at a time
+        if (GameObject.FindGameObjectWithTag("Clone") != null)
+            return;
+
+        // In front of the player on the horizontal plane, so looking up/down doesn't move it
+        Vector3 flatForward = Vector3.ProjectOnPlane(player.forward, Vector3.up).normalized;
+        Instantiate(clonepref, player.position + flatForward * spawnDistance, player.rotation);
     }
 }

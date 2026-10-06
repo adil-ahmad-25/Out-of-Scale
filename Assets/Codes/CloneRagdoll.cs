@@ -1,0 +1,98 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+// The clone has no mind of its own: it ragdolls the moment it spawns.
+// R still toggles it for testing (stand up / collapse again).
+// The bone Rigidbodies/joints are built by Tools > Out of Scale > Add Ragdoll To Clone.
+public class CloneRagdoll : MonoBehaviour
+{
+    public Animator animator;
+    public Collider standingCollider;
+    [Tooltip("Small nudge (m/s) away from the player so the body tips over instead of folding straight down.")]
+    public float pushForce = 1f;
+    public bool ragdollOnSpawn = true;
+
+    private Rigidbody rootBody;
+    private Rigidbody[] bodies;
+    private Transform hips;
+    private Transform[] poseBones;
+    private Quaternion[] poseRotations;
+    private Vector3[] posePositions;
+    private bool ragdolled;
+
+    void Awake()
+    {
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
+        if (standingCollider == null)
+            standingCollider = GetComponent<Collider>();
+
+        rootBody = GetComponent<Rigidbody>();
+        bodies = animator.GetComponentsInChildren<Rigidbody>();
+        hips = animator.isHuman ? animator.GetBoneTransform(HumanBodyBones.Hips) : null;
+
+        // Remember the standing pose so we can snap back after ragdolling
+        poseBones = animator.GetComponentsInChildren<Transform>();
+        poseRotations = new Quaternion[poseBones.Length];
+        posePositions = new Vector3[poseBones.Length];
+        for (int i = 0; i < poseBones.Length; i++)
+        {
+            poseRotations[i] = poseBones[i].localRotation;
+            posePositions[i] = poseBones[i].localPosition;
+        }
+
+        SetRagdoll(false);
+    }
+
+    void Start()
+    {
+        // Nobody is controlling the clone, so it collapses as soon as it exists
+        if (ragdollOnSpawn)
+            SetRagdoll(true);
+    }
+
+    void Update()
+    {
+        if (Keyboard.current.rKey.wasPressedThisFrame)
+            SetRagdoll(!ragdolled);
+    }
+
+    public void SetRagdoll(bool on)
+    {
+        if (!on && ragdolled && hips != null)
+        {
+            // Stand up where the body ended up
+            Vector3 fallen = hips.position;
+            transform.position = new Vector3(fallen.x, transform.position.y, fallen.z);
+        }
+
+        ragdolled = on;
+        animator.enabled = !on;
+        // The procedural walk writes bone rotations every frame; it would fight the physics
+        var walkAnimation = animator.GetComponent<PlayerAnimator>();
+        if (walkAnimation != null)
+            walkAnimation.enabled = !on;
+        if (standingCollider != null)
+            standingCollider.enabled = !on;
+
+        // The standing body would fall through the floor with its collider off
+        if (rootBody != null)
+            rootBody.isKinematic = on;
+
+        if (!on)
+        {
+            for (int i = 0; i < poseBones.Length; i++)
+            {
+                poseBones[i].localRotation = poseRotations[i];
+                poseBones[i].localPosition = posePositions[i];
+            }
+        }
+
+        foreach (var body in bodies)
+        {
+            body.isKinematic = !on;
+            if (on)
+                body.AddForce(transform.forward * pushForce, ForceMode.VelocityChange);
+        }
+    }
+}
