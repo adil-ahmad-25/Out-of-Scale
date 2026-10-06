@@ -4,12 +4,12 @@ using UnityEngine;
 
 // Lets tools outside Unity (e.g. Claude Code) trigger this project's editor menu items while the editor is open.
 // Drop a file in Temp/ClaudeCommands/<name>.cmd containing one menu path; the result is written to <name>.result.
-// Only "Tools/Out of Scale/..." items are allowed. Temp/ is wiped when Unity closes.
+// Only "Tools/Out of Scale/..." and "Tools/More of You/..." items are allowed. Temp/ is wiped when Unity closes.
 [InitializeOnLoad]
 public static class ClaudeCommandBridge
 {
     const string CommandFolder = "Temp/ClaudeCommands";
-    const string AllowedPrefix = "Tools/Out of Scale/";
+    static readonly string[] AllowedPrefixes = { "Tools/Out of Scale/", "Tools/More of You/" };
     const double PollInterval = 1.0;
 
     static double nextPoll;
@@ -36,8 +36,8 @@ public static class ClaudeCommandBridge
             File.Delete(file);
 
             string result;
-            if (!menuPath.StartsWith(AllowedPrefix))
-                result = $"failed: only '{AllowedPrefix}' menu items are allowed";
+            if (!System.Array.Exists(AllowedPrefixes, menuPath.StartsWith))
+                result = $"failed: only '{string.Join("', '", AllowedPrefixes)}' menu items are allowed";
             else if (EditorApplication.ExecuteMenuItem(menuPath))
                 result = "ok";
             else

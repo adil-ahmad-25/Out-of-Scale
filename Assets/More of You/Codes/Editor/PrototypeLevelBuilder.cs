@@ -7,24 +7,24 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.HighDefinition;
 
 // Builds a greybox test room from Gridbox prototype materials and sets up clear, readable lighting.
-//   Tools > Out of Scale > Build Prototype Level   (rebuilds the "Level" object, safe to re-run)
-//   Tools > Out of Scale > Capture Preview          (renders Temp/Captures/*.png to check the look)
+//   Tools > More of You > Build Prototype Level   (rebuilds the "Level" object, safe to re-run)
+//   Tools > More of You > Capture Preview          (renders Temp/Captures/*.png to check the look)
 //
 // Colour language: grey = floor/walls, orange = platforms you can climb, yellow = pressure plates,
 // green = goal/exit, purple = props, blue = divider walls.
 public static class PrototypeLevelBuilder
 {
     const string GridboxFolder = "Assets/Thirdparty/Ciathyza/Gridbox Prototype Materials/Materials/HDRP/";
-    const string MaterialFolder = "Assets/Level/Materials";
+    const string MaterialFolder = "Assets/More of You/Level/Materials";
     const string LevelName = "Level";
     const float GridWorldScale = 1f; // one texture tile per metre
-    const string ClonePrefabPath = "Assets/Clone.prefab";
+    const string ClonePrefabPath = "Assets/More of You/Clone.prefab";
     const string FillLightName = "Fill Light";
     const float FillLux = 25000f; // about a quarter of the sun
 
     static readonly string[] OldObjects = { "Ground", "Walls", "Walls (1)", "Walls (2)", "Walls (3)", "TPplayerpos", "TPclonepos" };
 
-    [MenuItem("Tools/Out of Scale/Build Prototype Level")]
+    [MenuItem("Tools/More of You/Build Prototype Level")]
     public static void BuildLevel()
     {
         var scene = EditorSceneManager.GetActiveScene();
@@ -207,12 +207,12 @@ public static class PrototypeLevelBuilder
         UnityEventTools.AddPersistentListener(button.onPressed, cloner.SpawnClone);
     }
 
-    const string MainScenePath = "Assets/Prototype.unity";
-    const string EVariantScenePath = "Assets/Prototype_EClone.unity";
+    const string MainScenePath = "Assets/More of You/Prototype.unity";
+    const string EVariantScenePath = "Assets/More of You/Prototype_EClone.unity";
 
     // Same level, but the player clones with E (clone appears 1 m ahead and collapses) instead of the device.
     // Built from a copy of Prototype.unity, edited in the background so the open scene isn't disturbed.
-    [MenuItem("Tools/Out of Scale/Build E-Clone Scene Variant")]
+    [MenuItem("Tools/More of You/Build E-Clone Scene Variant")]
     public static void BuildEVariant()
     {
         EditorSceneManager.SaveOpenScenes();
@@ -247,7 +247,7 @@ public static class PrototypeLevelBuilder
         Debug.Log($"Built {EVariantScenePath} (E to clone).");
     }
 
-    const string AnimFolder = "Assets/Animations/BananaMan";
+    const string AnimFolder = "Assets/More of You/Animations/BananaMan";
 
     // F to hop into the clone, with get-up clips if any are in AnimFolder
     static void SetupCloneHop(FPSController fps)
@@ -405,7 +405,7 @@ public static class PrototypeLevelBuilder
         return mat;
     }
 
-    [MenuItem("Tools/Out of Scale/Capture Preview")]
+    [MenuItem("Tools/More of You/Capture Preview")]
     public static void CapturePreview()
     {
         Directory.CreateDirectory("Temp/Captures");

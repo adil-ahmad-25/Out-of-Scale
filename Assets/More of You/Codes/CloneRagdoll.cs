@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 // The clone has no mind of its own: it ragdolls the moment it spawns.
 // R still toggles it for testing (stand up / collapse again).
-// The bone Rigidbodies/joints are built by Tools > Out of Scale > Add Ragdoll To Clone.
+// The bone Rigidbodies/joints are built by Tools > More of You > Add Ragdoll To Clone.
 public class CloneRagdoll : MonoBehaviour
 {
     public Animator animator;
