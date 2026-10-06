@@ -6,7 +6,7 @@ using UnityEngine.Playables;
 // Plays a get-up from a lying (ragdoll) pose to standing.
 // With clips: plays the face-up or face-down clip, blending in from the lying pose and out to the standing pose.
 // Without clips: a procedural rise, blending every bone from lying to standing.
-// Clips: Mixamo get-up animations (FBX for Unity, Humanoid), assigned by Tools > Out of Scale > Build Prototype Level
+// Clips: Mixamo get-up animations (FBX for Unity, Humanoid), assigned by Tools > More of You > Build Prototype Level
 // from Assets/Animations/BananaMan files whose names contain "getup"/"standup" and "back"/"front".
 [RequireComponent(typeof(Animator))]
 public class GetUpAnimator : MonoBehaviour

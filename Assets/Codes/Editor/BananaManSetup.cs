@@ -7,8 +7,8 @@ using UnityEngine;
 
 // One-click setup for the Banana Man player and clone.
 //   1. (Optional) Drop Mixamo FBX clips into Assets/Animations/BananaMan (file names containing "idle" and "walk")
-//      and run Tools > Out of Scale > Build Banana Man Animator. Without clips Banana Man stands in T-pose.
-//   2. Open Prototype.unity, then Tools > Out of Scale > Setup Player + Clone
+//      and run Tools > More of You > Build Banana Man Animator. Without clips Banana Man stands in T-pose.
+//   2. Open Prototype.unity, then Tools > More of You > Setup Player + Clone
 public static class BananaManSetup
 {
     const string ModelPath = "Assets/Plugins/Banana Yellow Games/Characters/Banana Man/Banana Man.fbx";
@@ -17,14 +17,14 @@ public static class BananaManSetup
     const string ClonePrefabPath = "Assets/Clone.prefab";
     const string ModelChildName = "BananaMan";
 
-    [MenuItem("Tools/Out of Scale/Setup Player + Clone")]
+    [MenuItem("Tools/More of You/Setup Player + Clone")]
     public static void SetupAll()
     {
         SetupPlayer();
         SetupClonePrefab();
     }
 
-    [MenuItem("Tools/Out of Scale/Build Banana Man Animator")]
+    [MenuItem("Tools/More of You/Build Banana Man Animator")]
     public static void BuildAnimator()
     {
         if (!AssetDatabase.IsValidFolder(AnimFolder))
@@ -70,7 +70,7 @@ public static class BananaManSetup
         Debug.Log($"Built {ControllerPath} (Idle: {idle.name}, Walk: {walk.name})");
     }
 
-    [MenuItem("Tools/Out of Scale/Setup Banana Man Player")]
+    [MenuItem("Tools/More of You/Setup Banana Man Player")]
     public static void SetupPlayer()
     {
         var fps = Object.FindAnyObjectByType<FPSController>();
@@ -99,7 +99,7 @@ public static class BananaManSetup
         Debug.Log("Banana Man player set up and scene saved.");
     }
 
-    [MenuItem("Tools/Out of Scale/Setup Clone Prefab")]
+    [MenuItem("Tools/More of You/Setup Clone Prefab")]
     public static void SetupClonePrefab()
     {
         // Match the clone's collider to the player's so swapping positions lines up
@@ -145,7 +145,7 @@ public static class BananaManSetup
 
     // Plane walls/ground have zero-thickness one-sided mesh colliders that a Rigidbody can slip through.
     // Swap them for boxes extending behind the visible face, and make the player and clone solid bodies.
-    [MenuItem("Tools/Out of Scale/Fix Physics")]
+    [MenuItem("Tools/More of You/Fix Physics")]
     public static void FixPhysics()
     {
         var scene = EditorSceneManager.GetActiveScene();
@@ -201,7 +201,7 @@ public static class BananaManSetup
     }
 
     // Cleans up components whose scripts were deleted (e.g. the old CameraHeadBob)
-    [MenuItem("Tools/Out of Scale/Remove Missing Scripts In Scene")]
+    [MenuItem("Tools/More of You/Remove Missing Scripts In Scene")]
     public static void RemoveMissingScripts()
     {
         var scene = EditorSceneManager.GetActiveScene();
@@ -216,7 +216,7 @@ public static class BananaManSetup
     }
 
     // Rigidbody + collider + CharacterJoint per major humanoid bone, kinematic until CloneRagdoll switches it on
-    [MenuItem("Tools/Out of Scale/Add Ragdoll To Clone")]
+    [MenuItem("Tools/More of You/Add Ragdoll To Clone")]
     public static void AddRagdollToClone()
     {
         GameObject root = PrefabUtility.LoadPrefabContents(ClonePrefabPath);
@@ -412,7 +412,7 @@ public static class BananaManSetup
 
         if (animator.runtimeAnimatorController == null)
             Debug.LogWarning("Banana Man has no animations yet (T-pose). Add Mixamo Idle/Walking to " + AnimFolder +
-                " and run Tools > Out of Scale > Setup Player + Clone again.");
+                " and run Tools > More of You > Setup Player + Clone again.");
 
         return model;
     }

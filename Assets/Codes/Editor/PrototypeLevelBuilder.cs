@@ -7,8 +7,8 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.HighDefinition;
 
 // Builds a greybox test room from Gridbox prototype materials and sets up clear, readable lighting.
-//   Tools > Out of Scale > Build Prototype Level   (rebuilds the "Level" object, safe to re-run)
-//   Tools > Out of Scale > Capture Preview          (renders Temp/Captures/*.png to check the look)
+//   Tools > More of You > Build Prototype Level   (rebuilds the "Level" object, safe to re-run)
+//   Tools > More of You > Capture Preview          (renders Temp/Captures/*.png to check the look)
 //
 // Colour language: grey = floor/walls, orange = platforms you can climb, yellow = pressure plates,
 // green = goal/exit, purple = props, blue = divider walls.
@@ -24,7 +24,7 @@ public static class PrototypeLevelBuilder
 
     static readonly string[] OldObjects = { "Ground", "Walls", "Walls (1)", "Walls (2)", "Walls (3)", "TPplayerpos", "TPclonepos" };
 
-    [MenuItem("Tools/Out of Scale/Build Prototype Level")]
+    [MenuItem("Tools/More of You/Build Prototype Level")]
     public static void BuildLevel()
     {
         var scene = EditorSceneManager.GetActiveScene();
@@ -212,7 +212,7 @@ public static class PrototypeLevelBuilder
 
     // Same level, but the player clones with E (clone appears 1 m ahead and collapses) instead of the device.
     // Built from a copy of Prototype.unity, edited in the background so the open scene isn't disturbed.
-    [MenuItem("Tools/Out of Scale/Build E-Clone Scene Variant")]
+    [MenuItem("Tools/More of You/Build E-Clone Scene Variant")]
     public static void BuildEVariant()
     {
         EditorSceneManager.SaveOpenScenes();
@@ -405,7 +405,7 @@ public static class PrototypeLevelBuilder
         return mat;
     }
 
-    [MenuItem("Tools/Out of Scale/Capture Preview")]
+    [MenuItem("Tools/More of You/Capture Preview")]
     public static void CapturePreview()
     {
         Directory.CreateDirectory("Temp/Captures");
@@ -423,12 +423,22 @@ public static class PrototypeLevelBuilder
             cam.fieldOfView = 60f;
             go.transform.SetPositionAndRotation(new Vector3(-16f, 18f, -22f), Quaternion.Euler(38f, 35f, 0f));
             Capture(cam, "Temp/Captures/overview.png");
+
+            // Close-ups: the cloning device with its console, and the platforming half
+            CaptureFrom(cam, new Vector3(-2.5f, 3f, -12f), new Vector3(-7.5f, 1.2f, -7.5f), "Temp/Captures/cloning_device.png");
+            CaptureFrom(cam, new Vector3(6f, 5f, -1f), new Vector3(-2f, 1f, 11f), "Temp/Captures/platforming.png");
         }
         finally
         {
             Object.DestroyImmediate(go);
         }
-        Debug.Log("Captured Temp/Captures/player_view.png and overview.png");
+        Debug.Log("Captured Temp/Captures/*.png");
+    }
+
+    static void CaptureFrom(Camera cam, Vector3 position, Vector3 lookAt, string path)
+    {
+        cam.transform.SetPositionAndRotation(position, Quaternion.LookRotation(lookAt - position));
+        Capture(cam, path);
     }
 
     static void Capture(Camera cam, string path)
