@@ -3,7 +3,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.HighDefinition;
 
-// Hop into a collapsed clone with F. The clone lights up while in range and a prompt shows.
+// Hop into a collapsed clone with F: aim the crosshair at one at any distance (even through a wall,
+// where clones show as silhouettes), or just stand next to one. The target lights up and a prompt shows.
 // On hop: the body you leave drops as a ragdoll (keeping your momentum) and becomes the clone;
 // you take over the other body, which plays a get-up animation before control returns.
 // Runs after GetUpAnimator so the camera follows the final head position each frame.
@@ -12,8 +13,22 @@ using UnityEngine.Rendering.HighDefinition;
 public class CloneHop : MonoBehaviour
 {
     public GameObject clonePrefab;
+    [Tooltip("Standing this close to a collapsed clone targets it without aiming.")]
     public float hopRange = 3.5f;
     public string prompt = "Press F to swap into the clone";
+
+    [Header("Hop From Afar")]
+    [Tooltip("Furthest a clone can be to hop into it by aiming at it.")]
+    public float maxHopDistance = 40f;
+    [Tooltip("How close to the crosshair (degrees) a clone must be to count as aimed at.")]
+    [Range(1f, 15f)] public float aimAngle = 5f;
+    [Tooltip("Aim at clones behind walls too (they show as silhouettes).")]
+    public bool throughWalls = true;
+
+    [Header("Silhouettes")]
+    public bool showSilhouettes = true;
+    public Color silhouetteColor = new Color(0.3f, 0.9f, 1f, 0.45f);
+    public Color targetSilhouetteColor = new Color(1f, 0.8f, 0.3f, 0.7f);
 
     [Header("Highlight")]
     public Color highlightColor = new Color(0.3f, 0.9f, 1f);
@@ -30,6 +45,7 @@ public class CloneHop : MonoBehaviour
     private Vector3 cameraRest;
     private EyeOpenEffect eyes;
 
+    private PlayerCarry carry;
     private CloneRagdoll highlighted;
     private Renderer[] highlightedRenderers;
     private Material[][] originalMaterials;
@@ -56,10 +72,21 @@ public class CloneHop : MonoBehaviour
         eyes = GetComponent<EyeOpenEffect>();
         if (eyes == null)
             eyes = gameObject.AddComponent<EyeOpenEffect>();
+
+        carry = GetComponent<PlayerCarry>();
+        if (GetComponent<Crosshair>() == null)
+            gameObject.AddComponent<Crosshair>();
+        CloneSilhouette.Configure(silhouetteColor, targetSilhouetteColor);
     }
 
     void Update()
     {
+        // New clones (from the device, or a body you just left) get their see-through outline
+        if (showSilhouettes)
+            foreach (var clone in CloneRagdoll.All)
+                if (clone.GetComponent<CloneSilhouette>() == null)
+                    clone.gameObject.AddComponent<CloneSilhouette>();
+
         if (getUp.IsPlaying)
         {
             SetHighlight(null);
@@ -73,12 +100,47 @@ public class CloneHop : MonoBehaviour
             Hop(candidate);
     }
 
-    // The nearest collapsed clone within range
-    CloneRagdoll FindCandidate() => CloneRagdoll.Nearest(transform.position, hopRange, true);
+    // The collapsed clone closest to the crosshair, else the nearest one within arm's reach
+    CloneRagdoll FindCandidate()
+    {
+        Transform view = fps.cameraHolder;
+        CloneRagdoll best = null;
+        float bestAngle = aimAngle;
+        foreach (var clone in CloneRagdoll.All)
+        {
+            if (!clone.IsRagdolled)
+                continue;
+            Vector3 toClone = (clone.Hips != null ? clone.Hips.position : clone.transform.position) - view.position;
+            float distance = toClone.magnitude;
+            if (distance > maxHopDistance)
+                continue;
+            float angle = Vector3.Angle(view.forward, toClone);
+            if (angle >= bestAngle)
+                continue;
+            if (!throughWalls && Blocked(view.position, toClone, distance, clone))
+                continue;
+            bestAngle = angle;
+            best = clone;
+        }
+
+        // Looking down at a body by your feet is awkward (look limits), so being close is enough
+        return best != null ? best : CloneRagdoll.Nearest(transform.position, hopRange, true);
+    }
+
+    // Something other than the clone itself between the camera and the clone
+    bool Blocked(Vector3 from, Vector3 toClone, float distance, CloneRagdoll clone)
+    {
+        if (!Physics.Raycast(from, toClone, out RaycastHit hit, distance, ~0, QueryTriggerInteraction.Ignore))
+            return false;
+        return hit.collider.GetComponentInParent<CloneRagdoll>() != clone;
+    }
 
     void Hop(CloneRagdoll target)
     {
         SetHighlight(null);
+        // The body you leave lets go of whatever it was carrying
+        if (carry != null)
+            carry.Drop();
 
         // Read everything we need from the target before it is removed
         Transform targetHips = target.Hips;
@@ -179,10 +241,17 @@ public class CloneHop : MonoBehaviour
                     highlightedRenderers[i].sharedMaterials = originalMaterials[i];
         }
 
+        if (highlighted != null && highlighted.TryGetComponent(out CloneSilhouette oldSilhouette))
+            oldSilhouette.SetTargeted(false);
+
         highlighted = target;
         highlightedRenderers = null;
         if (target == null)
             return;
+
+        // The see-through outline turns gold too, so the target reads behind walls
+        if (target.TryGetComponent(out CloneSilhouette silhouette))
+            silhouette.SetTargeted(true);
 
         highlightedRenderers = target.Animator.GetComponentsInChildren<Renderer>();
         originalMaterials = new Material[highlightedRenderers.Length][];
@@ -191,7 +260,7 @@ public class CloneHop : MonoBehaviour
             originalMaterials[i] = highlightedRenderers[i].sharedMaterials;
             var glowing = new Material[originalMaterials[i].Length];
             for (int m = 0; m < glowing.Length; m++)
-                glowing[m] = highlightMaterial;
+                glowing[m] = CloneSilhouette.IsSilhouette(originalMaterials[i][m]) ? originalMaterials[i][m] : highlightMaterial;
             highlightedRenderers[i].sharedMaterials = glowing;
         }
     }
@@ -216,11 +285,15 @@ public class CloneHop : MonoBehaviour
         if (style == null)
             style = new GUIStyle(GUI.skin.label) { fontSize = 26, alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
 
+        // Distance for far hops, so you know it's the one over there
+        float distance = Vector3.Distance(transform.position, highlighted.Hips != null ? highlighted.Hips.position : highlighted.transform.position);
+        string text = distance > hopRange ? $"{prompt} ({distance:0} m)" : prompt;
+
         // Just above PlayerInteract's prompt line so both can show
         var rect = new Rect(0f, Screen.height * 0.65f, Screen.width, 50f);
         style.normal.textColor = new Color(0f, 0f, 0f, 0.8f);
-        GUI.Label(new Rect(rect.x + 2f, rect.y + 2f, rect.width, rect.height), prompt, style);
+        GUI.Label(new Rect(rect.x + 2f, rect.y + 2f, rect.width, rect.height), text, style);
         style.normal.textColor = Color.white;
-        GUI.Label(rect, prompt, style);
+        GUI.Label(rect, text, style);
     }
 }

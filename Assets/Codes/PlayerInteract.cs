@@ -1,7 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// Look at a Button and press E to use it. Shows the button's prompt when nearby or aiming at it.
+// E is the use key: press the Button you're looking at, pick up the Pickup you're looking at,
+// or drop what you're carrying. Shows a prompt for whichever applies.
 [RequireComponent(typeof(FPSController))]
 public class PlayerInteract : MonoBehaviour
 {
@@ -11,6 +12,11 @@ public class PlayerInteract : MonoBehaviour
     [Tooltip("How close (metres) the player must be for a button's hint to appear.")]
     public float hintRadius = 4f;
 
+    public string pickUpPrompt = "Press E to pick up";
+    public string dropPrompt = "Press E to drop";
+
+    private FPSController fps;
+    private PlayerCarry carry;
     private Transform view;
     private Button[] buttons;
     private string prompt;
@@ -18,7 +24,13 @@ public class PlayerInteract : MonoBehaviour
 
     void Awake()
     {
-        view = GetComponent<FPSController>().cameraHolder;
+        fps = GetComponent<FPSController>();
+        view = fps.cameraHolder;
+        carry = GetComponent<PlayerCarry>();
+        if (carry == null)
+            carry = gameObject.AddComponent<PlayerCarry>();
+        if (GetComponent<Crosshair>() == null)
+            gameObject.AddComponent<Crosshair>();
     }
 
     void Start()
@@ -29,16 +41,45 @@ public class PlayerInteract : MonoBehaviour
 
     void Update()
     {
-        Button aimed = null;
-        // Starts inside the player's own capsule, which SphereCast ignores
-        if (Physics.SphereCast(view.position, aimRadius, view.forward, out RaycastHit hit, reach, ~0, QueryTriggerInteraction.Ignore))
-            aimed = hit.collider.GetComponentInParent<Button>();
+        // Getting up after a hop
+        if (fps.inputLocked)
+        {
+            prompt = null;
+            return;
+        }
 
+        bool use = Keyboard.current.eKey.wasPressedThisFrame;
+        Button aimed = null;
+        Pickup aimedPickup = null;
+        // Starts inside the player's own capsule, which SphereCast ignores; a held object is on Ignore Raycast
+        if (Physics.SphereCast(view.position, aimRadius, view.forward, out RaycastHit hit, reach, ~0, QueryTriggerInteraction.Ignore))
+        {
+            aimed = hit.collider.GetComponentInParent<Button>();
+            aimedPickup = hit.collider.attachedRigidbody != null ? hit.collider.attachedRigidbody.GetComponent<Pickup>() : null;
+        }
+
+        // A button you're looking at wins, even while carrying
         if (aimed != null)
         {
             prompt = aimed.aimPrompt;
-            if (Keyboard.current.eKey.wasPressedThisFrame)
+            if (use)
                 aimed.Press();
+            return;
+        }
+
+        if (carry.IsHolding)
+        {
+            prompt = dropPrompt;
+            if (use)
+                carry.Drop();
+            return;
+        }
+
+        if (aimedPickup != null)
+        {
+            prompt = string.IsNullOrEmpty(aimedPickup.displayName) ? pickUpPrompt : $"{pickUpPrompt} the {aimedPickup.displayName}";
+            if (use)
+                carry.PickUp(aimedPickup);
             return;
         }
 
