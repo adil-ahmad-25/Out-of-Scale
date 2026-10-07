@@ -31,6 +31,9 @@ public class FPSController : MonoBehaviour
     [Tooltip("Set by CloneHop during the get-up animation: no look, move or jump.")]
     public bool inputLocked;
 
+    // Scales moveSpeed, e.g. PlayerCarry slows you down while carrying something
+    [HideInInspector] public float speedMultiplier = 1f;
+
     public void ResetLook()
     {
         xRotation = 0f;
@@ -104,7 +107,7 @@ public class FPSController : MonoBehaviour
             move = Vector3.zero;
 
         // Ease toward the target speed instead of snapping, so starts and stops have weight
-        Vector3 target = move * moveSpeed;
+        Vector3 target = move * moveSpeed * speedMultiplier;
         float rate = move.sqrMagnitude > 0f ? acceleration : deceleration;
         if (!isGrounded)
             rate *= airControl;

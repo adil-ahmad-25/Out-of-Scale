@@ -4,7 +4,7 @@ using UnityEngine;
 
 // Lets tools outside Unity (e.g. Claude Code) trigger this project's editor menu items while the editor is open.
 // Drop a file in Temp/ClaudeCommands/<name>.cmd containing one menu path; the result is written to <name>.result.
-// Only "Tools/More of You/..." items are allowed. Temp/ is wiped when Unity closes.
+// Only "Tools/More of You/..." items are allowed, plus "!refresh" to import changed files. Temp/ is wiped when Unity closes.
 [InitializeOnLoad]
 public static class ClaudeCommandBridge
 {
@@ -36,7 +36,13 @@ public static class ClaudeCommandBridge
             File.Delete(file);
 
             string result;
-            if (!menuPath.StartsWith(AllowedPrefix))
+            if (menuPath == "!refresh")
+            {
+                // Pick up script/asset changes without the editor window needing focus
+                AssetDatabase.Refresh();
+                result = "ok";
+            }
+            else if (!menuPath.StartsWith(AllowedPrefix))
                 result = $"failed: only '{AllowedPrefix}' menu items are allowed";
             else if (EditorApplication.ExecuteMenuItem(menuPath))
                 result = "ok";
