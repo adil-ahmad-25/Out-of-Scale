@@ -21118,7 +21118,7 @@ MonoBehaviour:
   travelTime: 3
   smooth: 1
   mode: 1
-  returnDelay: 2
+  returnDelay: 5
   pauseAtEnds: 1
   loopOnStart: 0
 --- !u!43 &1625574563
