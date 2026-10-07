@@ -13,6 +13,8 @@ public class DropCloneLoc : MonoBehaviour
     public GameObject clonepref;
     [Tooltip("How far in front of the player the clone appears (metres).")]
     public float spawnDistance = 1f;
+    [Tooltip("Most clones allowed in the level at once. Making one more removes the oldest. 0 = no limit.")]
+    [Min(0)] public int maxClones = 3;
 
     void Update()
     {
@@ -20,6 +22,7 @@ public class DropCloneLoc : MonoBehaviour
         {
             // In front of the player on the horizontal plane, so looking up/down doesn't move it
             Vector3 flatForward = Vector3.ProjectOnPlane(player.forward, Vector3.up).normalized;
+            CloneRagdoll.MakeRoomFor(maxClones);
             Instantiate(clonepref, player.position + flatForward * spawnDistance, player.rotation);
         }
 

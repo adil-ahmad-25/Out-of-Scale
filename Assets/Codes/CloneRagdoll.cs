@@ -47,8 +47,25 @@ public class CloneRagdoll : MonoBehaviour
     // Every clone in the scene, so others can search without FindGameObjectsWithTag allocations
     public static readonly System.Collections.Generic.List<CloneRagdoll> All = new System.Collections.Generic.List<CloneRagdoll>();
 
+    // In spawn order, so All[0] is always the oldest clone
     void OnEnable() => All.Add(this);
     void OnDisable() => All.Remove(this);
+
+    // Call just before spawning: removes the oldest clones until there's room for one more.
+    // maxClones 0 or less means no limit.
+    public static void MakeRoomFor(int maxClones)
+    {
+        if (maxClones <= 0)
+            return;
+
+        while (All.Count >= maxClones)
+        {
+            GameObject oldest = All[0].gameObject;
+            // Deactivate first: OnDisable drops it from All now, while Destroy only happens at end of frame
+            oldest.SetActive(false);
+            Destroy(oldest);
+        }
+    }
 
     // Nearest clone to a point within range (optionally only collapsed ones), or null
     public static CloneRagdoll Nearest(Vector3 point, float range, bool ragdolledOnly)

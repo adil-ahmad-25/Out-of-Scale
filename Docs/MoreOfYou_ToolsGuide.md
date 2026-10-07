@@ -40,7 +40,9 @@ A quick tutorial for **More of You**, the clone game. It covers what to press wh
 2. Look at the **red button** on the console next to it. The screen says *"Press E to create a clone"*.
 3. Press **E**. A clone appears inside the tube, walks out the front, and then **flops to the ground**. Clones have no mind of their own.
 
-You can make as many clones as you like. Old clones stay where they fell.
+There's a **limit on how many clones** can be in the level at once (3 by default). Make one more and the **oldest clone disappears** to make room.
+
+**To change the limit:** select the **Cloning Device** in the Hierarchy and set **Max Clones** in the Inspector (0 = no limit). In the E-Clone scene, the setting is on the player's **Drop Clone Loc** component instead.
 
 ### Hop into a clone
 

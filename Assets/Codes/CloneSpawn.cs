@@ -11,10 +11,13 @@ public class CloneSpawn : MonoBehaviour
     public float deviceRadius = 1.1f;
     [Tooltip("How far past the device's edge the clone gets before it drops.")]
     public float collapseDistance = 1f;
+    [Tooltip("Most clones allowed in the level at once. Making one more removes the oldest. 0 = no limit.")]
+    [Min(0)] public int maxClones = 3;
 
     public void SpawnClone()
     {
-        // Earlier clones stay where they fell
+        // Over the limit: the oldest clone disappears to make room
+        CloneRagdoll.MakeRoomFor(maxClones);
         GameObject clone = Instantiate(clonePrefab, spawnPoint.position, spawnPoint.rotation);
 
         // Set before the clone's Start runs, so it walks out instead of collapsing in the tube

@@ -1,0 +1,3896 @@
+[
+ {
+  "slide": 1,
+  "steps": [
+   {
+    "idx": 1,
+    "name": "Title 1",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 2,
+    "name": "Subtitle 2",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 3,
+    "name": "Chamber sign",
+    "fx": 23,
+    "dur": 0.55,
+    "dir": null,
+    "bounce": true,
+    "start": 0.38
+   },
+   {
+    "idx": 4,
+    "name": "Chamber number",
+    "fx": 23,
+    "dur": 0.55,
+    "dir": null,
+    "bounce": true,
+    "start": 0.38
+   },
+   {
+    "idx": 5,
+    "name": "Progress track",
+    "fx": 23,
+    "dur": 0.55,
+    "dir": null,
+    "bounce": true,
+    "start": 0.38
+   },
+   {
+    "idx": 6,
+    "name": "Progress",
+    "fx": 22,
+    "dur": 0.5,
+    "dir": 4,
+    "bounce": false,
+    "start": 0.38
+   }
+  ],
+  "anim_seconds": 0.93,
+  "tdur": 0.8
+ },
+ {
+  "slide": 2,
+  "steps": [
+   {
+    "idx": 5,
+    "name": "Group 62",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 6,
+    "name": "Group 63",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 7,
+    "name": "Group 64",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   }
+  ],
+  "anim_seconds": 0.88,
+  "tdur": 0.7
+ },
+ {
+  "slide": 3,
+  "steps": [
+   {
+    "idx": 3,
+    "name": "Game number",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 1,
+    "name": "Title 1",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 2,
+    "name": "Subtitle 2",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 4,
+    "name": "!!Chamber number",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 5,
+    "name": "!!Progress track",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 6,
+    "name": "!!Progress",
+    "fx": 22,
+    "dur": 0.5,
+    "dir": 4,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 9,
+    "name": "Scale label",
+    "fx": 22,
+    "dur": 0.4,
+    "dir": 1,
+    "bounce": false,
+    "start": 0.66
+   },
+   {
+    "idx": 8,
+    "name": "Scale tick",
+    "fx": 22,
+    "dur": 0.4,
+    "dir": 1,
+    "bounce": false,
+    "start": 0.66
+   },
+   {
+    "idx": 14,
+    "name": "Scale range",
+    "fx": 22,
+    "dur": 0.4,
+    "dir": 1,
+    "bounce": false,
+    "start": 0.66
+   },
+   {
+    "idx": 11,
+    "name": "Scale label",
+    "fx": 22,
+    "dur": 0.4,
+    "dir": 1,
+    "bounce": false,
+    "start": 0.66
+   },
+   {
+    "idx": 10,
+    "name": "Scale tick",
+    "fx": 22,
+    "dur": 0.4,
+    "dir": 1,
+    "bounce": false,
+    "start": 0.66
+   },
+   {
+    "idx": 13,
+    "name": "Scale label",
+    "fx": 22,
+    "dur": 0.4,
+    "dir": 1,
+    "bounce": false,
+    "start": 0.66
+   },
+   {
+    "idx": 12,
+    "name": "Scale tick",
+    "fx": 22,
+    "dur": 0.4,
+    "dir": 1,
+    "bounce": false,
+    "start": 0.66
+   },
+   {
+    "idx": 7,
+    "name": "Key icon: magnifier",
+    "fx": 23,
+    "dur": 0.55,
+    "dir": null,
+    "bounce": true,
+    "start": 0.8
+   },
+   {
+    "idx": 7,
+    "name": "Key icon: magnifier",
+    "fx": 59,
+    "dur": 0.35,
+    "dir": null,
+    "bounce": false,
+    "start": 1.45,
+    "emph": {
+     "size": 115
+    }
+   }
+  ],
+  "anim_seconds": 1.8,
+  "tdur": 0.8
+ },
+ {
+  "slide": 4,
+  "steps": [
+   {
+    "idx": 6,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 7,
+    "name": "Freeform 31",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 8,
+    "name": "Label marker",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 9,
+    "name": "Label",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 10,
+    "name": "Core mechanic",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 11,
+    "name": "TextBox 35",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 12,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 13,
+    "name": "Freeform 37",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 14,
+    "name": "Label marker",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 15,
+    "name": "Label",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 16,
+    "name": "Feeling",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 17,
+    "name": "Feeling",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 18,
+    "name": "Feeling",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 19,
+    "name": "Feeling",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 20,
+    "name": "Experience note",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 21,
+    "name": "Golden rule",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 22,
+    "name": "Pictogram: scale",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 23,
+    "name": "Pictogram: weight",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 24,
+    "name": "Pitch line",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   }
+  ],
+  "anim_seconds": 1.02,
+  "tdur": 0.7
+ },
+ {
+  "slide": 5,
+  "steps": [
+   {
+    "idx": 6,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 7,
+    "name": "Freeform 31",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 8,
+    "name": "Label marker",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 9,
+    "name": "Label",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 10,
+    "name": "Badge ring",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 0.24
+   },
+   {
+    "idx": 11,
+    "name": "Badge number",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 0.24
+   },
+   {
+    "idx": 12,
+    "name": "Loop step",
+    "fx": 10,
+    "dur": 0.25,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 13,
+    "name": "Indicator line",
+    "fx": 22,
+    "dur": 0.2,
+    "dir": 4,
+    "bounce": false,
+    "start": 0.34
+   },
+   {
+    "idx": 14,
+    "name": "Badge ring",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 0.52
+   },
+   {
+    "idx": 15,
+    "name": "Badge number",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 0.52
+   },
+   {
+    "idx": 16,
+    "name": "Loop step",
+    "fx": 10,
+    "dur": 0.25,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 17,
+    "name": "Indicator line",
+    "fx": 22,
+    "dur": 0.2,
+    "dir": 4,
+    "bounce": false,
+    "start": 0.62
+   },
+   {
+    "idx": 18,
+    "name": "Badge ring",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 0.8
+   },
+   {
+    "idx": 19,
+    "name": "Badge number",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 0.8
+   },
+   {
+    "idx": 20,
+    "name": "Loop step",
+    "fx": 10,
+    "dur": 0.25,
+    "dir": null,
+    "bounce": false,
+    "start": 0.8
+   },
+   {
+    "idx": 21,
+    "name": "Indicator line",
+    "fx": 22,
+    "dur": 0.2,
+    "dir": 4,
+    "bounce": false,
+    "start": 0.9
+   },
+   {
+    "idx": 22,
+    "name": "Badge ring",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 1.08
+   },
+   {
+    "idx": 23,
+    "name": "Badge number",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 1.08
+   },
+   {
+    "idx": 24,
+    "name": "Loop step",
+    "fx": 10,
+    "dur": 0.25,
+    "dir": null,
+    "bounce": false,
+    "start": 1.08
+   },
+   {
+    "idx": 25,
+    "name": "Indicator line",
+    "fx": 22,
+    "dur": 0.2,
+    "dir": 4,
+    "bounce": false,
+    "start": 1.18
+   },
+   {
+    "idx": 26,
+    "name": "Badge ring",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 1.36
+   },
+   {
+    "idx": 27,
+    "name": "Badge number",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 1.36
+   },
+   {
+    "idx": 28,
+    "name": "Loop step",
+    "fx": 10,
+    "dur": 0.25,
+    "dir": null,
+    "bounce": false,
+    "start": 1.36
+   },
+   {
+    "idx": 29,
+    "name": "Indicator line",
+    "fx": 22,
+    "dur": 0.2,
+    "dir": 4,
+    "bounce": false,
+    "start": 1.46
+   },
+   {
+    "idx": 30,
+    "name": "Badge ring",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 1.64
+   },
+   {
+    "idx": 31,
+    "name": "Badge number",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 1.64
+   },
+   {
+    "idx": 32,
+    "name": "Loop step",
+    "fx": 10,
+    "dur": 0.25,
+    "dir": null,
+    "bounce": false,
+    "start": 1.64
+   },
+   {
+    "idx": 33,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 34,
+    "name": "Freeform 58",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 35,
+    "name": "Label marker",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 36,
+    "name": "Label",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 37,
+    "name": "Badge",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 38,
+    "name": "Badge number",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 1.78
+   },
+   {
+    "idx": 39,
+    "name": "Mechanic",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 40,
+    "name": "Mechanic detail",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 41,
+    "name": "Badge",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 42,
+    "name": "Badge number",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 1.78
+   },
+   {
+    "idx": 43,
+    "name": "Mechanic",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 44,
+    "name": "Mechanic detail",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 45,
+    "name": "Badge",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 46,
+    "name": "Badge number",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 1.78
+   },
+   {
+    "idx": 47,
+    "name": "Mechanic",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 48,
+    "name": "Mechanic detail",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 49,
+    "name": "Badge",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 50,
+    "name": "Badge number",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 1.78
+   },
+   {
+    "idx": 51,
+    "name": "Mechanic",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 52,
+    "name": "Mechanic detail",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 53,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.92
+   },
+   {
+    "idx": 54,
+    "name": "Freeform 78",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.92
+   },
+   {
+    "idx": 55,
+    "name": "Tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.92
+   },
+   {
+    "idx": 56,
+    "name": "Win",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.92
+   },
+   {
+    "idx": 57,
+    "name": "Tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.92
+   },
+   {
+    "idx": 58,
+    "name": "Fail",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.92
+   }
+  ],
+  "anim_seconds": 2.42,
+  "tdur": 0.7
+ },
+ {
+  "slide": 6,
+  "steps": [
+   {
+    "idx": 6,
+    "name": "Image placeholder",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 7,
+    "name": "Frame corners",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 8,
+    "name": "Tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 12,
+    "name": "Image placeholder",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 13,
+    "name": "Frame corners",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 14,
+    "name": "Tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 9,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 10,
+    "name": "Freeform 38",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 11,
+    "name": "TextBox 39",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 15,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 16,
+    "name": "Freeform 48",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 17,
+    "name": "TextBox 49",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   }
+  ],
+  "anim_seconds": 1.02,
+  "tdur": 0.7
+ },
+ {
+  "slide": 7,
+  "steps": [
+   {
+    "idx": 6,
+    "name": "Image placeholder",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 7,
+    "name": "Frame corners",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 8,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 9,
+    "name": "Freeform 37",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 10,
+    "name": "Label marker",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 11,
+    "name": "Label",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 12,
+    "name": "TextBox 40",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 13,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 14,
+    "name": "Freeform 42",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 15,
+    "name": "Label marker",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 16,
+    "name": "Label",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 17,
+    "name": "TextBox 45",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   }
+  ],
+  "anim_seconds": 0.88,
+  "tdur": 0.7
+ },
+ {
+  "slide": 8,
+  "steps": [
+   {
+    "idx": 7,
+    "name": "Image placeholder",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 8,
+    "name": "Frame corners",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 12,
+    "name": "Reference image: Style reference",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 13,
+    "name": "Frame corners",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 14,
+    "name": "Reference tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 15,
+    "name": "Image credit",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 16,
+    "name": "Reference image: Environment reference",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 17,
+    "name": "Frame corners",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 18,
+    "name": "Reference tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 19,
+    "name": "Image credit",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 9,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 10,
+    "name": "Freeform 37",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 11,
+    "name": "TextBox 38",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 20,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.66
+   },
+   {
+    "idx": 21,
+    "name": "Freeform 56",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.66
+   },
+   {
+    "idx": 22,
+    "name": "Label marker",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.66
+   },
+   {
+    "idx": 23,
+    "name": "Label",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.66
+   },
+   {
+    "idx": 24,
+    "name": "Suggested tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.66
+   },
+   {
+    "idx": 25,
+    "name": "Palette swatch #EDEDE8",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.66
+   },
+   {
+    "idx": 26,
+    "name": "Palette swatch #6B7280",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.66
+   },
+   {
+    "idx": 27,
+    "name": "Palette swatch #F2C230",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.66
+   },
+   {
+    "idx": 28,
+    "name": "Palette swatch #D93A3A",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.66
+   },
+   {
+    "idx": 29,
+    "name": "Palette swatch #4FC3E6",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.66
+   }
+  ],
+  "anim_seconds": 1.16,
+  "tdur": 0.7
+ },
+ {
+  "slide": 9,
+  "steps": [
+   {
+    "idx": 6,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 7,
+    "name": "Freeform 31",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 8,
+    "name": "Tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 9,
+    "name": "Tool",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 10,
+    "name": "Image placeholder",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 11,
+    "name": "Frame corners",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 12,
+    "name": "Pipeline notes",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 14,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 15,
+    "name": "Freeform 43",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 16,
+    "name": "Tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 17,
+    "name": "Tool",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 18,
+    "name": "Image placeholder",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 19,
+    "name": "Frame corners",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 20,
+    "name": "Pipeline notes",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 22,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 23,
+    "name": "Freeform 55",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 24,
+    "name": "Tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 25,
+    "name": "Tool",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 26,
+    "name": "Image placeholder",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 27,
+    "name": "Frame corners",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 28,
+    "name": "Pipeline notes",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 30,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 31,
+    "name": "Freeform 67",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 32,
+    "name": "Tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 33,
+    "name": "Tool",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 34,
+    "name": "Image placeholder",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 35,
+    "name": "Frame corners",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 36,
+    "name": "Pipeline notes",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 13,
+    "name": "Pipeline arrow",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.66
+   },
+   {
+    "idx": 21,
+    "name": "Pipeline arrow",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.8
+   },
+   {
+    "idx": 29,
+    "name": "Pipeline arrow",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.94
+   }
+  ],
+  "anim_seconds": 1.44,
+  "tdur": 0.7
+ },
+ {
+  "slide": 10,
+  "steps": [
+   {
+    "idx": 6,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 7,
+    "name": "Freeform 31",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 8,
+    "name": "Tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 9,
+    "name": "Scope list",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 10,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 11,
+    "name": "Freeform 35",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 12,
+    "name": "Tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 13,
+    "name": "Scope list",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 14,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 15,
+    "name": "Freeform 39",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 16,
+    "name": "Tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 17,
+    "name": "Scope list",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 18,
+    "name": "Risk table",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   }
+  ],
+  "anim_seconds": 1.02,
+  "tdur": 0.7
+ },
+ {
+  "slide": 11,
+  "steps": [
+   {
+    "idx": 3,
+    "name": "Game number",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 1,
+    "name": "Title 1",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 2,
+    "name": "Subtitle 2",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 4,
+    "name": "!!Chamber number",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 5,
+    "name": "!!Progress track",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 6,
+    "name": "!!Progress",
+    "fx": 22,
+    "dur": 0.5,
+    "dir": 4,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 9,
+    "name": "Key icon: person",
+    "fx": 23,
+    "dur": 0.55,
+    "dir": null,
+    "bounce": true,
+    "start": 0.66
+   },
+   {
+    "idx": 8,
+    "name": "Key icon echo 1",
+    "fx": 10,
+    "dur": 0.4,
+    "dir": null,
+    "bounce": false,
+    "start": 0.95,
+    "path": "M -0.0420 0 L 0 0 E"
+   },
+   {
+    "idx": 7,
+    "name": "Key icon echo 2",
+    "fx": 10,
+    "dur": 0.4,
+    "dir": null,
+    "bounce": false,
+    "start": 1.24,
+    "path": "M -0.0840 0 L 0 0 E"
+   },
+   {
+    "idx": 10,
+    "name": "Tag",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 1.08
+   },
+   {
+    "idx": 11,
+    "name": "Tag",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 1.22
+   }
+  ],
+  "anim_seconds": 1.64,
+  "tdur": 0.8
+ },
+ {
+  "slide": 12,
+  "steps": [
+   {
+    "idx": 6,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 7,
+    "name": "Freeform 36",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 8,
+    "name": "Label marker",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 9,
+    "name": "Label",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 10,
+    "name": "Core mechanic",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 11,
+    "name": "TextBox 40",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 12,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 13,
+    "name": "Freeform 42",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 14,
+    "name": "Label marker",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 15,
+    "name": "Label",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 16,
+    "name": "Suggested tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 17,
+    "name": "Feeling",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 18,
+    "name": "Feeling",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 19,
+    "name": "Feeling",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 20,
+    "name": "Feeling",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 21,
+    "name": "Experience note",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 22,
+    "name": "Golden rule",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 23,
+    "name": "Pictogram: clone",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 24,
+    "name": "Pictogram: swap",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 25,
+    "name": "Pitch line",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   }
+  ],
+  "anim_seconds": 1.02,
+  "tdur": 0.7
+ },
+ {
+  "slide": 13,
+  "steps": [
+   {
+    "idx": 6,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 7,
+    "name": "Freeform 36",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 8,
+    "name": "Label marker",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 9,
+    "name": "Label",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 10,
+    "name": "Badge clone",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 0.24
+   },
+   {
+    "idx": 11,
+    "name": "Badge ring",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 0.24
+   },
+   {
+    "idx": 12,
+    "name": "Badge number",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 0.24
+   },
+   {
+    "idx": 13,
+    "name": "Loop step",
+    "fx": 10,
+    "dur": 0.25,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 14,
+    "name": "Indicator line",
+    "fx": 22,
+    "dur": 0.2,
+    "dir": 4,
+    "bounce": false,
+    "start": 0.34
+   },
+   {
+    "idx": 15,
+    "name": "Badge clone",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 0.52
+   },
+   {
+    "idx": 16,
+    "name": "Badge ring",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 0.52
+   },
+   {
+    "idx": 17,
+    "name": "Badge number",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 0.52
+   },
+   {
+    "idx": 18,
+    "name": "Loop step",
+    "fx": 10,
+    "dur": 0.25,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 19,
+    "name": "Indicator line",
+    "fx": 22,
+    "dur": 0.2,
+    "dir": 4,
+    "bounce": false,
+    "start": 0.62
+   },
+   {
+    "idx": 20,
+    "name": "Badge clone",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 0.8
+   },
+   {
+    "idx": 21,
+    "name": "Badge ring",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 0.8
+   },
+   {
+    "idx": 22,
+    "name": "Badge number",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 0.8
+   },
+   {
+    "idx": 23,
+    "name": "Loop step",
+    "fx": 10,
+    "dur": 0.25,
+    "dir": null,
+    "bounce": false,
+    "start": 0.8
+   },
+   {
+    "idx": 24,
+    "name": "Indicator line",
+    "fx": 22,
+    "dur": 0.2,
+    "dir": 4,
+    "bounce": false,
+    "start": 0.9
+   },
+   {
+    "idx": 25,
+    "name": "Badge clone",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 1.08
+   },
+   {
+    "idx": 26,
+    "name": "Badge ring",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 1.08
+   },
+   {
+    "idx": 27,
+    "name": "Badge number",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 1.08
+   },
+   {
+    "idx": 28,
+    "name": "Loop step",
+    "fx": 10,
+    "dur": 0.25,
+    "dir": null,
+    "bounce": false,
+    "start": 1.08
+   },
+   {
+    "idx": 29,
+    "name": "Indicator line",
+    "fx": 22,
+    "dur": 0.2,
+    "dir": 4,
+    "bounce": false,
+    "start": 1.18
+   },
+   {
+    "idx": 30,
+    "name": "Badge clone",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 1.36
+   },
+   {
+    "idx": 31,
+    "name": "Badge ring",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 1.36
+   },
+   {
+    "idx": 32,
+    "name": "Badge number",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 1.36
+   },
+   {
+    "idx": 33,
+    "name": "Loop step",
+    "fx": 10,
+    "dur": 0.25,
+    "dir": null,
+    "bounce": false,
+    "start": 1.36
+   },
+   {
+    "idx": 34,
+    "name": "Indicator line",
+    "fx": 22,
+    "dur": 0.2,
+    "dir": 4,
+    "bounce": false,
+    "start": 1.46
+   },
+   {
+    "idx": 35,
+    "name": "Badge clone",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 1.64
+   },
+   {
+    "idx": 36,
+    "name": "Badge ring",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 1.64
+   },
+   {
+    "idx": 37,
+    "name": "Badge number",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 1.64
+   },
+   {
+    "idx": 38,
+    "name": "Loop step",
+    "fx": 10,
+    "dur": 0.25,
+    "dir": null,
+    "bounce": false,
+    "start": 1.64
+   },
+   {
+    "idx": 39,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 40,
+    "name": "Freeform 69",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 41,
+    "name": "Label marker",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 42,
+    "name": "Label",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 43,
+    "name": "Badge",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 44,
+    "name": "Badge number",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 1.78
+   },
+   {
+    "idx": 45,
+    "name": "Mechanic",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 46,
+    "name": "Mechanic detail",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 47,
+    "name": "Badge",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 48,
+    "name": "Badge number",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 1.78
+   },
+   {
+    "idx": 49,
+    "name": "Mechanic",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 50,
+    "name": "Mechanic detail",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 51,
+    "name": "Badge",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 52,
+    "name": "Badge number",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 1.78
+   },
+   {
+    "idx": 53,
+    "name": "Mechanic",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 54,
+    "name": "Mechanic detail",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 55,
+    "name": "Badge",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 56,
+    "name": "Badge number",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 1.78
+   },
+   {
+    "idx": 57,
+    "name": "Mechanic",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 58,
+    "name": "Mechanic detail",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.78
+   },
+   {
+    "idx": 59,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.92
+   },
+   {
+    "idx": 60,
+    "name": "Freeform 89",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.92
+   },
+   {
+    "idx": 61,
+    "name": "Tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.92
+   },
+   {
+    "idx": 62,
+    "name": "Win",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.92
+   },
+   {
+    "idx": 63,
+    "name": "Tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.92
+   },
+   {
+    "idx": 64,
+    "name": "Fail",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 1.92
+   }
+  ],
+  "anim_seconds": 2.42,
+  "tdur": 0.7
+ },
+ {
+  "slide": 14,
+  "steps": [
+   {
+    "idx": 6,
+    "name": "Image placeholder",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 7,
+    "name": "Frame corners",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 8,
+    "name": "Tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 12,
+    "name": "Image placeholder",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 13,
+    "name": "Frame corners",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 14,
+    "name": "Tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 9,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 10,
+    "name": "Freeform 43",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 11,
+    "name": "TextBox 44",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 15,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 16,
+    "name": "Freeform 53",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 17,
+    "name": "TextBox 54",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   }
+  ],
+  "anim_seconds": 1.02,
+  "tdur": 0.7
+ },
+ {
+  "slide": 15,
+  "steps": [
+   {
+    "idx": 6,
+    "name": "Image placeholder",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 7,
+    "name": "Frame corners",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 8,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 9,
+    "name": "Freeform 42",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 10,
+    "name": "Label marker",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 11,
+    "name": "Label",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 12,
+    "name": "TextBox 45",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 13,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 14,
+    "name": "Freeform 47",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 15,
+    "name": "Label marker",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 16,
+    "name": "Label",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 17,
+    "name": "TextBox 50",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   }
+  ],
+  "anim_seconds": 0.88,
+  "tdur": 0.7
+ },
+ {
+  "slide": 16,
+  "steps": [
+   {
+    "idx": 6,
+    "name": "Image placeholder",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 7,
+    "name": "Frame corners",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 11,
+    "name": "Reference image: Style reference",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 12,
+    "name": "Frame corners",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 13,
+    "name": "Reference tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 14,
+    "name": "Image credit",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 15,
+    "name": "Reference image: Environment reference",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 16,
+    "name": "Frame corners",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 17,
+    "name": "Reference tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 18,
+    "name": "Image credit",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 8,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 9,
+    "name": "Freeform 42",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 10,
+    "name": "TextBox 43",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 19,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.66
+   },
+   {
+    "idx": 20,
+    "name": "Freeform 61",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.66
+   },
+   {
+    "idx": 21,
+    "name": "Label marker",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.66
+   },
+   {
+    "idx": 22,
+    "name": "Label",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.66
+   },
+   {
+    "idx": 23,
+    "name": "Suggested tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.66
+   },
+   {
+    "idx": 24,
+    "name": "Palette swatch #EDEFF2",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.66
+   },
+   {
+    "idx": 25,
+    "name": "Palette swatch #7A808A",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.66
+   },
+   {
+    "idx": 26,
+    "name": "Palette swatch #4FE3D2",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.66
+   },
+   {
+    "idx": 27,
+    "name": "Palette swatch #FF8A3D",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.66
+   },
+   {
+    "idx": 28,
+    "name": "Palette swatch #1B2233",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.66
+   }
+  ],
+  "anim_seconds": 1.16,
+  "tdur": 0.7
+ },
+ {
+  "slide": 17,
+  "steps": [
+   {
+    "idx": 6,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 7,
+    "name": "Freeform 36",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 8,
+    "name": "Tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 9,
+    "name": "Tool",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 10,
+    "name": "Image placeholder",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 11,
+    "name": "Frame corners",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 12,
+    "name": "Pipeline notes",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 14,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 15,
+    "name": "Freeform 48",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 16,
+    "name": "Tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 17,
+    "name": "Tool",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 18,
+    "name": "Image placeholder",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 19,
+    "name": "Frame corners",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 20,
+    "name": "Pipeline notes",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 22,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 23,
+    "name": "Freeform 60",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 24,
+    "name": "Tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 25,
+    "name": "Tool",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 26,
+    "name": "Image placeholder",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 27,
+    "name": "Frame corners",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 28,
+    "name": "Pipeline notes",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 30,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 31,
+    "name": "Freeform 72",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 32,
+    "name": "Tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 33,
+    "name": "Tool",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 34,
+    "name": "Image placeholder",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 35,
+    "name": "Frame corners",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 36,
+    "name": "Pipeline notes",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 13,
+    "name": "Pipeline arrow",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.66
+   },
+   {
+    "idx": 21,
+    "name": "Pipeline arrow",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.8
+   },
+   {
+    "idx": 29,
+    "name": "Pipeline arrow",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.94
+   }
+  ],
+  "anim_seconds": 1.44,
+  "tdur": 0.7
+ },
+ {
+  "slide": 18,
+  "steps": [
+   {
+    "idx": 6,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 7,
+    "name": "Freeform 36",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 8,
+    "name": "Tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 9,
+    "name": "Scope list",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 10,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 11,
+    "name": "Freeform 40",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 12,
+    "name": "Tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 13,
+    "name": "Scope list",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 14,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 15,
+    "name": "Freeform 44",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 16,
+    "name": "Tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 17,
+    "name": "Scope list",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 18,
+    "name": "Risk table",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   },
+   {
+    "idx": 19,
+    "name": "Suggested tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.52
+   }
+  ],
+  "anim_seconds": 1.02,
+  "tdur": 0.7
+ },
+ {
+  "slide": 19,
+  "steps": [
+   {
+    "idx": 13,
+    "name": "Table",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   }
+  ],
+  "anim_seconds": 0.6,
+  "tdur": 0.7
+ },
+ {
+  "slide": 20,
+  "steps": [
+   {
+    "idx": 7,
+    "name": "Timeline",
+    "fx": 22,
+    "dur": 0.7,
+    "dir": 4,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 8,
+    "name": "Phase",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.28
+   },
+   {
+    "idx": 9,
+    "name": "Phase dates",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.28
+   },
+   {
+    "idx": 10,
+    "name": "Milestone",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.28
+   },
+   {
+    "idx": 11,
+    "name": "Freeform 39",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.28
+   },
+   {
+    "idx": 12,
+    "name": "Phase goal",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.28
+   },
+   {
+    "idx": 13,
+    "name": "Phase tasks",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.28
+   },
+   {
+    "idx": 14,
+    "name": "Phase",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.46
+   },
+   {
+    "idx": 15,
+    "name": "Phase dates",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.46
+   },
+   {
+    "idx": 16,
+    "name": "Milestone",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.46
+   },
+   {
+    "idx": 17,
+    "name": "Freeform 45",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.46
+   },
+   {
+    "idx": 18,
+    "name": "Phase goal",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.46
+   },
+   {
+    "idx": 19,
+    "name": "Phase tasks",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.46
+   },
+   {
+    "idx": 20,
+    "name": "Phase",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.64
+   },
+   {
+    "idx": 21,
+    "name": "Phase dates",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.64
+   },
+   {
+    "idx": 22,
+    "name": "Milestone",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.64
+   },
+   {
+    "idx": 23,
+    "name": "Freeform 51",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.64
+   },
+   {
+    "idx": 24,
+    "name": "Phase goal",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.64
+   },
+   {
+    "idx": 25,
+    "name": "Phase tasks",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.64
+   },
+   {
+    "idx": 26,
+    "name": "Phase",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.82
+   },
+   {
+    "idx": 27,
+    "name": "Phase dates",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.82
+   },
+   {
+    "idx": 30,
+    "name": "Milestone",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.82
+   },
+   {
+    "idx": 31,
+    "name": "Freeform 45",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.82
+   },
+   {
+    "idx": 28,
+    "name": "Phase goal",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.82
+   },
+   {
+    "idx": 29,
+    "name": "Phase tasks",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.82
+   }
+  ],
+  "anim_seconds": 1.32,
+  "tdur": 0.7
+ },
+ {
+  "slide": 21,
+  "steps": [
+   {
+    "idx": 7,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 8,
+    "name": "Freeform 36",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 9,
+    "name": "Tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 10,
+    "name": "TextBox 38",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 11,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 12,
+    "name": "Freeform 40",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 13,
+    "name": "Tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 14,
+    "name": "TextBox 42",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 15,
+    "name": "Card",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 16,
+    "name": "Freeform 44",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 17,
+    "name": "Tag",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 18,
+    "name": "TextBox 46",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.38
+   }
+  ],
+  "anim_seconds": 0.88,
+  "tdur": 0.7
+ },
+ {
+  "slide": 22,
+  "steps": [
+   {
+    "idx": 1,
+    "name": "Title 1",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.1
+   },
+   {
+    "idx": 2,
+    "name": "Subtitle 2",
+    "fx": 39,
+    "dur": 0.5,
+    "dir": null,
+    "bounce": false,
+    "start": 0.24
+   },
+   {
+    "idx": 3,
+    "name": "Chamber sign",
+    "fx": 23,
+    "dur": 0.55,
+    "dir": null,
+    "bounce": true,
+    "start": 0.38
+   },
+   {
+    "idx": 4,
+    "name": "Chamber number",
+    "fx": 23,
+    "dur": 0.55,
+    "dir": null,
+    "bounce": true,
+    "start": 0.38
+   },
+   {
+    "idx": 5,
+    "name": "Progress track",
+    "fx": 23,
+    "dur": 0.55,
+    "dir": null,
+    "bounce": true,
+    "start": 0.38
+   },
+   {
+    "idx": 6,
+    "name": "Progress",
+    "fx": 22,
+    "dur": 0.5,
+    "dir": 4,
+    "bounce": false,
+    "start": 0.38
+   },
+   {
+    "idx": 7,
+    "name": "Sign tile: check",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 0.52
+   },
+   {
+    "idx": 8,
+    "name": "Graphic 24",
+    "fx": 23,
+    "dur": 0.32,
+    "dir": null,
+    "bounce": true,
+    "start": 0.52
+   }
+  ],
+  "anim_seconds": 0.93,
+  "tdur": 0.8
+ }
+]
