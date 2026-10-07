@@ -38,7 +38,10 @@ namespace OutOfScale
             Ray ray = playerCamera.ViewportPointToRay(
                 new Vector3(0.5f, 0.5f, 0f));
 
-            if (Physics.Raycast(ray, out RaycastHit hit, range))
+            // Ignore ObjectBarrier layer
+            int raycastMask = ~LayerMask.GetMask("ObjectBarrier","Glass");
+
+            if (Physics.Raycast(ray, out RaycastHit hit, range, raycastMask))
             {
                 ResizableObject resizable =
                     hit.collider.GetComponent<ResizableObject>();
@@ -56,9 +59,13 @@ namespace OutOfScale
 
                         if (currentRenderer != null)
                         {
-                            originalColor = GetColor(currentRenderer.material);
+                            originalColor =
+                                GetColor(currentRenderer.material);
 
-                            SetColor(currentRenderer.material, Color.yellow);
+                            SetColor(
+                                currentRenderer.material,
+                                Color.yellow
+                            );
                         }
                     }
 

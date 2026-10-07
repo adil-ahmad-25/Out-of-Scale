@@ -70,6 +70,20 @@ namespace OutOfScale
             if (heldObject == null)
                 return;
 
+            Collider col = heldObject.GetComponent<Collider>();
+
+            if (col != null)
+            {
+                float objectRadius = col.bounds.extents.magnitude;
+
+                // If object gets bigger while held,
+                // automatically move it further away
+                holdDistance = Mathf.Max(
+                    holdDistance,
+                    objectRadius + 1.5f
+                );
+            }
+
             Vector3 targetPosition =
                 playerCamera.transform.position +
                 playerCamera.transform.forward * holdDistance;
@@ -77,7 +91,8 @@ namespace OutOfScale
             Vector3 direction =
                 targetPosition - heldObject.position;
 
-            heldObject.linearVelocity = direction * followSpeed;
+            heldObject.linearVelocity =
+                direction * followSpeed;
         }
 
         void GrabObject()
@@ -89,7 +104,14 @@ namespace OutOfScale
                 new Vector3(0.5f, 0.5f, 0f)
             );
 
-            if (Physics.Raycast(ray, out RaycastHit hit, grabDistance))
+            int raycastMask =
+                ~LayerMask.GetMask("ObjectBarrier","Glass");
+
+            if (Physics.Raycast(
+                ray,
+                out RaycastHit hit,
+                grabDistance,
+                raycastMask))
             {
                 MoveableObject moveable =
                     hit.collider.GetComponent<MoveableObject>();
@@ -112,7 +134,19 @@ namespace OutOfScale
 
                 heldMoveable.isBeingHeld = true;
 
-                originalConstraints = heldObject.constraints;
+                Collider col = heldObject.GetComponent<Collider>();
+
+                if (col != null)
+                {
+                    float objectRadius =
+                        col.bounds.extents.magnitude;
+
+                    holdDistance =
+                        objectRadius + 1.5f;
+                }
+
+                originalConstraints =
+                    heldObject.constraints;
 
                 heldObject.constraints =
                     originalConstraints |
@@ -141,6 +175,11 @@ namespace OutOfScale
 
             heldObject = null;
             heldMoveable = null;
+        }
+
+        public void ForceRelease()
+        {
+            ReleaseObject();
         }
     }
 }
