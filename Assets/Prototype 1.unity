@@ -15903,7 +15903,7 @@ MonoBehaviour:
   spawnPoint: {fileID: 1338418220}
   deviceRadius: 1.1
   collapseDistance: 1
-  maxClones: 3
+  maxClones: 1
 --- !u!43 &1206024763
 Mesh:
   m_ObjectHideFlags: 0
@@ -22238,7 +22238,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9114611389163446316, guid: 7ad6480d0b2089c41bc0923ec771d1b9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.13
+      value: -9.62
       objectReference: {fileID: 0}
     - target: {fileID: 9114611389163446316, guid: 7ad6480d0b2089c41bc0923ec771d1b9, type: 3}
       propertyPath: m_LocalPosition.y
@@ -22246,7 +22246,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9114611389163446316, guid: 7ad6480d0b2089c41bc0923ec771d1b9, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 2.66
+      value: -19.31
       objectReference: {fileID: 0}
     - target: {fileID: 9114611389163446316, guid: 7ad6480d0b2089c41bc0923ec771d1b9, type: 3}
       propertyPath: m_LocalRotation.w
