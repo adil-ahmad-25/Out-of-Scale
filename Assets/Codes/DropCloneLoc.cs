@@ -8,7 +8,7 @@ public class DropCloneLoc : MonoBehaviour
 {
     public Transform player;
 
-    [Header("Direct Spawn (E)")]
+    [Header("Direct Spawn (J)")]
     public bool directSpawn = false;
     public GameObject clonepref;
     [Tooltip("How far in front of the player the clone appears (metres).")]
@@ -18,7 +18,7 @@ public class DropCloneLoc : MonoBehaviour
 
     void Update()
     {
-        if (directSpawn && Keyboard.current.eKey.wasPressedThisFrame)
+        if (directSpawn && Keyboard.current.jKey.wasPressedThisFrame)
         {
             // In front of the player on the horizontal plane, so looking up/down doesn't move it
             Vector3 flatForward = Vector3.ProjectOnPlane(player.forward, Vector3.up).normalized;
@@ -26,7 +26,7 @@ public class DropCloneLoc : MonoBehaviour
             Instantiate(clonepref, player.position + flatForward * spawnDistance, player.rotation);
         }
 
-        if (Keyboard.current.qKey.wasPressedThisFrame)
+        if (Keyboard.current.kKey.wasPressedThisFrame)
         {
             var nearest = CloneRagdoll.Nearest(player.position, float.MaxValue, false);
             if (nearest != null)
