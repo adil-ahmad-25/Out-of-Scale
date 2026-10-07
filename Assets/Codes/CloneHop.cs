@@ -167,8 +167,8 @@ public class CloneHop : MonoBehaviour
         float groundY = hipsPosition.y - 0.2f;
         if (Physics.Raycast(hipsPosition + Vector3.up * 0.5f, Vector3.down, out RaycastHit hit, 3f, fps.groundLayer, QueryTriggerInteraction.Ignore))
             groundY = hit.point.y;
-        float centerAboveFeet = capsule.height * 0.5f - capsule.center.y;
-        Vector3 destination = new Vector3(hipsPosition.x, groundY + centerAboveFeet + 0.02f, hipsPosition.z);
+        // The controller shortens its capsule for stairs, so ask it where the feet are
+        Vector3 destination = new Vector3(hipsPosition.x, groundY + fps.PivotAboveFeet + 0.02f, hipsPosition.z);
         Quaternion facing = Quaternion.LookRotation(faceUp ? -headDir.normalized : headDir.normalized, Vector3.up);
 
         getUp.CaptureStanding();
