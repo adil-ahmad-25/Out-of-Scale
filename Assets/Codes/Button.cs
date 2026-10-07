@@ -19,7 +19,7 @@ public class Button : MonoBehaviour
     [Tooltip("The part that sinks, e.g. the cap. Empty = the child sitting highest, or this object if it has no children.")]
     public Transform pressPart;
     [Tooltip("How far the part sinks, in metres (not affected by the object's scale).")]
-    public float pressDepth = 0.03f;
+    public float pressDepth = 0.01f;
     [Tooltip("Seconds to push in.")]
     public float pressTime = 0.08f;
     [Tooltip("Seconds it stays pushed in.")]
