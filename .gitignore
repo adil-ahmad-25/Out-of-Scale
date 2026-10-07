@@ -73,3 +73,21 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Rider/IntelliJ project settings
+.idea/
+
+# Pitch-deck working files (kept locally, not part of the Unity project)
+/fonts/
+/frames/
+/out/
+/refs/
+/render/
+/samples/
+/src/
+/*.py
+/*.ps1
+/Assets/bg*.jpg
+/Assets/bg*.jpg.meta
+/Assets/bg*.png
+/Assets/bg*.png.meta
