@@ -45,6 +45,7 @@ namespace OutOfScale
                 holdDistance += scroll * 0.01f;
                 holdDistance = Mathf.Clamp(holdDistance, 1f, 10f);
 
+                // Y-axis rotation
                 if (Keyboard.current.qKey.isPressed)
                 {
                     heldObject.transform.Rotate(
@@ -58,6 +59,25 @@ namespace OutOfScale
                 {
                     heldObject.transform.Rotate(
                         Vector3.up,
+                        -rotationSpeed * Time.deltaTime,
+                        Space.World
+                    );
+                }
+
+                // X-axis rotation
+                if (Keyboard.current.rKey.isPressed)
+                {
+                    heldObject.transform.Rotate(
+                        Vector3.right,
+                        rotationSpeed * Time.deltaTime,
+                        Space.World
+                    );
+                }
+
+                if (Keyboard.current.fKey.isPressed)
+                {
+                    heldObject.transform.Rotate(
+                        Vector3.right,
                         -rotationSpeed * Time.deltaTime,
                         Space.World
                     );

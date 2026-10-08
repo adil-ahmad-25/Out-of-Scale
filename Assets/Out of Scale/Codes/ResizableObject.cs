@@ -7,8 +7,8 @@ namespace OutOfScale
     public class ResizableObject : MonoBehaviour
     {
         [Header("Scaling")]
-        public float minMultiplier = 0.5f;
-        public float maxMultiplier = 5f;
+        public float minScale = 0.5f;
+        public float maxScale = 5f;
         public float scaleSpeed = 2f;
 
         [Header("Ground")]
@@ -63,16 +63,16 @@ namespace OutOfScale
                 player.objectUnderPlayer == moveableObject)
                 return;
 
-            scaleMultiplier += delta;
-            scaleMultiplier = Mathf.Clamp(
-                scaleMultiplier,
-                minMultiplier,
-                maxMultiplier
-            );
+            float currentMultiplier = transform.localScale.x / originalScale.x;
 
-            transform.localScale = originalScale * scaleMultiplier;
+            float newMultiplier = currentMultiplier + delta;
 
-            // Main never called this, so size didn't change weight; the weight plate needs it
+            newMultiplier = Mathf.Clamp(newMultiplier, minScale, maxScale);
+
+            transform.localScale = originalScale * newMultiplier;
+
+            scaleMultiplier = newMultiplier;
+
             UpdateMass();
             SnapToGround();
         }
