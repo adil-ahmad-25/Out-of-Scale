@@ -11610,7 +11610,7 @@ Transform:
   m_GameObject: {fileID: 1384044924}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.05, z: -7.77}
+  m_LocalPosition: {x: 0, y: 1.05, z: -8.94}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -15340,8 +15340,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faf5679b7813ebc4983af56f344c0943, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ResizableObject
-  minScale: 0.5
-  maxScale: 3
+  minScale: 0.1
+  maxScale: 2
   scaleSpeed: 2
   groundLayer:
     serializedVersion: 2
@@ -16399,7 +16399,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ResizableObject
   minScale: 0.5
-  maxScale: 5
+  maxScale: 3
   scaleSpeed: 2
   groundLayer:
     serializedVersion: 2
@@ -16425,7 +16425,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1902163296}
   serializedVersion: 5
-  m_Mass: 15
+  m_Mass: 5
   m_LinearDamping: 0
   m_AngularDamping: 0
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -17520,7 +17520,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c44be3cd8af92d74d8973bc172184118, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.WeightPlate
-  minimumMass: 40
+  minimumMass: 10
   maximumMass: 60
   requiredMass: 24
   door: {fileID: 1154829120}
@@ -17698,7 +17698,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 6eaeefc56eb79a04f86c62a6e045cb60, type: 2}
+  - {fileID: 2100000, guid: cfdbe08bb8f0ceb40ad1abd7ff4c8cb7, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -18529,7 +18529,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.WeightPlate
   minimumMass: 1
-  maximumMass: 1.2
+  maximumMass: 2
   requiredMass: 0.5
   door: {fileID: 1881913095}
   openOffset: {x: 0, y: -3.2, z: 0}
