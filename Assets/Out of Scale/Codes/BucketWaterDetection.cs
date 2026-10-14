@@ -1,22 +1,25 @@
-
 using UnityEngine;
 
 public class BucketWaterDetection : MonoBehaviour
 {
+    [Header("Water")]
     public GameObject waterInsideBucket;
+
+    [Header("State")]
+    public bool hasWater = false;
 
     private void Start()
     {
-        // Water starts disabled
         waterInsideBucket.SetActive(false);
+        hasWater = false;
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        // Detect the water collider by its tag
         if (other.CompareTag("Water"))
         {
             waterInsideBucket.SetActive(true);
+            hasWater = true;
         }
     }
 }
