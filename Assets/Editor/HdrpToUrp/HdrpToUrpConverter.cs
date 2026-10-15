@@ -123,6 +123,7 @@ namespace OutOfScale.EditorTools
                 ConvertPrefabs();
                 ConvertScenes();
                 ConvertVolumeProfiles();
+                MigrateDefaultPostProcessing();
                 AssetDatabase.SaveAssets();
             }
             finally
@@ -435,11 +436,10 @@ namespace OutOfScale.EditorTools
                 ConvertHierarchy(roots, scale, path);
                 ApplySkyAndFog(scene, env, FindSun(roots));
 
+                // Also clears references to HDRP package lighting data that no longer exists
                 if (Lightmapping.lightingDataAsset != null)
-                {
-                    Lightmapping.lightingDataAsset = null;
                     Log("  Cleared HDRP-baked lighting data (physical units would over-brighten URP). Rebake if the scene uses baked GI.");
-                }
+                Lightmapping.lightingDataAsset = null;
 
                 EditorSceneManager.MarkSceneDirty(scene);
                 EditorSceneManager.SaveScene(scene);
@@ -816,6 +816,53 @@ namespace OutOfScale.EditorTools
                 EditorUtility.SetDirty(profile);
                 Log($"Volume profile {path}: URP overrides [{string.Join(", ", kept)}]; dropped [{string.Join(", ", dropped)}]");
             }
+        }
+
+        // HDRP applies ACES tonemapping and bloom from its default profile to every scene; URP's default profile
+        // gets the same two so the overall look carries over. Other HDRP defaults (motion blur etc.) are left out.
+        static readonly string[] DefaultOverridesToKeep = { "Tonemapping", "Bloom" };
+
+        static void MigrateDefaultPostProcessing()
+        {
+            var hdrpDefault = AssetDatabase.LoadAssetAtPath<VolumeProfile>(HdrpDefaultProfilePath);
+            if (hdrpDefault == null
+                || !GraphicsSettings.TryGetRenderPipelineSettings<URPDefaultVolumeProfileSettings>(out var settings)
+                || settings.volumeProfile == null)
+            {
+                Log("Default post-processing: skipped (no HDRP or URP default volume profile)");
+                return;
+            }
+
+            var urpDefault = settings.volumeProfile;
+            if (!AssetDatabase.GetAssetPath(urpDefault).StartsWith("Assets/"))
+            {
+                Log($"Default post-processing: skipped (URP default profile {AssetDatabase.GetAssetPath(urpDefault)} is read-only)");
+                return;
+            }
+            var urpAssembly = typeof(UniversalRenderPipeline).Assembly;
+            foreach (var src in hdrpDefault.components.Where(c => c != null && c.active && DefaultOverridesToKeep.Contains(c.GetType().Name)))
+            {
+                var dstType = urpAssembly.GetType("UnityEngine.Rendering.Universal." + src.GetType().Name);
+                var dst = urpDefault.components.FirstOrDefault(c => c != null && c.GetType() == dstType);
+                if (dst == null)
+                {
+                    dst = urpDefault.Add(dstType);
+                    dst.name = dstType.Name;
+                    dst.hideFlags = HideFlags.HideInInspector | HideFlags.HideInHierarchy;
+                    AssetDatabase.AddObjectToAsset(dst, urpDefault);
+                }
+                CopyParameters(src, dst);
+                dst.active = true;
+
+                // HDRP bloom is energy-conserving with threshold 0; in URP that would bloom the whole image
+                if (dst is Bloom bloom && bloom.threshold.value < 0.5f)
+                {
+                    bloom.threshold.value = 0.9f;
+                    bloom.threshold.overrideState = true;
+                }
+            }
+            EditorUtility.SetDirty(urpDefault);
+            Log($"Default post-processing: {string.Join(", ", DefaultOverridesToKeep)} copied into {AssetDatabase.GetAssetPath(urpDefault)}");
         }
 
         static void CopyParameters(VolumeComponent src, VolumeComponent dst)
