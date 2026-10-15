@@ -67,19 +67,19 @@ namespace OutOfScale
                 // X-axis rotation
                 if (Keyboard.current.rKey.isPressed)
                 {
-                    heldObject.transform.Rotate(
-                        Vector3.right,
-                        rotationSpeed * Time.deltaTime,
-                        Space.World
+                    heldObject.transform.RotateAround(
+                        heldObject.transform.position,
+                        playerCamera.transform.right,
+                        rotationSpeed * Time.deltaTime
                     );
                 }
 
                 if (Keyboard.current.fKey.isPressed)
                 {
-                    heldObject.transform.Rotate(
-                        Vector3.right,
-                        -rotationSpeed * Time.deltaTime,
-                        Space.World
+                    heldObject.transform.RotateAround(
+                        heldObject.transform.position,
+                        playerCamera.transform.right,
+                        -rotationSpeed * Time.deltaTime
                     );
                 }
             }
