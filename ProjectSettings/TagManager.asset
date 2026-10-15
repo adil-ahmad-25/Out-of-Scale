@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Clone
   - MetalObject
+  - Water
   layers:
   - Default
   - TransparentFX
