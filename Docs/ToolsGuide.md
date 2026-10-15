@@ -2,13 +2,6 @@
 
 A quick guide to the tools in this project: the **Tools menu** in the Unity editor, and the **Scale Gun** and **Ultra Glove** you use while playing Out of Scale.
 
-The project holds two games, each in its own folder with its own menu:
-
-| Game | Folder | Scene | Editor menu |
-|---|---|---|---|
-| **Out of Scale**: grow, shrink and carry things | `Assets/Out of Scale` | `OutOfScale.unity` | `Tools > Out of Scale` |
-| **More of You**: make clones and hop between them | `Assets/More of You` | `Prototype.unity` | `Tools > More of You` |
-
 ---
 
 ## 1. Play Out of Scale in 3 steps
@@ -115,21 +108,6 @@ The whole level, from start (front) to goal (back):
 |---|---|
 | **Build Scene** | You want a fresh copy of the level. It rebuilds `OutOfScale.unity` from scratch and leaves the scene you have open alone. **Any manual edits to OutOfScale.unity are lost**, so make level changes in `OutOfScaleBuilder.cs` instead. |
 | **Capture Preview** | You want screenshots of the level. They're saved to `Temp/Captures/oos_*.png`. Save your open scene first, or it refuses. |
-
-### Tools > More of You
-
-| Menu item | Use it when |
-|---|---|
-| **Setup Player + Clone** | You're setting up Banana Man as both the player and the clone (open `Prototype.unity` first) |
-| **Setup Banana Man Player** | You only need to set up the player |
-| **Setup Clone Prefab** | You only need to set up the clone |
-| **Build Banana Man Animator** | You've added Mixamo "Idle" and "Walking" clips to `Assets/More of You/Animations/BananaMan` |
-| **Add Ragdoll To Clone** | Clones should flop like ragdolls |
-| **Fix Physics** | The player or clones fall through the floor or walls |
-| **Remove Missing Scripts In Scene** | Unity warns "missing script" after a script was deleted |
-| **Build Prototype Level** | You want to rebuild the clone test room and the cloning device |
-| **Build E-Clone Scene Variant** | You want the version where **E** drops a clone in front of you |
-| **Capture Preview** | You want screenshots of the open scene (`Temp/Captures/*.png`) |
 
 ---
 

@@ -1,0 +1,50 @@
+using System.IO;
+using UnityEditor;
+using UnityEngine;
+
+// Lets external tools and scripts trigger this project's editor menu items while the editor is open.
+// Drop a file in Temp/EditorCommands/<name>.cmd containing one menu path; the result is written to <name>.result.
+// Only "Tools/Out of Scale/..." items are allowed. Temp/ is wiped when Unity closes.
+[InitializeOnLoad]
+public static class EditorCommandBridge
+{
+    const string CommandFolder = "Temp/EditorCommands";
+    static readonly string[] AllowedPrefixes = { "Tools/Out of Scale/" };
+    const double PollInterval = 1.0;
+
+    static double nextPoll;
+
+    static EditorCommandBridge()
+    {
+        EditorApplication.update += Poll;
+    }
+
+    static void Poll()
+    {
+        if (EditorApplication.timeSinceStartup < nextPoll)
+            return;
+        nextPoll = EditorApplication.timeSinceStartup + PollInterval;
+
+        if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode)
+            return;
+        if (!Directory.Exists(CommandFolder))
+            return;
+
+        foreach (string file in Directory.GetFiles(CommandFolder, "*.cmd"))
+        {
+            string menuPath = File.ReadAllText(file).Trim();
+            File.Delete(file);
+
+            string result;
+            if (!System.Array.Exists(AllowedPrefixes, menuPath.StartsWith))
+                result = $"failed: only '{string.Join("', '", AllowedPrefixes)}' menu items are allowed";
+            else if (EditorApplication.ExecuteMenuItem(menuPath))
+                result = "ok";
+            else
+                result = $"failed: menu item '{menuPath}' not found";
+
+            File.WriteAllText(Path.ChangeExtension(file, ".result"), result);
+            Debug.Log($"[EditorCommandBridge] {menuPath} -> {result}");
+        }
+    }
+}

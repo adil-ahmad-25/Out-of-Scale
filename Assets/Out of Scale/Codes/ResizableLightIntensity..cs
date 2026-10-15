@@ -1,8 +1,7 @@
 using UnityEngine;
-using UnityEngine.Rendering;
-using UnityEngine.Rendering.HighDefinition;
+using UnityEngine.Serialization;
 
-[RequireComponent(typeof(HDAdditionalLightData))]
+[RequireComponent(typeof(Light))]
 public class ResizableLightIntensity : MonoBehaviour
 {
     [SerializeField] private Transform targetObject;
@@ -11,15 +10,18 @@ public class ResizableLightIntensity : MonoBehaviour
     [SerializeField] private float minScale = 0.5f;
     [SerializeField] private float maxScale = 2.5f;
 
-    [Header("Light Range (Lumens)")]
-    [SerializeField] private float minLumens = 65f;
-    [SerializeField] private float maxLumens = 800f;
+    // URP intensity (unitless). Was lumens under HDRP; the HDRP->URP converter rescaled the saved values.
+    [Header("Light Intensity Range")]
+    [FormerlySerializedAs("minLumens")]
+    [SerializeField] private float minIntensity = 0.5f;
+    [FormerlySerializedAs("maxLumens")]
+    [SerializeField] private float maxIntensity = 6f;
 
-    private HDAdditionalLightData hdLight;
+    private Light targetLight;
 
     private void Awake()
     {
-        hdLight = GetComponent<HDAdditionalLightData>();
+        targetLight = GetComponent<Light>();
 
         if (targetObject == null && transform.parent != null)
             targetObject = transform.parent;
@@ -34,8 +36,6 @@ public class ResizableLightIntensity : MonoBehaviour
 
         float t = Mathf.InverseLerp(minScale, maxScale, scale);
 
-        float lumens = Mathf.Lerp(minLumens, maxLumens, t);
-
-        hdLight.SetIntensity(lumens, LightUnit.Lumen);
+        targetLight.intensity = Mathf.Lerp(minIntensity, maxIntensity, t);
     }
 }
