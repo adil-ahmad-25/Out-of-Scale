@@ -5,7 +5,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
-using UnityEngine.Rendering.HighDefinition;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
 namespace OutOfScale
@@ -31,11 +31,12 @@ namespace OutOfScale
         const string MaterialFolder = LevelFolder + "/Materials";
         const string VolumeProfilePath = LevelFolder + "/OutOfScaleSkyAndFog.asset";
         const string SourceProfilePath = "Assets/Settings/SkyandFogSettingsProfile.asset";
-        const string GridboxFolder = "Assets/Thirdparty/Ciathyza/Gridbox Prototype Materials/Materials/HDRP/";
+        const string GridboxFolder = "Assets/Thirdparty/Ciathyza/Gridbox Prototype Materials/Materials/URP/";
         const string ModelPath = "Assets/Plugins/Banana Yellow Games/Characters/Banana Man/Banana Man.fbx";
         const float GridWorldScale = 1f;
-        const float SunLux = 100000f;
-        const float FillLux = 25000f;
+        // URP intensities; match HDRP's 100000 / 25000 lux under EV 13.5
+        const float SunIntensity = 2.3f;
+        const float FillIntensity = 0.57f;
         const float PropMass = 15f;
         const int IgnoreRaycastLayer = 2;
 
@@ -186,7 +187,7 @@ namespace OutOfScale
             cam.fieldOfView = 70f;
             // Hands are close to the lens
             cam.nearClipPlane = 0.05f;
-            camGo.AddComponent<HDAdditionalCameraData>();
+            camGo.AddComponent<UniversalAdditionalCameraData>();
             camGo.AddComponent<AudioListener>();
             fps.cameraHolder = camGo.transform;
 
@@ -275,11 +276,15 @@ namespace OutOfScale
         static void SetupLighting()
         {
             // Sun angled so walls and floor read differently, soft shadows for depth
-            var sun = NewDirectionalLight("Sun", Quaternion.Euler(50f, -35f, 0f), SunLux, Color.white, true);
+            var sun = NewDirectionalLight("Sun", Quaternion.Euler(50f, -35f, 0f), SunIntensity, Color.white, true);
             sun.shadows = LightShadows.Soft;
+            RenderSettings.sun = sun;
 
             // Shadowless fill from the opposite side so shaded faces don't go black
-            NewDirectionalLight("Fill Light", Quaternion.Euler(35f, 145f, 0f), FillLux, new Color(0.85f, 0.9f, 1f), false);
+            NewDirectionalLight("Fill Light", Quaternion.Euler(35f, 145f, 0f), FillIntensity, new Color(0.85f, 0.9f, 1f), false);
+
+            // Fog washes out the small test level
+            RenderSettings.fog = false;
 
             var volumeGo = new GameObject("Sky and Fog Volume");
             var volume = volumeGo.AddComponent<Volume>();
@@ -287,23 +292,20 @@ namespace OutOfScale
             volume.sharedProfile = GetVolumeProfile();
         }
 
-        static Light NewDirectionalLight(string name, Quaternion rotation, float lux, Color color, bool shadows)
+        static Light NewDirectionalLight(string name, Quaternion rotation, float intensity, Color color, bool shadows)
         {
             var go = new GameObject(name);
             go.transform.rotation = rotation;
             var light = go.AddComponent<Light>();
             light.type = LightType.Directional;
-            if (go.GetComponent<HDAdditionalLightData>() == null)
-                go.AddComponent<HDAdditionalLightData>();
-            light.lightUnit = LightUnit.Lux;
-            light.intensity = lux;
+            light.intensity = intensity;
             light.color = color;
             light.shadows = shadows ? LightShadows.Soft : LightShadows.None;
-            go.GetComponent<HDAdditionalLightData>().EnableShadows(shadows);
+            light.GetUniversalAdditionalLightData();
             return light;
         }
 
-        // Own copy of the project's sky profile, with More of You's fog-off and fixed daylight exposure
+        // Own copy of the project's post-processing profile
         static VolumeProfile GetVolumeProfile()
         {
             if (AssetDatabase.LoadAssetAtPath<VolumeProfile>(VolumeProfilePath) == null
@@ -313,24 +315,7 @@ namespace OutOfScale
                 Debug.LogWarning($"{SourceProfilePath} not found; made an empty profile (no sky).");
             }
 
-            var profile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(VolumeProfilePath);
-
-            if (profile.TryGet(out Fog fog))
-            {
-                fog.enabled.overrideState = true;
-                fog.enabled.value = false;
-            }
-
-            if (!profile.TryGet(out Exposure exposure))
-                exposure = profile.Add<Exposure>(true);
-            exposure.mode.overrideState = true;
-            exposure.mode.value = ExposureMode.Fixed;
-            exposure.fixedExposure.overrideState = true;
-            exposure.fixedExposure.value = 13.5f;
-
-            EditorUtility.SetDirty(profile);
-            AssetDatabase.SaveAssets();
-            return profile;
+            return AssetDatabase.LoadAssetAtPath<VolumeProfile>(VolumeProfilePath);
         }
 
         static Transform Group(Transform parent, string name)
@@ -413,11 +398,13 @@ namespace OutOfScale
                 return existing;
 
             var source = GridboxMaterial(colour) ?? GridboxMaterial("Grey1");
-            var mat = new Material(source);
-            mat.SetFloat("_UVBase", 5f); // HDRP Lit UVBaseMapping.Triplanar
+            var mat = new Material(Shader.Find("OutOfScale/URP Triplanar Lit"));
+            if (source != null)
+            {
+                mat.SetTexture("_BaseMap", source.GetTexture("_BaseMap"));
+                mat.SetColor("_BaseColor", source.GetColor("_BaseColor"));
+            }
             mat.SetFloat("_TexWorldScale", GridWorldScale);
-            mat.SetFloat("_InvTilingScale", 1f);
-            HDMaterial.ValidateMaterial(mat);
             AssetDatabase.CreateAsset(mat, path);
             return mat;
         }
@@ -468,7 +455,7 @@ namespace OutOfScale
 
                 var go = new GameObject("Preview Camera");
                 var cam = go.AddComponent<Camera>();
-                go.AddComponent<HDAdditionalCameraData>();
+                go.AddComponent<UniversalAdditionalCameraData>();
                 cam.fieldOfView = 60f;
                 go.transform.SetPositionAndRotation(new Vector3(-20f, 26f, -18f), Quaternion.Euler(42f, 40f, 0f));
                 Capture(cam, "Temp/Captures/oos_overview.png");

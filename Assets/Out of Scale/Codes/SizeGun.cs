@@ -8,7 +8,7 @@ namespace OutOfScale
         public Camera playerCamera;
         public float range = 100f;
 
-        // HDRP Lit draws _BaseColor; Material.color writes _Color, which HDRP ignores
+        // URP Lit draws _BaseColor; Material.color writes _Color, which URP ignores
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
 
         private ResizableObject currentTarget;
