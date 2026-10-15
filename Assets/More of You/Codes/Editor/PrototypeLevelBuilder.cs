@@ -4,7 +4,7 @@ using UnityEditor.Events;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
-using UnityEngine.Rendering.HighDefinition;
+using UnityEngine.Rendering.Universal;
 
 // Builds a greybox test room from Gridbox prototype materials and sets up clear, readable lighting.
 //   Tools > More of You > Build Prototype Level   (rebuilds the "Level" object, safe to re-run)
@@ -14,13 +14,13 @@ using UnityEngine.Rendering.HighDefinition;
 // green = goal/exit, purple = props, blue = divider walls.
 public static class PrototypeLevelBuilder
 {
-    const string GridboxFolder = "Assets/Thirdparty/Ciathyza/Gridbox Prototype Materials/Materials/HDRP/";
+    const string GridboxFolder = "Assets/Thirdparty/Ciathyza/Gridbox Prototype Materials/Materials/URP/";
     const string MaterialFolder = "Assets/More of You/Level/Materials";
     const string LevelName = "Level";
     const float GridWorldScale = 1f; // one texture tile per metre
     const string ClonePrefabPath = "Assets/More of You/Clone.prefab";
     const string FillLightName = "Fill Light";
-    const float FillLux = 25000f; // about a quarter of the sun
+    const float FillIntensity = 0.57f; // about a quarter of the sun (HDRP 25000 lux at EV 13.5)
 
     static readonly string[] OldObjects = { "Ground", "Walls", "Walls (1)", "Walls (2)", "Walls (3)", "TPplayerpos", "TPclonepos" };
 
@@ -102,9 +102,7 @@ public static class PrototypeLevelBuilder
             light.transform.rotation = Quaternion.Euler(50f, -35f, 0f);
             light.color = Color.white;
             light.shadows = LightShadows.Soft;
-            var hdLight = light.GetComponent<HDAdditionalLightData>();
-            if (hdLight != null)
-                hdLight.EnableShadows(true);
+            RenderSettings.sun = light;
         }
 
         // Shadowless fill from the opposite side so shaded faces stay readable instead of going black
@@ -113,43 +111,16 @@ public static class PrototypeLevelBuilder
         {
             fillGo = new GameObject(FillLightName);
             fillGo.AddComponent<Light>().type = LightType.Directional;
-            if (fillGo.GetComponent<HDAdditionalLightData>() == null)
-                fillGo.AddComponent<HDAdditionalLightData>();
         }
         fillGo.transform.rotation = Quaternion.Euler(35f, 145f, 0f);
         var fill = fillGo.GetComponent<Light>();
-        fill.lightUnit = LightUnit.Lux;
-        fill.intensity = FillLux;
+        fill.intensity = FillIntensity;
         fill.color = new Color(0.85f, 0.9f, 1f);
         fill.shadows = LightShadows.None;
-        var fillHd = fillGo.GetComponent<HDAdditionalLightData>();
-        if (fillHd != null)
-            fillHd.EnableShadows(false);
+        fill.GetUniversalAdditionalLightData();
 
-        foreach (var volume in Object.FindObjectsByType<Volume>(FindObjectsSortMode.None))
-        {
-            VolumeProfile profile = volume.sharedProfile;
-            if (profile == null)
-                continue;
-
-            // Fog washes out a small test room
-            if (profile.TryGet(out Fog fog))
-            {
-                fog.enabled.overrideState = true;
-                fog.enabled.value = false;
-            }
-
-            // Fixed exposure for bright daylight: consistent and readable, no adaptation drift
-            if (!profile.TryGet(out Exposure exposure))
-                exposure = profile.Add<Exposure>(true);
-            exposure.mode.overrideState = true;
-            exposure.mode.value = ExposureMode.Fixed;
-            exposure.fixedExposure.overrideState = true;
-            exposure.fixedExposure.value = 13.5f;
-
-            EditorUtility.SetDirty(profile);
-        }
-        AssetDatabase.SaveAssets();
+        // Fog washes out a small test room
+        RenderSettings.fog = false;
     }
 
     // Cloning chamber after the reference art: base drum, four pillars, top cap, accent rings,
@@ -396,11 +367,14 @@ public static class PrototypeLevelBuilder
             source = AssetDatabase.LoadAssetAtPath<Material>($"{GridboxFolder}Prototype_512x512_Grey1.mat");
         }
 
-        var mat = new Material(source);
-        mat.SetFloat("_UVBase", 5f); // HDRP Lit UVBaseMapping.Triplanar
+        // World-space triplanar so the grid stays one tile per metre on any box size
+        var mat = new Material(Shader.Find("OutOfScale/URP Triplanar Lit"));
+        if (source != null)
+        {
+            mat.SetTexture("_BaseMap", source.GetTexture("_BaseMap"));
+            mat.SetColor("_BaseColor", source.GetColor("_BaseColor"));
+        }
         mat.SetFloat("_TexWorldScale", GridWorldScale);
-        mat.SetFloat("_InvTilingScale", 1f);
-        HDMaterial.ValidateMaterial(mat);
         AssetDatabase.CreateAsset(mat, path);
         return mat;
     }
@@ -419,7 +393,7 @@ public static class PrototypeLevelBuilder
         try
         {
             var cam = go.AddComponent<Camera>();
-            go.AddComponent<HDAdditionalCameraData>();
+            go.AddComponent<UniversalAdditionalCameraData>();
             cam.fieldOfView = 60f;
             go.transform.SetPositionAndRotation(new Vector3(-16f, 18f, -22f), Quaternion.Euler(38f, 35f, 0f));
             Capture(cam, "Temp/Captures/overview.png");

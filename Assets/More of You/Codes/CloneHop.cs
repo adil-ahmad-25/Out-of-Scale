@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Rendering.HighDefinition;
 
 // Hop into a collapsed clone with F. The clone lights up while in range and a prompt shows.
 // On hop: the body you leave drops as a ragdoll (keeping your momentum) and becomes the clone;
@@ -17,8 +16,8 @@ public class CloneHop : MonoBehaviour
 
     [Header("Highlight")]
     public Color highlightColor = new Color(0.3f, 0.9f, 1f);
-    [Tooltip("Emissive brightness in nits; HDRP needs large values to read under daylight exposure.")]
-    public float highlightIntensity = 3000f;
+    [Tooltip("Emission multiplier on the highlight colour; above 1 also triggers bloom.")]
+    public float highlightEmission = 1.5f;
 
     private FPSController fps;
     private Rigidbody rb;
@@ -198,13 +197,11 @@ public class CloneHop : MonoBehaviour
 
     Material CreateHighlightMaterial()
     {
-        var shader = Shader.Find("HDRP/Lit");
-        var material = new Material(shader != null ? shader : Shader.Find("Standard"));
+        var material = new Material(Shader.Find("Universal Render Pipeline/Lit"));
         material.SetColor("_BaseColor", new Color(1f, 0.85f, 0.35f));
-        material.SetColor("_EmissiveColor", highlightColor * highlightIntensity);
-        material.SetColor("_EmissionColor", highlightColor);
-        if (shader != null)
-            HDMaterial.ValidateMaterial(material);
+        material.SetColor("_EmissionColor", highlightColor * highlightEmission);
+        material.EnableKeyword("_EMISSION");
+        material.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
         return material;
     }
 
