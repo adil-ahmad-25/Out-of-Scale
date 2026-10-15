@@ -2,19 +2,19 @@ using System.IO;
 using UnityEditor;
 using UnityEngine;
 
-// Lets external tools and scripts trigger this project's editor menu items while the editor is open.
-// Drop a file in Temp/EditorCommands/<name>.cmd containing one menu path; the result is written to <name>.result.
+// Lets tools outside Unity (e.g. Claude Code) trigger this project's editor menu items while the editor is open.
+// Drop a file in Temp/ClaudeCommands/<name>.cmd containing one menu path; the result is written to <name>.result.
 // Only "Tools/Out of Scale/..." items are allowed. Temp/ is wiped when Unity closes.
 [InitializeOnLoad]
-public static class EditorCommandBridge
+public static class ClaudeCommandBridge
 {
-    const string CommandFolder = "Temp/EditorCommands";
+    const string CommandFolder = "Temp/ClaudeCommands";
     static readonly string[] AllowedPrefixes = { "Tools/Out of Scale/" };
     const double PollInterval = 1.0;
 
     static double nextPoll;
 
-    static EditorCommandBridge()
+    static ClaudeCommandBridge()
     {
         EditorApplication.update += Poll;
     }
@@ -44,7 +44,7 @@ public static class EditorCommandBridge
                 result = $"failed: menu item '{menuPath}' not found";
 
             File.WriteAllText(Path.ChangeExtension(file, ".result"), result);
-            Debug.Log($"[EditorCommandBridge] {menuPath} -> {result}");
+            Debug.Log($"[ClaudeCommandBridge] {menuPath} -> {result}");
         }
     }
 }
