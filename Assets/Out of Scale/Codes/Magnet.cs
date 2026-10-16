@@ -3,7 +3,12 @@ using UnityEngine;
 
 public class Magnet : MonoBehaviour
 {
-    [SerializeField] private float magnetForce = 20f;
+    [Header("Force Settings")]
+    [SerializeField] private float minScale = 0.2f;
+    [SerializeField] private float maxScale = 1f;
+
+    [SerializeField] private float minForce = 20f;
+    [SerializeField] private float maxForce = 100f;
 
     private readonly List<Rigidbody> nearbyObjects = new();
 
@@ -35,14 +40,18 @@ public class Magnet : MonoBehaviour
 
     private void FixedUpdate()
     {
+        float currentScale = transform.localScale.x;
+
+        float t = Mathf.InverseLerp(minScale, maxScale, currentScale);
+        float currentForce = Mathf.Lerp(minForce, maxForce, t);
+
         foreach (Rigidbody rb in nearbyObjects)
         {
             if (rb == null)
                 continue;
 
             Vector3 direction = (transform.position - rb.position).normalized;
-
-            rb.AddForce(direction * magnetForce, ForceMode.Force);
+            rb.AddForce(direction * currentForce, ForceMode.Force);
         }
     }
 }
