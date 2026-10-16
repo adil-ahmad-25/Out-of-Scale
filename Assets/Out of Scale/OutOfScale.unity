@@ -8151,7 +8151,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 0.000118978154
+  m_Intensity: 0.5
   m_Range: 65.5
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -8235,8 +8235,8 @@ MonoBehaviour:
   targetObject: {fileID: 347885005}
   minScale: 0.25
   maxScale: 2.5
-  minIntensity: 0.00005466071
-  maxIntensity: 0.0018220237
+  minIntensity: 0.5
+  maxIntensity: 6
 --- !u!114 &461614100
 MonoBehaviour:
   m_ObjectHideFlags: 0
