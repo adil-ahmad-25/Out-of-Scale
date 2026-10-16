@@ -88,6 +88,77 @@ namespace OutOfScale.EditorTools
             Debug.Log($"[URP Audit] Assigned {fallback.name} to {fixedCount} missing material slot(s).");
         }
 
+        // Shader Graphs (ProBuilder's default, URP's FBX Arnold shader) and models imported while HDRP was the
+        // active pipeline keep HDRP-only results until reimported; run once after removing the HDRP package.
+        [MenuItem("Tools/Out of Scale/Reimport Shader Graphs And Models")]
+        public static void ReimportPipelineDependentAssets()
+        {
+            var paths = AssetDatabase.GetAllAssetPaths()
+                .Where(p => p.EndsWith(".shadergraph") || p.EndsWith(".shadersubgraph")
+                         || (p.StartsWith("Assets/") && (p.EndsWith(".fbx", System.StringComparison.OrdinalIgnoreCase) || p.EndsWith(".obj", System.StringComparison.OrdinalIgnoreCase))))
+                .ToList();
+            AssetDatabase.StartAssetEditing();
+            try
+            {
+                foreach (string p in paths)
+                    AssetDatabase.ImportAsset(p, ImportAssetOptions.ForceUpdate);
+            }
+            finally
+            {
+                AssetDatabase.StopAssetEditing();
+            }
+            Debug.Log($"[URP Audit] Reimported {paths.Count} shader graphs and models");
+        }
+
+        // Batch QA: opens every scene under Assets, audits its materials and saves a Main Camera screenshot to Logs/Captures.
+        //   Unity.exe -batchmode -quit -projectPath <project> -executeMethod OutOfScale.EditorTools.UrpMaterialAudit.RunBatch
+        public static void RunBatch()
+        {
+            ReimportPipelineDependentAssets();
+            var report = new StringBuilder();
+            int problems = 0;
+            System.IO.Directory.CreateDirectory("Logs/Captures");
+            foreach (string guid in AssetDatabase.FindAssets("t:Scene", new[] { "Assets" }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path, UnityEditor.SceneManagement.OpenSceneMode.Single);
+                report.AppendLine($"Scene {path}");
+                foreach (var r in scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Renderer>(true)))
+                {
+                    foreach (var m in r.sharedMaterials)
+                    {
+                        string issue = Diagnose(m);
+                        if (issue == null)
+                            continue;
+                        problems++;
+                        report.AppendLine($"  {GetPath(r.transform)} | {(m != null ? AssetDatabase.GetAssetPath(m) + " / " + m.name : "none")} | {issue}");
+                    }
+                }
+
+                var cam = Camera.main != null ? Camera.main : Object.FindAnyObjectByType<Camera>();
+                if (cam != null)
+                {
+                    var rt = new RenderTexture(1280, 720, 24);
+                    var previous = cam.targetTexture;
+                    cam.targetTexture = rt;
+                    cam.Render();
+                    RenderTexture.active = rt;
+                    var tex = new Texture2D(rt.width, rt.height, TextureFormat.RGB24, false);
+                    tex.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0);
+                    tex.Apply();
+                    System.IO.File.WriteAllBytes($"Logs/Captures/{scene.name}.png", tex.EncodeToPNG());
+                    cam.targetTexture = previous;
+                    RenderTexture.active = null;
+                    Object.DestroyImmediate(rt);
+                    Object.DestroyImmediate(tex);
+                }
+            }
+
+            string text = $"{problems} material problem(s)\n{report}";
+            System.IO.File.WriteAllText("Logs/UrpMaterialAudit.txt", text);
+            Debug.Log($"[URP Audit] {text}");
+        }
+
         static string Diagnose(Material m)
         {
             if (m == null)
