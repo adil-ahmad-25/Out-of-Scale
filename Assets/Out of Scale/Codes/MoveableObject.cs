@@ -6,7 +6,7 @@ namespace OutOfScale
     {
         public bool isBeingHeld = false;
 
-        [Header("Optional Collider For Grab Distance")]
+        [Header("Optional Collider For Size Calculations")]
         public Collider sizeCollider;
     }
 }

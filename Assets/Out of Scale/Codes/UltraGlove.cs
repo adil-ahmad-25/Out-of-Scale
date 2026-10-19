@@ -18,6 +18,11 @@ namespace OutOfScale
         [Header("Rotation")]
         public float rotationSpeed = 100f;
 
+        [Header("Visuals")]
+        public Transform glovePoint;
+        public LineRenderer energyBeam;
+
+        private OutlineTarget heldOutline;
 
         private Rigidbody heldObject;
         private MoveableObject heldMoveable;
@@ -134,6 +139,19 @@ namespace OutOfScale
 
             heldObject.linearVelocity =
                 direction * followSpeed;
+
+            if (energyBeam != null)
+            {
+                energyBeam.SetPosition(
+                    0,
+                    glovePoint.position
+                );
+
+                energyBeam.SetPosition(
+                    1,
+                    heldObject.worldCenterOfMass
+                );
+            }
         }
 
 
@@ -181,6 +199,17 @@ namespace OutOfScale
 
                 heldObject = rb;
                 heldMoveable = moveable;
+                heldOutline = heldMoveable.GetComponent<OutlineTarget>();
+
+                if (heldOutline != null)
+                {
+                    heldOutline.SetHeld(true);
+                }
+
+                if (energyBeam != null)
+                {
+                    energyBeam.enabled = true;
+                }
 
 
                 heldMoveable.isBeingHeld = true;
@@ -233,6 +262,16 @@ namespace OutOfScale
                 heldMoveable.isBeingHeld = false;
             }
 
+            if (heldOutline != null)
+            {
+                heldOutline.SetHeld(false);
+                heldOutline = null;
+            }
+
+            if (energyBeam != null)
+            {
+                energyBeam.enabled = false;
+            }
 
             heldObject = null;
             heldMoveable = null;

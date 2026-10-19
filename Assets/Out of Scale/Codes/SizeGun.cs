@@ -5,31 +5,53 @@ namespace OutOfScale
 {
     public class SizeGun : MonoBehaviour
     {
+        [Header("References")]
         public Camera playerCamera;
+        public Transform shootPoint;
+        public LineRenderer laserLine;
+
+        [Header("Settings")]
         public float range = 100f;
 
-        // URP Lit draws _BaseColor; Material.color writes _Color, which URP ignores
-        private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
-
         private ResizableObject currentTarget;
-        private Renderer currentRenderer;
-        private Color originalColor;
+
+        private Vector3 currentHitPoint;
+
+        private OutlineTarget currentOutline;
+
+        void Start()
+        {
+            if (laserLine != null)
+            {
+                laserLine.enabled = false;
+            }
+        }
 
         void Update()
         {
             DetectTarget();
+
+            bool usingLaser = false;
 
             if (currentTarget != null)
             {
                 if (Mouse.current.leftButton.isPressed)
                 {
                     currentTarget.Grow();
+                    UpdateLaser();
+                    usingLaser = true;
                 }
-
-                if (Mouse.current.rightButton.isPressed)
+                else if (Mouse.current.rightButton.isPressed)
                 {
                     currentTarget.Shrink();
+                    UpdateLaser();
+                    usingLaser = true;
                 }
+            }
+
+            if (laserLine != null)
+            {
+                laserLine.enabled = usingLaser;
             }
         }
 
@@ -38,13 +60,15 @@ namespace OutOfScale
             Ray ray = playerCamera.ViewportPointToRay(
                 new Vector3(0.5f, 0.5f, 0f));
 
-            // Ignore ObjectBarrier layer
-            int raycastMask = ~LayerMask.GetMask("ObjectBarrier","Glass");
+            int raycastMask =
+                ~LayerMask.GetMask("ObjectBarrier", "Glass");
 
             if (Physics.Raycast(ray, out RaycastHit hit, range, raycastMask))
             {
+                currentHitPoint = hit.point;
+
                 ResizableObject resizable =
-                    hit.collider.GetComponent<ResizableObject>();
+    hit.collider.GetComponent<ResizableObject>();
 
                 if (resizable != null)
                 {
@@ -54,18 +78,12 @@ namespace OutOfScale
 
                         currentTarget = resizable;
 
-                        currentRenderer =
-                            currentTarget.GetComponent<Renderer>();
+                        currentOutline =
+                            currentTarget.GetComponent<OutlineTarget>();
 
-                        if (currentRenderer != null)
+                        if (currentOutline != null)
                         {
-                            originalColor =
-                                GetColor(currentRenderer.material);
-
-                            SetColor(
-                                currentRenderer.material,
-                                Color.yellow
-                            );
+                            currentOutline.ShowOutline();
                         }
                     }
 
@@ -76,28 +94,24 @@ namespace OutOfScale
             RemoveHighlight();
         }
 
+        void UpdateLaser()
+        {
+            if (laserLine == null || shootPoint == null)
+                return;
+
+            laserLine.SetPosition(0, shootPoint.position);
+            laserLine.SetPosition(1, currentHitPoint);
+        }
+
         void RemoveHighlight()
         {
-            if (currentRenderer != null)
+            if (currentOutline != null)
             {
-                SetColor(currentRenderer.material, originalColor);
+                currentOutline.HideOutline();
             }
 
+            currentOutline = null;
             currentTarget = null;
-            currentRenderer = null;
-        }
-
-        static Color GetColor(Material material)
-        {
-            return material.HasProperty(BaseColorId) ? material.GetColor(BaseColorId) : material.color;
-        }
-
-        static void SetColor(Material material, Color color)
-        {
-            if (material.HasProperty(BaseColorId))
-                material.SetColor(BaseColorId, color);
-            else
-                material.color = color;
         }
     }
 }
