@@ -314,8 +314,8 @@ Material:
     - _ZTestTransparent: 4
     - _ZWrite: 0
     m_Colors:
-    - _BaseColor: {r: 0.53301877, g: 0.84787023, b: 1, a: 0.2784314}
-    - _Color: {r: 0.53301877, g: 0.84787023, b: 1, a: 0.2784314}
+    - _BaseColor: {r: 0.53301877, g: 0.84787023, b: 1, a: 0.23529412}
+    - _Color: {r: 0.53301877, g: 0.84787023, b: 1, a: 0.23529412}
     - _DiffusionProfileAsset: {r: 0, g: 0, b: 0, a: 0}
     - _DoubleSidedConstants: {r: 1, g: 1, b: -1, a: 0}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
@@ -332,7 +332,7 @@ Material:
     - _UVMappingMaskEmissive: {r: 1, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
---- !u!114 &1257188402004561624
+--- !u!114 &3679065915177457738
 MonoBehaviour:
   m_ObjectHideFlags: 11
   m_CorrespondingSourceObject: {fileID: 0}

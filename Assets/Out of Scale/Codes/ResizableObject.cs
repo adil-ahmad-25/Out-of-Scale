@@ -32,9 +32,19 @@ namespace OutOfScale
 
             originalScale = transform.localScale;
 
-            objectCollider = GetComponent<Collider>();
             rb = GetComponent<Rigidbody>();
             moveableObject = GetComponent<MoveableObject>();
+
+            // Use specified collider if assigned
+            if (moveableObject != null &&
+                moveableObject.sizeCollider != null)
+            {
+                objectCollider = moveableObject.sizeCollider;
+            }
+            else
+            {
+                objectCollider = GetComponentInChildren<Collider>();
+            }
 
             originalMass = rb.mass;
         }
@@ -63,13 +73,17 @@ namespace OutOfScale
                 player.objectUnderPlayer == moveableObject)
                 return;
 
-            float currentMultiplier = transform.localScale.x / originalScale.x;
+            float currentMultiplier =
+                transform.localScale.x / originalScale.x;
 
-            float newMultiplier = currentMultiplier + delta;
+            float newMultiplier =
+                currentMultiplier + delta;
 
-            newMultiplier = Mathf.Clamp(newMultiplier, minScale, maxScale);
+            newMultiplier =
+                Mathf.Clamp(newMultiplier, minScale, maxScale);
 
-            transform.localScale = originalScale * newMultiplier;
+            transform.localScale =
+                originalScale * newMultiplier;
 
             scaleMultiplier = newMultiplier;
 
@@ -79,19 +93,30 @@ namespace OutOfScale
 
         private void SnapToGround()
         {
+            if (objectCollider == null)
+                return;
+
             RaycastHit hit;
 
-            Vector3 rayStart = transform.position + Vector3.up * 100f;
+            Vector3 rayStart =
+                transform.position + Vector3.up * 100f;
 
-            if (Physics.Raycast(rayStart, Vector3.down, out hit, 200f, groundLayer))
+            if (Physics.Raycast(
+                rayStart,
+                Vector3.down,
+                out hit,
+                200f,
+                groundLayer))
             {
-                float halfHeight = objectCollider.bounds.extents.y;
+                float halfHeight =
+                    objectCollider.bounds.extents.y;
 
-                Vector3 targetPosition = new Vector3(
-                    rb.position.x,
-                    hit.point.y + halfHeight,
-                    rb.position.z
-                );
+                Vector3 targetPosition =
+                    new Vector3(
+                        rb.position.x,
+                        hit.point.y + halfHeight,
+                        rb.position.z
+                    );
 
                 rb.MovePosition(targetPosition);
             }
