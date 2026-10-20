@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Settings/URP/Converted/OutOfScale_Sky.mat.meta
+guid: bf94da41ca8ce4d48849eab1f80f1ba6
+========
 guid: c0fbdccd1a773d94aaee9bef749a48ff
+>>>>>>>> Thanh_Proto_Out-of-Scale:Assets/Out of Scale/Level/Materials/Laser.mat.meta
 NativeFormatImporter:
   externalObjects: {}
   mainObjectFileID: 2100000
