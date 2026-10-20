@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 namespace OutOfScale
 {
-    // From main's Player.cs, with More of You's look limits and eased movement.
+    // From main's Player.cs, with look limits and eased movement.
     // File is named after the class so Unity can't lose track of the script.
     [RequireComponent(typeof(Rigidbody))]
     public class FPSController : MonoBehaviour

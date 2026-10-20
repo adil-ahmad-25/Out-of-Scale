@@ -10,13 +10,13 @@ using UnityEngine.SceneManagement;
 
 namespace OutOfScale
 {
-    // Builds the Out of Scale test level in More of You's style: Gridbox greybox rooms,
+    // Builds the Out of Scale test level: Gridbox greybox rooms,
     // sun + fill lighting, Banana Man player whose own hands hold the Scale Gun and Ultra Glove.
     //   Tools > Out of Scale > Build Scene      (writes OutOfScale.unity, safe to re-run)
     //   Tools > Out of Scale > Capture Preview  (renders Temp/Captures/oos_*.png)
     // The scene is built additively and closed again, so whatever is open stays untouched.
     //
-    // Colour language (as in More of You): grey = floor/walls, orange = climbable, yellow = plates,
+    // Colour language: grey = floor/walls, orange = climbable, yellow = plates,
     // green = goal, blue = dividers, red = locked door, purple = props, cyan = resizable.
     //
     // Puzzles, south to north:

@@ -2,9 +2,9 @@ using UnityEngine;
 
 namespace OutOfScale
 {
-    // Copy of More of You's PlayerAnimator, driven by the Out of Scale FPSController.
+    // Driven by the Out of Scale FPSController.
     // Animates Banana Man from the FPSController's real velocity.
-    // With an Animator Controller (Tools > More of You > Build Banana Man Animator) it drives:
+    // With an Animator Controller assigned it drives:
     //   Speed       float  0 = idle, 1 = walking at moveSpeed (blend tree input)
     //   MotionSpeed float  playback multiplier so feet roughly match ground speed
     // Without one it falls back to a procedural walk: swings the humanoid leg/arm bones directly.
