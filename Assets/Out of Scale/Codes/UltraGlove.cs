@@ -40,6 +40,8 @@ namespace OutOfScale
 
         void Update()
         {
+            if (PauseMenu.IsPaused) return;
+
             if (Mouse.current.middleButton.wasPressedThisFrame)
             {
                 GrabObject();

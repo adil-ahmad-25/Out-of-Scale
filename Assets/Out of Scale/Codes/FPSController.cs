@@ -53,6 +53,8 @@ namespace OutOfScale
 
         void Update()
         {
+            if (PauseMenu.IsPaused) return;
+
             // Mouse Look
             Vector2 mouseDelta = Mouse.current.delta.ReadValue();
 

@@ -29,6 +29,8 @@ namespace OutOfScale
 
         void Update()
         {
+            if (PauseMenu.IsPaused) return;
+
             DetectTarget();
 
             bool usingLaser = false;
