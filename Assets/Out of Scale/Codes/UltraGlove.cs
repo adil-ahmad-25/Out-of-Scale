@@ -177,10 +177,13 @@ namespace OutOfScale
                 raycastMask))
             {
                 MoveableObject moveable =
-                    hit.collider.GetComponent<MoveableObject>();
-
+    hit.collider.GetComponentInParent<MoveableObject>();
 
                 if (moveable == null)
+                    return;
+
+                // Prevent grabbing objects that cannot be moved
+                if (!moveable.canBeMoved)
                     return;
 
 
