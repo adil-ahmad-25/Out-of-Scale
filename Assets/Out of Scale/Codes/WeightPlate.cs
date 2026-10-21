@@ -15,42 +15,41 @@ namespace OutOfScale
 
         [Header("Door Settings")]
         public Transform door;
-        public Vector3 openOffset = new Vector3(0f, -3.2f, 0f);
-        public float doorSpeed = 2f;
+
+        [Tooltip("Local hinge position relative to the door.")]
+        public Vector3 pivotOffset = new Vector3(0f, 0f, 0f);
+
+        [Tooltip("Degrees to rotate around the Y axis.")]
+        public float openAngle = 90f;
+
+        [Tooltip("Rotation speed in degrees per second.")]
+        public float rotationSpeed = 90f;
 
         [Header("Sensor Settings")]
-        [Tooltip("Height above the plate that counts as 'on' it.")]
-        public float sensorHeight = 1f;
+        [Tooltip("Local position of the sensor box relative to the weight plate.")]
+        public Vector3 sensorOffset = new Vector3(0f, 1f, 0f);
+
+        [Tooltip("Size of the sensor box (X = Width, Y = Height, Z = Depth).")]
+        public Vector3 sensorSize = new Vector3(1f, 1f, 1f);
 
         private readonly HashSet<Rigidbody> bodies = new HashSet<Rigidbody>();
-        private Vector3 closedPosition;
+
         private bool open;
+        private float currentAngle;
 
         public float CurrentMass { get; private set; }
 
-        void Start()
+        private void FixedUpdate()
         {
-            if (door != null)
-                closedPosition = door.position;
-        }
-
-        void FixedUpdate()
-        {
-            Vector3 size = transform.lossyScale;
-
-            Vector3 center =
-                transform.position +
-                Vector3.up * (size.y * 0.5f + sensorHeight * 0.5f);
-
-            Vector3 halfExtents =
-                new Vector3(
-                    size.x * 0.5f,
-                    sensorHeight * 0.5f,
-                    size.z * 0.5f);
+            Vector3 center = transform.TransformPoint(sensorOffset);
+            Vector3 halfExtents = sensorSize * 0.5f;
 
             bodies.Clear();
 
-            foreach (var hit in Physics.OverlapBox(center, halfExtents, transform.rotation))
+            foreach (Collider hit in Physics.OverlapBox(
+                center,
+                halfExtents,
+                transform.rotation))
             {
                 if (hit.attachedRigidbody != null)
                     bodies.Add(hit.attachedRigidbody);
@@ -58,12 +57,12 @@ namespace OutOfScale
 
             float mass = 0f;
 
-            foreach (var body in bodies)
+            foreach (Rigidbody body in bodies)
                 mass += body.mass;
 
             CurrentMass = mass;
 
-            // Open only when mass is within the allowed range
+            // Opens permanently once correct weight is reached
             if (!open && mass >= minimumMass && mass <= maximumMass)
             {
                 open = true;
@@ -72,34 +71,47 @@ namespace OutOfScale
 
             if (door != null)
             {
-                Vector3 goal = open
-                    ? closedPosition + openOffset
-                    : closedPosition;
+                float targetAngle = open ? openAngle : 0f;
 
-                door.position = Vector3.MoveTowards(
-                    door.position,
-                    goal,
-                    doorSpeed * Time.fixedDeltaTime);
+                float newAngle = Mathf.MoveTowards(
+                    currentAngle,
+                    targetAngle,
+                    rotationSpeed * Time.fixedDeltaTime);
+
+                float deltaAngle = newAngle - currentAngle;
+
+                if (Mathf.Abs(deltaAngle) > 0.001f)
+                {
+                    Vector3 pivot = door.TransformPoint(pivotOffset);
+
+                    door.RotateAround(
+                        pivot,
+                        Vector3.up,
+                        deltaAngle);
+
+                    currentAngle = newAngle;
+                }
             }
         }
 
         private void OnDrawGizmosSelected()
         {
-            Vector3 size = transform.lossyScale;
-
-            Vector3 center =
-                transform.position +
-                Vector3.up * (size.y * 0.5f + sensorHeight * 0.5f);
-
-            Vector3 boxSize =
-                new Vector3(
-                    size.x,
-                    sensorHeight,
-                    size.z);
+            Vector3 center = transform.TransformPoint(sensorOffset);
 
             Gizmos.color = Color.yellow;
-            Gizmos.matrix = Matrix4x4.TRS(center, transform.rotation, Vector3.one);
-            Gizmos.DrawWireCube(Vector3.zero, boxSize);
+            Gizmos.matrix = Matrix4x4.TRS(
+                center,
+                transform.rotation,
+                Vector3.one);
+
+            Gizmos.DrawWireCube(Vector3.zero, sensorSize);
+
+            if (door != null)
+            {
+                Gizmos.color = Color.red;
+                Vector3 pivot = door.TransformPoint(pivotOffset);
+                Gizmos.DrawSphere(pivot, 0.1f);
+            }
         }
     }
 }

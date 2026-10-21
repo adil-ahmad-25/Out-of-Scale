@@ -64,6 +64,7 @@ namespace OutOfScale
             Resize(-scaleSpeed * Time.deltaTime);
         }
 
+
         private void Resize(float delta)
         {
             if (moveableObject != null && moveableObject.isBeingHeld)
@@ -73,11 +74,21 @@ namespace OutOfScale
                 player.objectUnderPlayer == moveableObject)
                 return;
 
+            // Calculate the current scale multiplier
             float currentMultiplier =
                 transform.localScale.x / originalScale.x;
 
+            // Convert the desired world-size change into a
+            // scale multiplier change based on the original size.
+            float originalSize = originalScale.x;
+
+            if (Mathf.Approximately(originalSize, 0f))
+                return;
+
+            float scaleDelta = delta / originalSize;
+
             float newMultiplier =
-                currentMultiplier + delta;
+                currentMultiplier + scaleDelta;
 
             newMultiplier =
                 Mathf.Clamp(newMultiplier, minScale, maxScale);
@@ -90,6 +101,7 @@ namespace OutOfScale
             UpdateMass();
             SnapToGround();
         }
+
 
         private void SnapToGround()
         {
