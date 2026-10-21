@@ -67,6 +67,7 @@ namespace OutOfScale
         {
             DOTween.KillAll();
             Time.timeScale = 1f;
+            AudioListener.pause = false;
             SceneManager.LoadScene(sceneName);
         }
 

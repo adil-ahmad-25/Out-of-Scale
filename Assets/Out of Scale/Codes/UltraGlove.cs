@@ -22,6 +22,13 @@ namespace OutOfScale
         public Transform glovePoint;
         public LineRenderer energyBeam;
 
+        [Header("Sound (empty = default clip from Audio/Resources/Sfx)")]
+        public AudioClip pickupSound;
+        public AudioClip dropSound;
+        public AudioClip rotateLoop;
+
+        private SfxPlayer sfx;
+
         private OutlineTarget heldOutline;
 
         private Rigidbody heldObject;
@@ -35,6 +42,11 @@ namespace OutOfScale
         void Start()
         {
             player = FindFirstObjectByType<FPSController>();
+
+            sfx = gameObject.AddComponent<SfxPlayer>();
+            if (pickupSound == null) pickupSound = SfxPlayer.Load("glove_pickup");
+            if (dropSound == null) dropSound = SfxPlayer.Load("glove_drop");
+            if (rotateLoop == null) rotateLoop = SfxPlayer.Load("glove_rotate_loop");
         }
 
 
@@ -103,6 +115,13 @@ namespace OutOfScale
                         -rotationSpeed * Time.deltaTime
                     );
                 }
+
+                // Servo whirr while any rotate key is held
+                var kb = Keyboard.current;
+                if (kb.qKey.isPressed || kb.eKey.isPressed || kb.rKey.isPressed || kb.fKey.isPressed)
+                    sfx.Loop(rotateLoop);
+                else
+                    sfx.Stop();
             }
         }
 
@@ -245,6 +264,8 @@ namespace OutOfScale
                 heldObject.useGravity = false;
                 heldObject.linearVelocity = Vector3.zero;
                 heldObject.angularVelocity = Vector3.zero;
+
+                sfx.Play(pickupSound);
             }
         }
 
@@ -277,6 +298,9 @@ namespace OutOfScale
 
             heldObject = null;
             heldMoveable = null;
+
+            sfx.Stop();
+            sfx.Play(dropSound);
         }
 
 

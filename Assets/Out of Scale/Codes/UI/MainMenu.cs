@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace OutOfScale
 {
-    // Title screen: slow camera-style drift over the background, title drops in, buttons slide in.
+    // Title screen: slow camera-style drift over the background, buttons slide in. The title stays still.
     public class MainMenu : MenuPages
     {
         public string gameScene = "OutOfScale";
@@ -21,13 +21,6 @@ namespace OutOfScale
             {
                 background.DOScale(1.08f, 18f).SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo);
                 background.DOAnchorPos(new Vector2(-30f, 12f), 23f).SetRelative().SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo);
-            }
-
-            if (title != null)
-            {
-                title.DOAnchorPosY(420f, 1.1f).From(true)
-                    .SetEase(Ease.OutBounce).SetDelay(0.3f);
-                title.DOScale(1.02f, 2.4f).SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo).SetDelay(1.4f);
             }
 
             DOVirtual.DelayedCall(0.7f, () => Open(home));

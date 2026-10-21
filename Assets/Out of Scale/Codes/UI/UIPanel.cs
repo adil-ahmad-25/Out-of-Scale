@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace OutOfScale
 {
-    // A menu page. Fades and springs in, then slides its buttons in one after another.
+    // A menu page. Fades in, then slides its buttons in one after another; the title never moves.
     // Runs on unscaled time so it still animates while the game is paused.
     [RequireComponent(typeof(CanvasGroup))]
     public class UIPanel : MonoBehaviour
@@ -28,10 +28,8 @@ namespace OutOfScale
 
             sequence?.Kill(true);
             Group.alpha = 0f;
-            transform.localScale = Vector3.one * 0.92f;
             sequence = DOTween.Sequence().SetUpdate(true)
-                .Join(Group.DOFade(1f, duration))
-                .Join(transform.DOScale(1f, duration).SetEase(Ease.OutBack));
+                .Join(Group.DOFade(1f, duration));
 
             for (int i = 0; i < stagger.Length; i++)
             {
@@ -55,7 +53,6 @@ namespace OutOfScale
             sequence?.Kill(true);
             sequence = DOTween.Sequence().SetUpdate(true)
                 .Join(Group.DOFade(0f, duration * 0.6f))
-                .Join(transform.DOScale(0.95f, duration * 0.6f).SetEase(Ease.InQuad))
                 .OnComplete(() => gameObject.SetActive(false));
         }
 
