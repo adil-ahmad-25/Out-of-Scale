@@ -64,7 +64,6 @@ namespace OutOfScale
             Resize(-scaleSpeed * Time.deltaTime);
         }
 
-
         private void Resize(float delta)
         {
             if (moveableObject != null && moveableObject.isBeingHeld)
@@ -74,12 +73,9 @@ namespace OutOfScale
                 player.objectUnderPlayer == moveableObject)
                 return;
 
-            // Calculate the current scale multiplier
             float currentMultiplier =
                 transform.localScale.x / originalScale.x;
 
-            // Convert the desired world-size change into a
-            // scale multiplier change based on the original size.
             float originalSize = originalScale.x;
 
             if (Mathf.Approximately(originalSize, 0f))
@@ -96,12 +92,71 @@ namespace OutOfScale
             transform.localScale =
                 originalScale * newMultiplier;
 
+            Physics.SyncTransforms();
+
+            PushOutOfWalls();
+
             scaleMultiplier = newMultiplier;
 
             UpdateMass();
             SnapToGround();
         }
 
+        private void PushOutOfWalls()
+        {
+            if (objectCollider == null)
+                return;
+
+            for (int i = 0; i < 5; i++)
+            {
+                Collider[] overlaps = Physics.OverlapBox(
+                    objectCollider.bounds.center,
+                    objectCollider.bounds.extents,
+                    transform.rotation,
+                    ~0,
+                    QueryTriggerInteraction.Ignore);
+
+                Vector3 totalPush = Vector3.zero;
+                bool foundOverlap = false;
+
+                foreach (Collider other in overlaps)
+                {
+                    if (other == objectCollider)
+                        continue;
+
+                    if (other.transform.IsChildOf(transform))
+                        continue;
+
+                    // Ignore ground layer
+                    if (((1 << other.gameObject.layer) & groundLayer) != 0)
+                        continue;
+
+                    Vector3 direction;
+                    float distance;
+
+                    if (Physics.ComputePenetration(
+                        objectCollider,
+                        objectCollider.transform.position,
+                        objectCollider.transform.rotation,
+                        other,
+                        other.transform.position,
+                        other.transform.rotation,
+                        out direction,
+                        out distance))
+                    {
+                        totalPush += direction * (distance + 0.02f);
+                        foundOverlap = true;
+                    }
+                }
+
+                if (!foundOverlap)
+                    break;
+
+                rb.MovePosition(rb.position + totalPush);
+
+                Physics.SyncTransforms();
+            }
+        }
 
         private void SnapToGround()
         {
