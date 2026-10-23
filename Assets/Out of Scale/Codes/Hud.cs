@@ -22,6 +22,8 @@ namespace OutOfScale
 
         void OnGUI()
         {
+            if (PauseMenu.IsPaused) return;
+
             if (hintStyle == null)
             {
                 hintStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.LowerCenter, fontSize = 16 };

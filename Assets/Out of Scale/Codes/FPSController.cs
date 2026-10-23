@@ -32,6 +32,7 @@ namespace OutOfScale
 
         private Rigidbody rb;
         private float xRotation;
+        private float yRotation;
         private bool isGrounded;
 
         // Read by ResizableObject and UltraGlove
@@ -54,10 +55,14 @@ namespace OutOfScale
         private void Start()
         {
             Cursor.lockState = CursorLockMode.Locked;
+
+            yRotation = transform.eulerAngles.y;
         }
 
         private void Update()
         {
+            if (PauseMenu.IsPaused) return;
+
             HandleLook();
 
             if (Keyboard.current.spaceKey.wasPressedThisFrame && isGrounded)
@@ -69,6 +74,9 @@ namespace OutOfScale
         private void FixedUpdate()
         {
             CheckGround();
+
+            // Turn the body through physics so interpolation stays smooth
+            rb.MoveRotation(Quaternion.Euler(0f, yRotation, 0f));
 
             DetectObjectUnderPlayer();
 
@@ -91,27 +99,43 @@ namespace OutOfScale
                 maxLookDown
             );
 
-            cameraHolder.localRotation =
-                Quaternion.Euler(xRotation, 0f, 0f);
+            yRotation += mouseX;
 
-            transform.Rotate(Vector3.up * mouseX);
+            // Rotating the interpolated Rigidbody's transform every frame fights interpolation and jitters,
+            // so the camera gets the full look in world space and the body catches up in FixedUpdate
+            cameraHolder.rotation =
+                Quaternion.Euler(xRotation, yRotation, 0f);
+        }
+
+        // Instant turn for teleports (portals); a plain transform.Rotate would be undone by the next FixedUpdate
+        public void Turn(float degrees)
+        {
+            yRotation += degrees;
+            Quaternion facing = Quaternion.Euler(0f, yRotation, 0f);
+            rb.rotation = facing;
+            transform.rotation = facing;
+            cameraHolder.rotation = Quaternion.Euler(xRotation, yRotation, 0f);
         }
 
         private void MovePlayer()
         {
+            Quaternion facing = Quaternion.Euler(0f, yRotation, 0f);
+            Vector3 forward = facing * Vector3.forward;
+            Vector3 right = facing * Vector3.right;
+
             Vector3 move = Vector3.zero;
 
             if (Keyboard.current.wKey.isPressed)
-                move += transform.forward;
+                move += forward;
 
             if (Keyboard.current.sKey.isPressed)
-                move -= transform.forward;
+                move -= forward;
 
             if (Keyboard.current.aKey.isPressed)
-                move -= transform.right;
+                move -= right;
 
             if (Keyboard.current.dKey.isPressed)
-                move += transform.right;
+                move += right;
 
             move.Normalize();
 
