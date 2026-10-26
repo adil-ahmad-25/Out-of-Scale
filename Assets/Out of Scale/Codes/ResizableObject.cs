@@ -26,6 +26,10 @@ namespace OutOfScale
 
         private FPSController player;
 
+        public bool ScaleLimitReached { get; private set; }
+
+        private bool pulseRunning;
+
         private void Start()
         {
             player = FindFirstObjectByType<FPSController>();
@@ -83,11 +87,17 @@ namespace OutOfScale
 
             float scaleDelta = delta / originalSize;
 
-            float newMultiplier =
-                currentMultiplier + scaleDelta;
+            float unclampedMultiplier = currentMultiplier + scaleDelta;
 
-            newMultiplier =
-                Mathf.Clamp(newMultiplier, minScale, maxScale);
+            ScaleLimitReached =
+                unclampedMultiplier < minScale ||
+                unclampedMultiplier > maxScale;
+
+            float newMultiplier =
+                Mathf.Clamp(
+                    unclampedMultiplier,
+                    minScale,
+                    maxScale);
 
             transform.localScale =
                 originalScale * newMultiplier;
@@ -187,6 +197,56 @@ namespace OutOfScale
 
                 rb.MovePosition(targetPosition);
             }
+        }
+
+        public void Pulse()
+        {
+            if (!gameObject.activeInHierarchy || pulseRunning)
+                return;
+
+            StartCoroutine(PulseRoutine());
+        }
+
+        private System.Collections.IEnumerator PulseRoutine()
+        {
+            pulseRunning = true;
+
+            Vector3 startScale = transform.localScale;
+            Vector3 pulseScale = startScale * 1.03f;
+
+            float timer = 0f;
+
+            while (timer < 0.05f)
+            {
+                timer += Time.deltaTime;
+
+                transform.localScale =
+                    Vector3.Lerp(
+                        startScale,
+                        pulseScale,
+                        timer / 0.05f);
+
+                yield return null;
+            }
+
+            timer = 0f;
+
+            while (timer < 0.05f)
+            {
+                timer += Time.deltaTime;
+
+                transform.localScale =
+                    Vector3.Lerp(
+                        pulseScale,
+                        startScale,
+                        timer / 0.05f);
+
+                yield return null;
+            }
+
+            transform.localScale = startScale;
+
+            pulseRunning = false;
         }
     }
 }
