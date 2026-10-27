@@ -6,7 +6,11 @@ namespace OutOfScale
     {
         private Outline outline;
 
-        private Color defaultColor;
+        [SerializeField] private float outlineWidth = 10f;
+        [SerializeField] private Color defaultColor = Color.yellow;
+        [SerializeField] private Color heldColor = Color.cyan;
+
+        private bool isHeld;
 
         private void Awake()
         {
@@ -14,15 +18,20 @@ namespace OutOfScale
 
             if (outline != null)
             {
-                defaultColor = outline.OutlineColor;
+                outline.OutlineWidth = outlineWidth;
+                outline.OutlineColor = defaultColor;
                 outline.enabled = false;
             }
         }
 
         public void ShowOutline()
         {
-            if (outline != null)
-                outline.enabled = true;
+            if (outline == null)
+                return;
+
+            outline.OutlineWidth = outlineWidth;
+            outline.OutlineColor = isHeld ? heldColor : defaultColor;
+            outline.enabled = true;
         }
 
         public void HideOutline()
@@ -36,8 +45,10 @@ namespace OutOfScale
             if (outline == null)
                 return;
 
-            outline.OutlineColor =
-                held ? Color.cyan : defaultColor;
+            isHeld = held;
+
+            outline.OutlineColor = held ? heldColor : defaultColor;
+            outline.OutlineWidth = outlineWidth;
         }
     }
 }
