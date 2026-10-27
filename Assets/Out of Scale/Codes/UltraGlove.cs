@@ -220,7 +220,7 @@ namespace OutOfScale
 
 
             int raycastMask =
-                ~LayerMask.GetMask("ObjectBarrier", "Glass");
+                ~LayerMask.GetMask("ObjectBarrier", "Glass", "GlassNoScale");
 
 
             if (Physics.Raycast(

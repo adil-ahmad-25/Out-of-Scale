@@ -110,6 +110,8 @@ namespace OutOfScale
 
             UpdateMass();
             SnapToGround();
+
+            Debug.Log("After PushOutOfWalls Y = " + rb.position.y);
         }
 
         private void PushOutOfWalls()
@@ -162,6 +164,8 @@ namespace OutOfScale
                 if (!foundOverlap)
                     break;
 
+                totalPush.y = 0f;
+
                 rb.MovePosition(rb.position + totalPush);
 
                 Physics.SyncTransforms();
@@ -175,25 +179,24 @@ namespace OutOfScale
 
             RaycastHit hit;
 
-            Vector3 rayStart =
-                transform.position + Vector3.up * 100f;
+            Vector3 rayStart = objectCollider.bounds.center + Vector3.up * 100f;
 
             if (Physics.Raycast(
                 rayStart,
                 Vector3.down,
                 out hit,
                 200f,
-                groundLayer))
+                groundLayer,
+                QueryTriggerInteraction.Ignore))
             {
-                float halfHeight =
-                    objectCollider.bounds.extents.y;
+                float bottomOffset =
+                    objectCollider.bounds.center.y -
+                    objectCollider.bounds.min.y;
 
-                Vector3 targetPosition =
-                    new Vector3(
-                        rb.position.x,
-                        hit.point.y + halfHeight,
-                        rb.position.z
-                    );
+                Vector3 targetPosition = rb.position;
+
+                targetPosition.y =
+                    hit.point.y + bottomOffset;
 
                 rb.MovePosition(targetPosition);
             }
