@@ -5,8 +5,6 @@ public class CheckpointManager : MonoBehaviour
 {
     public static CheckpointManager Instance;
 
-    [SerializeField] private Transform startingSpawnPoint;
-
     private Vector3 lastCheckpointPosition;
     private bool checkpointSaved = false;
 
@@ -27,9 +25,14 @@ public class CheckpointManager : MonoBehaviour
 
     private void Start()
     {
-        if (!checkpointSaved && startingSpawnPoint != null)
+        if (!checkpointSaved)
         {
-            lastCheckpointPosition = startingSpawnPoint.position;
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+
+            if (player != null)
+            {
+                lastCheckpointPosition = player.transform.position;
+            }
         }
     }
 
