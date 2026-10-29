@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class SpikeTrap : MonoBehaviour
 {
@@ -7,7 +6,7 @@ public class SpikeTrap : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            OutOfScale.PauseMenu.Die();
         }
     }
 }
