@@ -30,6 +30,11 @@ namespace OutOfScale
 
         private bool pulseRunning;
 
+        private void OnValidate()
+        {
+            groundLayer = LayerMask.GetMask("Ground", "Object");
+        }
+
         private void Start()
         {
             player = FindFirstObjectByType<FPSController>();
@@ -109,7 +114,11 @@ namespace OutOfScale
             scaleMultiplier = newMultiplier;
 
             UpdateMass();
-            SnapToGround();
+
+            if (IsGrounded())
+            {
+                SnapToGround();
+            }
 
             Debug.Log("After PushOutOfWalls Y = " + rb.position.y);
         }
@@ -200,6 +209,16 @@ namespace OutOfScale
 
                 rb.MovePosition(targetPosition);
             }
+        }
+
+        private bool IsGrounded()
+        {
+            return Physics.Raycast(
+                objectCollider.bounds.center,
+                Vector3.down,
+                0.2f,
+                groundLayer,
+                QueryTriggerInteraction.Ignore);
         }
 
         public void Pulse()
