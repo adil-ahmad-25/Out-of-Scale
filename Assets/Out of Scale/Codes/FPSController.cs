@@ -3,119 +3,203 @@ using UnityEngine.InputSystem;
 
 namespace OutOfScale
 {
-    // From main's Player.cs, with look limits and eased movement.
-    // File is named after the class so Unity can't lose track of the script.
     [RequireComponent(typeof(Rigidbody))]
     public class FPSController : MonoBehaviour
     {
+        [Header("Movement")]
         public float moveSpeed = 5f;
+        [Range(0f, 1f)]
+        public float airSpeedMultiplier = 0.3f;
+
+        [Header("Mouse Look")]
         public float mouseSensitivity = 0.2f;
         public Transform cameraHolder;
 
-        [Header("Look Limits (degrees)")]
+        [Header("Look Limits")]
         public float maxLookUp = 70f;
-        [Tooltip("Keep low enough that the camera never sees Banana Man's own torso.")]
         public float maxLookDown = 40f;
 
-        [Header("Acceleration")]
-        public float acceleration = 20f;
-        public float deceleration = 25f;
-        [Range(0f, 1f)] public float airControl = 0.3f;
+        [Header("Jump")]
+        public float jumpForce = 7.5f;
 
-        private Rigidbody rb;
-        private float xRotation;
+        [Header("Gravity")]
+        public float extraGravity = 15f;
 
-        public float jumpForce = 5f;
+        [Header("Ground Check")]
         public LayerMask groundLayer;
         public Transform groundCheck;
         public float groundCheckRadius = 0.2f;
 
+        private Rigidbody rb;
+        private float xRotation;
+        private float yRotation;
         private bool isGrounded;
 
-        // Read by ResizableObject and UltraGlove: you can't resize or grab what you're standing on
+        // Read by ResizableObject and UltraGlove
         public MoveableObject objectUnderPlayer;
 
-        // Read by PlayerAnimator
         public bool IsGrounded => isGrounded;
-        public Vector3 PlanarVelocity => new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
 
-        void Awake()
+        public Vector3 PlanarVelocity =>
+            new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
+
+        private void Awake()
         {
             rb = GetComponent<Rigidbody>();
+
+            rb.freezeRotation = true;
+            rb.interpolation = RigidbodyInterpolation.Interpolate;
+            rb.collisionDetectionMode = CollisionDetectionMode.Continuous;
         }
 
-        void Start()
+        private void Start()
         {
             Cursor.lockState = CursorLockMode.Locked;
 
-            rb.freezeRotation = true;
+            yRotation = transform.eulerAngles.y;
         }
 
-        void Update()
+        private void Update()
         {
-            // Mouse Look
+            if (PauseMenu.IsPaused) return;
+
+            HandleLook();
+
+            if (Keyboard.current.spaceKey.wasPressedThisFrame && isGrounded)
+            {
+                Jump();
+            }
+        }
+
+        private void FixedUpdate()
+        {
+            CheckGround();
+
+            // Turn the body through physics so interpolation stays smooth
+            rb.MoveRotation(Quaternion.Euler(0f, yRotation, 0f));
+
+            DetectObjectUnderPlayer();
+
+            MovePlayer();
+
+            ApplyExtraGravity();
+        }
+
+        private void HandleLook()
+        {
             Vector2 mouseDelta = Mouse.current.delta.ReadValue();
 
             float mouseX = mouseDelta.x * mouseSensitivity;
             float mouseY = mouseDelta.y * mouseSensitivity;
 
             xRotation -= mouseY;
-            // Positive pitch looks down
-            xRotation = Mathf.Clamp(xRotation, -maxLookUp, maxLookDown);
+            xRotation = Mathf.Clamp(
+                xRotation,
+                -maxLookUp,
+                maxLookDown
+            );
 
-            cameraHolder.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
-            transform.Rotate(Vector3.up * mouseX);
+            yRotation += mouseX;
 
-            if (Keyboard.current.spaceKey.wasPressedThisFrame && isGrounded)
+            // Rotating the interpolated Rigidbody's transform every frame fights interpolation and jitters,
+            // so the camera gets the full look in world space and the body catches up in FixedUpdate
+            cameraHolder.rotation =
+                Quaternion.Euler(xRotation, yRotation, 0f);
+        }
+
+        // Instant turn for teleports (portals); a plain transform.Rotate would be undone by the next FixedUpdate
+        public void Turn(float degrees)
+        {
+            yRotation += degrees;
+            Quaternion facing = Quaternion.Euler(0f, yRotation, 0f);
+            rb.rotation = facing;
+            transform.rotation = facing;
+            cameraHolder.rotation = Quaternion.Euler(xRotation, yRotation, 0f);
+        }
+
+        private void MovePlayer()
+        {
+            Quaternion facing = Quaternion.Euler(0f, yRotation, 0f);
+            Vector3 forward = facing * Vector3.forward;
+            Vector3 right = facing * Vector3.right;
+
+            Vector3 move = Vector3.zero;
+
+            if (Keyboard.current.wKey.isPressed)
+                move += forward;
+
+            if (Keyboard.current.sKey.isPressed)
+                move -= forward;
+
+            if (Keyboard.current.aKey.isPressed)
+                move -= right;
+
+            if (Keyboard.current.dKey.isPressed)
+                move += right;
+
+            move.Normalize();
+
+            float speed =
+                isGrounded
+                ? moveSpeed
+                : moveSpeed * airSpeedMultiplier;
+
+            Vector3 targetVelocity = move * speed;
+
+            rb.linearVelocity = new Vector3(
+                targetVelocity.x,
+                rb.linearVelocity.y,
+                targetVelocity.z
+            );
+        }
+
+        private void Jump()
+        {
+            rb.linearVelocity = new Vector3(
+                rb.linearVelocity.x,
+                0f,
+                rb.linearVelocity.z
+            );
+
+            rb.AddForce(
+                Vector3.up * jumpForce,
+                ForceMode.Impulse
+            );
+        }
+
+        private void ApplyExtraGravity()
+        {
+            if (!isGrounded)
             {
-                rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+                rb.AddForce(
+                    Vector3.down * extraGravity,
+                    ForceMode.Acceleration
+                );
             }
         }
 
-        void FixedUpdate()
+        private void CheckGround()
         {
             isGrounded = Physics.CheckSphere(
                 groundCheck.position,
                 groundCheckRadius,
                 groundLayer
             );
+        }
 
+        private void DetectObjectUnderPlayer()
+        {
             objectUnderPlayer = null;
 
             if (Physics.Raycast(
-                transform.position,
-                Vector3.down,
-                out RaycastHit hit,
-                2f))
+                    transform.position,
+                    Vector3.down,
+                    out RaycastHit hit,
+                    2f))
             {
                 objectUnderPlayer =
                     hit.collider.GetComponent<MoveableObject>();
             }
-
-            Vector3 move = Vector3.zero;
-
-            if (Keyboard.current.wKey.isPressed)
-                move += transform.forward;
-
-            if (Keyboard.current.sKey.isPressed)
-                move -= transform.forward;
-
-            if (Keyboard.current.aKey.isPressed)
-                move -= transform.right;
-
-            if (Keyboard.current.dKey.isPressed)
-                move += transform.right;
-
-            move.Normalize();
-
-            // Ease toward the target speed instead of snapping, so starts and stops have weight
-            Vector3 target = move * moveSpeed;
-            float rate = move.sqrMagnitude > 0f ? acceleration : deceleration;
-            if (!isGrounded)
-                rate *= airControl;
-
-            Vector3 planar = Vector3.MoveTowards(PlanarVelocity, target, rate * Time.fixedDeltaTime);
-            rb.linearVelocity = new Vector3(planar.x, rb.linearVelocity.y, planar.z);
         }
     }
 }

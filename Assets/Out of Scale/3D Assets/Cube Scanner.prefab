@@ -370,10 +370,9 @@ GameObject:
   - component: {fileID: 8416920800675776388}
   - component: {fileID: 5493110903202973596}
   - component: {fileID: 4771167381235053777}
-  - component: {fileID: 5603874006515849844}
-  - component: {fileID: 1339746922718086789}
   - component: {fileID: 3714318841995651825}
-  m_Layer: 0
+  - component: {fileID: 6959490850684936631}
+  m_Layer: 6
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -389,7 +388,7 @@ Transform:
   m_GameObject: {fileID: 1333084091301100086}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.800003, y: 0.42299986, z: 0.001999855}
+  m_LocalPosition: {x: 3.800003, y: 0.54, z: 0.001999855}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -522,74 +521,74 @@ MonoBehaviour:
   - m_Vertices: 0b0000000e00000012000000
   m_SharedTextures: []
   m_Positions:
-  - {x: -3.8538513, y: -0.50000024, z: 2}
-  - {x: 0.14614868, y: -0.50000024, z: 2}
-  - {x: -3.8538513, y: -0.47479033, z: 2}
-  - {x: 0.14614868, y: -0.47479033, z: 2}
-  - {x: 0.14614868, y: -0.50000024, z: 2}
-  - {x: 0.14614868, y: -0.50000024, z: -2}
-  - {x: 0.14614868, y: -0.47479033, z: 2}
-  - {x: 0.14614868, y: -0.47479033, z: -2}
-  - {x: 0.14614868, y: -0.50000024, z: -2}
-  - {x: -3.8538513, y: -0.50000024, z: -2}
-  - {x: 0.14614868, y: -0.47479033, z: -2}
-  - {x: -3.8538513, y: -0.47479033, z: -2}
-  - {x: -3.8538513, y: -0.50000024, z: -2}
-  - {x: -3.8538513, y: -0.50000024, z: 2}
-  - {x: -3.8538513, y: -0.47479033, z: -2}
-  - {x: -3.8538513, y: -0.47479033, z: 2}
-  - {x: -3.8538513, y: -0.47479033, z: 2}
-  - {x: 0.14614868, y: -0.47479033, z: 2}
-  - {x: -3.8538513, y: -0.47479033, z: -2}
-  - {x: 0.14614868, y: -0.47479033, z: -2}
-  - {x: -3.8538513, y: -0.50000024, z: -2}
-  - {x: 0.14614868, y: -0.50000024, z: -2}
-  - {x: -3.8538513, y: -0.50000024, z: 2}
-  - {x: 0.14614868, y: -0.50000024, z: 2}
+  - {x: -3.7026136, y: -0.5, z: 1.8593342}
+  - {x: 0.01650745, y: -0.5, z: 1.8593643}
+  - {x: -3.7025898, y: -0.12567806, z: 1.8593104}
+  - {x: 0.016529536, y: -0.12567806, z: 1.8593422}
+  - {x: 0.01650745, y: -0.5, z: 1.8593643}
+  - {x: 0.016464135, y: -0.5, z: -1.8653004}
+  - {x: 0.016529536, y: -0.12567806, z: 1.8593422}
+  - {x: 0.016485462, y: -0.12567806, z: -1.8653218}
+  - {x: 0.016464135, y: -0.5, z: -1.8653004}
+  - {x: -3.702662, y: -0.5, z: -1.8653364}
+  - {x: 0.016485462, y: -0.12567806, z: -1.8653218}
+  - {x: -3.7026398, y: -0.12567806, z: -1.8653585}
+  - {x: -3.702662, y: -0.5, z: -1.8653364}
+  - {x: -3.7026136, y: -0.5, z: 1.8593342}
+  - {x: -3.7026398, y: -0.12567806, z: -1.8653585}
+  - {x: -3.7025898, y: -0.12567806, z: 1.8593104}
+  - {x: -3.7025898, y: -0.12567806, z: 1.8593104}
+  - {x: 0.016529536, y: -0.12567806, z: 1.8593422}
+  - {x: -3.7026398, y: -0.12567806, z: -1.8653585}
+  - {x: 0.016485462, y: -0.12567806, z: -1.8653218}
+  - {x: -3.702662, y: -0.5, z: -1.8653364}
+  - {x: 0.016464135, y: -0.5, z: -1.8653004}
+  - {x: -3.7026136, y: -0.5, z: 1.8593342}
+  - {x: 0.01650745, y: -0.5, z: 1.8593643}
   m_Textures0:
-  - {x: 4, y: 0.9747901}
-  - {x: 0, y: 0.9747901}
-  - {x: 4, y: 1}
+  - {x: 3.7191432, y: 0.6256781}
+  - {x: 0.000022085384, y: 0.6256781}
+  - {x: 3.7191193, y: 1}
   - {x: 0, y: 1}
-  - {x: 4, y: 0.9747901}
-  - {x: 0, y: 0.9747901}
-  - {x: 4, y: 1}
+  - {x: 3.7246861, y: 0.62567806}
+  - {x: 0.000021338463, y: 0.62567806}
+  - {x: 3.724664, y: 1}
   - {x: 0, y: 1}
-  - {x: 4, y: 0.9747901}
-  - {x: 0, y: 0.9747901}
-  - {x: 4, y: 1}
-  - {x: 0, y: 1}
-  - {x: 4, y: 0.9747901}
-  - {x: 0, y: 0.9747901}
-  - {x: 4, y: 1}
-  - {x: 0, y: 1}
-  - {x: 0, y: 1}
-  - {x: 4, y: 1}
-  - {x: 0, y: -3}
-  - {x: 4, y: -3}
-  - {x: 4, y: -3}
-  - {x: 0, y: -3}
-  - {x: 4, y: 1}
+  - {x: 3.7191262, y: 0.62567806}
+  - {x: 0, y: 0.62567806}
+  - {x: 3.7191474, y: 1}
+  - {x: 0.000022172928, y: 1}
+  - {x: 3.7246706, y: 0.62567806}
+  - {x: 0, y: 0.62567806}
+  - {x: 3.7246928, y: 1}
+  - {x: 0.000023841858, y: 1}
+  - {x: 0.0000500679, y: 0.9999682}
+  - {x: 3.7191694, y: 1}
+  - {x: 0, y: -2.7247007}
+  - {x: 3.7191253, y: -2.724664}
+  - {x: 3.7191694, y: -2.7247007}
+  - {x: 0.000043315813, y: -2.7246647}
+  - {x: 3.719121, y: 0.99996996}
   - {x: 0, y: 1}
   m_Textures2: []
   m_Textures3: []
   m_Tangents:
-  - {x: -1, y: 0, z: 0, w: -1}
-  - {x: -1, y: 0, z: 0, w: -1}
-  - {x: -1, y: 0, z: 0, w: -1}
-  - {x: -1, y: 0, z: 0, w: -1}
-  - {x: 0, y: 0, z: 1, w: -1}
-  - {x: 0, y: 0, z: 1, w: -1}
-  - {x: 0, y: 0, z: 1, w: -1}
-  - {x: 0, y: 0, z: 1, w: -1}
-  - {x: 1, y: 0, z: 0, w: -1}
-  - {x: 1, y: 0, z: 0, w: -1}
-  - {x: 1, y: 0, z: 0, w: -1}
-  - {x: 1, y: 0, z: 0, w: -1}
-  - {x: 0, y: 0, z: -1, w: -1}
-  - {x: 0, y: 0, z: -1, w: -1}
-  - {x: 0, y: 0, z: -1, w: -1}
-  - {x: 0, y: 0, z: -1, w: -1}
+  - {x: -1, y: -5.7929324e-17, z: -0.000008077377, w: -1}
+  - {x: -1, y: 0, z: -0.0000083177765, w: -1}
+  - {x: -1, y: 0, z: -0.0000083177765, w: -1}
+  - {x: -1, y: 0, z: -0.000008558177, w: -1}
+  - {x: 0.000011629453, y: 0, z: 1, w: -1}
+  - {x: 0.000011731221, y: 0, z: 1, w: -1}
+  - {x: 0.000011731221, y: 0, z: 1, w: -1}
+  - {x: 0.00001183299, y: 0, z: 1, w: -1}
+  - {x: 1, y: 0, z: 0.000009680018, w: -1}
+  - {x: 1, y: 0, z: 0.000009776178, w: -1}
+  - {x: 1, y: 0, z: 0.000009776178, w: -1}
+  - {x: 1, y: -5.3584727e-17, z: 0.000009872338, w: -1}
+  - {x: -0.000012994161, y: 0, z: -1, w: -1}
+  - {x: -0.000013218201, y: 0, z: -1, w: -1}
+  - {x: -0.000013218201, y: 0, z: -1, w: -1}
+  - {x: -0.000013442241, y: -1.1585927e-16, z: -1, w: -1}
   - {x: 1, y: 0, z: 0, w: -1}
   - {x: 1, y: 0, z: 0, w: -1}
   - {x: 1, y: 0, z: 0, w: -1}
@@ -607,7 +606,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 1299
+  m_VersionIndex: 1515
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -662,7 +661,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 2aac6f3ba94d5db47bb6e99fc5d022e0, type: 2}
+  - {fileID: 2100000, guid: a850f24ab9f9e4e41bc0cf821b352a7b, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -675,7 +674,7 @@ MeshRenderer:
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
   m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
+  m_SelectedEditorRenderState: 2
   m_MinimumChartSize: 4
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
@@ -694,29 +693,31 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1333084091301100086}
   m_Mesh: {fileID: 0}
---- !u!64 &5603874006515849844
-MeshCollider:
+--- !u!114 &3714318841995651825
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1333084091301100086}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
---- !u!65 &1339746922718086789
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c44be3cd8af92d74d8973bc172184118, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.WeightPlate
+  minimumMass: 25
+  maximumMass: 60
+  requiredMass: 40
+  door: {fileID: 0}
+  pivotOffset: {x: 0, y: 0, z: 0}
+  openAngle: 90
+  rotationSpeed: 90
+  sensorOffset: {x: -1.88, y: -0.24, z: -0.03}
+  sensorSize: {x: 3.65, y: 0.47, z: 3.63}
+  plateVisual: {fileID: 6249861922419206451}
+  pressDistance: 0.6
+  pressSpeed: 20
+--- !u!65 &6959490850684936631
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -735,28 +736,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 4, y: 0.025209904, z: 4}
-  m_Center: {x: -1.853859, y: -0.4873953, z: 0}
---- !u!114 &3714318841995651825
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1333084091301100086}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c44be3cd8af92d74d8973bc172184118, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.WeightPlate
-  minimumMass: 25
-  maximumMass: 60
-  requiredMass: 40
-  door: {fileID: 0}
-  openOffset: {x: 3, y: 0, z: 0}
-  doorSpeed: 2
-  sensorOffset: {x: -1.88, y: -0.24, z: -0.03}
-  sensorSize: {x: 3.65, y: 0.47, z: 3.63}
+  m_Size: {x: 3.7191796, y: 0.3817827, z: 3.7247102}
+  m_Center: {x: -1.8430654, y: -0.30910784, z: -0.0029868693}
 --- !u!1 &1796341215936816039
 GameObject:
   m_ObjectHideFlags: 0

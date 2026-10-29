@@ -152,6 +152,7 @@ namespace OutOfScale
 
             BuildPlayer(standable);
             new GameObject("HUD").AddComponent<Hud>();
+            UIBuilder.AddGameUI(SceneManager.GetActiveScene());
             SetupLighting();
         }
 
