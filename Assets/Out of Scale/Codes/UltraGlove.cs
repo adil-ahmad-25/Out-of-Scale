@@ -8,6 +8,9 @@ namespace OutOfScale
     {
         public Camera playerCamera;
 
+        [Header("Hand Models")]
+        public GameObject openHandModel;
+        public GameObject closedHandModel;
 
         [Header("Grab Settings")]
         public float grabDistance = 3f;
@@ -27,6 +30,20 @@ namespace OutOfScale
         public AudioClip dropSound;
         public AudioClip rotateLoop;
 
+        [Header("Glove Feedback")]
+        public Transform gloveVisual;
+
+        public float maxWeightPull = 0.05f;
+        public float pullReturnSpeed = 5f;
+
+        public float beamPulseSpeed = 8f;
+        public float beamPulseAmount = 0.15f;
+
+        public float moveShakeAmount = 0.005f;
+        public float moveShakeThreshold = 2f;
+
+        private float baseHoldDistance;
+
         private SfxPlayer sfx;
 
         private OutlineTarget heldOutline;
@@ -35,6 +52,7 @@ namespace OutOfScale
         private MoveableObject heldMoveable;
         private RigidbodyConstraints originalConstraints;
 
+        private Vector3 gloveStartLocalPos;
 
         private FPSController player;
 
@@ -43,10 +61,19 @@ namespace OutOfScale
         {
             player = FindFirstObjectByType<FPSController>();
 
+            SetHandClosed(false);
+
+            baseHoldDistance = holdDistance;
+
             sfx = gameObject.AddComponent<SfxPlayer>();
             if (pickupSound == null) pickupSound = SfxPlayer.Load("glove_pickup");
             if (dropSound == null) dropSound = SfxPlayer.Load("glove_drop");
             if (rotateLoop == null) rotateLoop = SfxPlayer.Load("glove_rotate_loop");
+
+            if (gloveVisual != null)
+            {
+                gloveStartLocalPos = gloveVisual.localPosition;
+            }
         }
 
 
@@ -123,6 +150,9 @@ namespace OutOfScale
                 else
                     sfx.Stop();
             }
+
+            UpdateGloveFeedback();
+            UpdateBeamPulse();
         }
 
 
@@ -143,9 +173,9 @@ namespace OutOfScale
                 // If object gets bigger while held,
                 // automatically move it further away
                 holdDistance = Mathf.Max(
-                    holdDistance,
-                    objectRadius + 1.5f
-                );
+                     baseHoldDistance,
+                     objectRadius + 1.5f
+                     );
             }
 
 
@@ -178,6 +208,8 @@ namespace OutOfScale
 
         void GrabObject()
         {
+            SetHandClosed(true);
+
             if (heldObject != null)
                 return;
 
@@ -188,7 +220,7 @@ namespace OutOfScale
 
 
             int raycastMask =
-                ~LayerMask.GetMask("ObjectBarrier", "Glass");
+                ~LayerMask.GetMask("ObjectBarrier", "Glass", "GlassNoScale");
 
 
             if (Physics.Raycast(
@@ -198,7 +230,8 @@ namespace OutOfScale
                 raycastMask))
             {
                 MoveableObject moveable =
-    hit.collider.GetComponentInParent<MoveableObject>();
+                    hit.collider.GetComponentInParent<MoveableObject>();
+
 
                 if (moveable == null)
                     return;
@@ -241,18 +274,6 @@ namespace OutOfScale
 
                 Collider col = GetSizeCollider();
 
-
-                if (col != null)
-                {
-                    float objectRadius =
-                        col.bounds.extents.magnitude;
-
-
-                    holdDistance =
-                        objectRadius + 1.5f;
-                }
-
-
                 originalConstraints =
                     heldObject.constraints;
 
@@ -275,6 +296,8 @@ namespace OutOfScale
 
         void ReleaseObject()
         {
+            SetHandClosed(false);
+
             if (heldObject == null)
                 return;
 
@@ -304,6 +327,11 @@ namespace OutOfScale
 
             sfx.Stop();
             sfx.Play(dropSound);
+
+            if (energyBeam != null)
+            {
+                energyBeam.widthMultiplier = 1f;
+            }
         }
 
 
@@ -321,6 +349,60 @@ namespace OutOfScale
             }
 
             return heldObject.GetComponent<Collider>();
+        }
+
+        private void UpdateGloveFeedback()
+        {
+            if (gloveVisual == null)
+                return;
+
+            Vector3 targetPos = gloveStartLocalPos;
+
+            if (heldObject != null)
+            {
+                // Constant forward pull while holding
+                targetPos += Vector3.forward * maxWeightPull;
+
+                // Tiny shake if object is moving
+                if (heldObject.linearVelocity.magnitude >
+                    moveShakeThreshold)
+                {
+                    targetPos +=
+                        Random.insideUnitSphere *
+                        moveShakeAmount;
+                }
+            }
+
+            gloveVisual.localPosition =
+                Vector3.Lerp(
+                    gloveVisual.localPosition,
+                    targetPos,
+                    Time.deltaTime * pullReturnSpeed);
+        }
+
+        private void UpdateBeamPulse()
+        {
+            if (energyBeam == null)
+                return;
+
+            if (heldObject == null)
+                return;
+
+            float pulse =
+                1f +
+                Mathf.Sin(Time.time * beamPulseSpeed)
+                * beamPulseAmount;
+
+            energyBeam.widthMultiplier = pulse;
+        }
+
+        private void SetHandClosed(bool closed)
+        {
+            if (openHandModel != null)
+                openHandModel.SetActive(!closed);
+
+            if (closedHandModel != null)
+                closedHandModel.SetActive(closed);
         }
     }
 }

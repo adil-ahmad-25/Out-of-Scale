@@ -29,9 +29,9 @@ namespace OutOfScale
         const string SpriteFolder = UIFolder + "/Sprites";
         const string FontFolder = UIFolder + "/Fonts";
         const string MenuScenePath = Root + "/MainMenu.unity";
-        const string GameScenePath = Root + "/OutOfScale.unity";
+        const string GameScenePath = Root + "/OutOfScale 1.unity";
         // Every level that gets the pause menu; the first is the one Play loads
-        static readonly string[] LevelScenePaths = { GameScenePath, Root + "/OutOfScale 1.unity" };
+        static readonly string[] LevelScenePaths = { GameScenePath, Root + "/OutOfScale.unity" };
         const string PrefabPath = UIFolder + "/GameUI.prefab";
         const string BackgroundPath = UIFolder + "/MainMenuBackground.png";
 

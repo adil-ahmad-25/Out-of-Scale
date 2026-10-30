@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 namespace OutOfScale
 {
@@ -18,6 +19,15 @@ namespace OutOfScale
         public AudioClip shrinkSound;
         public AudioClip beamLoop;
 
+        [Header("Laser Materials")]
+        public Material greenLaserMaterial;
+        public Material redLaserMaterial;
+
+        [Header("Limit Feedback")]
+        public Transform gunVisual;
+        public float shakeAmount = 0.03f;
+        public float shakeDuration = 0.1f;
+
         private SfxPlayer sfx;
         // 0 idle, 1 growing, 2 shrinking
         private int beamMode;
@@ -27,6 +37,9 @@ namespace OutOfScale
         private Vector3 currentHitPoint;
 
         private OutlineTarget currentOutline;
+
+        private bool shakeRunning;
+        private float lastLimitFeedbackTime;
 
         void Start()
         {
@@ -55,6 +68,9 @@ namespace OutOfScale
                 if (Mouse.current.leftButton.isPressed)
                 {
                     currentTarget.Grow();
+
+                    HandleScaleLimitFeedback();
+
                     UpdateLaser();
                     usingLaser = true;
                     mode = 1;
@@ -62,6 +78,9 @@ namespace OutOfScale
                 else if (Mouse.current.rightButton.isPressed)
                 {
                     currentTarget.Shrink();
+
+                    HandleScaleLimitFeedback();
+
                     UpdateLaser();
                     usingLaser = true;
                     mode = 2;
@@ -149,6 +168,75 @@ namespace OutOfScale
 
             currentOutline = null;
             currentTarget = null;
+        }
+
+        private void HandleScaleLimitFeedback()
+        {
+            if (!currentTarget.ScaleLimitReached)
+            {
+                if (laserLine != null &&
+                    greenLaserMaterial != null)
+                {
+                    laserLine.material =
+                        greenLaserMaterial;
+                }
+
+                return;
+            }
+
+            if (laserLine != null &&
+                redLaserMaterial != null)
+            {
+                laserLine.material =
+                    redLaserMaterial;
+            }
+
+            if (Time.time - lastLimitFeedbackTime < 0.15f)
+                return;
+
+            lastLimitFeedbackTime = Time.time;
+
+            currentTarget.Pulse();
+
+            if (currentOutline != null)
+                currentOutline.FlashRed();
+
+            ShakeGun();
+        }
+
+        private void ShakeGun()
+        {
+            if (gunVisual == null || shakeRunning)
+                return;
+
+            StartCoroutine(ShakeRoutine());
+        }
+
+        private IEnumerator ShakeRoutine()
+        {
+            shakeRunning = true;
+
+            Vector3 originalPos =
+                gunVisual.localPosition;
+
+            float timer = 0f;
+
+            while (timer < shakeDuration)
+            {
+                timer += Time.deltaTime;
+
+                gunVisual.localPosition =
+                    originalPos +
+                    Random.insideUnitSphere *
+                    shakeAmount;
+
+                yield return null;
+            }
+
+            gunVisual.localPosition =
+                originalPos;
+
+            shakeRunning = false;
         }
     }
 }

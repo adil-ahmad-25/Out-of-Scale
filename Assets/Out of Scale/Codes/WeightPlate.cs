@@ -32,12 +32,29 @@ namespace OutOfScale
         [Tooltip("Size of the sensor box (X = Width, Y = Height, Z = Depth).")]
         public Vector3 sensorSize = new Vector3(1f, 1f, 1f);
 
+        [Header("Plate Movement")]
+        public Transform plateVisual;
+
+        [Tooltip("How far down the plate can move.")]
+        public float pressDistance = 0.2f;
+
+        [Tooltip("How quickly the plate moves.")]
+        public float pressSpeed = 5f;
+
+        private Vector3 plateStartLocalPos;
+
         private readonly HashSet<Rigidbody> bodies = new HashSet<Rigidbody>();
 
         private bool open;
         private float currentAngle;
 
         public float CurrentMass { get; private set; }
+
+        private void Start()
+        {
+            if (plateVisual != null)
+                plateStartLocalPos = plateVisual.localPosition;
+        }
 
         private void FixedUpdate()
         {
@@ -61,6 +78,20 @@ namespace OutOfScale
                 mass += body.mass;
 
             CurrentMass = mass;
+
+            if (plateVisual != null)
+            {
+                float pressPercent = Mathf.Clamp01(mass / maximumMass);
+
+                Vector3 targetPos =
+                    plateStartLocalPos +
+                    Vector3.down * (pressDistance * pressPercent);
+
+                plateVisual.localPosition = Vector3.Lerp(
+                    plateVisual.localPosition,
+                    targetPos,
+                    pressSpeed * Time.fixedDeltaTime);
+            }
 
             // Opens permanently once correct weight is reached
             if (!open && mass >= minimumMass && mass <= maximumMass)
