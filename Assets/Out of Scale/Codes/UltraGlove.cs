@@ -42,6 +42,14 @@ namespace OutOfScale
         public float moveShakeAmount = 0.005f;
         public float moveShakeThreshold = 2f;
 
+        [Header("Failed Grab Feedback")]
+        public float noRotationAngle = 15f;
+        public float noRotationSpeed = 12f;
+        public float noRotationDuration = 0.4f;
+
+        private bool isPlayingNoFeedback;
+        private float noFeedbackTimer;
+
         private float baseHoldDistance;
 
         private SfxPlayer sfx;
@@ -213,46 +221,62 @@ namespace OutOfScale
             if (heldObject != null)
                 return;
 
-
             Ray ray = playerCamera.ViewportPointToRay(
                 new Vector3(0.5f, 0.5f, 0f)
             );
 
-
             int raycastMask =
                 ~LayerMask.GetMask("ObjectBarrier", "Glass", "GlassNoScale");
 
-
+            // Long raycast for feedback checking
             if (Physics.Raycast(
                 ray,
                 out RaycastHit hit,
-                grabDistance,
+                1000f,
                 raycastMask))
             {
                 MoveableObject moveable =
                     hit.collider.GetComponentInParent<MoveableObject>();
 
-
                 if (moveable == null)
+                {
+                    TriggerNoFeedback();
+                    SetHandClosed(false);
                     return;
+                }
 
-                // Prevent grabbing objects that cannot be moved
+                // Object exists but is too far away
+                if (hit.distance > grabDistance)
+                {
+                    TriggerNoFeedback();
+                    SetHandClosed(false);
+                    return;
+                }
+
                 if (!moveable.canBeMoved)
+                {
+                    TriggerNoFeedback();
+                    SetHandClosed(false);
                     return;
-
+                }
 
                 if (player != null &&
                     player.objectUnderPlayer == moveable)
+                {
+                    TriggerNoFeedback();
+                    SetHandClosed(false);
                     return;
-
+                }
 
                 Rigidbody rb =
                     moveable.GetComponent<Rigidbody>();
 
-
                 if (rb == null)
+                {
+                    TriggerNoFeedback();
+                    SetHandClosed(false);
                     return;
-
+                }
 
                 heldObject = rb;
                 heldMoveable = moveable;
@@ -268,15 +292,12 @@ namespace OutOfScale
                     energyBeam.enabled = true;
                 }
 
-
                 heldMoveable.isBeingHeld = true;
-
 
                 Collider col = GetSizeCollider();
 
                 originalConstraints =
                     heldObject.constraints;
-
 
                 heldObject.constraints =
                     originalConstraints |
@@ -284,12 +305,17 @@ namespace OutOfScale
                     RigidbodyConstraints.FreezeRotationY |
                     RigidbodyConstraints.FreezeRotationZ;
 
-
                 heldObject.useGravity = false;
                 heldObject.linearVelocity = Vector3.zero;
                 heldObject.angularVelocity = Vector3.zero;
 
                 sfx.Play(pickupSound);
+            }
+            else
+            {
+                // Looking into the sky / empty space
+                TriggerNoFeedback();
+                SetHandClosed(false);
             }
         }
 
@@ -378,6 +404,40 @@ namespace OutOfScale
                     gloveVisual.localPosition,
                     targetPos,
                     Time.deltaTime * pullReturnSpeed);
+
+            if (isPlayingNoFeedback)
+            {
+                noFeedbackTimer -= Time.deltaTime;
+
+                float progress =
+                    1f - (noFeedbackTimer / noRotationDuration);
+
+                float angle =
+                    Mathf.Sin(progress *
+                    Mathf.PI * 4f) *
+                    noRotationAngle;
+
+                Vector3 rot = gloveVisual.localEulerAngles;
+                rot.z = angle;
+                gloveVisual.localEulerAngles = rot;
+
+                if (noFeedbackTimer <= 0f)
+                {
+                    isPlayingNoFeedback = false;
+
+                    rot = gloveVisual.localEulerAngles;
+                    rot.z = 0f;
+                    gloveVisual.localEulerAngles = rot;
+                }
+            }
+            else
+            {
+                Vector3 rot = gloveVisual.localEulerAngles;
+                rot.z = Mathf.LerpAngle(rot.z, 0f,
+                    Time.deltaTime * 10f);
+                gloveVisual.localEulerAngles = rot;
+            }
+
         }
 
         private void UpdateBeamPulse()
@@ -403,6 +463,15 @@ namespace OutOfScale
 
             if (closedHandModel != null)
                 closedHandModel.SetActive(closed);
+        }
+
+        private void TriggerNoFeedback()
+        {
+            if (heldObject != null)
+                return;
+
+            isPlayingNoFeedback = true;
+            noFeedbackTimer = noRotationDuration;
         }
     }
 }
