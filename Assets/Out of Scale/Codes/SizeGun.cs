@@ -28,6 +28,11 @@ namespace OutOfScale
         public float shakeAmount = 0.03f;
         public float shakeDuration = 0.1f;
 
+        // Fired when the beam starts, stops or switches: 0 idle, 1 growing, 2 shrinking
+        public event System.Action<int> BeamChanged;
+        // Set by PlayerAudio, which plays the gun's sounds through the AudioManager instead
+        public bool SilenceOwnSound { get; set; }
+
         private SfxPlayer sfx;
         // 0 idle, 1 growing, 2 shrinking
         private int beamMode;
@@ -101,7 +106,13 @@ namespace OutOfScale
             if (mode == beamMode)
                 return;
             beamMode = mode;
+            BeamChanged?.Invoke(mode);
 
+            if (SilenceOwnSound)
+            {
+                sfx.Stop();
+                return;
+            }
             if (mode == 0)
             {
                 sfx.Stop();

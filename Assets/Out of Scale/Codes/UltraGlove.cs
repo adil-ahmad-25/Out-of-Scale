@@ -44,7 +44,15 @@ namespace OutOfScale
 
         private float baseHoldDistance;
 
+        public event System.Action PickedUp;
+        public event System.Action Dropped;
+        // True while a rotate key is held on a held object
+        public event System.Action<bool> RotatingChanged;
+        // Set by PlayerAudio, which plays the glove's sounds through the AudioManager instead
+        public bool SilenceOwnSound { get; set; }
+
         private SfxPlayer sfx;
+        private bool rotating;
 
         private OutlineTarget heldOutline;
 
@@ -143,12 +151,8 @@ namespace OutOfScale
                     );
                 }
 
-                // Servo whirr while any rotate key is held
                 var kb = Keyboard.current;
-                if (kb.qKey.isPressed || kb.eKey.isPressed || kb.rKey.isPressed || kb.fKey.isPressed)
-                    sfx.Loop(rotateLoop);
-                else
-                    sfx.Stop();
+                SetRotating(kb.qKey.isPressed || kb.eKey.isPressed || kb.rKey.isPressed || kb.fKey.isPressed);
             }
 
             UpdateGloveFeedback();
@@ -289,8 +293,23 @@ namespace OutOfScale
                 heldObject.linearVelocity = Vector3.zero;
                 heldObject.angularVelocity = Vector3.zero;
 
-                sfx.Play(pickupSound);
+                if (!SilenceOwnSound) sfx.Play(pickupSound);
+                PickedUp?.Invoke();
             }
+        }
+
+        // Servo whirr while any rotate key is held
+        void SetRotating(bool on)
+        {
+            if (!SilenceOwnSound)
+            {
+                if (on) sfx.Loop(rotateLoop);
+                else sfx.Stop();
+            }
+            if (on == rotating)
+                return;
+            rotating = on;
+            RotatingChanged?.Invoke(on);
         }
 
 
@@ -325,8 +344,9 @@ namespace OutOfScale
             heldObject = null;
             heldMoveable = null;
 
-            sfx.Stop();
-            sfx.Play(dropSound);
+            SetRotating(false);
+            if (!SilenceOwnSound) sfx.Play(dropSound);
+            Dropped?.Invoke();
 
             if (energyBeam != null)
             {
