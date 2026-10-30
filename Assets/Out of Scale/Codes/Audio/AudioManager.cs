@@ -192,6 +192,16 @@ namespace OutOfScale
             return m != null ? m.StartClip(clip, volume, 1f, AudioChannel.Channel.Sfx, false, false, true, position, null, 1f, 30f) : default;
         }
 
+        // A clip that isn't in the library, in 3D, following a transform, with its own loop and distances
+        public static SoundHandle PlayAt(AudioClip clip, Transform follow, float volume, bool loop,
+            float minDistance, float maxDistance, float pitch = 1f)
+        {
+            var m = Instance;
+            if (m == null) return default;
+            return m.StartClip(clip, volume, pitch, AudioChannel.Channel.Sfx, loop, false, true,
+                follow != null ? follow.position : Vector3.zero, follow, minDistance, maxDistance);
+        }
+
         // Crossfades to this sound's clip on the BGM channel. Playing the track that's already on does nothing.
         public static void PlayMusic(string id, float fade = 1f)
         {
@@ -266,6 +276,24 @@ namespace OutOfScale
         // Library lookup that also works in edit mode (for editor tools)
         public bool Contains(string id) =>
             sounds.Exists(s => s != null && string.Equals(s.id, id, StringComparison.OrdinalIgnoreCase));
+
+        // Every id in the library, in edit mode too (for the [SoundId] dropdown)
+        public IEnumerable<string> SoundIds
+        {
+            get
+            {
+                foreach (var s in sounds)
+                    if (s != null && !string.IsNullOrWhiteSpace(s.id))
+                        yield return s.id;
+            }
+        }
+
+        // MaxDistance that reads the library directly, so it works on the prefab in edit mode
+        public float MaxDistanceOf(string id)
+        {
+            var s = sounds.Find(x => x != null && string.Equals(x.id, id, StringComparison.OrdinalIgnoreCase));
+            return s != null ? s.maxDistance : 0f;
+        }
 
         // ---------- Lifetime ----------
 
@@ -629,6 +657,13 @@ namespace OutOfScale
         {
             get => IsPlaying ? voice.source.pitch : 1f;
             set { if (IsPlaying) voice.source.pitch = value; }
+        }
+
+        // Overrides the library's Loop setting for this one play
+        public bool Loop
+        {
+            get => IsPlaying && voice.source.loop;
+            set { if (IsPlaying) voice.source.loop = value; }
         }
     }
 }
