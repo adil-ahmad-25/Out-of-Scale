@@ -58,6 +58,7 @@ namespace OutOfScale
         public event System.Action<bool> RotatingChanged;
         // Set by PlayerAudio, which plays the glove's sounds through the AudioManager instead
         public bool SilenceOwnSound { get; set; }
+        public bool IsHolding => heldObject != null;
 
         private SfxPlayer sfx;
         private bool rotating;
