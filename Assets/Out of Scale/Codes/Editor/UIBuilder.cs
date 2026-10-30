@@ -62,14 +62,7 @@ namespace OutOfScale
             PrepareAssets();
             BuildMenuScene();
             BuildGameUIPrefab();
-            AddGameUIToLevels();
-            Debug.Log("[UIBuilder] Built MainMenu.unity, GameUI.prefab and added GameUI to the level scenes");
-        }
 
-        // Drops the existing GameUI.prefab into the level scenes without regenerating any UI assets
-        [MenuItem("Tools/Out of Scale/Add Game UI To Levels")]
-        public static void AddGameUIToLevels()
-        {
             foreach (string path in LevelScenePaths.Where(File.Exists))
             {
                 Scene game = SceneManager.GetSceneByPath(path);
@@ -84,12 +77,12 @@ namespace OutOfScale
 
             var scenes = EditorBuildSettings.scenes.Where(s => s.path != MenuScenePath).ToList();
             scenes.Insert(0, new EditorBuildSettingsScene(MenuScenePath, true));
-            foreach (string path in LevelScenePaths.Where(File.Exists))
-                if (!scenes.Any(s => s.path == path))
-                    scenes.Add(new EditorBuildSettingsScene(path, true));
+            if (!scenes.Any(s => s.path == GameScenePath))
+                scenes.Add(new EditorBuildSettingsScene(GameScenePath, true));
             EditorBuildSettings.scenes = scenes.ToArray();
 
             AssetDatabase.SaveAssets();
+            Debug.Log("[UIBuilder] Built MainMenu.unity, GameUI.prefab and added GameUI to the level scenes");
         }
 
         // Also called by OutOfScaleBuilder so a level rebuild keeps the menus.
@@ -340,10 +333,42 @@ namespace OutOfScale
 
             pause.settings = SettingsPage(t, pause.Back);
             pause.controls = ControlsPage(t, pause.Back);
+            pause.died = DiedPage(t, pause);
+            pause.complete = CompletePage(t, pause);
             pause.fade = Fade(t);
 
             PrefabUtility.SaveAsPrefabAsset(canvas.gameObject, PrefabPath);
             Object.DestroyImmediate(canvas.gameObject);
+        }
+
+        // Game Over, shown by PauseMenu.Die() over a dark red tint: title, Retry, Main Menu
+        static UIPanel DiedPage(Transform parent, PauseMenu pause)
+        {
+            var page = Page(parent, "Died", false);
+            var title = Title(page.transform, "GAME OVER", 138f, TextAlignmentOptions.Center, new Vector2(1300f, 180f));
+            title.anchoredPosition = new Vector2(0f, 150f);
+            page.stagger = new[]
+            {
+                MenuButton(page.transform, "Retry", new Vector2(0f, -10f), 30f, false, pause.Restart),
+                MenuButton(page.transform, "Main Menu", new Vector2(0f, -85f), 30f, false, pause.MainMenu),
+            };
+            var hint = Text(page.transform, "Hint", "R to retry", bodyFont, 21f, Dim, TextAlignmentOptions.Center);
+            Place(hint.rectTransform, new Vector2(0f, -180f), new Vector2(400f, 40f));
+            return page;
+        }
+
+        // Shown by PauseMenu.Win() at the goal: Continue (next level, or replay on the last one), Main Menu
+        static UIPanel CompletePage(Transform parent, PauseMenu pause)
+        {
+            var page = Page(parent, "Complete", false);
+            var title = Title(page.transform, "LEVEL COMPLETE", 120f, TextAlignmentOptions.Center, new Vector2(1500f, 170f));
+            title.anchoredPosition = new Vector2(0f, 150f);
+            page.stagger = new[]
+            {
+                MenuButton(page.transform, "Continue", new Vector2(0f, -10f), 30f, false, pause.NextLevel),
+                MenuButton(page.transform, "Main Menu", new Vector2(0f, -85f), 30f, false, pause.MainMenu),
+            };
+            return page;
         }
 
         // Bottom-left box of tool keys; H slides it away
@@ -872,6 +897,8 @@ namespace OutOfScale
             var pause = ui.GetComponent<PauseMenu>();
             pause.dim.color = new Color(0f, 0f, 0f, 0.7f);
             CapturePage(ui.GetComponent<Canvas>(), pause.home, "Temp/Captures/ui_pause.png");
+            pause.dim.color = new Color(0.12f, 0.02f, 0.01f, 0.85f);
+            CapturePage(ui.GetComponent<Canvas>(), pause.died, "Temp/Captures/ui_died.png");
             Object.DestroyImmediate(ui);
             Debug.Log("[UIBuilder] Captured Temp/Captures/ui_*.png");
         }

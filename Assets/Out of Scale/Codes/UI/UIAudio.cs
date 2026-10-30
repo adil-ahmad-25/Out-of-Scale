@@ -9,9 +9,11 @@ namespace OutOfScale
         private static AudioSource source;
         private static AudioClip hover;
         private static AudioClip click;
+        private static AudioClip death;
 
         public static void Hover() => Play(ref hover, "ui_hover", 0.35f);
         public static void Click() => Play(ref click, "ui_click", 0.7f);
+        public static void Death() => Play(ref death, "death", 0.9f);
 
         static void Play(ref AudioClip clip, string name, float volume)
         {
