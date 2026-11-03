@@ -179,6 +179,8 @@ namespace OutOfScale
             groundCheck.localPosition = new Vector3(0f, -1f, 0f);
             fps.groundCheck = groundCheck;
 
+            player.AddComponent<PlayerAudio>();
+
             Animator model = AddBananaModel(player.transform, capsule);
 
             var camGo = new GameObject("Main Camera") { tag = "MainCamera" };
