@@ -25,7 +25,7 @@ namespace OutOfScale
         private void OnValidate()
         {
             outlineWidth = 10f;
-            idleOutlineWidth = 2f;
+            idleOutlineWidth = 4f;
             outlineDistance = 7f;
         }
 

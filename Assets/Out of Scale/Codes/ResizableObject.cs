@@ -30,6 +30,11 @@ namespace OutOfScale
 
         private bool pulseRunning;
 
+        private void OnValidate()
+        {
+            groundLayer = LayerMask.GetMask("Ground", "Object");
+        }
+
         private void Start()
         {
             player = FindFirstObjectByType<FPSController>();
@@ -70,6 +75,14 @@ namespace OutOfScale
 
         private void Resize(float delta)
         {
+            bool groundedBeforeResize = IsGrounded();
+            float oldBottomY = 0f;
+
+            if (groundedBeforeResize)
+            {
+                oldBottomY = objectCollider.bounds.min.y;
+            }
+
             if (moveableObject != null && moveableObject.isBeingHeld)
                 return;
 
@@ -104,12 +117,24 @@ namespace OutOfScale
 
             Physics.SyncTransforms();
 
+            // Keep object sitting on floor only if it was already grounded
+            if (groundedBeforeResize)
+            {
+                float newBottomY = objectCollider.bounds.min.y;
+                float yCorrection = oldBottomY - newBottomY;
+
+                rb.MovePosition(
+                    rb.position + Vector3.up * yCorrection);
+
+                Physics.SyncTransforms();
+            }
+
             PushOutOfWalls();
 
             scaleMultiplier = newMultiplier;
 
             UpdateMass();
-            SnapToGround();
+
 
             Debug.Log("After PushOutOfWalls Y = " + rb.position.y);
         }
@@ -200,6 +225,19 @@ namespace OutOfScale
 
                 rb.MovePosition(targetPosition);
             }
+        }
+
+        private bool IsGrounded()
+        {
+            if (objectCollider == null)
+                return false;
+
+            return Physics.Raycast(
+                objectCollider.bounds.min + Vector3.up * 0.05f,
+                Vector3.down,
+                0.1f,
+                groundLayer,
+                QueryTriggerInteraction.Ignore);
         }
 
         public void Pulse()
