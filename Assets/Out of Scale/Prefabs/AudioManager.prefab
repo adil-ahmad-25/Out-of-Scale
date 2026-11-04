@@ -254,6 +254,19 @@ MonoBehaviour:
     minDistance: 1.5
     maxDistance: 12
     initialised: 1
+  - id: container_drop
+    clips:
+    - {fileID: 8300000, guid: 069cb53c41f7e82469616fe9eee5ed44, type: 3}
+    volume: 0.5
+    volumeVariation: 0
+    pitch: {x: 0.94, y: 1.06}
+    channel: 0
+    loop: 1
+    cooldown: 0
+    ignorePause: 0
+    minDistance: 1.5
+    maxDistance: 12
+    initialised: 1
   startVoices: 16
   maxVoices: 48
   musicVolume: 1
