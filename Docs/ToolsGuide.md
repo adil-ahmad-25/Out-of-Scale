@@ -108,6 +108,8 @@ The whole level, from start (front) to goal (back):
 |---|---|
 | **Build Scene** | You want a fresh copy of the level. It rebuilds `OutOfScale-Thanh_Testing.unity` from scratch and leaves the scene you have open alone. **Any manual edits to OutOfScale-Thanh_Testing.unity are lost**, so make level changes in `OutOfScaleBuilder.cs` instead. |
 | **Capture Preview** | You want screenshots of the level. They're saved to `Temp/Captures/oos_*.png`. Save your open scene first, or it refuses. |
+| **Merge Scenes** | You want to combine two scenes, such as a level design scene and an environment design scene, into a new one. See `Tools/SceneMerge/README.md`. |
+| **Check Open Scene For Missing References** | You've opened a merged scene and want to confirm it loaded properly. The counts appear in the Console. |
 
 ---
 
