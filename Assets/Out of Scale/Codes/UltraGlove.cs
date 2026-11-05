@@ -68,6 +68,9 @@ namespace OutOfScale
 
         private FPSController player;
 
+        private Quaternion heldRotation;
+        private Vector3 heldStartForward;
+
 
         void Start()
         {
@@ -115,46 +118,49 @@ namespace OutOfScale
                     );
 
 
-                // Y-axis rotation
+                float amount = rotationSpeed * Time.deltaTime;
+
+                // Q = Left
                 if (Keyboard.current.qKey.isPressed)
                 {
-                    heldObject.transform.RotateAround(
-                        heldObject.transform.position,
-                        playerCamera.transform.up,
-                        rotationSpeed * Time.deltaTime
-                    );
+                    heldRotation =
+                        Quaternion.AngleAxis(
+                            amount,
+                            Vector3.up
+                        ) * heldRotation;
                 }
 
-
+                // E = Right
                 if (Keyboard.current.eKey.isPressed)
                 {
-                    heldObject.transform.RotateAround(
-                        heldObject.transform.position,
-                        playerCamera.transform.up,
-                        -rotationSpeed * Time.deltaTime
-                    );
+                    heldRotation =
+                        Quaternion.AngleAxis(
+                            -amount,
+                            Vector3.up
+                        ) * heldRotation;
                 }
 
-
-                // X-axis rotation
+                // R = Up
                 if (Keyboard.current.rKey.isPressed)
                 {
-                    heldObject.transform.RotateAround(
-                        heldObject.transform.position,
-                        playerCamera.transform.right,
-                        rotationSpeed * Time.deltaTime
-                    );
+                    heldRotation =
+                        Quaternion.AngleAxis(
+                            amount,
+                            playerCamera.transform.right
+                        ) * heldRotation;
                 }
 
-
+                // F = Down
                 if (Keyboard.current.fKey.isPressed)
                 {
-                    heldObject.transform.RotateAround(
-                        heldObject.transform.position,
-                        playerCamera.transform.right,
-                        -rotationSpeed * Time.deltaTime
-                    );
+                    heldRotation =
+                        Quaternion.AngleAxis(
+                            -amount,
+                            playerCamera.transform.right
+                        ) * heldRotation;
                 }
+
+                heldObject.MoveRotation(heldRotation);
 
                 // Servo whirr while any rotate key is held
                 var kb = Keyboard.current;
@@ -278,11 +284,13 @@ namespace OutOfScale
 
                 Vector3 euler = heldObject.rotation.eulerAngles;
 
-                heldObject.rotation = Quaternion.Euler(
-                    0f,
-                    euler.y,
-                    0f
-                );
+                euler.x = Mathf.Round(euler.x / 90f) * 90f;
+                euler.y = Mathf.Round(euler.y / 90f) * 90f;
+                euler.z = Mathf.Round(euler.z / 90f) * 90f;
+
+                heldObject.rotation = Quaternion.Euler(euler);
+
+                heldRotation = heldObject.rotation;
 
                 currentHoldDistance = Mathf.Clamp(
                     hit.distance,
