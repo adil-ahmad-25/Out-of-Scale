@@ -28,6 +28,14 @@ namespace OutOfScale
         public float shakeAmount = 0.03f;
         public float shakeDuration = 0.1f;
 
+        [Header("No Target Feedback")]
+        public float noRotationAngle = 15f;
+        public float noRotationDuration = 0.4f;
+
+        private bool isPlayingNoFeedback;
+        private float noFeedbackTimer;
+        private Vector3 gunStartRotation;
+
         // Fired when the beam starts, stops or switches: 0 idle, 1 growing, 2 shrinking
         public event System.Action<int> BeamChanged;
         // Set by PlayerAudio, which plays the gun's sounds through the AudioManager instead
@@ -57,6 +65,11 @@ namespace OutOfScale
             if (growSound == null) growSound = SfxPlayer.Load("gun_grow");
             if (shrinkSound == null) shrinkSound = SfxPlayer.Load("gun_shrink");
             if (beamLoop == null) beamLoop = SfxPlayer.Load("gun_beam_loop");
+
+            if (gunVisual != null)
+            {
+                gunStartRotation = gunVisual.localEulerAngles;
+            }
         }
 
         void Update()
@@ -67,6 +80,15 @@ namespace OutOfScale
 
             bool usingLaser = false;
             int mode = 0;
+
+            if (Mouse.current.leftButton.wasPressedThisFrame ||
+                Mouse.current.rightButton.wasPressedThisFrame)
+            {
+                if (!HasValidTarget())
+                {
+                    TriggerNoFeedback();
+                }
+            }
 
             if (currentTarget != null)
             {
@@ -98,6 +120,7 @@ namespace OutOfScale
             }
 
             UpdateSound(mode);
+            UpdateNoFeedback();
         }
 
         // Magnify / shrink sting when the beam starts, then a beam hum pitched up or down while held
@@ -135,7 +158,7 @@ namespace OutOfScale
                 currentHitPoint = hit.point;
 
                 ResizableObject resizable =
-    hit.collider.GetComponent<ResizableObject>();
+                    hit.collider.GetComponent<ResizableObject>();
 
                 if (resizable != null)
                 {
@@ -249,5 +272,71 @@ namespace OutOfScale
 
             shakeRunning = false;
         }
+
+        private void TriggerNoFeedback()
+        {
+            isPlayingNoFeedback = true;
+            noFeedbackTimer = noRotationDuration;
+        }
+
+        private void UpdateNoFeedback()
+        {
+            if (gunVisual == null)
+                return;
+
+            if (isPlayingNoFeedback)
+            {
+                noFeedbackTimer -= Time.deltaTime;
+
+                float progress =
+                    1f - (noFeedbackTimer / noRotationDuration);
+
+                float angle =
+                    Mathf.Sin(progress * Mathf.PI * 4f) *
+                    noRotationAngle;
+
+                Vector3 rot = gunVisual.localEulerAngles;
+                rot.z = gunStartRotation.z + angle;
+                gunVisual.localEulerAngles = rot;
+
+                if (noFeedbackTimer <= 0f)
+                {
+                    isPlayingNoFeedback = false;
+
+                    rot = gunVisual.localEulerAngles;
+                    rot.z = gunStartRotation.z;
+                    gunVisual.localEulerAngles = rot;
+                }
+            }
+            else
+            {
+                Vector3 rot = gunVisual.localEulerAngles;
+
+                rot.z = Mathf.LerpAngle(
+                    rot.z,
+                    gunStartRotation.z,
+                    Time.deltaTime * 10f);
+
+                gunVisual.localEulerAngles = rot;
+            }
+        }
+
+        private bool HasValidTarget()
+        {
+            Ray ray = playerCamera.ViewportPointToRay(
+                new Vector3(0.5f, 0.5f, 0f));
+
+            int raycastMask =
+                ~LayerMask.GetMask("ObjectBarrier", "Glass");
+
+            if (Physics.Raycast(ray, out RaycastHit hit, 1000f, raycastMask))
+            {
+                return hit.collider.GetComponent<ResizableObject>() != null
+                       && hit.distance <= range;
+            }
+
+            return false;
+        }
+
     }
 }

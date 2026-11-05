@@ -11,5 +11,12 @@ public class ReleaseHeldObjectZone : MonoBehaviour
         {
             glove.ForceRelease();
         }
+
+        UltraGlove_Thanh_Proto protoGlove = other.GetComponent<UltraGlove_Thanh_Proto>();
+
+        if (protoGlove != null)
+        {
+            protoGlove.ForceRelease();
+        }
     }
 }
