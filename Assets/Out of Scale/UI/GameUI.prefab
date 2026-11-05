@@ -17739,7 +17739,7 @@ MonoBehaviour:
   settings: {fileID: 8456281267870131291}
   controls: {fileID: 6765589961894493780}
   fade: {fileID: 7225516143573410330}
-  mainMenuScene: MainMenu
+  mainMenuScene: MainMenu-Thanh_Testing
   dim: {fileID: 2055342642603366347}
   died: {fileID: 4489048875897056475}
 --- !u!1 &7767055246467962407

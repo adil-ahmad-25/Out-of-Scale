@@ -7631,7 +7631,7 @@ MonoBehaviour:
   settings: {fileID: 1541682555}
   controls: {fileID: 874915066}
   fade: {fileID: 1760924737}
-  gameScene: OutOfScale
+  gameScene: OutOfScale-Thanh_Testing
   background: {fileID: 1320137942}
   title: {fileID: 2106494410}
   titleGroup: {fileID: 1875649673}

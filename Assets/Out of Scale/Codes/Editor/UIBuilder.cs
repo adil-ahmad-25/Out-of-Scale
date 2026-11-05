@@ -17,7 +17,7 @@ using UnityEngine.UI;
 namespace OutOfScale
 {
     // Builds the game UI from the "Out of Scale UI – Simple" design. Safe to re-run.
-    //   Tools > Out of Scale > Build UI    generates sprites, fonts and title materials, MainMenu.unity,
+    //   Tools > Out of Scale > Build UI    generates sprites, fonts and title materials, MainMenu-Thanh_Testing.unity,
     //                                      UI/GameUI.prefab (pause, settings, controls, hint box),
     //                                      drops GameUI into the level scenes, puts MainMenu first in Build Settings
     //   Tools > Out of Scale > Capture UI  renders the pages to Temp/Captures/ui_*.png
@@ -29,11 +29,11 @@ namespace OutOfScale
         const string UIFolder = Root + "/UI";
         const string SpriteFolder = UIFolder + "/Sprites";
         const string FontFolder = UIFolder + "/Fonts";
-        const string MenuScenePath = Root + "/MainMenu.unity";
+        const string MenuScenePath = Root + "/MainMenu-Thanh_Testing.unity";
         // The level the main menu's Play loads (MainMenu.gameScene)
-        const string GameScenePath = Root + "/OutOfScale 1.unity";
+        const string GameScenePath = Root + "/OutOfScale 1-Thanh_Testing.unity";
         // Every level that gets the pause menu; the first is the one Play loads
-        static readonly string[] LevelScenePaths = { GameScenePath, Root + "/OutOfScale.unity", Root + "/OutOfScale_Test.unity" };
+        static readonly string[] LevelScenePaths = { GameScenePath, Root + "/OutOfScale-Thanh_Testing.unity", Root + "/OutOfScale_Test.unity" };
         const string ReportPath = "Temp/ClaudeCommands/UIBuilder.report";
         const string PrefabPath = UIFolder + "/GameUI.prefab";
         const string BackgroundPath = UIFolder + "/MainMenuBackground.png";
@@ -67,11 +67,11 @@ namespace OutOfScale
             BuildGameUIPrefab();
 
             AddGameUIToLevels();
-            Debug.Log("[UIBuilder] Built MainMenu.unity, GameUI.prefab and added GameUI to the level scenes");
+            Debug.Log("[UIBuilder] Built MainMenu-Thanh_Testing.unity, GameUI.prefab and added GameUI to the level scenes");
         }
 
         // Only the level half of Build UI: drops the existing GameUI prefab into the level scenes and fixes
-        // Build Settings, without regenerating MainMenu.unity or the prefab.
+        // Build Settings, without regenerating MainMenu-Thanh_Testing.unity or the prefab.
         // A level that is open with unsaved edits gets the UI but is left for you to save.
         [MenuItem("Tools/Out of Scale/Add Game UI To Levels")]
         public static void AddGameUIToLevels()

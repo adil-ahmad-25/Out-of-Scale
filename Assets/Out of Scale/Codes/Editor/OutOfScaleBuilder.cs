@@ -12,7 +12,7 @@ namespace OutOfScale
 {
     // Builds the Out of Scale test level: Gridbox greybox rooms,
     // sun + fill lighting, Banana Man player whose own hands hold the Scale Gun and Ultra Glove.
-    //   Tools > Out of Scale > Build Scene      (writes OutOfScale.unity, safe to re-run)
+    //   Tools > Out of Scale > Build Scene      (writes OutOfScale-Thanh_Testing.unity, safe to re-run)
     //   Tools > Out of Scale > Capture Preview  (renders Temp/Captures/oos_*.png)
     // The scene is built additively and closed again, so whatever is open stays untouched.
     //
@@ -26,7 +26,7 @@ namespace OutOfScale
     public static class OutOfScaleBuilder
     {
         const string Root = "Assets/Out of Scale";
-        const string ScenePath = Root + "/OutOfScale.unity";
+        const string ScenePath = Root + "/OutOfScale-Thanh_Testing.unity";
         const string LevelFolder = Root + "/Level";
         const string MaterialFolder = LevelFolder + "/Materials";
         const string VolumeProfilePath = LevelFolder + "/OutOfScaleSkyAndFog.asset";
@@ -420,7 +420,7 @@ namespace OutOfScale
             AssetDatabase.Refresh();
         }
 
-        // Opens OutOfScale.unity on its own, renders a player view and an overview, then reopens
+        // Opens OutOfScale-Thanh_Testing.unity on its own, renders a player view and an overview, then reopens
         // whatever was open before. Refuses if an open scene has unsaved changes.
         [MenuItem("Tools/Out of Scale/Capture Preview")]
         public static void CapturePreview()

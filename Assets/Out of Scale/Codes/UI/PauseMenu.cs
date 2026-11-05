@@ -16,7 +16,7 @@ namespace OutOfScale
 
         private static PauseMenu instance;
 
-        public string mainMenuScene = "MainMenu";
+        public string mainMenuScene = "MainMenu-Thanh_Testing";
         [Tooltip("Dark backdrop behind the pause pages.")]
         public Image dim;
         [Tooltip("The You Died page.")]

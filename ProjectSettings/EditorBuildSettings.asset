@@ -6,13 +6,13 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Out of Scale/MainMenu.unity
+    path: Assets/Out of Scale/MainMenu-Thanh_Testing.unity
     guid: 082ab249d16bb4d4d98fe47594944752
   - enabled: 1
-    path: Assets/Out of Scale/OutOfScale.unity
+    path: Assets/Out of Scale/OutOfScale-Thanh_Testing.unity
     guid: af66bcbfab9b046489256cb252d835ad
   - enabled: 1
-    path: Assets/Out of Scale/OutOfScale 1.unity
+    path: Assets/Out of Scale/OutOfScale 1-Thanh_Testing.unity
     guid: 2e2448dc91736494288e117db75408f0
   - enabled: 1
     path: Assets/Out of Scale/OutOfScale_posh.unity
