@@ -16,13 +16,39 @@ namespace OutOfScale
         public Vector3 sensorOffset = new Vector3(0, 1, 0);
         public Vector3 sensorSize = new Vector3(1, 1, 1);
 
+        [Header("Animation")]
+        public Transform buttonVisual;
+
+        public float startPressedMass = 10f;
+        public float fullyPressedMass = 60f;
+
+        public float pressedDistance = 0.1f;
+        public float pressSpeed = 5f;
+
+        private Vector3 startLocalPosition;
+
         public bool IsSolved { get; private set; }
 
         private readonly HashSet<Rigidbody> bodies =
             new HashSet<Rigidbody>();
 
+        private void Start()
+        {
+            if (buttonVisual != null)
+            {
+                startLocalPosition = buttonVisual.localPosition;
+            }
+        }
+
         private void FixedUpdate()
         {
+            float totalMassOnSwitch = 0f;
+
+            foreach (Rigidbody body in bodies)
+            {
+                totalMassOnSwitch += body.mass;
+            }
+
             Vector3 center = transform.TransformPoint(sensorOffset);
 
             bodies.Clear();
@@ -30,7 +56,9 @@ namespace OutOfScale
             foreach (Collider hit in Physics.OverlapBox(
                 center,
                 sensorSize * 0.5f,
-                transform.rotation))
+                transform.rotation,
+                ~0,
+                QueryTriggerInteraction.Ignore))
             {
                 if (hit.attachedRigidbody != null)
                     bodies.Add(hit.attachedRigidbody);
@@ -56,6 +84,8 @@ namespace OutOfScale
                     break;
                 }
             }
+
+            AnimateButton(totalMassOnSwitch);
         }
 
         private void OnDrawGizmosSelected()
@@ -72,6 +102,26 @@ namespace OutOfScale
             Gizmos.DrawWireCube(
                 Vector3.zero,
                 sensorSize);
+        }
+
+        private void AnimateButton(float totalMass)
+        {
+            if (buttonVisual == null)
+                return;
+
+            float pressAmount = Mathf.InverseLerp(
+                startPressedMass,
+                fullyPressedMass,
+                totalMass);
+
+            Vector3 targetPosition =
+                startLocalPosition +
+                Vector3.down * (pressedDistance * pressAmount);
+
+            buttonVisual.localPosition = Vector3.Lerp(
+                buttonVisual.localPosition,
+                targetPosition,
+                pressSpeed * Time.fixedDeltaTime);
         }
     }
 }

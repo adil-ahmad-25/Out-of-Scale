@@ -1,8 +1,13 @@
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 using UnityEngine;
 
 public class Checkpoint : MonoBehaviour
 {
     private MeshRenderer meshRenderer;
+
+    public Transform spawnDirection;
 
     private void Start()
     {
@@ -16,7 +21,28 @@ public class Checkpoint : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            CheckpointManager.Instance.SetCheckpoint(transform.position);
+            CheckpointManager.Instance.SetCheckpoint(
+                transform.position,
+                spawnDirection.rotation
+            );
         }
     }
+
+#if UNITY_EDITOR
+    private void OnDrawGizmosSelected()
+    {
+        if (spawnDirection == null)
+            return;
+
+        Handles.color = Color.cyan;
+
+        Handles.ArrowHandleCap(
+            0,
+            spawnDirection.position,
+            spawnDirection.rotation,
+            2f,
+            EventType.Repaint
+        );
+    }
+#endif
 }
