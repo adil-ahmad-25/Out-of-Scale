@@ -11,6 +11,7 @@ namespace OutOfScale.SceneMerge
         public const int RectTransform = 224;
         public const int MonoBehaviour = 114;
         public const int MeshFilter = 33;
+        public const int Mesh = 43;
         public const int Light = 108;
         public const int RenderSettings = 104;
         public const int LightmapSettings = 157;
@@ -30,14 +31,10 @@ namespace OutOfScale.SceneMerge
         {
             switch (classId)
             {
-                case 23: // MeshRenderer
-                case MeshFilter:
-                case 43: // Mesh
                 case 96: // TrailRenderer
                 case Light:
                 case 119: // Projector
                 case 120: // LineRenderer
-                case 137: // SkinnedMeshRenderer
                 case 198: // ParticleSystem
                 case 199: // ParticleSystemRenderer
                 case 205: // LODGroup
@@ -50,10 +47,11 @@ namespace OutOfScale.SceneMerge
             }
         }
 
+        // Meshes are left out on purpose. The base scene's mesh and its collider have to stay a matching pair.
         static readonly string[] LookPaths =
         {
-            "m_Materials", "m_Mesh", "m_SharedMesh", "m_Color", "m_Intensity", "m_Range", "m_SpotAngle",
-            "m_Shadows", "m_Cookie", "m_BounceIntensity", "m_CastShadows", "m_ReceiveShadows", "m_Sprite",
+            "m_Materials", "m_Color", "m_Intensity", "m_Range", "m_SpotAngle", "m_InnerSpotAngle",
+            "m_Shadows", "m_Cookie", "m_BounceIntensity", "m_CastShadows", "m_ReceiveShadows",
         };
 
         /// <summary>The same idea as IsLook, for a prefab override path such as "m_Materials.Array.data[0]".</summary>
@@ -410,6 +408,165 @@ namespace OutOfScale.SceneMerge
         internal static string Join(string above, string name)
         {
             return above.Length == 0 ? name : above + "/" + name;
+        }
+
+        // ---------------------------------------------------------------- world placement
+
+        readonly Dictionary<long, Pose> worldPoses = new Dictionary<long, Pose>();
+
+        /// <summary>
+        /// The world placement of a transform or prefab instance. A stripped transform lives inside a prefab, so the
+        /// scene file doesn't say where it is. The instance's own placement is the closest thing known.
+        /// </summary>
+        public Pose WorldOf(long id)
+        {
+            if (id == 0 || !Scene.ById.TryGetValue(id, out SceneDocument d)) return Pose.Identity;
+            if (worldPoses.TryGetValue(id, out Pose cached)) return cached;
+            worldPoses[id] = Pose.Identity; // stops a corrupt parent loop from recursing forever
+
+            Pose result;
+            if (d.ClassId == UnityClass.PrefabInstance)
+            {
+                PrefabBlock b = BlockOf(d);
+                result = b == null ? Pose.Identity : WorldOf(b.TransformParent).Child(InstanceLocal(d));
+            }
+            else if (d.Stripped)
+            {
+                result = WorldOf(Yaml.RefOf(d, "m_PrefabInstance"));
+            }
+            else
+            {
+                result = WorldOf(Yaml.RefOf(d, "m_Father")).Child(TransformLocal(d));
+            }
+            worldPoses[id] = result;
+            return result;
+        }
+
+        static Pose TransformLocal(SceneDocument t)
+        {
+            Pose local = Pose.Identity;
+            double[] p = Yaml.VectorOf(t.Find("m_LocalPosition")?.Text);
+            if (p != null) local.P = V3.From(p);
+            double[] s = Yaml.VectorOf(t.Find("m_LocalScale")?.Text);
+            if (s != null) local.S = V3.From(s);
+            double[] q = Yaml.QuaternionOf(t.Find("m_LocalRotation")?.Text);
+            if (q != null)
+            {
+                local.Qx = q[0];
+                local.Qy = q[1];
+                local.Qz = q[2];
+                local.Qw = q[3];
+            }
+            return local;
+        }
+
+        /// <summary>A prefab instance's placement relative to its parent, from the root overrides it stores.</summary>
+        public Pose InstanceLocal(SceneDocument instance)
+        {
+            Pose local = Pose.Identity;
+            PrefabBlock b = BlockOf(instance);
+            string root = b == null ? null : RootTarget(b);
+            if (root == null) return local;
+            foreach (ModEntry e in b.Mods)
+            {
+                if (e.Target != root) continue;
+                if (!double.TryParse(e.Value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double v)) continue;
+                switch (e.Path)
+                {
+                    case "m_LocalPosition.x": local.P.X = v; break;
+                    case "m_LocalPosition.y": local.P.Y = v; break;
+                    case "m_LocalPosition.z": local.P.Z = v; break;
+                    case "m_LocalScale.x": local.S.X = v; break;
+                    case "m_LocalScale.y": local.S.Y = v; break;
+                    case "m_LocalScale.z": local.S.Z = v; break;
+                    case "m_LocalRotation.x": local.Qx = v; break;
+                    case "m_LocalRotation.y": local.Qy = v; break;
+                    case "m_LocalRotation.z": local.Qz = v; break;
+                    case "m_LocalRotation.w": local.Qw = v; break;
+                }
+            }
+            return local;
+        }
+
+        /// <summary>
+        /// The override target that is the prefab's root. Unity always stores a full placement for the root, including
+        /// its rotation hint. A part inside the prefab may also override its position, but rarely all of that.
+        /// </summary>
+        public static string RootTarget(PrefabBlock b)
+        {
+            var scores = new Dictionary<string, int>();
+            foreach (ModEntry e in b.Mods)
+            {
+                bool position = e.Path == "m_LocalPosition.x" || e.Path == "m_LocalPosition.y" || e.Path == "m_LocalPosition.z";
+                bool rotation = e.Path == "m_LocalRotation.w" || e.Path == "m_LocalRotation.x" || e.Path == "m_LocalRotation.y" || e.Path == "m_LocalRotation.z";
+                bool hint = e.Path.StartsWith("m_LocalEulerAnglesHint", System.StringComparison.Ordinal);
+                if (!position && !rotation && !hint) continue;
+                scores.TryGetValue(e.Target, out int n);
+                scores[e.Target] = n + 1;
+            }
+
+            string best = null;
+            int bestScore = 0;
+            foreach (ModEntry e in b.Mods)
+            {
+                if (e.Path != "m_LocalPosition.x" || !scores.TryGetValue(e.Target, out int score) || score <= bestScore) continue;
+                if (!HasFullPosition(b, e.Target)) continue;
+                best = e.Target;
+                bestScore = score;
+            }
+            return best;
+        }
+
+        static bool HasFullPosition(PrefabBlock b, string target)
+        {
+            int axes = 0;
+            foreach (ModEntry e in b.Mods)
+                if (e.Target == target && (e.Path == "m_LocalPosition.x" || e.Path == "m_LocalPosition.y" || e.Path == "m_LocalPosition.z")) axes++;
+            return axes == 3;
+        }
+
+        public bool IsProtected(long transformId)
+        {
+            // The player, cameras and UI belong to the base scene. Adding to them would give it two guns or two HUDs.
+            var seen = new HashSet<long>();
+            long id = transformId;
+            while (id != 0 && seen.Add(id) && Scene.ById.TryGetValue(id, out SceneDocument t))
+            {
+                if (t.ClassId == UnityClass.RectTransform) return true;
+                if (t.Stripped)
+                {
+                    if (!Scene.ById.TryGetValue(Yaml.RefOf(t, "m_PrefabInstance"), out SceneDocument instance)) return false;
+                    PrefabBlock b = BlockOf(instance);
+                    id = b == null ? 0 : b.TransformParent;
+                    continue;
+                }
+                if (Scene.ById.TryGetValue(Yaml.RefOf(t, "m_GameObject"), out SceneDocument go) && go.Find("m_TagString") is DocField tag && tag.Value != "Untagged")
+                    return true;
+                id = Yaml.RefOf(t, "m_Father");
+            }
+            return false;
+        }
+
+        public bool HasComponent(SceneDocument go, int classId)
+        {
+            foreach (long c in ComponentsOf(go))
+                if (Scene.ById.TryGetValue(c, out SceneDocument d) && d.ClassId == classId) return true;
+            return false;
+        }
+
+        /// <summary>What sort of thing an object is, for matching objects whose names and IDs can't be trusted.</summary>
+        public string KindOf(SceneDocument d)
+        {
+            if (d.ClassId == UnityClass.PrefabInstance) return "prefab:" + Yaml.GuidOf(d.Find("m_SourcePrefab")?.Text);
+            string mesh = MeshKey(d);
+            return mesh.Length > 0 ? "mesh:" + mesh : "name:" + WithoutNumber(NameOf(d));
+        }
+
+        /// <summary>"Wall (12)" becomes "Wall". Unity adds the number when an object is duplicated.</summary>
+        public static string WithoutNumber(string name)
+        {
+            int open = name.LastIndexOf(" (", System.StringComparison.Ordinal);
+            return open > 0 && name.EndsWith(")", System.StringComparison.Ordinal) ? name.Substring(0, open) : name;
         }
     }
 }

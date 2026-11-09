@@ -16,4 +16,8 @@
     <ProjectReference Include="..\..\src\SceneMerge.Core\SceneMerge.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="Golden/**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

@@ -268,6 +268,7 @@ namespace OutOfScale.SceneMerge
         public static readonly Regex InternalRef = new Regex(@"\{fileID: (-?\d+)\}", RegexOptions.Compiled);
         static readonly Regex Vector = new Regex(@"x: (-?[\d.eE+-]+), y: (-?[\d.eE+-]+), z: (-?[\d.eE+-]+)", RegexOptions.Compiled);
         static readonly Regex Guid = new Regex(@"guid: ([0-9a-f]+)", RegexOptions.Compiled);
+        static readonly Regex Quaternion = new Regex(@"x: (-?[\d.eE+-]+), y: (-?[\d.eE+-]+), z: (-?[\d.eE+-]+), w: (-?[\d.eE+-]+)", RegexOptions.Compiled);
 
         public static long RefOf(string text)
         {
@@ -280,6 +281,12 @@ namespace OutOfScale.SceneMerge
         {
             DocField f = doc.Find(field);
             return f == null ? 0 : RefOf(f.Text);
+        }
+
+        /// <summary>Whether a field points at something at all, whether inside this file or in another asset.</summary>
+        public static bool RefOrGuid(string text)
+        {
+            return text != null && !text.Contains("{fileID: 0}");
         }
 
         public static List<long> RefsOf(string text)
@@ -304,6 +311,24 @@ namespace OutOfScale.SceneMerge
             if (!m.Success) return null;
             var c = System.Globalization.CultureInfo.InvariantCulture;
             return new[] { double.Parse(m.Groups[1].Value, c), double.Parse(m.Groups[2].Value, c), double.Parse(m.Groups[3].Value, c) };
+        }
+
+        public static double[] QuaternionOf(string text)
+        {
+            if (text == null) return null;
+            Match m = Quaternion.Match(text);
+            if (!m.Success) return null;
+            var c = System.Globalization.CultureInfo.InvariantCulture;
+            return new[]
+            {
+                double.Parse(m.Groups[1].Value, c), double.Parse(m.Groups[2].Value, c),
+                double.Parse(m.Groups[3].Value, c), double.Parse(m.Groups[4].Value, c),
+            };
+        }
+
+        public static string Number(double v)
+        {
+            return v.ToString("0.#####", System.Globalization.CultureInfo.InvariantCulture);
         }
 
         /// <summary>Rewrites internal references. Entries in the map replace the ID; anything else is left alone.</summary>
