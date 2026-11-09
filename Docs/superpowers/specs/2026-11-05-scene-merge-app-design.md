@@ -1,8 +1,40 @@
 # Scene Merge App - Design
 
 Date: 2026-11-05
-Status: Built, and merged scenes load in Unity 6000.5.3f1 with no errors (tested on `OutOfScale 1` and `TongVisual`). Section 5 replaces the git base search and overrides section 4.2's base-dependent table.
+Status: Redesigned on 2026-11-06 to run with no questions asked. Section 0 is the current design and overrides anything below it. The rest is kept as history.
 Requested by: Adil (replaces the earlier two-person three-way merge design)
+
+## 0. Automatic merge (current design)
+
+Choose a base scene and another scene, then merge. The base scene decides the layout, and no step asks the user anything. Unsure objects, per-setting review and the "differences" option are gone.
+
+Why it changed: merging `OutOfScale Final` with `TongVisual` showed that scenes can have different layouts, where names mean nothing and most of the base's rooms sit somewhere else. Adding everything in place would strand a copy of the old level beside the new one.
+
+**Matching.** Same ID, then same kind (prefab or mesh) at the expected spot. Names are not evidence.
+
+**Room moves.** Objects vote for shifts that put them on a same-kind base object. A strict search (tolerance 0.3) needs 4 objects of 2 kinds. A second search (tolerance 1.25) finds hand-rebuilt rooms and needs 4 objects of 3 kinds. Objects with the same ID within 2.5 units mark a room that stayed put. The player, cameras and UI don't vote.
+
+**Dressing.** Added objects follow the nearest room that lined up, within 18 units. Holders stay where they are, and each thing inside one is decided alone.
+
+**Left out, and listed in the report:**
+- A kind the base uses, but not at that spot.
+- Anything under the player, a camera or the UI, or a second sun.
+- Anything in no room, or not near the base's objects.
+- In Unity only, after measuring real bounds: mostly inside a solid, colliding with a door or gameplay object, or with nothing from the base under most of it.
+
+**Settings on shared objects.** From the other scene: materials of the same list length, light settings and placement, particles, reflection probes. Everything else stays with the base, including meshes, so a mesh and its collider stay a matching pair.
+
+**Automatic repair (Unity only).** Unity loads each merge and measures it, and the text merge runs again with corrections, for up to 8 rounds or until a round finds nothing new. The saved scene always comes from the text merge, so unchanged objects stay byte-identical. The standalone app and command line skip this.
+
+- Sizes are oriented boxes from renderers and colliders. Hollow shapes are not treated as solid.
+- Each added object is compared with how it was in the other scene, so overlaps that were already there count as intended.
+- Partly in a solid: moved clear by the shortest way, up to 0.75 units. A tip through a thin wall: slid back up to 1.5 units. Otherwise, if it goes right through or visibly cuts in, it's left out.
+- Resting or hanging within 0.25 units in the other scene: moved to keep the same gap, up to 1.5 units, or left out if nothing's there.
+- Faces within 0.012 units, facing the same way, over 0.02 square units: separated by 0.015.
+- Colliders touching a door (with 0.6 clearance), a scripted object or a spawn point: left out. Gameplay scripts the base also uses: left out.
+- Routes: walkable maps are built for the player's real collider, with doors and movable objects treated as open. A connected area that becomes split is repaired by a binary search for the objects responsible, which are left out.
+
+**Known limits.** Rooms that rotated are not recognised. Objects are moved, kept or left out whole, never reshaped. Sizes are boxes. Route checks cover walking only, not jumps or puzzles. Problems already in the base scene are not fixed.
 
 ## 1. Goal
 

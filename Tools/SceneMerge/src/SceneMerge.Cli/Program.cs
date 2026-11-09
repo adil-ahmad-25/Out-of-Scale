@@ -10,26 +10,23 @@ namespace OutOfScale.SceneMerge.Cli
     internal static class Program
     {
         const string Usage =
-@"scenemerge: combines two Unity scenes into a new scene.
+@"scenemerge: combines two Unity scenes into a new scene, with no questions asked.
 
-The base scene is kept whole. The other scene's work is added on top.
+The base scene decides the layout. The other scene's dressing is added and moved
+along with any room the base scene moved.
 
-  --base <file>             The scene to keep whole.
+  --base <file>             The scene that decides the layout.
   --other <file>            The scene to add from.
   --base-git <ref:path>     Read the base scene from git instead.
   --other-git <ref:path>    Read the other scene from git instead.
   --repo <folder>           The git repository (default: current folder).
-  --out <file>              The new scene to write. Leave out to only analyze.
-  --differences <rule>      look (default): look from other, the rest from base.
-                            base: keep base. other: use other.
-  --unsure <choice>         What to do with every unsure object:
-                            keep: same object, keep the base copy.
-                            merge: same object, merge changes.
-                            new: different objects, add as new.
-                            Without this, unsure objects stop the merge.
+  --out <file>              The new scene to write. Leave out to only check.
   --other-lighting          Use the other scene's lighting, skybox and fog.
 
-Exit codes: 0 done, 1 error, 2 unsure objects need a choice.";
+This makes the merge decisions only. Merge inside Unity to repair overlaps and
+blocked routes too: Tools > Out of Scale > Merge Scenes.
+
+Exit codes: 0 done, 1 error.";
 
         static int Main(string[] args)
         {
@@ -60,52 +57,20 @@ Exit codes: 0 done, 1 error, 2 unsure objects need a choice.";
             SceneFile baseScene = LoadScene(o, "base", repo);
             SceneFile otherScene = LoadScene(o, "other", repo);
 
-            var options = new MergeOptions { UseOtherLighting = o.ContainsKey("other-lighting") };
-            switch (Get(o, "differences") ?? "look")
-            {
-                case "look": options.DifferenceDefault = DifferenceDefault.LookFromOtherRestFromBase; break;
-                case "base": options.DifferenceDefault = DifferenceDefault.KeepBase; break;
-                case "other": options.DifferenceDefault = DifferenceDefault.UseOther; break;
-                default: throw new ArgumentException("--differences must be look, base or other.");
-            }
+            MergeResult result = SceneMerger.Merge(baseScene, otherScene, new MergeOptions { UseOtherLighting = o.ContainsKey("other-lighting") });
 
-            SceneMerger merger = SceneMerger.Analyze(baseScene, otherScene, options);
-            Console.WriteLine("Base scene:  " + baseScene.Documents.Count + " documents");
-            Console.WriteLine("Other scene: " + otherScene.Documents.Count + " documents");
-            Console.WriteLine("Matched by ID: " + merger.Matches.Count(m => m.Kind == MatchKind.Exact));
-            Console.WriteLine("Matched by name and position: " + merger.Matches.Count(m => m.Kind == MatchKind.Strong));
-            Console.WriteLine("Unsure: " + merger.Unsure.Count);
-
-            string unsure = Get(o, "unsure");
-            if (unsure != null)
-            {
-                switch (unsure)
-                {
-                    case "keep": merger.SetRemainingUnsure(UnsureAction.SameObjectKeepBase); break;
-                    case "merge": merger.SetRemainingUnsure(UnsureAction.SameObjectMerge); break;
-                    case "new": merger.SetRemainingUnsure(UnsureAction.AddAsNew); break;
-                    default: throw new ArgumentException("--unsure must be keep, merge or new.");
-                }
-            }
-
-            List<string> problems = merger.DecisionProblems();
-            if (problems.Count > 0)
-            {
-                foreach (UnsureItem item in merger.Unsure.Take(30))
-                    Console.WriteLine("  unsure: " + item.Other + " might be: " + string.Join("; ", item.Candidates));
-                foreach (string p in problems) Console.Error.WriteLine(p);
-                return 2;
-            }
-
-            merger.ComputeDifferences();
-            Console.WriteLine("Only in other: " + merger.OnlyInOther.Count);
-            Console.WriteLine("Differences on shared objects: " + merger.Differences.Count);
-            foreach (IGrouping<string, DifferenceItem> g in merger.Differences.GroupBy(d => d.Component + " " + d.Choice).OrderByDescending(g => g.Count()).Take(12))
-                Console.WriteLine("  " + g.Count() + " x " + g.Key);
-
-            MergeResult result = merger.Merge();
+            Console.WriteLine("Matched by ID: " + result.MatchedById);
+            Console.WriteLine("Matched by kind and place: " + result.MatchedByPlace);
+            Console.WriteLine("Room moves found: " + result.RoomMoves.Count);
+            foreach (RoomMove m in result.RoomMoves)
+                Console.WriteLine("  shift " + m.Shift + ": " + m.ObjectsLinedUp + " lined up, " + m.DressingMoved + " added objects moved with it");
+            Console.WriteLine("Objects added: " + result.ObjectsAdded + " (" + result.ObjectsMovedWithRoom + " moved with their room)");
+            Console.WriteLine("Objects left out: " + result.LeftOut.Count);
+            foreach (IGrouping<LeftOutReason, LeftOutObject> g in result.LeftOut.GroupBy(l => l.Reason))
+                Console.WriteLine("  " + g.Key + ": " + g.Count());
+            Console.WriteLine("Components added: " + result.ComponentsAdded);
+            Console.WriteLine("Settings from other: " + result.SettingsFromOther + ", kept from base: " + result.SettingsKeptFromBase);
             Console.WriteLine("Checks passed. Problems already in the inputs: " + result.ExistingProblems);
-            Console.WriteLine("Objects added: " + result.ObjectsAdded + ", components added: " + result.ComponentsAdded + ", settings from other: " + result.SettingsFromOther);
 
             string output = Get(o, "out");
             if (output != null)

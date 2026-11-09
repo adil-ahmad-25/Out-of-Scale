@@ -1,12 +1,11 @@
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
 using System.Windows.Media;
 using Microsoft.Win32;
 using OutOfScale.SceneMerge;
@@ -16,27 +15,17 @@ namespace OutOfScale.SceneMerge.App
 {
     public partial class MainWindow : Window
     {
-        enum Step { Choose, Unsure, Review }
-
-        Step step = Step.Choose;
-        SceneMerger merger;
-        List<string> inputPaths = new List<string>();
-        ICollectionView differenceView;
-
         public MainWindow()
         {
             InitializeComponent();
-            DefaultRule.ItemsSource = Options.DifferenceDefaults;
-            DefaultRule.SelectedIndex = 0;
-            BulkUnsure.ItemsSource = Options.UnsureActions.Where(o => o.Value != UnsureAction.Undecided).ToList();
-            BulkUnsure.SelectedIndex = 0;
             RepoPath.Text = FindRepo(Directory.GetCurrentDirectory());
 
             // Scene paths can be given on the command line, for example from a script or a shortcut.
             string[] args = Environment.GetCommandLineArgs();
-            if (args.Length > 1) APath.Text = args[1];
-            if (args.Length > 2) BPath.Text = args[2];
-            ShowStep(Step.Choose);
+            if (args.Length > 1) BasePath.Text = args[1];
+            if (args.Length > 2) OtherPath.Text = args[2];
+            UpdateOutputPath();
+            BasePath.TextChanged += (s, e) => UpdateOutputPath();
         }
 
         static string FindRepo(string start)
@@ -46,27 +35,11 @@ namespace OutOfScale.SceneMerge.App
             return "";
         }
 
-        // ---------------------------------------------------------------- navigation
-
-        void ShowStep(Step next)
+        void UpdateOutputPath()
         {
-            step = next;
-            Step1.Visibility = next == Step.Choose ? Visibility.Visible : Visibility.Collapsed;
-            Step2.Visibility = next == Step.Unsure ? Visibility.Visible : Visibility.Collapsed;
-            Step3.Visibility = next == Step.Review ? Visibility.Visible : Visibility.Collapsed;
-            BackButton.Visibility = next == Step.Choose ? Visibility.Collapsed : Visibility.Visible;
-            NextButton.Content = next == Step.Choose ? "Analyze" : next == Step.Unsure ? "Next" : "Save merged scene";
-
-            Mark(Step1Label, next == Step.Choose);
-            Mark(Step2Label, next == Step.Unsure);
-            Mark(Step3Label, next == Step.Review);
-            SetStatus("");
-        }
-
-        void Mark(TextBlock label, bool active)
-        {
-            label.FontWeight = active ? FontWeights.SemiBold : FontWeights.Normal;
-            label.Foreground = (Brush)FindResource(active ? "Accent" : "Muted");
+            string path = BasePath.Text.Trim();
+            if (path.Length == 0) return;
+            OutputPath.Text = Path.Combine(Path.GetDirectoryName(path) ?? "", Path.GetFileNameWithoutExtension(path) + "_Merged.unity");
         }
 
         void SetStatus(string text, bool isError = false)
@@ -75,27 +48,9 @@ namespace OutOfScale.SceneMerge.App
             Status.Foreground = isError ? Brushes.Firebrick : (Brush)FindResource("Muted");
         }
 
-        async void Next(object sender, RoutedEventArgs e)
-        {
-            switch (step)
-            {
-                case Step.Choose: await Analyze(); break;
-                case Step.Unsure: await GoToReview(); break;
-                case Step.Review: await Save(); break;
-            }
-        }
-
-        void Back(object sender, RoutedEventArgs e)
-        {
-            if (step == Step.Review && merger.Unsure.Count > 0) ShowStep(Step.Unsure);
-            else ShowStep(Step.Choose);
-        }
-
-        /// <summary>Runs slow work off the window's thread and turns failures into a message on the window.</summary>
         async Task<bool> Busy(string message, Action work)
         {
-            NextButton.IsEnabled = false;
-            BackButton.IsEnabled = false;
+            MergeButton.IsEnabled = false;
             SetStatus(message);
             try
             {
@@ -116,52 +71,78 @@ namespace OutOfScale.SceneMerge.App
             }
             finally
             {
-                NextButton.IsEnabled = true;
-                BackButton.IsEnabled = true;
+                MergeButton.IsEnabled = true;
             }
         }
 
-        // ---------------------------------------------------------------- step 1
-
-        async Task Analyze()
+        async void Merge(object sender, RoutedEventArgs e)
         {
-            bool aIsGit = AFromGit.IsChecked == true;
-            bool bIsGit = BFromGit.IsChecked == true;
-            string aPath = APath.Text.Trim(), bPath = BPath.Text.Trim();
-            string aRef = ABranch.Text.Trim(), bRef = BBranch.Text.Trim();
-            string aScene = AScene.Text.Trim(), bScene = BScene.Text.Trim();
+            bool baseGit = BaseFromGit.IsChecked == true;
+            bool otherGit = OtherFromGit.IsChecked == true;
+            string basePath = BasePath.Text.Trim(), otherPath = OtherPath.Text.Trim();
+            string baseRef = BaseBranch.Text.Trim(), otherRef = OtherBranch.Text.Trim();
+            string baseScene = BaseScene.Text.Trim(), otherScene = OtherScene.Text.Trim();
             string repo = RepoPath.Text.Trim();
-            bool baseIsA = BaseIsA.IsChecked == true;
-            var options = new MergeOptions
-            {
-                DifferenceDefault = (DifferenceDefault)DefaultRule.SelectedValue,
-                UseOtherLighting = OtherLighting.IsChecked == true,
-            };
+            string output = OutputPath.Text.Trim();
+            var options = new MergeOptions { UseOtherLighting = OtherLighting.IsChecked == true };
 
-            string problem = MissingInput("Scene A", aIsGit, aPath, aRef, aScene) ?? MissingInput("Scene B", bIsGit, bPath, bRef, bScene);
-            if (problem == null && (aIsGit || bIsGit) && !Directory.Exists(repo)) problem = "Choose the git repository folder.";
+            string problem = MissingInput("the base scene", baseGit, basePath, baseRef, baseScene) ?? MissingInput("the other scene", otherGit, otherPath, otherRef, otherScene);
+            if (problem == null && (baseGit || otherGit) && !Directory.Exists(repo)) problem = "Choose the git repository folder.";
+            if (problem == null && output.Length == 0) problem = "Choose where to save the new scene.";
             if (problem != null)
             {
                 SetStatus(problem, true);
                 return;
             }
 
-            bool ok = await Busy("Reading and comparing the scenes...", () =>
+            var inputs = new List<string>();
+            if (!baseGit) inputs.Add(basePath);
+            if (!otherGit) inputs.Add(otherPath);
+            if (File.Exists(output) && !inputs.Any(p => SamePath(p, output))
+                && MessageBox.Show(this, output + " already exists. Replace it?", "Scene Merge", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
+                return;
+
+            MergeResult result = null;
+            string[] protectedPaths = inputs.ToArray();
+            bool ok = await Busy("Merging the scenes...", () =>
             {
-                SceneFile a = aIsGit ? SceneFile.FromBytes(GitSceneReader.ReadScene(repo, aRef, aScene), aRef + ":" + aScene) : SceneFile.Load(aPath);
-                SceneFile b = bIsGit ? SceneFile.FromBytes(GitSceneReader.ReadScene(repo, bRef, bScene), bRef + ":" + bScene) : SceneFile.Load(bPath);
-                merger = baseIsA ? SceneMerger.Analyze(a, b, options) : SceneMerger.Analyze(b, a, options);
+                SceneFile b = baseGit ? SceneFile.FromBytes(GitSceneReader.ReadScene(repo, baseRef, baseScene), baseRef + ":" + baseScene) : SceneFile.Load(basePath);
+                SceneFile o = otherGit ? SceneFile.FromBytes(GitSceneReader.ReadScene(repo, otherRef, otherScene), otherRef + ":" + otherScene) : SceneFile.Load(otherPath);
+                result = SceneMerger.Merge(b, o, options);
+                result.Save(output, protectedPaths);
             });
             if (!ok) return;
 
-            inputPaths = new List<string>();
-            if (!aIsGit) inputPaths.Add(aPath);
-            if (!bIsGit) inputPaths.Add(bPath);
-            OutputPath.Text = DefaultOutput(baseIsA ? aPath : bPath, baseIsA ? aIsGit : bIsGit, repo, baseIsA ? aScene : bScene);
+            ResultText.Text = Summary(result);
+            SetStatus("Saved " + output + ". The report is beside it." + (result.NeedsRebake ? " Rebake lighting and NavMesh in Unity." : ""));
+        }
 
-            UnsureGrid.ItemsSource = merger.Unsure.Select(u => new UnsureRow(u)).ToList();
-            if (merger.Unsure.Count > 0) ShowStep(Step.Unsure);
-            else await GoToReview();
+        static string Summary(MergeResult r)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine("Objects matched:              " + (r.MatchedById + r.MatchedByPlace));
+            sb.AppendLine("Objects added:                " + r.ObjectsAdded);
+            sb.AppendLine("Moved along with their room:  " + r.ObjectsMovedWithRoom);
+            sb.AppendLine("Objects left out:             " + r.LeftOut.Count);
+            sb.AppendLine("Settings from the other scene: " + r.SettingsFromOther);
+            if (r.RoomMoves.Count > 0)
+            {
+                sb.AppendLine();
+                sb.AppendLine("Room moves found:");
+                foreach (RoomMove m in r.RoomMoves)
+                    sb.AppendLine("  Shift " + m.Shift + ": " + m.ObjectsLinedUp + " objects lined up, " + m.DressingMoved + " added objects moved");
+            }
+            if (r.LeftOut.Count > 0)
+            {
+                sb.AppendLine();
+                sb.AppendLine("Why objects were left out:");
+                foreach (IGrouping<LeftOutReason, LeftOutObject> g in r.LeftOut.GroupBy(o => o.Reason))
+                    sb.AppendLine("  " + g.Count() + ": " + LeftOutText.For(g.Key));
+            }
+            sb.AppendLine();
+            sb.AppendLine("This app can't measure real objects, so it makes no repairs. Merge in Unity");
+            sb.AppendLine("(Tools > Out of Scale > Merge Scenes) to fix overlaps and blocked routes too.");
+            return sb.ToString();
         }
 
         static string MissingInput(string name, bool isGit, string path, string gitRef, string scene)
@@ -171,22 +152,28 @@ namespace OutOfScale.SceneMerge.App
             return File.Exists(path) ? null : name + " does not exist: " + path;
         }
 
-        static string DefaultOutput(string basePath, bool baseIsGit, string repo, string gitScene)
+        static bool SamePath(string a, string b)
         {
-            string source = baseIsGit ? Path.Combine(repo, gitScene) : basePath;
-            return Path.Combine(Path.GetDirectoryName(source) ?? "", Path.GetFileNameWithoutExtension(source) + "_Merged.unity");
+            return string.Equals(Path.GetFullPath(a), Path.GetFullPath(b), StringComparison.OrdinalIgnoreCase);
+        }
+
+        void Swap(object sender, RoutedEventArgs e)
+        {
+            string held = BasePath.Text;
+            BasePath.Text = OtherPath.Text;
+            OtherPath.Text = held;
         }
 
         void SourceChanged(object sender, RoutedEventArgs e)
         {
-            if (AFilePanel == null || BFilePanel == null || RepoPanel == null || BGitPanel == null) return;
-            bool aGit = AFromGit.IsChecked == true;
-            bool bGit = BFromGit.IsChecked == true;
-            AFilePanel.Visibility = aGit ? Visibility.Collapsed : Visibility.Visible;
-            AGitPanel.Visibility = aGit ? Visibility.Visible : Visibility.Collapsed;
-            BFilePanel.Visibility = bGit ? Visibility.Collapsed : Visibility.Visible;
-            BGitPanel.Visibility = bGit ? Visibility.Visible : Visibility.Collapsed;
-            RepoPanel.Visibility = aGit || bGit ? Visibility.Visible : Visibility.Collapsed;
+            if (BaseFilePanel == null || OtherFilePanel == null || RepoPanel == null || OtherGitPanel == null) return;
+            bool baseGit = BaseFromGit.IsChecked == true;
+            bool otherGit = OtherFromGit.IsChecked == true;
+            BaseFilePanel.Visibility = baseGit ? Visibility.Collapsed : Visibility.Visible;
+            BaseGitPanel.Visibility = baseGit ? Visibility.Visible : Visibility.Collapsed;
+            OtherFilePanel.Visibility = otherGit ? Visibility.Collapsed : Visibility.Visible;
+            OtherGitPanel.Visibility = otherGit ? Visibility.Visible : Visibility.Collapsed;
+            RepoPanel.Visibility = baseGit || otherGit ? Visibility.Visible : Visibility.Collapsed;
         }
 
         static string PickScene(string title)
@@ -195,16 +182,16 @@ namespace OutOfScale.SceneMerge.App
             return dialog.ShowDialog() == true ? dialog.FileName : null;
         }
 
-        void BrowseA(object sender, RoutedEventArgs e)
+        void BrowseBase(object sender, RoutedEventArgs e)
         {
-            string path = PickScene("Choose scene A");
-            if (path != null) APath.Text = path;
+            string path = PickScene("Choose the base scene");
+            if (path != null) BasePath.Text = path;
         }
 
-        void BrowseB(object sender, RoutedEventArgs e)
+        void BrowseOther(object sender, RoutedEventArgs e)
         {
-            string path = PickScene("Choose scene B");
-            if (path != null) BPath.Text = path;
+            string path = PickScene("Choose the other scene");
+            if (path != null) OtherPath.Text = path;
         }
 
         void BrowseRepo(object sender, RoutedEventArgs e)
@@ -212,100 +199,6 @@ namespace OutOfScale.SceneMerge.App
             var dialog = new OpenFolderDialog { Title = "Choose the git repository" };
             if (dialog.ShowDialog() == true) RepoPath.Text = dialog.FolderName;
         }
-
-        async void LoadBranches(object sender, RoutedEventArgs e)
-        {
-            string repo = RepoPath.Text.Trim();
-            List<string> branches = null;
-            if (await Busy("Reading branches...", () => branches = GitSceneReader.Branches(repo)))
-            {
-                ABranch.ItemsSource = branches;
-                BBranch.ItemsSource = branches;
-            }
-        }
-
-        async void ABranchChanged(object sender, SelectionChangedEventArgs e)
-        {
-            await LoadScenes(ABranch, AScene);
-        }
-
-        async void BBranchChanged(object sender, SelectionChangedEventArgs e)
-        {
-            await LoadScenes(BBranch, BScene);
-        }
-
-        async Task LoadScenes(ComboBox branch, ComboBox scene)
-        {
-            string repo = RepoPath.Text.Trim();
-            string gitRef = branch.SelectedItem as string;
-            if (gitRef == null) return;
-            List<string> scenes = null;
-            if (await Busy("Reading scenes on " + gitRef + "...", () => scenes = GitSceneReader.Scenes(repo, gitRef)))
-                scene.ItemsSource = scenes;
-        }
-
-        // ---------------------------------------------------------------- step 2
-
-        void ApplyBulkUnsure(object sender, RoutedEventArgs e)
-        {
-            merger.SetRemainingUnsure((UnsureAction)BulkUnsure.SelectedValue);
-            UnsureGrid.Items.Refresh();
-            SetStatus("");
-        }
-
-        async Task GoToReview()
-        {
-            UnsureGrid.CommitEdit(DataGridEditingUnit.Row, true);
-            List<string> problems = merger.DecisionProblems();
-            if (problems.Count > 0)
-            {
-                SetStatus(problems[0], true);
-                return;
-            }
-
-            if (!await Busy("Comparing shared objects...", () => merger.ComputeDifferences())) return;
-
-            differenceView = CollectionViewSource.GetDefaultView(merger.Differences.Select(d => new DifferenceRow(d)).ToList());
-            differenceView.Filter = MatchesFilter;
-            DifferenceGrid.ItemsSource = differenceView;
-            DifferenceFilter.Text = "";
-            ShowStep(Step.Review);
-            Summary.Text = merger.Matches.Count + " objects matched automatically.  "
-                + merger.Unsure.Count + " decided by you.  "
-                + merger.OnlyInOther.Count + " objects to add from the other scene.  "
-                + merger.Differences.Count + " settings differ on shared objects, listed below.";
-        }
-
-        // ---------------------------------------------------------------- step 3
-
-        bool MatchesFilter(object row)
-        {
-            string text = DifferenceFilter.Text.Trim();
-            if (text.Length == 0) return true;
-            var d = (DifferenceRow)row;
-            return Contains(d.Object, text) || Contains(d.Component, text) || Contains(d.Setting, text);
-        }
-
-        static bool Contains(string value, string text)
-        {
-            return value != null && value.IndexOf(text, StringComparison.OrdinalIgnoreCase) >= 0;
-        }
-
-        void FilterChanged(object sender, TextChangedEventArgs e)
-        {
-            differenceView?.Refresh();
-        }
-
-        void SetShown(DifferenceChoice choice)
-        {
-            DifferenceGrid.CommitEdit(DataGridEditingUnit.Row, true);
-            foreach (DifferenceRow row in differenceView.Cast<DifferenceRow>()) row.Choice = choice;
-            DifferenceGrid.Items.Refresh();
-        }
-
-        void ShownKeepBase(object sender, RoutedEventArgs e) { SetShown(DifferenceChoice.KeepBase); }
-
-        void ShownUseOther(object sender, RoutedEventArgs e) { SetShown(DifferenceChoice.UseOther); }
 
         void BrowseOutput(object sender, RoutedEventArgs e)
         {
@@ -317,38 +210,39 @@ namespace OutOfScale.SceneMerge.App
                 OverwritePrompt = false,
             };
             string folder = Path.GetDirectoryName(OutputPath.Text);
-            if (Directory.Exists(folder)) dialog.InitialDirectory = folder;
+            if (!string.IsNullOrEmpty(folder) && Directory.Exists(folder)) dialog.InitialDirectory = folder;
             if (dialog.ShowDialog() == true) OutputPath.Text = dialog.FileName;
         }
 
-        async Task Save()
+        async void LoadBranches(object sender, RoutedEventArgs e)
         {
-            DifferenceGrid.CommitEdit(DataGridEditingUnit.Row, true);
-            string output = OutputPath.Text.Trim();
-            if (output.Length == 0)
+            string repo = RepoPath.Text.Trim();
+            List<string> branches = null;
+            if (await Busy("Reading branches...", () => branches = GitSceneReader.Branches(repo)))
             {
-                SetStatus("Choose where to save the new scene.", true);
-                return;
+                BaseBranch.ItemsSource = branches;
+                OtherBranch.ItemsSource = branches;
             }
-            if (File.Exists(output) && !inputPaths.Any(p => SamePath(p, output))
-                && MessageBox.Show(this, output + " already exists. Replace it?", "Scene Merge", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
-                return;
-
-            MergeResult result = null;
-            string[] inputs = inputPaths.ToArray();
-            bool ok = await Busy("Merging and checking...", () =>
-            {
-                result = merger.Merge();
-                result.Save(output, inputs);
-            });
-            if (ok)
-                SetStatus("Saved " + output + ". " + result.ObjectsAdded + " objects and " + result.ComponentsAdded
-                    + " components added. Report saved beside it. Open it in Unity and rebake lighting.");
         }
 
-        static bool SamePath(string a, string b)
+        async void BaseBranchChanged(object sender, SelectionChangedEventArgs e)
         {
-            return string.Equals(Path.GetFullPath(a), Path.GetFullPath(b), StringComparison.OrdinalIgnoreCase);
+            await LoadScenes(BaseBranch, BaseScene);
+        }
+
+        async void OtherBranchChanged(object sender, SelectionChangedEventArgs e)
+        {
+            await LoadScenes(OtherBranch, OtherScene);
+        }
+
+        async Task LoadScenes(ComboBox branch, ComboBox scene)
+        {
+            string repo = RepoPath.Text.Trim();
+            string gitRef = branch.SelectedItem as string;
+            if (gitRef == null) return;
+            List<string> scenes = null;
+            if (await Busy("Reading scenes on " + gitRef + "...", () => scenes = GitSceneReader.Scenes(repo, gitRef)))
+                scene.ItemsSource = scenes;
         }
     }
 }
