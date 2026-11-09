@@ -14,9 +14,13 @@ namespace OutOfScale
 
         [Header("Grab Settings")]
         public float grabDistance = 3f;
-        public float holdDistance = 3f;
         public float followSpeed = 15f;
 
+        [Header("Hold Settings")]
+        public float defaultHoldDistance = 3f;
+        public float minHoldDistance = 1f;
+        public float maxHoldDistance = 5f;
+        public float scrollDistanceSpeed = 0.05f;
 
         [Header("Rotation")]
         public float rotationSpeed = 100f;
@@ -32,6 +36,8 @@ namespace OutOfScale
 
         [Header("Glove Feedback")]
         public Transform gloveVisual;
+
+        private float currentHoldDistance;
 
         public float maxWeightPull = 0.05f;
         public float pullReturnSpeed = 5f;
@@ -50,18 +56,7 @@ namespace OutOfScale
         private bool isPlayingNoFeedback;
         private float noFeedbackTimer;
 
-        private float baseHoldDistance;
-
-        public event System.Action PickedUp;
-        public event System.Action Dropped;
-        // True while a rotate key is held on a held object
-        public event System.Action<bool> RotatingChanged;
-        // Set by PlayerAudio, which plays the glove's sounds through the AudioManager instead
-        public bool SilenceOwnSound { get; set; }
-        public bool IsHolding => heldObject != null;
-
         private SfxPlayer sfx;
-        private bool rotating;
 
         private OutlineTarget heldOutline;
 
@@ -80,7 +75,7 @@ namespace OutOfScale
 
             SetHandClosed(false);
 
-            baseHoldDistance = holdDistance;
+            currentHoldDistance = defaultHoldDistance;
 
             sfx = gameObject.AddComponent<SfxPlayer>();
             if (pickupSound == null) pickupSound = SfxPlayer.Load("glove_pickup");
@@ -100,13 +95,10 @@ namespace OutOfScale
 
             if (Mouse.current.middleButton.wasPressedThisFrame)
             {
-                GrabObject();
-            }
-
-
-            if (Mouse.current.middleButton.wasReleasedThisFrame)
-            {
-                ReleaseObject();
+                if (heldObject == null)
+                    GrabObject();
+                else
+                    ReleaseObject();
             }
 
 
@@ -115,8 +107,12 @@ namespace OutOfScale
                 float scroll = Mouse.current.scroll.ReadValue().y;
 
 
-                holdDistance += scroll * 0.01f;
-                holdDistance = Mathf.Clamp(holdDistance, 1f, 10f);
+                currentHoldDistance += scroll * scrollDistanceSpeed;
+                currentHoldDistance = Mathf.Clamp(
+                    currentHoldDistance,
+                    minHoldDistance,
+                    maxHoldDistance
+                    );
 
 
                 // Y-axis rotation
@@ -160,8 +156,12 @@ namespace OutOfScale
                     );
                 }
 
+                // Servo whirr while any rotate key is held
                 var kb = Keyboard.current;
-                SetRotating(kb.qKey.isPressed || kb.eKey.isPressed || kb.rKey.isPressed || kb.fKey.isPressed);
+                if (kb.qKey.isPressed || kb.eKey.isPressed || kb.rKey.isPressed || kb.fKey.isPressed)
+                    sfx.Loop(rotateLoop);
+                else
+                    sfx.Stop();
             }
 
             UpdateGloveFeedback();
@@ -174,27 +174,18 @@ namespace OutOfScale
             if (heldObject == null)
                 return;
 
-
-            Collider col = GetSizeCollider();
-
-
-            if (col != null)
+            // Prevent moving object if player is standing on it
+            if (player != null &&
+                heldMoveable != null &&
+                player.objectUnderPlayer == heldMoveable)
             {
-                float objectRadius = col.bounds.extents.magnitude;
-
-
-                // If object gets bigger while held,
-                // automatically move it further away
-                holdDistance = Mathf.Max(
-                     baseHoldDistance,
-                     objectRadius + 1.5f
-                     );
+                ReleaseObject();
+                return;
             }
-
 
             Vector3 targetPosition =
                 playerCamera.transform.position +
-                playerCamera.transform.forward * holdDistance;
+                playerCamera.transform.forward * currentHoldDistance;
 
 
             Vector3 direction =
@@ -284,6 +275,21 @@ namespace OutOfScale
                 }
 
                 heldObject = rb;
+
+                Vector3 euler = heldObject.rotation.eulerAngles;
+
+                heldObject.rotation = Quaternion.Euler(
+                    0f,
+                    euler.y,
+                    0f
+                );
+
+                currentHoldDistance = Mathf.Clamp(
+                    hit.distance,
+                    1f,
+                    maxHoldDistance
+                    );
+
                 heldMoveable = moveable;
                 heldOutline = heldMoveable.GetComponent<OutlineTarget>();
 
@@ -314,8 +320,7 @@ namespace OutOfScale
                 heldObject.linearVelocity = Vector3.zero;
                 heldObject.angularVelocity = Vector3.zero;
 
-                if (!SilenceOwnSound) sfx.Play(pickupSound);
-                PickedUp?.Invoke();
+                sfx.Play(pickupSound);
             }
             else
             {
@@ -323,20 +328,6 @@ namespace OutOfScale
                 TriggerNoFeedback();
                 SetHandClosed(false);
             }
-        }
-
-        // Servo whirr while any rotate key is held
-        void SetRotating(bool on)
-        {
-            if (!SilenceOwnSound)
-            {
-                if (on) sfx.Loop(rotateLoop);
-                else sfx.Stop();
-            }
-            if (on == rotating)
-                return;
-            rotating = on;
-            RotatingChanged?.Invoke(on);
         }
 
 
@@ -371,9 +362,8 @@ namespace OutOfScale
             heldObject = null;
             heldMoveable = null;
 
-            SetRotating(false);
-            if (!SilenceOwnSound) sfx.Play(dropSound);
-            Dropped?.Invoke();
+            sfx.Stop();
+            sfx.Play(dropSound);
 
             if (energyBeam != null)
             {

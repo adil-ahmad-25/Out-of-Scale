@@ -160,6 +160,15 @@ namespace OutOfScale
                 ResizableObject resizable =
                     hit.collider.GetComponent<ResizableObject>();
 
+                MoveableObject moveable =
+                    hit.collider.GetComponentInParent<MoveableObject>();
+
+                if (moveable != null && moveable.isBeingHeld)
+                {
+                    RemoveHighlight();
+                    return;
+                }
+
                 if (resizable != null)
                 {
                     if (currentTarget != resizable)
@@ -331,8 +340,17 @@ namespace OutOfScale
 
             if (Physics.Raycast(ray, out RaycastHit hit, 1000f, raycastMask))
             {
-                return hit.collider.GetComponent<ResizableObject>() != null
-                       && hit.distance <= range;
+                ResizableObject resizable =
+                    hit.collider.GetComponent<ResizableObject>();
+
+                MoveableObject moveable =
+                    hit.collider.GetComponentInParent<MoveableObject>();
+
+                if (moveable != null && moveable.isBeingHeld)
+                    return false;
+
+                return resizable != null &&
+                       hit.distance <= range;
             }
 
             return false;
