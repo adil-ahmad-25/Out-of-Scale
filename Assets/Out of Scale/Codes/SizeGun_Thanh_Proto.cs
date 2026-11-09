@@ -1,0 +1,350 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+using System.Collections;
+
+namespace OutOfScale
+{
+    public class SizeGun_Thanh_Proto : MonoBehaviour
+    {
+        [Header("References")]
+        public Camera playerCamera;
+        public Transform shootPoint;
+        public LineRenderer laserLine;
+
+        [Header("Settings")]
+        public float range = 100f;
+
+        [Header("Sound (empty = default clip from Audio/Resources/Sfx)")]
+        public AudioClip growSound;
+        public AudioClip shrinkSound;
+        public AudioClip beamLoop;
+
+        [Header("Laser Materials")]
+        public Material greenLaserMaterial;
+        public Material redLaserMaterial;
+
+        [Header("Limit Feedback")]
+        public Transform gunVisual;
+        public float shakeAmount = 0.03f;
+        public float shakeDuration = 0.1f;
+
+        [Header("No Target Feedback")]
+        public float noRotationAngle = 15f;
+        public float noRotationDuration = 0.4f;
+
+        private bool isPlayingNoFeedback;
+        private float noFeedbackTimer;
+        private Vector3 gunStartRotation;
+
+
+        private SfxPlayer sfx;
+        // 0 idle, 1 growing, 2 shrinking
+        private int beamMode;
+
+        private ResizableObject currentTarget;
+
+        private Vector3 currentHitPoint;
+
+        private OutlineTarget currentOutline;
+
+        private bool shakeRunning;
+        private float lastLimitFeedbackTime;
+
+        void Start()
+        {
+            if (laserLine != null)
+            {
+                laserLine.enabled = false;
+            }
+
+            sfx = gameObject.AddComponent<SfxPlayer>();
+            if (growSound == null) growSound = SfxPlayer.Load("gun_grow");
+            if (shrinkSound == null) shrinkSound = SfxPlayer.Load("gun_shrink");
+            if (beamLoop == null) beamLoop = SfxPlayer.Load("gun_beam_loop");
+
+            if (gunVisual != null)
+            {
+                gunStartRotation = gunVisual.localEulerAngles;
+            }
+        }
+
+        void Update()
+        {
+            if (PauseMenu.IsPaused) return;
+
+            DetectTarget();
+
+            bool usingLaser = false;
+            int mode = 0;
+
+            if (Mouse.current.leftButton.wasPressedThisFrame ||
+                Mouse.current.rightButton.wasPressedThisFrame)
+            {
+                if (!HasValidTarget())
+                {
+                    TriggerNoFeedback();
+                }
+            }
+
+            if (currentTarget != null)
+            {
+                if (Mouse.current.leftButton.isPressed)
+                {
+                    currentTarget.Grow();
+
+                    HandleScaleLimitFeedback();
+
+                    UpdateLaser();
+                    usingLaser = true;
+                    mode = 1;
+                }
+                else if (Mouse.current.rightButton.isPressed)
+                {
+                    currentTarget.Shrink();
+
+                    HandleScaleLimitFeedback();
+
+                    UpdateLaser();
+                    usingLaser = true;
+                    mode = 2;
+                }
+            }
+
+            if (laserLine != null)
+            {
+                laserLine.enabled = usingLaser;
+            }
+
+            UpdateSound(mode);
+            UpdateNoFeedback();
+        }
+
+        // Magnify / shrink sting when the beam starts, then a beam hum pitched up or down while held
+        void UpdateSound(int mode)
+        {
+            if (mode == beamMode)
+                return;
+            beamMode = mode;
+
+            if (mode == 0)
+            {
+                sfx.Stop();
+                return;
+            }
+            sfx.Play(mode == 1 ? growSound : shrinkSound);
+            sfx.Loop(beamLoop, mode == 1 ? 1.15f : 0.8f);
+        }
+
+        void DetectTarget()
+        {
+            Ray ray = playerCamera.ViewportPointToRay(
+                new Vector3(0.5f, 0.5f, 0f));
+
+            int raycastMask =
+                ~LayerMask.GetMask("ObjectBarrier", "Glass");
+
+            if (Physics.Raycast(ray, out RaycastHit hit, range, raycastMask))
+            {
+                currentHitPoint = hit.point;
+
+                ResizableObject resizable =
+                    hit.collider.GetComponent<ResizableObject>();
+
+                MoveableObject moveable =
+                    hit.collider.GetComponentInParent<MoveableObject>();
+
+                if (moveable != null && moveable.isBeingHeld)
+                {
+                    RemoveHighlight();
+                    return;
+                }
+
+                if (resizable != null)
+                {
+                    if (currentTarget != resizable)
+                    {
+                        RemoveHighlight();
+
+                        currentTarget = resizable;
+
+                        currentOutline =
+                            currentTarget.GetComponent<OutlineTarget>();
+
+                        if (currentOutline != null)
+                        {
+                            currentOutline.ShowOutline();
+                        }
+                    }
+
+                    return;
+                }
+            }
+
+            RemoveHighlight();
+        }
+
+        void UpdateLaser()
+        {
+            if (laserLine == null || shootPoint == null)
+                return;
+
+            laserLine.SetPosition(0, shootPoint.position);
+            laserLine.SetPosition(1, currentHitPoint);
+        }
+
+        void RemoveHighlight()
+        {
+            if (currentOutline != null)
+            {
+                currentOutline.HideOutline();
+            }
+
+            currentOutline = null;
+            currentTarget = null;
+        }
+
+        private void HandleScaleLimitFeedback()
+        {
+            if (!currentTarget.ScaleLimitReached)
+            {
+                if (laserLine != null &&
+                    greenLaserMaterial != null)
+                {
+                    laserLine.material =
+                        greenLaserMaterial;
+                }
+
+                return;
+            }
+
+            if (laserLine != null &&
+                redLaserMaterial != null)
+            {
+                laserLine.material =
+                    redLaserMaterial;
+            }
+
+            if (Time.time - lastLimitFeedbackTime < 0.15f)
+                return;
+
+            lastLimitFeedbackTime = Time.time;
+
+            currentTarget.Pulse();
+
+            if (currentOutline != null)
+                currentOutline.FlashRed();
+
+            ShakeGun();
+        }
+
+        private void ShakeGun()
+        {
+            if (gunVisual == null || shakeRunning)
+                return;
+
+            StartCoroutine(ShakeRoutine());
+        }
+
+        private IEnumerator ShakeRoutine()
+        {
+            shakeRunning = true;
+
+            Vector3 originalPos =
+                gunVisual.localPosition;
+
+            float timer = 0f;
+
+            while (timer < shakeDuration)
+            {
+                timer += Time.deltaTime;
+
+                gunVisual.localPosition =
+                    originalPos +
+                    Random.insideUnitSphere *
+                    shakeAmount;
+
+                yield return null;
+            }
+
+            gunVisual.localPosition =
+                originalPos;
+
+            shakeRunning = false;
+        }
+
+        private void TriggerNoFeedback()
+        {
+            isPlayingNoFeedback = true;
+            noFeedbackTimer = noRotationDuration;
+        }
+
+        private void UpdateNoFeedback()
+        {
+            if (gunVisual == null)
+                return;
+
+            if (isPlayingNoFeedback)
+            {
+                noFeedbackTimer -= Time.deltaTime;
+
+                float progress =
+                    1f - (noFeedbackTimer / noRotationDuration);
+
+                float angle =
+                    Mathf.Sin(progress * Mathf.PI * 4f) *
+                    noRotationAngle;
+
+                Vector3 rot = gunVisual.localEulerAngles;
+                rot.z = gunStartRotation.z + angle;
+                gunVisual.localEulerAngles = rot;
+
+                if (noFeedbackTimer <= 0f)
+                {
+                    isPlayingNoFeedback = false;
+
+                    rot = gunVisual.localEulerAngles;
+                    rot.z = gunStartRotation.z;
+                    gunVisual.localEulerAngles = rot;
+                }
+            }
+            else
+            {
+                Vector3 rot = gunVisual.localEulerAngles;
+
+                rot.z = Mathf.LerpAngle(
+                    rot.z,
+                    gunStartRotation.z,
+                    Time.deltaTime * 10f);
+
+                gunVisual.localEulerAngles = rot;
+            }
+        }
+
+        private bool HasValidTarget()
+        {
+            Ray ray = playerCamera.ViewportPointToRay(
+                new Vector3(0.5f, 0.5f, 0f));
+
+            int raycastMask =
+                ~LayerMask.GetMask("ObjectBarrier", "Glass");
+
+            if (Physics.Raycast(ray, out RaycastHit hit, 1000f, raycastMask))
+            {
+                ResizableObject resizable =
+                    hit.collider.GetComponent<ResizableObject>();
+
+                MoveableObject moveable =
+                    hit.collider.GetComponentInParent<MoveableObject>();
+
+                if (moveable != null && moveable.isBeingHeld)
+                    return false;
+
+                return resizable != null &&
+                       hit.distance <= range;
+            }
+
+            return false;
+        }
+
+    }
+}
