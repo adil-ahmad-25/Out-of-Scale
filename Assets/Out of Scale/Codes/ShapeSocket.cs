@@ -14,6 +14,7 @@ namespace OutOfScale
         [Header("Snap")]
         public Transform snapPoint;
         public float snapDistance = 1f;
+        public float rotationTolerance = 10f;
 
         public bool IsSolved { get; private set; }
 
@@ -32,6 +33,14 @@ namespace OutOfScale
             float scale =
                 requiredObject.transform.localScale.x;
 
+            float angleDifference =
+                Quaternion.Angle(
+                requiredObject.transform.rotation,
+                snapPoint.rotation);
+
+            if (angleDifference > rotationTolerance)
+                return;
+
             bool correctSize =
                 Mathf.Abs(scale - targetScale)
                 <= scaleTolerance;
@@ -42,23 +51,30 @@ namespace OutOfScale
             SnapObject();
         }
 
+        private void LateUpdate()
+        {
+            if (IsSolved)
+            {
+                requiredObject.transform.position = snapPoint.position;
+                requiredObject.transform.rotation = snapPoint.rotation;
+            }
+        }
+
         private void SnapObject()
         {
             IsSolved = true;
 
-            requiredObject.transform.position =
-                snapPoint.position;
+            requiredObject.transform.SetParent(snapPoint);
+            requiredObject.transform.localPosition = Vector3.zero;
+            requiredObject.transform.localRotation = Quaternion.identity;
 
-            requiredObject.transform.rotation =
-                snapPoint.rotation;
-
-            Rigidbody rb =
-                requiredObject.GetComponent<Rigidbody>();
+            Rigidbody rb = requiredObject.GetComponent<Rigidbody>();
 
             if (rb != null)
             {
                 rb.linearVelocity = Vector3.zero;
                 rb.angularVelocity = Vector3.zero;
+                rb.constraints = RigidbodyConstraints.FreezeAll;
                 rb.isKinematic = true;
             }
 
