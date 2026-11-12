@@ -27,8 +27,10 @@ namespace OutOfScale
         private FPSController player;
 
         public bool ScaleLimitReached { get; private set; }
+        public float ScaleMultiplier => scaleMultiplier;
 
         private bool pulseRunning;
+
 
         private void OnValidate()
         {

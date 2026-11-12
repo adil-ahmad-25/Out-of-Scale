@@ -19,24 +19,27 @@ namespace OutOfScale
 
         private void Update()
         {
-            if (!open)
+            bool allSolved = true;
+
+            foreach (ObjectSwitch sw in switches)
             {
-                bool allSolved = true;
-
-                foreach (ObjectSwitch sw in switches)
+                if (!sw.IsSolved)
                 {
-                    if (!sw.IsSolved)
-                    {
-                        allSolved = false;
-                        break;
-                    }
+                    allSolved = false;
+                    break;
                 }
+            }
 
-                if (allSolved)
-                {
-                    open = true;
-                    Hud.Show("The door is open.");
-                }
+            // Only show message when changing state
+            if (allSolved && !open)
+            {
+                open = true;
+                Hud.Show("The door is open.");
+            }
+            else if (!allSolved && open)
+            {
+                open = false;
+                Hud.Show("The door is closed.");
             }
 
             if (door != null)
@@ -52,8 +55,7 @@ namespace OutOfScale
 
                 if (Mathf.Abs(deltaAngle) > 0.001f)
                 {
-                    Vector3 pivot =
-                        door.TransformPoint(pivotOffset);
+                    Vector3 pivot = door.TransformPoint(pivotOffset);
 
                     door.RotateAround(
                         pivot,

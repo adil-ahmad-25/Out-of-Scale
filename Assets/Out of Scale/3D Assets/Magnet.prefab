@@ -1486,7 +1486,7 @@ MonoBehaviour:
   scaleSpeed: 0.75
   groundLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 192
 --- !u!65 &6342937865671842822
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1541,7 +1541,7 @@ MonoBehaviour:
   outlineWidth: 10
   defaultColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   heldColor: {r: 0, g: 1, b: 1, a: 1}
-  idleOutlineWidth: 2
+  idleOutlineWidth: 4
   idleColor: {r: 0, g: 0.733, b: 1, a: 1}
   outlineDistance: 7
 --- !u!1 &5795968254822259277
@@ -1612,8 +1612,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23ad0597851e40248afa893503932524, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Magnet
-  minScale: 0.1
-  maxScale: 1
+  resizableObject: {fileID: 6450972717887372053}
   minForce: 10
   maxForce: 100
 --- !u!1001 &5192058729591168553

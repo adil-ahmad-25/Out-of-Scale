@@ -1,9 +1,14 @@
 using System.Collections.Generic;
 using UnityEngine;
+using OutOfScale;
 
 public class Magnet : MonoBehaviour
 {
+    [Header("Resizable Object")]
+    [SerializeField] private ResizableObject resizableObject;
+
     [Header("Force Settings")]
+    [Tooltip("Scale range used only when no Resizable Object is assigned.")]
     [SerializeField] private float minScale = 0.2f;
     [SerializeField] private float maxScale = 1f;
 
@@ -56,18 +61,27 @@ public class Magnet : MonoBehaviour
         if (stayAwake && body != null)
             body.WakeUp();
 
-        float currentScale = useWorldScale ? transform.lossyScale.x : transform.localScale.x;
+        // No ResizableObject assigned (e.g. Magnet Foundry magnets): read the transform scale instead.
+        float t = resizableObject != null
+            ? Mathf.InverseLerp(resizableObject.minScale, resizableObject.maxScale, resizableObject.ScaleMultiplier)
+            : Mathf.InverseLerp(minScale, maxScale, useWorldScale ? transform.lossyScale.x : transform.localScale.x);
 
-        float t = Mathf.InverseLerp(minScale, maxScale, currentScale);
-        float currentForce = Mathf.Lerp(minForce, maxForce, t);
+        float currentForce = Mathf.Lerp(
+            minForce,
+            maxForce,
+            t);
 
         foreach (Rigidbody rb in nearbyObjects)
         {
             if (rb == null)
                 continue;
 
-            Vector3 direction = (transform.position - rb.position).normalized;
-            rb.AddForce(direction * currentForce, ForceMode.Force);
+            Vector3 direction =
+                (transform.position - rb.position).normalized;
+
+            rb.AddForce(
+                direction * currentForce,
+                ForceMode.Force);
         }
     }
 }

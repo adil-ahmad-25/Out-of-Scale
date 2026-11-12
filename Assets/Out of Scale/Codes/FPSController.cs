@@ -201,5 +201,19 @@ namespace OutOfScale
                     hit.collider.GetComponent<MoveableObject>();
             }
         }
+
+        public void SetLookRotation(Quaternion rotation)
+        {
+            Vector3 euler = rotation.eulerAngles;
+
+            yRotation = euler.y;
+            xRotation = 0f;
+
+            rb.rotation = Quaternion.Euler(0f, yRotation, 0f);
+            transform.rotation = Quaternion.Euler(0f, yRotation, 0f);
+
+            cameraHolder.rotation =
+                Quaternion.Euler(xRotation, yRotation, 0f);
+        }
     }
 }
