@@ -6,7 +6,7 @@ namespace OutOfScale
     // Title screen: slow camera-style drift over the background, buttons slide in. The title stays still.
     public class MainMenu : MenuPages
     {
-        public string gameScene = "OutOfScale_Test";
+        public string gameScene = "OutOfScale 1";
         public RectTransform background;
         public RectTransform title;
         public CanvasGroup titleGroup;

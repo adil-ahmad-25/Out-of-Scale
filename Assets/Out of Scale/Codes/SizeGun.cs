@@ -36,10 +36,6 @@ namespace OutOfScale
         private float noFeedbackTimer;
         private Vector3 gunStartRotation;
 
-        // Fired when the beam starts, stops or switches: 0 idle, 1 growing, 2 shrinking
-        public event System.Action<int> BeamChanged;
-        // Set by PlayerAudio, which plays the gun's sounds through the AudioManager instead
-        public bool SilenceOwnSound { get; set; }
 
         private SfxPlayer sfx;
         // 0 idle, 1 growing, 2 shrinking
@@ -129,13 +125,7 @@ namespace OutOfScale
             if (mode == beamMode)
                 return;
             beamMode = mode;
-            BeamChanged?.Invoke(mode);
 
-            if (SilenceOwnSound)
-            {
-                sfx.Stop();
-                return;
-            }
             if (mode == 0)
             {
                 sfx.Stop();
