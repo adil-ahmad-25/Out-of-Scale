@@ -1,0 +1,669 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using Random = UnityEngine.Random;
+
+namespace OutOfScale
+{
+    // One place for every sound in the game. Sounds are named entries in the AudioManager prefab
+    // (Audio/Resources/AudioManager). You don't need to put it in a scene: the first call loads it.
+    //   AudioManager.Play("ui_click");                           2D, for UI and the player's own sounds
+    //   AudioManager.PlayAt("door_open", transform.position);    3D at a point
+    //   SoundHandle hum = AudioManager.PlayAt("hum", transform); 3D, follows the transform
+    //   hum.Stop(0.5f);                                           fade out over half a second
+    //   AudioManager.PlayMusic("level_theme");                   crossfades on the BGM channel
+    //   AudioManager.PlayAmbience("ambience_room_tone");         background loop; the prefab's Ambience plays from game start
+    // Volumes follow the SFX / BGM sliders in GameSettings; Master is applied through AudioListener.volume.
+    // A missing id or clip logs one warning and plays nothing, so a typo never breaks gameplay.
+    [DisallowMultipleComponent]
+    public class AudioManager : MonoBehaviour
+    {
+        [Serializable]
+        public class Sound
+        {
+            public string id;
+            [Tooltip("One is picked at random each play, never the same one twice in a row.")]
+            public AudioClip[] clips;
+            [Range(0f, 1f)] public float volume = 0.8f;
+            [Tooltip("Random volume drop per play. 0 = always the same.")]
+            [Range(0f, 0.5f)] public float volumeVariation;
+            [Tooltip("Random pitch between x and y. (1, 1) = no change.")]
+            public Vector2 pitch = Vector2.one;
+            public AudioChannel.Channel channel = AudioChannel.Channel.Sfx;
+            public bool loop;
+            [Tooltip("Plays that come sooner than this after the last one are skipped (seconds). Stops spam stacking.")]
+            [Min(0f)] public float cooldown;
+            [Tooltip("Keep playing while the pause menu pauses audio. For UI sounds.")]
+            public bool ignorePause;
+            [Tooltip("3D only: full volume inside this distance.")]
+            [Min(0f)] public float minDistance = 1f;
+            [Tooltip("3D only: silent beyond this distance.")]
+            [Min(0.01f)] public float maxDistance = 30f;
+
+            // Inspector-added list entries skip field initialisers, so OnValidate fills in defaults once
+            [SerializeField, HideInInspector] internal bool initialised = true;
+
+            [NonSerialized] internal int lastClip = -1;
+            [NonSerialized] internal float lastPlayed = float.NegativeInfinity;
+
+            internal void ApplyDefaults()
+            {
+                volume = 0.8f;
+                pitch = Vector2.one;
+                minDistance = 1f;
+                maxDistance = 30f;
+                initialised = true;
+            }
+
+            internal AudioClip Pick()
+            {
+                int n = clips != null ? clips.Length : 0;
+                if (n == 0) return null;
+                int i = lastClip < 0 || n == 1 ? Random.Range(0, n) : (lastClip + Random.Range(1, n)) % n;
+                lastClip = i;
+                return clips[i];
+            }
+        }
+
+        // One pooled AudioSource. version goes up every time it is freed so old SoundHandles go stale.
+        internal sealed class Voice
+        {
+            public AudioSource source;
+            public int version;
+            public bool busy;
+            public AudioChannel.Channel channel;
+            public float volume;
+            public float fade = 1f;
+            public float fadeSpeed;
+            public Transform follow;
+            public bool following;
+            public bool ignorePause;
+            public float started;
+        }
+
+        const string PrefabPath = "AudioManager";
+
+        [SerializeField] List<Sound> sounds = new List<Sound>();
+        [Tooltip("AudioSources made up front. More are added when needed, up to Max Voices.")]
+        [SerializeField, Min(1)] int startVoices = 16;
+        [Tooltip("When every voice is busy the oldest non-looping sound is cut off.")]
+        [SerializeField, Min(1)] int maxVoices = 48;
+        [SerializeField, Range(0f, 1f)] float musicVolume = 1f;
+        [Tooltip("Sound id that loops in the background from game start, in every scene. Empty = none.")]
+        [SerializeField] string ambience;
+        [Tooltip("Seconds the ambience takes to fade in at game start.")]
+        [SerializeField, Min(0f)] float ambienceFade = 2f;
+
+        static AudioManager instance;
+        static bool quitting;
+
+        readonly Dictionary<string, Sound> lookup = new Dictionary<string, Sound>(StringComparer.OrdinalIgnoreCase);
+        readonly HashSet<string> warned = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        readonly List<Voice> voices = new List<Voice>();
+        readonly AudioSource[] music = new AudioSource[2];
+        readonly float[] musicFade = new float[2];
+        readonly float[] musicTarget = new float[2];
+        readonly float[] musicBase = new float[2];
+        float musicFadeSpeed = 1f;
+        int musicCurrent;
+        SoundHandle ambienceHandle;
+        string ambienceId;
+        bool ready;
+
+        // Enter Play Mode with domain reload off keeps statics, so clear them each play
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            instance = null;
+            quitting = false;
+        }
+
+        // Creates the manager as the game starts so the ambience plays without any script asking for a sound first
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        static void Boot()
+        {
+            var m = Instance;
+            if (m != null && !string.IsNullOrEmpty(m.ambience))
+                m.StartAmbience(m.ambience, m.ambienceFade);
+        }
+
+        // Editor tools set the default ambience; at runtime use PlayAmbience
+        public string Ambience
+        {
+            get => ambience;
+            set => ambience = value;
+        }
+
+        public static AudioManager Instance
+        {
+            get
+            {
+                if (instance != null || quitting || !Application.isPlaying)
+                    return instance;
+
+                instance = FindFirstObjectByType<AudioManager>();
+                if (instance == null)
+                {
+                    var prefab = Resources.Load<AudioManager>(PrefabPath);
+                    if (prefab == null)
+                        Debug.LogWarning("[AudioManager] No AudioManager prefab in a Resources folder; using an empty one. Run Tools/Out of Scale/Audio/Create Or Update Audio Manager.");
+                    instance = prefab != null ? Instantiate(prefab) : new GameObject().AddComponent<AudioManager>();
+                    instance.name = "AudioManager";
+                }
+                instance.Init();
+                return instance;
+            }
+        }
+
+        // ---------- Public API ----------
+
+        // 2D sound. volume multiplies the sound's own volume.
+        public static SoundHandle Play(string id, float volume = 1f)
+        {
+            var m = Instance;
+            return m != null ? m.PlaySound(m.Find(id), volume, false, Vector3.zero, null) : default;
+        }
+
+        // 3D sound at a fixed point
+        public static SoundHandle PlayAt(string id, Vector3 position, float volume = 1f)
+        {
+            var m = Instance;
+            return m != null ? m.PlaySound(m.Find(id), volume, true, position, null) : default;
+        }
+
+        // 3D sound that follows a transform (a looping one stops by itself if the transform is destroyed)
+        public static SoundHandle PlayAt(string id, Transform follow, float volume = 1f)
+        {
+            var m = Instance;
+            if (m == null) return default;
+            return m.PlaySound(m.Find(id), volume, true, follow != null ? follow.position : Vector3.zero, follow);
+        }
+
+        // A clip that isn't in the library, on the SFX channel
+        public static SoundHandle Play(AudioClip clip, float volume = 1f)
+        {
+            var m = Instance;
+            return m != null ? m.StartClip(clip, volume, 1f, AudioChannel.Channel.Sfx, false, false, false, Vector3.zero, null, 1f, 30f) : default;
+        }
+
+        public static SoundHandle PlayAt(AudioClip clip, Vector3 position, float volume = 1f)
+        {
+            var m = Instance;
+            return m != null ? m.StartClip(clip, volume, 1f, AudioChannel.Channel.Sfx, false, false, true, position, null, 1f, 30f) : default;
+        }
+
+        // A clip that isn't in the library, in 3D, following a transform, with its own loop and distances
+        public static SoundHandle PlayAt(AudioClip clip, Transform follow, float volume, bool loop,
+            float minDistance, float maxDistance, float pitch = 1f)
+        {
+            var m = Instance;
+            if (m == null) return default;
+            return m.StartClip(clip, volume, pitch, AudioChannel.Channel.Sfx, loop, false, true,
+                follow != null ? follow.position : Vector3.zero, follow, minDistance, maxDistance);
+        }
+
+        // Crossfades to this sound's clip on the BGM channel. Playing the track that's already on does nothing.
+        public static void PlayMusic(string id, float fade = 1f)
+        {
+            var m = Instance;
+            if (m == null) return;
+            var s = m.Find(id);
+            if (s != null) m.StartMusic(m.PickClip(s), s.volume, fade);
+        }
+
+        public static void PlayMusic(AudioClip clip, float fade = 1f, float volume = 1f)
+        {
+            var m = Instance;
+            if (m != null) m.StartMusic(clip, volume, fade);
+        }
+
+        public static void StopMusic(float fade = 1f)
+        {
+            var m = Instance;
+            if (m == null) return;
+            m.musicFadeSpeed = fade > 0f ? 1f / fade : float.PositiveInfinity;
+            m.musicTarget[0] = m.musicTarget[1] = 0f;
+        }
+
+        // Swaps the background loop (room tone, wind...) with a crossfade. It always loops, in 2D.
+        public static void PlayAmbience(string id, float fade = 2f)
+        {
+            var m = Instance;
+            if (m != null) m.StartAmbience(id, fade);
+        }
+
+        public static void StopAmbience(float fade = 2f)
+        {
+            var m = Instance;
+            if (m == null) return;
+            m.ambienceHandle.Stop(fade);
+            m.ambienceId = null;
+        }
+
+        // Stops every sound effect (not music or ambience)
+        public static void StopAll(float fade = 0f)
+        {
+            var m = Instance;
+            if (m == null) return;
+            var keep = m.ambienceHandle.Voice;
+            foreach (var v in m.voices)
+                if (v.busy && v != keep) m.StopVoice(v, fade);
+        }
+
+        // How far a library sound carries in 3D, or 0 if there's no such sound
+        public static float MaxDistance(string id)
+        {
+            var m = Instance;
+            var s = m != null ? m.Find(id) : null;
+            return s != null ? s.maxDistance : 0f;
+        }
+
+        public static bool Has(string id)
+        {
+            var m = Instance;
+            return m != null && !string.IsNullOrEmpty(id) && m.lookup.ContainsKey(id);
+        }
+
+        // Adds a sound to the library. Works at runtime too; an existing id is replaced.
+        public void AddSound(Sound sound)
+        {
+            if (sound == null) return;
+            sounds.RemoveAll(s => s != null && string.Equals(s.id, sound.id, StringComparison.OrdinalIgnoreCase));
+            sounds.Add(sound);
+            if (ready) Register(sound);
+        }
+
+        // Library lookup that also works in edit mode (for editor tools)
+        public bool Contains(string id) =>
+            sounds.Exists(s => s != null && string.Equals(s.id, id, StringComparison.OrdinalIgnoreCase));
+
+        // Every id in the library, in edit mode too (for the [SoundId] dropdown)
+        public IEnumerable<string> SoundIds
+        {
+            get
+            {
+                foreach (var s in sounds)
+                    if (s != null && !string.IsNullOrWhiteSpace(s.id))
+                        yield return s.id;
+            }
+        }
+
+        // MaxDistance that reads the library directly, so it works on the prefab in edit mode
+        public float MaxDistanceOf(string id)
+        {
+            var s = sounds.Find(x => x != null && string.Equals(x.id, id, StringComparison.OrdinalIgnoreCase));
+            return s != null ? s.maxDistance : 0f;
+        }
+
+        // ---------- Lifetime ----------
+
+        void Awake()
+        {
+            if (instance != null && instance != this)
+            {
+                // A copy from another scene; the first one stays
+                Destroy(gameObject);
+                return;
+            }
+            instance = this;
+            if (transform.parent != null) transform.SetParent(null);
+            DontDestroyOnLoad(gameObject);
+            Init();
+        }
+
+        void Init()
+        {
+            if (ready) return;
+            ready = true;
+
+            RebuildLookup();
+
+            maxVoices = Mathf.Max(maxVoices, startVoices);
+            for (int i = 0; i < startVoices; i++) voices.Add(CreateVoice());
+
+            for (int i = 0; i < 2; i++)
+            {
+                music[i] = CreateSource("Music " + (i + 1));
+                music[i].loop = true;
+            }
+        }
+
+        void OnEnable() => GameSettings.Changed += ApplyVolumes;
+        void OnDisable() => GameSettings.Changed -= ApplyVolumes;
+        void OnApplicationQuit() => quitting = true;
+
+        void OnDestroy()
+        {
+            if (instance == this) instance = null;
+        }
+
+        void OnValidate()
+        {
+            foreach (var s in sounds)
+            {
+                if (s == null) continue;
+                if (!s.initialised) s.ApplyDefaults();
+                if (s.maxDistance <= s.minDistance) s.maxDistance = s.minDistance + 0.01f;
+            }
+            // Library edits made in play mode take effect straight away
+            if (ready && Application.isPlaying) RebuildLookup();
+        }
+
+        void RebuildLookup()
+        {
+            lookup.Clear();
+            foreach (var s in sounds) Register(s);
+        }
+
+        void Register(Sound s)
+        {
+            if (s == null) return;
+            if (string.IsNullOrWhiteSpace(s.id))
+            {
+                Debug.LogWarning("[AudioManager] A sound in the library has no id and can't be played.", this);
+                return;
+            }
+            if (lookup.TryGetValue(s.id, out var existing) && existing != s && sounds.Contains(existing))
+                Debug.LogWarning($"[AudioManager] Two sounds are called '{s.id}'; the later one is used.", this);
+            lookup[s.id] = s;
+        }
+
+        // ---------- Playing ----------
+
+        Sound Find(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return null;
+            if (lookup.TryGetValue(id, out var s)) return s;
+            WarnOnce(id, $"[AudioManager] No sound called '{id}'. Add it to the AudioManager prefab's library.");
+            return null;
+        }
+
+        AudioClip PickClip(Sound s)
+        {
+            var clip = s.Pick();
+            if (clip == null)
+                WarnOnce(s.id, $"[AudioManager] Sound '{s.id}' has no clip (or an empty slot).");
+            return clip;
+        }
+
+        SoundHandle PlaySound(Sound s, float volume, bool spatial, Vector3 position, Transform follow)
+        {
+            if (s == null) return default;
+
+            float now = Time.unscaledTime;
+            if (s.cooldown > 0f && now - s.lastPlayed < s.cooldown) return default;
+
+            var clip = PickClip(s);
+            if (clip == null) return default;
+            s.lastPlayed = now;
+
+            float vol = s.volume * volume * (1f - Random.Range(0f, s.volumeVariation));
+            float lo = Mathf.Min(s.pitch.x, s.pitch.y), hi = Mathf.Max(s.pitch.x, s.pitch.y);
+            float pitch = hi > 0f ? Random.Range(lo, hi) : 1f;
+            return StartClip(clip, vol, pitch, s.channel, s.loop, s.ignorePause, spatial, position, follow, s.minDistance, s.maxDistance);
+        }
+
+        SoundHandle StartClip(AudioClip clip, float volume, float pitch, AudioChannel.Channel channel, bool loop,
+            bool ignorePause, bool spatial, Vector3 position, Transform follow, float minDistance, float maxDistance)
+        {
+            if (clip == null) return default;
+
+            var v = GetFreeVoice();
+            if (v == null) return default;
+
+            var src = v.source;
+            src.clip = clip;
+            src.loop = loop;
+            src.pitch = pitch;
+            src.ignoreListenerPause = ignorePause;
+            src.spatialBlend = spatial ? 1f : 0f;
+            src.minDistance = minDistance;
+            src.maxDistance = Mathf.Max(maxDistance, minDistance + 0.01f);
+            src.transform.position = position;
+
+            v.busy = true;
+            v.channel = channel;
+            v.volume = volume;
+            v.fade = 1f;
+            v.fadeSpeed = 0f;
+            v.follow = follow;
+            v.following = follow != null;
+            v.ignorePause = ignorePause;
+            v.started = Time.unscaledTime;
+            ApplyVolume(v);
+            src.Play();
+            return new SoundHandle(v);
+        }
+
+        Voice GetFreeVoice()
+        {
+            foreach (var v in voices)
+                if (!v.busy) return v;
+
+            if (voices.Count < maxVoices)
+            {
+                var v = CreateVoice();
+                voices.Add(v);
+                return v;
+            }
+
+            // Every voice is busy: cut the oldest one-shot. Loops are never stolen.
+            Voice oldest = null;
+            foreach (var v in voices)
+                if (!v.source.loop && (oldest == null || v.started < oldest.started))
+                    oldest = v;
+            if (oldest == null)
+            {
+                WarnOnce("#voices", $"[AudioManager] All {maxVoices} voices are playing loops; raise Max Voices or stop some loops.");
+                return null;
+            }
+            Release(oldest);
+            return oldest;
+        }
+
+        internal void StopVoice(Voice v, float fade)
+        {
+            if (fade <= 0f) Release(v);
+            else v.fadeSpeed = -1f / fade;
+        }
+
+        void Release(Voice v)
+        {
+            v.source.Stop();
+            v.source.clip = null;
+            v.busy = false;
+            v.follow = null;
+            v.following = false;
+            v.version++;
+        }
+
+        void StartAmbience(string id, float fade)
+        {
+            if (string.Equals(id, ambienceId, StringComparison.OrdinalIgnoreCase) && ambienceHandle.IsPlaying) return;
+
+            ambienceHandle.Stop(fade);
+            ambienceId = id;
+            ambienceHandle = PlaySound(Find(id), 1f, false, Vector3.zero, null);
+
+            var v = ambienceHandle.Voice;
+            if (v == null) return;
+            v.source.loop = true;
+            v.ignorePause = false;
+            FadeIn(v, fade);
+        }
+
+        void FadeIn(Voice v, float fade)
+        {
+            if (fade <= 0f) return;
+            v.fade = 0f;
+            v.fadeSpeed = 1f / fade;
+            ApplyVolume(v);
+        }
+
+        void StartMusic(AudioClip clip, float volume, float fade)
+        {
+            if (clip == null) return;
+            var cur = music[musicCurrent];
+            if (cur.clip == clip && cur.isPlaying && musicTarget[musicCurrent] > 0f) return;
+
+            int next = 1 - musicCurrent;
+            musicFadeSpeed = fade > 0f ? 1f / fade : float.PositiveInfinity;
+            musicTarget[musicCurrent] = 0f;
+
+            var src = music[next];
+            src.clip = clip;
+            musicBase[next] = volume;
+            musicFade[next] = fade > 0f ? 0f : 1f;
+            musicTarget[next] = 1f;
+            ApplyMusicVolume(next);
+            src.Play();
+            musicCurrent = next;
+        }
+
+        // ---------- Per frame ----------
+
+        void LateUpdate()
+        {
+            float dt = Time.unscaledDeltaTime;
+            bool listenerPaused = AudioListener.pause;
+
+            foreach (var v in voices)
+            {
+                if (!v.busy) continue;
+
+                if (v.following)
+                {
+                    if (v.follow == null)
+                    {
+                        if (v.source.loop) { Release(v); continue; }
+                        v.following = false;
+                    }
+                    else v.source.transform.position = v.follow.position;
+                }
+
+                if (v.fadeSpeed != 0f)
+                {
+                    v.fade += v.fadeSpeed * dt;
+                    if (v.fade <= 0f) { Release(v); continue; }
+                    if (v.fade >= 1f) { v.fade = 1f; v.fadeSpeed = 0f; }
+                    ApplyVolume(v);
+                }
+
+                // Never free a voice just because the pause menu paused it
+                bool paused = listenerPaused && !v.ignorePause;
+                if (!paused && !v.source.isPlaying) Release(v);
+            }
+
+            for (int i = 0; i < 2; i++)
+            {
+                if (musicFade[i] == musicTarget[i]) continue;
+                musicFade[i] = Mathf.MoveTowards(musicFade[i], musicTarget[i], musicFadeSpeed * dt);
+                ApplyMusicVolume(i);
+                if (musicFade[i] <= 0f && musicTarget[i] <= 0f) music[i].Stop();
+            }
+        }
+
+        // ---------- Volume ----------
+
+        static float ChannelVolume(AudioChannel.Channel c) =>
+            c == AudioChannel.Channel.Bgm ? GameSettings.Bgm : GameSettings.Sfx;
+
+        void ApplyVolume(Voice v) =>
+            v.source.volume = Mathf.Clamp01(v.volume * v.fade * ChannelVolume(v.channel));
+
+        void ApplyMusicVolume(int i) =>
+            music[i].volume = Mathf.Clamp01(musicBase[i] * musicFade[i] * musicVolume * GameSettings.Bgm);
+
+        void ApplyVolumes()
+        {
+            if (!ready) return;
+            foreach (var v in voices)
+                if (v.busy) ApplyVolume(v);
+            for (int i = 0; i < 2; i++) ApplyMusicVolume(i);
+        }
+
+        // ---------- Helpers ----------
+
+        Voice CreateVoice() => new Voice { source = CreateSource("Voice " + (voices.Count + 1)) };
+
+        AudioSource CreateSource(string sourceName)
+        {
+            var go = new GameObject(sourceName);
+            go.transform.SetParent(transform, false);
+            var src = go.AddComponent<AudioSource>();
+            src.playOnAwake = false;
+            src.spatialBlend = 0f;
+            src.rolloffMode = AudioRolloffMode.Linear;
+            src.dopplerLevel = 0f;
+            return src;
+        }
+
+        void WarnOnce(string key, string message)
+        {
+            if (warned.Add(key)) Debug.LogWarning(message, this);
+        }
+
+        internal static void FadeInHandle(Voice v, float fade)
+        {
+            if (instance != null) instance.FadeIn(v, fade);
+        }
+
+        internal static void StopHandle(Voice v, float fade)
+        {
+            if (instance != null) instance.StopVoice(v, fade);
+        }
+    }
+
+    // Returned by every AudioManager.Play call. Safe to keep: once the sound ends or its voice is reused,
+    // IsPlaying turns false and Stop() does nothing. default(SoundHandle) is a valid empty handle.
+    public readonly struct SoundHandle
+    {
+        readonly AudioManager.Voice voice;
+        readonly int version;
+
+        internal SoundHandle(AudioManager.Voice voice)
+        {
+            this.voice = voice;
+            version = voice.version;
+        }
+
+        public bool IsPlaying => voice != null && voice.busy && voice.version == version && voice.source != null;
+
+        internal AudioManager.Voice Voice => IsPlaying ? voice : null;
+
+        public void Stop(float fade = 0f)
+        {
+            if (IsPlaying) AudioManager.StopHandle(voice, fade);
+        }
+
+        // Starts the sound from silence, e.g. a loop that shouldn't pop in
+        public void FadeIn(float seconds)
+        {
+            if (IsPlaying) AudioManager.FadeInHandle(voice, seconds);
+        }
+
+        // Playback position in seconds (wraps past the clip end). A random start keeps copies of one loop out of sync.
+        public float PlaybackTime
+        {
+            get => IsPlaying ? voice.source.time : 0f;
+            set
+            {
+                if (IsPlaying && voice.source.clip != null)
+                    voice.source.time = Mathf.Repeat(value, voice.source.clip.length);
+            }
+        }
+
+        public float Pitch
+        {
+            get => IsPlaying ? voice.source.pitch : 1f;
+            set { if (IsPlaying) voice.source.pitch = value; }
+        }
+
+        // Overrides the library's Loop setting for this one play
+        public bool Loop
+        {
+            get => IsPlaying && voice.source.loop;
+            set { if (IsPlaying) voice.source.loop = value; }
+        }
+    }
+}

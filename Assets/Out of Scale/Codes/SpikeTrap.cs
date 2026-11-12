@@ -6,7 +6,7 @@ public class SpikeTrap : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            CheckpointManager.Instance.ReloadFromCheckpoint();
+            OutOfScale.PauseMenu.Die();
         }
     }
 }
