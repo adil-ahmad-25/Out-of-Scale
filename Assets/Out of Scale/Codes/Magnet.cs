@@ -10,6 +10,19 @@ public class Magnet : MonoBehaviour
     [SerializeField] private float minForce = 20f;
     [SerializeField] private float maxForce = 100f;
 
+    [Tooltip("Off: reads this object's own scale, which stays 1 when the magnet sits on a resized parent, so force never changes. On: force follows the magnet's world size.")]
+    [SerializeField] private bool useWorldScale;
+
+    [Tooltip("Keeps this magnet's body awake. Two sleeping bodies send no trigger events, so a resting magnet grown next to a resting metal object never notices it.")]
+    [SerializeField] private bool stayAwake;
+
+    private Rigidbody body;
+
+    private void Awake()
+    {
+        body = GetComponentInParent<Rigidbody>();
+    }
+
     private readonly List<Rigidbody> nearbyObjects = new();
 
     private void OnTriggerEnter(Collider other)
@@ -40,7 +53,10 @@ public class Magnet : MonoBehaviour
 
     private void FixedUpdate()
     {
-        float currentScale = transform.localScale.x;
+        if (stayAwake && body != null)
+            body.WakeUp();
+
+        float currentScale = useWorldScale ? transform.lossyScale.x : transform.localScale.x;
 
         float t = Mathf.InverseLerp(minScale, maxScale, currentScale);
         float currentForce = Mathf.Lerp(minForce, maxForce, t);

@@ -30,7 +30,16 @@ public static class ClaudeCommandBridge
         if (!Directory.Exists(CommandFolder))
             return;
 
-        foreach (string file in Directory.GetFiles(CommandFolder, "*.cmd"))
+        string[] files = Directory.GetFiles(CommandFolder, "*.cmd");
+        if (files.Length == 0)
+            return;
+
+        // An unfocused editor doesn't auto-refresh, so pick up edited scripts first; run the commands after the reload
+        AssetDatabase.Refresh();
+        if (EditorApplication.isCompiling)
+            return;
+
+        foreach (string file in files)
         {
             string menuPath = File.ReadAllText(file).Trim();
             File.Delete(file);

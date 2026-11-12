@@ -32,6 +32,14 @@ namespace OutOfScale
         [Tooltip("Size of the sensor box (X = Width, Y = Height, Z = Depth).")]
         public Vector3 sensorSize = new Vector3(1f, 1f, 1f);
 
+        [Tooltip("Only bodies with this tag count, e.g. MetalObject. Empty counts everything, the player included.")]
+        public string requiredTag = "";
+
+        [Tooltip("Seconds the mass must stay in range before the door opens. 0 opens on the first touch.")]
+        public float holdTime = 0f;
+
+        private float inRangeFor;
+
         [Header("Plate Movement")]
         public Transform plateVisual;
 
@@ -68,7 +76,8 @@ namespace OutOfScale
                 halfExtents,
                 transform.rotation))
             {
-                if (hit.attachedRigidbody != null)
+                if (hit.attachedRigidbody != null &&
+                    (requiredTag.Length == 0 || hit.attachedRigidbody.CompareTag(requiredTag)))
                     bodies.Add(hit.attachedRigidbody);
             }
 
@@ -94,7 +103,10 @@ namespace OutOfScale
             }
 
             // Opens permanently once correct weight is reached
-            if (!open && mass >= minimumMass && mass <= maximumMass)
+            bool inRange = mass >= minimumMass && mass <= maximumMass;
+            inRangeFor = inRange ? inRangeFor + Time.fixedDeltaTime : 0f;
+
+            if (!open && inRange && inRangeFor >= holdTime)
             {
                 open = true;
                 Hud.Show("Perfect weight! The door is open.");

@@ -1,0 +1,2304 @@
+Scene merge report
+Base scene:  G:\GIT\Out-of-Scale---Prototype\Assets\Out of Scale\OutOfScale Final.unity
+Other scene: G:\GIT\Out-of-Scale---Prototype\Assets\Out of Scale\TongVisual.unity
+Lighting, skybox and fog from: base scene
+Nothing in this scene is baked, so there is nothing to rebake.
+
+Matched by ID: 162
+Matched by kind and place: 2
+Objects added: 542
+  of those, moved with their room: 209
+Objects left out: 81
+Components added to shared objects: 1
+Settings taken from the other scene: 87
+Settings kept from the base scene: 1442
+Problems already in the input scenes (not caused by this merge): 0
+
+Automatic fixes and final checks:
+  Ends tucked out of sight inside a wall or floor, left as they are: 22
+  Rounds of checking: 4
+  Moved clear of something solid: 9
+  Settled back onto a floor or ceiling: 0
+  Flickering faces separated: 50
+  Removed because they cut off a walkable route: 0
+  Walkable routes: every route in the base scene is still connected (44 walkable areas covering 3659 square units checked, for a player 0.86 wide and 3.12 tall).
+  Missing scripts in the new scene: 0. Missing prefabs: 0.
+  Added objects still mostly inside something solid: 0. Still visibly overlapping or poking through: 0.
+  Not checked by any tool: jumps, scaling puzzles, and whether it looks good.
+
+Room moves found:
+  shift -36.27, 0, 2.3: 68 objects lined up, 75 added objects moved with it
+  shift 19.88, 0, -37.24: 14 objects lined up, 94 added objects moved with it
+  shift 0, 0, 0: 8 objects lined up, 0 added objects moved with it
+  shift 1.58, 0, -7.95: 5 objects lined up, 40 added objects moved with it
+
+Rooms fitted:
+  141 objects fitted to their room
+  34 rooms matched between the two scenes.
+  Room x -100.9..-90.2 z -22.6..-7.6 -> x -81.0..-70.3 z -59.9..-44.8 (moved by (19.88, 0.00, -37.24), 85 objects)
+  Room x -112.3..-100.5 z 23.6..37.7 -> x -148.6..-136.8 z 25.9..40.0 (moved by (-36.27, 0.00, 2.30), 6 objects)
+  Room x -112.3..-100.5 z 8.5..14.1 -> x -148.6..-136.8 z 10.8..16.4 (moved by (-36.27, 0.00, 2.30), 4 objects)
+  Room x -112.3..-100.5 z 14.1..23.6 -> x -148.6..-136.8 z 16.4..25.9 (moved by (-36.27, 0.00, 2.30), 3 objects)
+  Room x -117.0..-109.6 z -22.6..-5.1 -> x -153.3..-145.9 z -20.3..-2.8 (moved by (-36.27, 0.00, 2.30), 9 objects)
+  Room x -131.2..-121.4 z -10.6..-5.1 -> x -167.5..-157.7 z -8.3..-2.8 (moved by (-36.27, 0.00, 2.30), 4 objects)
+  Room x -109.6..-100.9 z -22.8..-16.9 -> x -89.7..-81.0 z -60.0..-54.1 (moved by (19.88, 0.00, -37.24), 2 objects)
+  Room x -133.0..-126.4 z -5.1..10.2 -> x -169.3..-162.7 z -2.8..12.5 (moved by (-36.27, 0.00, 2.30), 6 objects)
+  Room x -106.0..-100.5 z 37.7..54.6 -> x -142.3..-136.8 z 40.0..56.8 (moved by (-36.27, 0.00, 2.30), 5 objects)
+  Room x -122.9..-108.7 z 41.3..56.8 -> x -159.2..-144.9 z 43.7..59.0 (moved by (-36.27, 0.00, 2.30), 0 objects)
+  Room x -100.5..-97.7 z 54.5..64.3 -> x -136.8..-133.9 z 56.8..66.7 (moved by (-36.27, 0.00, 2.30), 0 objects)
+  Room x -121.4..-117.0 z -20.8..-18.0 -> x -157.7..-153.3 z -18.4..-15.7 (moved by (-36.27, 0.00, 2.30), 1 objects)
+  Room x -136.6..-133.0 z 6.2..10.2 -> x -173.0..-169.3 z 8.5..12.5 (moved by (-36.27, 0.00, 2.30), 0 objects)
+  Room x -136.6..-133.0 z -5.1..1.0 -> x -173.0..-169.3 z -2.8..3.3 (moved by (-36.27, 0.00, 2.30), 2 objects)
+  Room x -106.0..-100.5 z 55.1..64.3 -> x -142.3..-136.8 z 56.8..66.7 (moved by (-36.27, 0.00, 2.30), 0 objects)
+  Room x -90.2..-81.5 z -13.2..-7.2 -> x -70.3..-61.7 z -50.2..-44.7 (fitted, 0 objects)
+  Room x -47.7..-36.5 z 22.9..37.0 -> x -46.8..-34.8 z 14.9..29.0 (fitted, 12 objects, wall kit)
+  Room x -37.8..-35.1 z -16.4..-4.5 -> x -37.8..-35.3 z -16.4..-4.1 (fitted, 2 objects)
+  Room x -126.4..-123.1 z 10.0..12.7 -> x -162.7..-159.3 z 12.3..14.8 (moved by (-36.27, 0.00, 2.30), 0 objects)
+  Room x -35.3..-22.4 z -16.4..-4.5 -> x -35.3..-23.3 z -16.4..-4.1 (fitted, 25 objects, wall kit)
+  Room x -22.4..-11.7 z -16.4..-4.5 -> x -23.3..-11.5 z -16.4..-4.1 (fitted, 36 objects, wall kit)
+  Room x -47.7..-37.8 z 9.0..22.9 -> x -46.8..-34.7 z 0.7..14.9 (fitted, 17 objects, wall kit)
+  Room x -136.6..-133.0 z -3.5..-1.0 -> x -172.1..-169.3 z -1.2..1.3 (moved by (-36.27, 0.00, 2.30), 1 objects)
+  Room x -136.6..-132.9 z 0.8..6.3 -> x -174.2..-169.2 z 3.1..8.6 (moved by (-36.27, 0.00, 2.30), 4 objects)
+  Room x -136.6..-133.0 z -5.1..0.8 -> x -174.2..-169.3 z -2.8..3.1 (moved by (-36.27, 0.00, 2.30), 0 objects)
+  Room x -136.6..-133.0 z 6.3..10.2 -> x -174.2..-169.2 z 8.6..12.5 (moved by (-36.27, 0.00, 2.30), 0 objects)
+  Room x -100.5..-97.7 z 42.3..54.5 -> x -136.8..-133.9 z 40.0..56.8 (moved by (-36.27, 0.00, 2.30), 23 objects)
+  Room x -105.4..-100.5 z 18.7..23.6 -> x -141.6..-138.1 z 21.1..25.9 (moved by (-36.27, 0.00, 2.30), 0 objects)
+  Room x -43.8..-37.8 z -16.4..9.0 -> x -43.4..-37.8 z -14.2..0.7 (fitted, 30 objects, wall kit)
+  Room x -119.7..-112.3 z 4.7..19.8 -> x -162.7..-148.6 z 7.0..16.2 (moved by (-36.27, 0.00, 2.30), 6 objects)
+  Room x -126.4..-119.7 z 4.7..19.8 -> x -162.7..-156.0 z 16.2..22.1 (moved by (-36.27, 0.00, 2.30), 5 objects)
+  Room x -121.4..-116.9 z -11.9..-5.1 -> x -157.7..-153.3 z -20.3..-2.8 (moved by (-36.27, 0.00, 2.30), 3 objects)
+  Room x -44.5..-39.4 z 37.0..51.7 -> x -47.0..-34.1 z 29.0..42.0 (fitted, 11 objects, wall kit)
+  Room x -58.1..-44.3 z 44.9..51.7 -> x -34.1..-25.6 z 36.4..42.0 (mirrored, only ceilings and lights, 2 objects, wall kit)
+  Wall kit Assets/Out of Scale/3D Assets/WallHigher.prefab: 27 plain walls swapped, 1 raised to the new ceiling, 1 strips closing gaps above doors and windows.
+  1 floors take the other scene's look; the base floor stays for collision.
+  Wall swaps made by the merge: 27 of 27 planned.
+
+Base walls replaced or refused:
+  Wall (139) at -43.13, 7.15, 28.8 is now WallHigher for Wall (139)
+  Wall (137) at -47.41, 11.49, 14.79 is now WallHigher for Wall (137)
+  Wall (145) at -46.93, 13.89, 29.32 is now WallHigher for Wall (145)
+  Wall (146) at -34.92, 13.89, 29.32 is now WallHigher for Wall (146)
+  Wall (112) at -23.44, 3.99, -9.37 is now WallHigher for Wall (112)
+  Wall (115) at -22.95, 8.94, -16.29 is now WallHigher for Wall (115)
+  Wall (116) at -22.9, 8.94, -3.95 is now WallHigher for Wall (116)
+  Wall (114) at -35.44, 4.79, -3.59 is now WallHigher for Wall (114)
+  Wall (104) at -11.69, 3.8, -3.72 is now WallHigher for Wall (104)
+  Wall (110) at -23.61, 3.8, -4.24 is now WallHigher for Wall (110)
+  Wall (113) at -18.45, 3.99, -16.28 is now WallHigher for Wall (113)
+  Wall (133) at -38.45, 11.49, 0.53 is now WallHigher for Wall (133)
+  Wall (136) at -38.45, 11.49, 14.79 is now WallHigher for Wall (136)
+  Wall (134) at -47.38, 11.49, 0.53 is now WallHigher for Wall (134)
+  Wall (135) at -46.93, 11.49, 15.33 is now WallHigher for Wall (135)
+  Wall (138) at -34.9, 11.49, 15.33 is now WallHigher for Wall (138)
+  Wall (111) at -45.17, 11.51, -14.35 is now WallHigher for Wall (111)
+  Wall (132) at -43.57, 11.36, 1.03 is now WallHigher for Wall (132)
+  Wall (140) at -38.46, 15.05, 28.8 is now WallHigher for Wall (140)
+  Wall (141) at -33.93, 15.05, 28.75 is now WallHigher for Wall (141)
+  Wall (142) at -47.54, 15.05, 28.8 is now WallHigher for Wall (142)
+  Wall (143) at -47.11, 15.27, 42.36 is now WallHigher for Wall (143)
+  Wall (144) at -33.65, 15.27, 42.18 is now WallHigher for Wall (144)
+  Wall (148) at -34.26, 15.05, 36.24 is now WallHigher for Wall (148)
+  Wall (149) at -34.26, 15.05, 41.88 is now WallHigher for Wall (149)
+  Wall (150) at -25.76, 15.05, 36.8 is now WallHigher for Wall (150)
+  Wall (151) at -25.76, 15.05, 46.19 is now WallHigher for Wall (151)
+
+Walls kept because something refers to them:
+  (none)
+
+Left out: the base scene uses this kind of object, but not here:
+  Cube (12) at -51.31, 11.35, 36.9
+  Cube (16) at -58.21, 15.88, 64.16
+  Cube (13) at -55.86, 11.35, 36.9
+  Cube (9) at -61.41, 11.35, 22.76
+  Cube (15) at -78.59, 15.88, 42.17
+  Cube (3) at -43.58, 7.51, -6.08
+  Cube (8) at -59.77, 11.35, 8.82
+  TTlvl/Stairs (3) at -44.07, 8.31, 28.95
+  TTlvl/Podium/Cube (1) at -41.59, 7.8, 12.46
+  TTlvl/Podium/Cube at -41.59, 8.48, 12.46
+  TTlvl/Sizable Cube (7) at -60.93, 12.92, 52.37
+  TTlvl/Podium (1)/Cube at -65.13, 12.89, 48.24
+  TTlvl/Podium (1)/Cube (1) at -65.13, 12.21, 48.24
+  TTlvl/Sizable Cube (20) at -110.39, 16.91, 17.72
+  TTlvl/Broken Stair/Cube (5) at -34.09, 6.76, -6.92
+  TTlvl/Sizable Cube (9) at -68.99, 12.3, 52.65
+  Perim/Plane (3) at -47.89, 7.29, 22.15
+  Cube (17) at -58.21, 15.88, 54.28
+  Cube (18) at -58.21, 15.88, 60.89
+  Cube (11) at -78.59, 15.88, 54.31
+  Cube (14) at -52.71, 17.07, 22.75
+  Cube (10) at -51.54, 11.35, 22.75
+  Cube (19) at -60.11, 11.35, 36.9
+  Cube (1) at -16.5, 0.03, -5.7
+  Cube (23) at -88.78, 15.96, 54.02
+  Wall (2) at -122.23, 26.08, 12.06
+  Door3 (4) at -126.24, 15.47, 6.39
+  Wall (13) at -133.08, 19.7, 13.55
+  Cube Scanner (2) at -173.2, 15.52, -51.67
+  Container (5) at -44.48, 7.49, 14.67
+  Door (2) at -40.91, 7.11, 9.12
+  WallLower (1) at -22.35, 10.15, -3.89
+  Wall (22) at -136.78, 19.7, 1.31
+  Container (6) at -39.24, 7.49, 13.52
+  Door3 (5) at -109.7, 15.46, -18.78
+  Floor at -41.96, 11.93, 38.35
+  Floor (1) at -47.22, 11.95, 46.16
+  Door3 (1) at -128.17, 15.47, -5.03
+  Door (5) at -58.18, 11.5, 48.24
+  Wall (44) at -119.89, 19.48, 14.48
+  Container (7) at -44.91, 7.49, 12.08
+  WallLower at -22.35, 7.2, -9.77
+  Door at -22.3, -0.25, -7.17
+  Checkpoint at -28.19, 1.76, 2.64
+
+Left out: belongs to the base scene's player, camera, UI or sun:
+  Point Light (14) at -17.15, 9, -21
+
+Left out: no matching room in the base scene:
+  Point Light (16) at -137.68, 18.78, -44.47
+  Perim/Plane (8) at -99.71, 11.81, 49.8
+  Perim/Plane (7) at -89.98, 15.47, 49.8
+  Perim/Plane (6) at -69.46, 11.76, 49.8
+  STANDARD (1) at -140.8, 15.45, -41.11
+  Point Light (41) at -72.51, 16.57, 47.74
+  Point Light (17) at -152.67, 18.74, -45.56
+  Point Light (7) at -63.63, 16.57, 47.74
+  Point Light (19) at -170.23, 18.38, -48.35
+  LongPost (5) at -58.31, 11.88, 52.17
+  Pipe_Extendable_with_Ring (29) at -94.34, 21, 42.58
+  LongPost (4) at -58.31, 11.88, 44.69
+  Pipe_Extendable_with_Ring (39) at -40.15, 15.35, 51.29
+  Pipe_Extendable_with_Ring (43) at -58.55, 15.98, 51.27
+  Pipe_Extendable_with_Ring (42) at -40.15, 15.66, 51.29
+  Ceiling (8) at -78.51, 21.17, 48.43
+  Pipe_Curved (30) at -58.17, 15.66, 51.27
+
+Left out: nothing to show on its own:
+  Statue2/PortraitStatue/Tops2 at -17.38, 5.34, -12.05
+  Statue2/PortraitStatue/head1 at -17.4, 5.48, -11.86
+
+Left out: would be hidden inside something solid:
+  (none)
+
+Left out: would block a door, a spawn point or a gameplay object:
+  (none)
+
+Left out: is a gameplay object, and the base scene decides gameplay:
+  CrossPipe at -114.55, 16.53, -7.29
+
+Left out: would cut off a walkable route:
+  (none)
+
+Left out: would stick through a wall or visibly cut into something:
+  (none)
+
+Left out: has a broken script link, missing script or missing prefab:
+  (none)
+
+Left out: another added object is already in that spot:
+  Pipe_Curved (24) at -39.4, 15.05, 38.22
+
+Left out: has no floor or ceiling to rest on here:
+  (none)
+
+Left out: a wall piece whose copies replaced the base scene's plain walls:
+  WallHigher (10) at -46.6, 11.58, 51.75
+  WallHigher (2) at -29.96, -0.24, -16.3
+  WallHigher (3) at -35.2, -0.24, -10.47
+  WallHigher (1) at -23.52, -0.24, -4.44
+  WallHigher (5) at -37.66, 7.34, 15.85
+  WallHigher (6) at -47.61, 7.34, 15.73
+  WallHigher (14) at -43.77, 6.8, 5.43
+  WallHigher (12) at -51.47, 11.76, 44.97
+  WallHigher (13) at -43.77, 6.8, -2.81
+  WallHigher (4) at -43.77, 6.8, -11.88
+  WallHigher (11) at -44.47, 11.76, 41
+  WallHigher (7) at -36.43, 7.1, 29.87
+  WallHigher (8) at -47.56, 7.1, 29.87
+  WallHigher (9) at -39.34, 11.58, 44.77
+  WallHigher at -11.46, -0.24, -10.44
+
+Added from the other scene:
+  Ceiling (12)
+  Point Light (1)
+  Pipe_Extendable_with_Ring (15)/Pipe_Ring (1)
+  Pipe_Extendable_with_Ring (17)
+  Statue/PortraitStatue
+  Pipe_Extendable_with_Ring (55)/Pipe_Ring (2)
+  Pipe_Extendable_with_Ring (32)/Pipe_Ring (5)
+  Point Light (31)
+  Carton (58)
+  Statue/StatueBase
+  Pipe_Extendable_with_Ring (55)
+  Point Light (35)
+  Carton (28)
+  Pipe_Curved (9)
+  Carton (23)
+  Pipe_Extendable_with_Ring (57)/Pipe_Ring (3)
+  Pipe_Extendable_with_Ring (38)/Pipe_Ring (2)
+  Pipe_Extendable_with_Ring (6)
+  Pipe_Curved (39)
+  Carton (22)
+  Pipe_Extendable_with_Ring (7)/Pipe_Ring (3)
+  Statue/PortraitStatue/Eyes1
+  Statue2/PortraitStatue/Monocle/Temple_Plate_and_Gear
+  Pipe_Extendable_with_Ring (12)/Pipe_Ring (1)
+  SkirtingBoardBig (1)
+  Bookshelf2/group99 (1)/polySurface5228
+  Pipe_Extendable_with_Ring (32)/Pipe_Ring (1)
+  Pipe_Extendable_with_Ring (16)/Pipe_Ring (3)
+  Pipe_Extendable_with_Ring (48)/Pipe_Ring (6)
+  Pipe_Curved (43)
+  Pipe_Extendable_with_Ring (27)/Pipe_Ring (1)
+  Carton (5)
+  WallCornerHigher (2)
+  Pipe_Extendable_with_Ring (14)/Pipe_Ring (3)
+  Pipe_Extendable_with_Ring (23)/Pipe_Ring (3)
+  Statue/PortraitStatue/Hat/Gear4
+  Pipe_Extendable_with_Ring (60)/Pipe_Ring (5)
+  Carton (62)
+  Pipe_Extendable_with_Ring (46)/Pipe_Ring (4)
+  Pipe_Curved (28)
+  Pipe_Curved (1)
+  Statue/PortraitStatue/Hat/polySurface5318
+  Pipe_Extendable_with_Ring (19)/Pipe_Ring (2)
+  Pipe_Extendable_with_Ring (32)
+  Point Light (30)
+  Ceiling (6)
+  Carton (37)
+  Pipe_Extendable_with_Ring (40)/Pipe_Ring (1)
+  Pipe_Extendable_with_Ring (14)/Pipe_Ring (2)
+  Pipe_Curved (47)
+  Carton (65)
+  Pipe_Extendable_with_Ring (41)
+  Ceiling (4)
+  WallLightHang (2)
+  Statue
+  Pipe_Curved (32)
+  Pipe_Curved (37)
+  Pipe_Extendable_with_Ring (51)/Pipe_Ring (7)
+  SkirtingBoardBig (5)
+  Pipe_Extendable
+  Pipe_Extendable_with_Ring (2)/Pipe_Ring (1)
+  Pipe_Extendable_with_Ring (32)/Pipe_Ring (3)
+  Pipe_Extendable_with_Ring (61)
+  Carton (61)
+  Pipe_Curved (23)
+  Carton (12)
+  Bookshelf2/group99 (1)/polySurface5221
+  Container (8)
+  Pipe_Extendable_with_Ring (63)
+  Carton (45)
+  Carton (68)
+  Ceiling (13)
+  Pipe_Curved (20)
+  Pipe_Extendable_with_Ring (1)/Pipe_Ring (4)
+  Pipe_Extendable_with_Ring (59)/Pipe_Ring (2)
+  Pipe_Extendable_with_Ring (12)/Pipe_Ring (3)
+  Pipe_Curved (13)
+  Pipe_Extendable_with_Ring (20)
+  Statue2
+  Pipe_Extendable_with_Ring (4)/Pipe_Ring (1)
+  Statue/PortraitStatue/Hat/polySurface5309
+  Carton (16)
+  gear (2)
+  Pipe_Extendable_with_Ring (28)/Pipe_Ring (2)
+  Statue/PortraitStatue/Hat/polySurface5302
+  Point Light (38)
+  Pipe_Extendable_with_Ring (12)/Pipe_Ring (2)
+  SkirtingBoardTop (6)
+  small_pressure_tank
+  Pipe_Extendable_with_Ring (20)/Pipe_Ring (1)
+  Point Light
+  Pipe_Curved (2)
+  Carton (51)
+  Pipe_Extendable_with_Ring (57)/Pipe_Ring (2)
+  Pipe_Extendable_with_Ring (35)
+  Carton (43)
+  Pipe_Extendable_with_Ring (51)/Pipe_Ring (1)
+  Pipe_Extendable_with_Ring (58)/Pipe_Ring (2)
+  Pipe_Extendable_with_Ring (45)
+  PendulumClock
+  Pipe_Extendable_with_Ring (4)
+  WallLightHang (1)
+  Pipe_Extendable_with_Ring (61)/Pipe_Ring (3)
+  Pipe_Extendable_with_Ring (57)/Pipe_Ring (1)
+  Pipe_Curved (25)
+  Pipe_Extendable_with_Ring (52)
+  Pipe_Extendable_with_Ring (45)/Pipe_Ring (1)
+  Statue/PortraitStatue/Hat
+  Carton (25)
+  Floor (14)
+  Statue/PortraitStatue/Hat/Hat_Crown
+  Pipe_Extendable_with_Ring (59)/Pipe_Ring (5)
+  Pipe_Extendable_with_Ring (2)
+  Pipe_Extendable_with_Ring (49)/Pipe_Ring (1)
+  Pipe_Extendable_with_Ring (14)/Pipe_Ring (1)
+  Statue/PortraitStatue/Hat/Gear1
+  Pipe_Curved (42)
+  Carton (69)
+  Pipe_Extendable_with_Ring (60)/Pipe_Ring (2)
+  Carton (38)
+  SkirtingBoardTop (8)
+  Pipe_Extendable_with_Ring (46)/Pipe_Ring (7)
+  Pipe_Extendable_with_Ring (2)/Pipe_Ring (6)
+  Pipe_Extendable_with_Ring (5)
+  Pipe_Extendable_with_Ring (51)
+  Ceiling (14)
+  Pipe_Extendable_with_Ring (3)
+  StandLmap
+  Point Light (3)
+  Pipe_Extendable_with_Ring (34)/Pipe_Ring (2)
+  Pipe_Extendable_with_Ring (14)
+  Pipe_Extendable_with_Ring (9)/Pipe_Ring (1)
+  Statue/PortraitStatue/Hat/Gear3
+  Pipe_Extendable_with_Ring (51)/Pipe_Ring (4)
+  Pipe_Curved (38)
+  Pipe_Extendable_with_Ring (31)
+  Point Light (36)
+  Statue/PortraitStatue/Hat/polySurface5311
+  Pipe_Extendable_with_Ring (19)
+  Pipe_Extendable_with_Ring (6)/Pipe_Ring (2)
+  Carton (79)
+  Ceiling
+  Statue/PortraitStatue/hair
+  Bookshelf2/group99 (1)/polySurface5200
+  Statue/PortraitStatue/Hat/polySurface5310
+  Pipe_Extendable_with_Ring (40)/Pipe_Ring (7)
+  Pipe_Extendable_with_Ring (51)/Pipe_Ring (8)
+  Container (1)
+  Point Light (28)
+  Carton (3)
+  Pipe_Extendable_with_Ring (10)/Pipe_Ring (1)
+  LongPost (3)
+  Pipe_Extendable_with_Ring (34)/Pipe_Ring (3)
+  Pipe_Extendable_with_Ring (32)/Pipe_Ring (2)
+  Carton (7)
+  Bookshelf2/group99 (1)
+  Statue/PortraitStatue/Hat/Curled_Brim
+  Pipe_Extendable_with_Ring (10)/Pipe_Ring (5)
+  Pipe_Extendable_with_Ring (3)/Pipe_Ring (2)
+  Pipe_Extendable_with_Ring (40)/Pipe_Ring (5)
+  Pipe_Extendable_with_Ring (8)
+  Pipe_Extendable_with_Ring (1)
+  Pipe_Extendable_with_Ring (49)
+  Pipe_Curved (36)
+  DoubleDoors
+  Pipe_Extendable_with_Ring (46)
+  Pipe_Extendable_with_Ring (32)/Pipe_Ring (7)
+  Pipe_Extendable_with_Ring (61)/Pipe_Ring (2)
+  Pipe_Extendable_with_Ring (62)/Pipe_Ring (1)
+  Statue/PortraitStatue/Hat/polySurface5306
+  Pipe_Extendable_with_Ring (3)/Pipe_Ring (4)
+  Bookshelf2/group99 (1)/polySurface5225
+  Point Light (2)
+  Pipe_Extendable_with_Ring (23)
+  Pipe_Curved (19)
+  Pipe_Extendable_with_Ring (1)/Pipe_Ring (1)
+  Pipe_Extendable_with_Ring (2)/Pipe_Ring (2)
+  Pipe_Extendable_with_Ring (11)/Pipe_Ring (1)
+  Carton (32)
+  Pipe_Extendable_with_Ring (2)/Pipe_Ring (3)
+  Pipe_Extendable_with_Ring (56)
+  Carton (48)
+  Pipe_Curved (3)
+  Pipe_Extendable_with_Ring (35)/Pipe_Ring (2)
+  Statue/PortraitStatue/Hat/Left_Goggle
+  Pipe_Extendable_with_Ring (40)/Pipe_Ring (8)
+  Steampunk_panel
+  Carton (80)
+  Carton (52)
+  Valve (1)
+  Statue/PortraitStatue/hair/polySurface5313
+  Pipe_Extendable_with_Ring (28)/Pipe_Ring (1)
+  Point Light (8)
+  Pipe_Curved (4)
+  Pipe_Extendable_with_Ring (23)/Pipe_Ring (4)
+  SkirtingBoardBig (4)
+  Carton (11)
+  SkirtingBoardBig
+  Statue2/PortraitStatue/Monocle/band
+  Bookshelf2/group99 (1)/polySurface5217
+  Point Light (23)
+  Ceiling (11)
+  Statue2/PortraitStatue
+  Pipe_Extendable_with_Ring (53)
+  Pipe_Extendable_with_Ring (10)/Pipe_Ring (3)
+  Statue/PortraitStatue/Tops1
+  Pipe_Extendable_with_Ring (4)/Pipe_Ring (3)
+  Pipe_Extendable_with_Ring (47)
+  Carton (21)
+  Pipe_Extendable_with_Ring (33)/Pipe_Ring (1)
+  Carton (55)
+  Pipe_Extendable_with_Ring (46)/Pipe_Ring (8)
+  Pipe_Curved (7)
+  Pipe_Curved (12)
+  Pipe
+  Bookshelf2/group99 (1)/polySurface5224
+  Pipe_Extendable_with_Ring (9)
+  WallCornerHigher (1)
+  Statue2/StatueBase
+  Pipe_Extendable_with_Ring (30)/Pipe_Ring (1)
+  Point Light (13)
+  Pipe_Extendable_with_Ring (18)/Pipe_Ring (3)
+  Pipe_Extendable_with_Ring (8)/Pipe_Ring (3)
+  Carton (59)
+  Bookshelf2/group99 (1)/polySurface5206
+  Carton (50)
+  Ceiling (2)
+  Pipe_Extendable_with_Ring (37)/Pipe_Ring (3)
+  Pipe_Extendable_with_Ring (18)/Pipe_Ring (2)
+  Pipe_Extendable_with_Ring (26)/Pipe_Ring (2)
+  Bookshelf2/group99 (1)/polySurface5220
+  Pipe_Extendable_with_Ring (48)/Pipe_Ring (4)
+  Statue/PortraitStatue/Hat/Gear
+  Statue/PortraitStatue/Hat/polySurface5303
+  LongPost (1)
+  SkirtingBoardBig (3)
+  Pipe_Extendable_with_Ring (36)/Pipe_Ring (3)
+  Pipe_Extendable_with_Ring (50)/Pipe_Ring (1)
+  Pipe_Extendable_with_Ring (25)/Pipe_Ring (1)
+  Pipe_Extendable_with_Ring (10)/Pipe_Ring (4)
+  Pipe_Extendable_with_Ring (35)/Pipe_Ring (3)
+  SkirtingBoardTop (1)
+  Carton (63)
+  Pipe_Curved (33)
+  Carton (77)
+  Pipe_Ring
+  Carton (46)
+  Pipe_Cross
+  LongPost
+  Statue/PortraitStatue/Hat/polySurface5317
+  distiller
+  Statue2/PortraitStatue/Eyes
+  Carton (44)
+  Pipe_Extendable_with_Ring (38)/Pipe_Ring (1)
+  Carton (60)
+  Hat
+  Statue/PortraitStatue/Hat/Hatband_and_Trim
+  Point Light (37)
+  Bookshelf2/group99 (1)/polySurface5205
+  Bookshelf2/group99 (1)/polySurface5215
+  Pipe_Extendable_with_Ring (59)/Pipe_Ring (3)
+  Valve
+  SkirtingBoardTop
+  Bookshelf2/group99 (1)/polySurface5202
+  Pipe_Extendable_with_Ring (56)/Pipe_Ring (3)
+  Pipe_Extendable_with_Ring (48)
+  Pipe_Extendable_with_Ring (37)
+  Pipe_Curved (8)
+  Carton (75)
+  Carton (64)
+  Point Light (29)
+  Carton (70)
+  SkirtingBoardTop (7)
+  Pipe_Extendable_with_Ring (13)/Pipe_Ring (2)
+  Pipe_Extendable_with_Ring (27)
+  Pipe_Extendable_with_Ring (13)
+  Pipe_Extendable_with_Ring (26)
+  Pipe_Extendable_with_Ring (60)/Pipe_Ring (4)
+  Statue/PortraitStatue/Hat/Right_Goggle
+  Pipe_Curved (5)
+  Statue
+  Carton (9)
+  Pipe_Extendable_with_Ring (7)/Pipe_Ring (2)
+  gear (1)
+  Pipe_Extendable_with_Ring (40)/Pipe_Ring (9)
+  Carton (36)
+  Pipe_Extendable_with_Ring (3)/Pipe_Ring (6)
+  Pipe_Curved
+  Pipe_Extendable_with_Ring (13)/Pipe_Ring (1)
+  Point Light (21)
+  Statue/PortraitStatue/Hat/polySurface5316
+  Pipe_Curved (41)
+  Pipe_Extendable_with_Ring (44)
+  Pipe_Extendable_with_Ring (47)/Pipe_Ring (1)
+  Pipe_Curved (6)
+  Ceiling (16)
+  Pipe_Curved (44)
+  Point Light (12)
+  Bookshelf2/group99 (1)/polySurface5227
+  Statue2/PortraitStatue/hair
+  Pipe_Extendable_with_Ring (32)/Pipe_Ring (4)
+  Pipe_Extendable_with_Ring (44)/Pipe_Ring (1)
+  Pipe_Extendable_with_Ring (36)/Pipe_Ring (2)
+  Carton (19)
+  Bookshelf2/group99 (1)/polySurface5219
+  Point Light (34)
+  Pipe_Extendable_with_Ring (2)/Pipe_Ring (4)
+  Pipe_Curved (40)
+  Pipe_Extendable_with_Ring (51)/Pipe_Ring (5)
+  Pipe_Extendable_with_Ring (35)/Pipe_Ring (1)
+  Pipe_Extendable_with_Ring (9)/Pipe_Ring (3)
+  Pipe_Extendable_with_Ring (60)/Pipe_Ring (1)
+  Ceiling (7)
+  Pipe_Extendable_with_Ring/Pipe_Ring (1)
+  Pipe_Extendable_with_Ring (60)/Pipe_Ring (3)
+  Pipe_Extendable_with_Ring (59)/Pipe_Ring (1)
+  SkirtingBoardTop (4)
+  Pipe_Extendable_with_Ring (9)/Pipe_Ring (2)
+  Carton (26)
+  Pipe_Extendable_with_Ring (30)
+  Pipe_Cross (1)
+  Statue2/PortraitStatue/Statue_head
+  Pipe_Extendable_with_Ring (48)/Pipe_Ring (7)
+  SkirtingBoardTop (3)
+  Pipe_Extendable_with_Ring (21)
+  Ceiling (17)
+  Carton (49)
+  Pipe_Curved (34)
+  Point Light (4)
+  Statue2/PortraitStatue/Monocle/len
+  Pipe_Extendable_with_Ring (8)/Pipe_Ring (1)
+  Pipe_Extendable_with_Ring (24)
+  Carton (33)
+  SkirtingBoardTop (5)
+  Pipe_Extendable_with_Ring (18)/Pipe_Ring (1)
+  Pipe_Extendable_with_Ring (13)/Pipe_Ring (3)
+  Pipe_Extendable_with_Ring (50)/Pipe_Ring (2)
+  Pipe_Extendable_with_Ring (52)/Pipe_Ring (1)
+  Bookshelf2/group99 (1)/polySurface5208
+  Pipe_Extendable_with_Ring (46)/Pipe_Ring (6)
+  Carton (6)
+  SkirtingBoardTop (9)
+  Chandelier
+  Pipe_Extendable_with_Ring (12)
+  Pipe_Extendable_with_Ring (60)
+  Carton (29)
+  Point Light (11)
+  Carton (71)
+  Pipe_Extendable_with_Ring (55)/Pipe_Ring (1)
+  Point Light (25)
+  Pipe_Extendable_with_Ring
+  Ceiling (9)
+  Carton (31)
+  Statue2/HeadBase
+  Pipe_Extendable_with_Ring (25)
+  Carton (2)
+  Carton (47)
+  Point Light (40)
+  Point Light (27)
+  Pipe_Extendable_with_Ring (15)/Pipe_Ring (2)
+  Pipe_Ring (1)
+  Pipe_Extendable_with_Ring (62)
+  Carton (30)
+  Statue/PortraitStatue/Hat/Gear2
+  Pipe_Extendable_with_Ring (56)/Pipe_Ring (1)
+  Point Light (18)
+  Pipe_Extendable_with_Ring (32)/Pipe_Ring (8)
+  Pipe_Extendable_with_Ring (48)/Pipe_Ring (5)
+  Pipe_Extendable_with_Ring (59)
+  Statue/PortraitStatue/hair/polySurface5312
+  Point Light (24)
+  Half Circle desk
+  Point Light (33)
+  Carton (42)
+  Pipe_Extendable_with_Ring (48)/Pipe_Ring (3)
+  Pipe_Extendable_with_Ring (57)
+  Pipe_Curved (18)
+  Pipe_Extendable_with_Ring (11)
+  Bookshelf2/group99 (1)/polySurface5211
+  Statue2
+  Pipe_Extendable_with_Ring (37)/Pipe_Ring (1)
+  Carton (14)
+  Point Light (9)
+  Carton (13)
+  Statue2/PortraitStatue/Monocle
+  Carton (54)
+  Pipe_Curved (31)
+  Pipe_Curved (10)
+  Carton (66)
+  Carton (15)
+  Pipe_Extendable_with_Ring (40)/Pipe_Ring (6)
+  Pipe_Extendable_with_Ring (7)
+  Carton (78)
+  Bookshelf
+  Chair
+  Pressure_gauge
+  Bookshelf2/group99 (1)/polySurface5207
+  Pipe_Extendable_with_Ring (19)/Pipe_Ring (3)
+  Pipe_Extendable_with_Ring (22)
+  Pipe_Extendable_with_Ring (3)/Pipe_Ring (5)
+  Carton (76)
+  Pipe_Curved (46)
+  Pipe_T
+  Statue/PortraitStatue/head
+  Pipe_Extendable_with_Ring (28)
+  Bookshelf2/group99 (1)/polySurface5203
+  Pipe_Extendable_with_Ring (16)/Pipe_Ring (1)
+  Carton (67)
+  Pipe_Extendable_with_Ring (54)
+  Chandelier (1)
+  Carton (74)
+  gear
+  Pipe_Extendable_with_Ring (26)/Pipe_Ring (3)
+  Pipe_Extendable_with_Ring (51)/Pipe_Ring (2)
+  Pipe_Extendable_with_Ring (27)/Pipe_Ring (3)
+  Bookshelf2/group99 (1)/polySurface5222
+  Ceiling (5)
+  Pipe_Extendable_with_Ring (1)/Pipe_Ring (2)
+  Pipe_Extendable_with_Ring (36)
+  Pipe_Extendable_with_Ring (34)
+  Pipe_Extendable_with_Ring (40)/Pipe_Ring (3)
+  Carton (41)
+  Carton (72)
+  Statue/PortraitStatue/Hat/polySurface5315
+  Point Light (10)
+  Carton (20)
+  Pipe_Extendable_with_Ring (51)/Pipe_Ring (3)
+  Pipe_Curved (14)
+  Statue2/PortraitStatue/Tops
+  Pipe_Extendable_with_Ring (16)
+  Bookshelf2/group99 (1)/polySurface5218
+  Pipe_Extendable_with_Ring (58)/Pipe_Ring (1)
+  Bookshelf2/group99 (1)/polySurface5213
+  Ceiling (15)
+  Pipe_Extendable_with_Ring (33)
+  Point Light (20)
+  Bookshelf2/group99 (1)/polySurface5212
+  Pipe_Extendable_with_Ring (26)/Pipe_Ring (1)
+  Pipe_Extendable_with_Ring (64)
+  Pipe_Curved (27)
+  Bookshelf2/group99 (1)/polySurface5229
+  Pipe_Extendable_with_Ring (50)
+  Carton (17)
+  Ceiling (18)
+  Point Light (26)
+  Pipe_Extendable_with_Ring (10)/Pipe_Ring (2)
+  Pipe_Extendable_with_Ring (51)/Pipe_Ring (6)
+  Point Light (15)
+  Bookshelf2/group99 (1)/polySurface5204
+  Carton (57)
+  Pipe_Curved (21)
+  Point Light (42)
+  Pipe_Extendable_with_Ring (4)/Pipe_Ring (2)
+  Pipe_Extendable_with_Ring (54)/Pipe_Ring (1)
+  Point Light (39)
+  Pipe_Extendable_with_Ring (8)/Pipe_Ring (2)
+  Bookshelf2/group99 (1)/polySurface5210
+  Bookshelf2/group99 (1)/polySurface5223
+  Pipe_Extendable_with_Ring (3)/Pipe_Ring (1)
+  Carton (53)
+  Point Light (6)
+  Pipe_Curved (11)
+  Bookshelf2/group99 (1)/polySurface5214
+  Pipe_Curved (29)
+  Statue/PortraitStatue/Hat/polySurface5305
+  Carton (39)
+  Bookshelf2
+  Carton (4)
+  Statue/PortraitStatue/Hat/polySurface5307
+  Pipe_Extendable_with_Ring (58)
+  Pipe_Curved (35)
+  Carton (27)
+  Pipe_Extendable_with_Ring (3)/Pipe_Ring (3)
+  Pipe_Extendable_with_Ring (37)/Pipe_Ring (2)
+  Pipe_Extendable_with_Ring (46)/Pipe_Ring (5)
+  Pipe_T (1)
+  Pipe_Extendable_with_Ring (40)/Pipe_Ring (2)
+  Statue/PortraitStatue/Hat/polySurface5308
+  Pipe_Extendable_with_Ring (24)/Pipe_Ring (1)
+  Statue/PortraitStatue/hair/polySurface5314
+  Pipe_Extendable_with_Ring (1)/Pipe_Ring (3)
+  Statue/HeadBase
+  Pipe_Extendable_with_Ring (40)
+  Pipe_Extendable_with_Ring (46)/Pipe_Ring (2)
+  Carton (40)
+  Pipe_Extendable_with_Ring (46)/Pipe_Ring (1)
+  Carton (35)
+  Pipe_Curved (17)
+  Pipe_Extendable_with_Ring (32)/Pipe_Ring (6)
+  Carton (24)
+  Pipe_Extendable_with_Ring (46)/Pipe_Ring (3)
+  Pipe_Extendable_with_Ring (66)
+  Pipe_Extendable_with_Ring (28)/Pipe_Ring (3)
+  Carton (18)
+  Pipe_Extendable_with_Ring (34)/Pipe_Ring (1)
+  SkirtingBoardBig (2)
+  Pipe_Extendable_with_Ring (6)/Pipe_Ring (1)
+  Carton (1)
+  Pipe_Extendable_with_Ring (31)/Pipe_Ring (1)
+  SkirtingBoardTop (2)
+  Ceiling (3)
+  LongPost (2)
+  Pipe_Extendable_with_Ring (16)/Pipe_Ring (2)
+  Pipe_Extendable_with_Ring (38)
+  Ceiling (10)
+  Bookshelf2 (1)
+  Pipe_Extendable_with_Ring (7)/Pipe_Ring (1)
+  Pipe_Extendable_with_Ring (48)/Pipe_Ring (1)
+  Point Light (22)
+  Pipe_Extendable_with_Ring (18)
+  Pipe_Extendable_with_Ring (36)/Pipe_Ring (1)
+  Pipe_Extendable_with_Ring (40)/Pipe_Ring (4)
+  Pipe_Extendable_with_Ring (2)/Pipe_Ring (5)
+  Carton (8)
+  DoubleDoors (1)
+  Pipe_Extendable_with_Ring (10)
+  Bookshelf2/group99 (1)/polySurface5201
+  Bookshelf2/group99 (1)/polySurface5216
+  Point Light (32)
+  Carton (56)
+  Carton (10)
+  Pipe_Extendable_with_Ring (21)/Pipe_Ring (1)
+  Pipe_Extendable_with_Ring (56)/Pipe_Ring (2)
+  Pipe_Extendable_with_Ring (21)/Pipe_Ring (2)
+  WallLightHang (3)
+  Carton (73)
+  Pipe_Extendable_with_Ring (48)/Pipe_Ring (2)
+  Pipe_Extendable_with_Ring (59)/Pipe_Ring (4)
+  Pressure_gauge (1)
+  Pipe_Extendable_with_Ring (15)
+  Bookshelf2/group99 (1)/polySurface5209
+  Pipe_Curved (22)
+  Pipe_Extendable_with_Ring (61)/Pipe_Ring (1)
+  Pipe_Curved (16)
+  Pipe_Curved (15)
+  Bookshelf2/group99 (1)/polySurface5226
+  Vent_fan
+  Pipe_Curved (26)
+  Point Light (5)
+  Carton (34)
+  Carton
+  WallCornerHigher
+
+Matched by kind and place:
+  Door (4) is Door (4)
+  Door (3) is Door (3)
+
+Settings taken from the other scene:
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Right Hand Target/SizeGun/GunV2 (1) | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  Player (1)/Main Camera/Left Hand Target/Ultra Glove/OpenHand | PrefabInstance | m_CastShadows | base: (prefab default) | other: 0
+  MainWindow | PrefabInstance | m_CastShadows | base: (prefab default) | other: 1
+
+Settings kept from the base scene:
+  Player (1) | Transform | m_LocalRotation | base: {x: -0, y: 0.70710605, z: -0, w: 0.70710754} | other: {x: 0, y: 0.7071068, z: 0, w: -0.7071068}
+  Player (1) | Transform | m_LocalPosition | base: {x: 19.9, y: 16.403, z: 3.96} | other: {x: -16.75, y: 2.08, z: -7.6}
+  Player (1) | Transform | m_LocalEulerAnglesHint | base: {x: 0, y: -270, z: 0} | other: {x: 0, y: 0, z: 0}
+  Wall (25) | PrefabInstance | m_VersionIndex | base: 1267 | other: 1261
+  Wall (25) | PrefabInstance | m_Tangents.Array.data[4].x | base: 0.0013302984 | other: -0.00000027764966
+  Wall (25) | PrefabInstance | m_Tangents.Array.data[5].x | base: 0.0013302984 | other: -0.00000027764966
+  Wall (25) | PrefabInstance | m_Tangents.Array.data[6].x | base: 0.0013302984 | other: -0.00000027764966
+  Wall (25) | PrefabInstance | m_Tangents.Array.data[7].x | base: 0.0013302984 | other: -0.00000027764966
+  Wall (25) | PrefabInstance | m_Textures0.Array.data[4].x | base: 10.8612585 | other: 10.86125
+  Wall (25) | PrefabInstance | m_Textures0.Array.data[6].x | base: 10.8612585 | other: 10.86125
+  Wall (25) | PrefabInstance | m_Textures0.Array.data[19].x | base: 0.23233932 | other: 0.24679105
+  Wall (25) | PrefabInstance | m_Textures0.Array.data[22].x | base: 0.24678802 | other: 0.24679105
+  Wall (25) | PrefabInstance | m_Textures0.Array.data[23].x | base: 0 | other: 0.0000030156225
+  Wall (25) | PrefabInstance | m_LocalPosition.x | base: -173.626 | other: -137.36
+  Wall (25) | PrefabInstance | m_LocalPosition.z | base: 12.347 | other: 10.05
+  Wall (25) | PrefabInstance | m_LocalRotation.x | base: -0 | other: 0.000000014901159
+  Wall (25) | PrefabInstance | m_LocalRotation.z | base: -0 | other: -0.000000014901159
+  Wall (25) | PrefabInstance | m_Tangents.Array.data[4].z | base: 0.99999917 | other: (prefab default)
+  Wall (25) | PrefabInstance | m_Tangents.Array.data[5].z | base: 0.99999917 | other: (prefab default)
+  Wall (25) | PrefabInstance | m_Tangents.Array.data[6].z | base: 0.99999917 | other: (prefab default)
+  Wall (25) | PrefabInstance | m_Tangents.Array.data[7].z | base: 0.99999917 | other: (prefab default)
+  Wall (25) | PrefabInstance | m_Tangents.Array.data[20].z | base: -0.00000012827142 | other: (prefab default)
+  Wall (25) | PrefabInstance | m_Tangents.Array.data[21].z | base: -0.00000006413571 | other: (prefab default)
+  Wall (25) | PrefabInstance | m_Tangents.Array.data[22].z | base: -0.00000006413571 | other: (prefab default)
+  Wall (25) | PrefabInstance | m_Textures0.Array.data[17].x | base: 0.24678802 | other: (prefab default)
+  Wall (25) | PrefabInstance | m_Textures0.Array.data[20].x | base: 0.24678665 | other: (prefab default)
+  Wall (25) | PrefabInstance | m_Textures0.Array.data[21].x | base: 0.014448717 | other: (prefab default)
+  Cube Scanner (4) | PrefabInstance | m_VersionIndex | base: 183 | other: 180
+  Cube Scanner (4) | PrefabInstance | m_VersionIndex | base: 161 | other: 158
+  Cube Scanner (4) | PrefabInstance | m_VersionIndex | base: 183 | other: 180
+  Cube Scanner (4) | PrefabInstance | m_VersionIndex | base: 161 | other: 158
+  Cube Scanner (4) | PrefabInstance | m_VersionIndex | base: 1305 | other: 1518
+  Cube Scanner (4) | PrefabInstance | m_LocalPosition.x | base: -156.82599 | other: -120.56
+  Cube Scanner (4) | PrefabInstance | m_LocalPosition.z | base: -17.092999 | other: -19.39
+  Cube Scanner (4) | PrefabInstance | m_Mesh | base: {fileID: 2005077015} | other: (prefab default)
+  Wall (46) | PrefabInstance | m_VersionIndex | base: 1267 | other: 1258
+  Wall (46) | PrefabInstance | m_Tangents.Array.data[4].x | base: 0.0008099214 | other: 0.00000009279086
+  Wall (46) | PrefabInstance | m_Tangents.Array.data[5].x | base: 0.0008099214 | other: 0.00000009279086
+  Wall (46) | PrefabInstance | m_Tangents.Array.data[6].x | base: 0.0008099214 | other: 0.00000009279086
+  Wall (46) | PrefabInstance | m_Tangents.Array.data[7].x | base: 0.0008099214 | other: 0.00000009279086
+  Wall (46) | PrefabInstance | m_Textures0.Array.data[4].x | base: 17.845423 | other: 17.845417
+  Wall (46) | PrefabInstance | m_Textures0.Array.data[6].x | base: 17.845423 | other: 17.845417
+  Wall (46) | PrefabInstance | m_Textures0.Array.data[19].x | base: 0.23233795 | other: 0.24678968
+  Wall (46) | PrefabInstance | m_Textures0.Array.data[21].x | base: 0.014453389 | other: 0.0000016558915
+  Wall (46) | PrefabInstance | m_LocalPosition.x | base: -148.436 | other: -112.17
+  Wall (46) | PrefabInstance | m_LocalPosition.z | base: 22.167002 | other: 19.87
+  Wall (46) | PrefabInstance | m_LocalRotation.x | base: -0 | other: -7.1054265e-15
+  Wall (46) | PrefabInstance | m_Tangents.Array.data[4].z | base: 0.9999997 | other: (prefab default)
+  Wall (46) | PrefabInstance | m_Tangents.Array.data[5].z | base: 0.9999997 | other: (prefab default)
+  Wall (46) | PrefabInstance | m_Tangents.Array.data[6].z | base: 0.9999997 | other: (prefab default)
+  Wall (46) | PrefabInstance | m_Tangents.Array.data[7].z | base: 0.9999997 | other: (prefab default)
+  Wall (51) | PrefabInstance | m_VersionIndex | base: 1301 | other: 1292
+  Wall (51) | PrefabInstance | m_Tangents.Array.data[4].x | base: 0.0013627092 | other: -0.000000014051032
+  Wall (51) | PrefabInstance | m_Tangents.Array.data[5].x | base: 0.0006813104 | other: -0.000000051725365
+  Wall (51) | PrefabInstance | m_Tangents.Array.data[5].y | base: -4.888735e-13 | other: 0
+  Wall (51) | PrefabInstance | m_Tangents.Array.data[6].x | base: 0.0006813104 | other: -0.000000051725365
+  Wall (51) | PrefabInstance | m_Tangents.Array.data[6].y | base: -4.888735e-13 | other: 0
+  Wall (51) | PrefabInstance | m_Tangents.Array.data[7].x | base: -0.00000008939969 | other: -0.0000000893997
+  Wall (51) | PrefabInstance | m_Tangents.Array.data[8].y | base: 4.6729604e-20 | other: 0
+  Wall (51) | PrefabInstance | m_Tangents.Array.data[8].z | base: -0.000016290473 | other: -0.00001533652
+  Wall (51) | PrefabInstance | m_Tangents.Array.data[9].z | base: -0.000052524832 | other: -0.000052047857
+  Wall (51) | PrefabInstance | m_Tangents.Array.data[10].z | base: -0.000052524832 | other: -0.000052047857
+  Wall (51) | PrefabInstance | m_Textures0.Array.data[4].x | base: 10.605039 | other: 10.605029
+  Wall (51) | PrefabInstance | m_Textures0.Array.data[6].x | base: 10.605039 | other: 10.605029
+  Wall (51) | PrefabInstance | m_Textures0.Array.data[7].x | base: 0.000019729137 | other: 0.000000029802322
+  Wall (51) | PrefabInstance | m_Textures0.Array.data[22].x | base: 0.24678804 | other: 0.24678819
+  Wall (51) | PrefabInstance | m_Textures0.Array.data[23].x | base: 0 | other: 0.00000014901161
+  Wall (51) | PrefabInstance | m_LocalPosition.x | base: -80.88 | other: -100.76
+  Wall (51) | PrefabInstance | m_LocalPosition.z | base: -54.979996 | other: -17.74
+  Wall (51) | PrefabInstance | m_LocalRotation.x | base: -0 | other: -3.5527133e-15
+  Wall (51) | PrefabInstance | m_Tangents.Array.data[4].z | base: 0.9999991 | other: (prefab default)
+  Wall (51) | PrefabInstance | m_Tangents.Array.data[5].z | base: 0.99999976 | other: (prefab default)
+  Wall (51) | PrefabInstance | m_Tangents.Array.data[6].z | base: 0.99999976 | other: (prefab default)
+  Wall (51) | PrefabInstance | m_Textures0.Array.data[20].x | base: 0.24678953 | other: (prefab default)
+  Wall (51) | PrefabInstance | m_Textures0.Array.data[21].x | base: 0.014451584 | other: (prefab default)
+  TTlvl/Sizable Cube (21) | Transform | m_LocalPosition | base: {x: -148.496, y: 16.736, z: 13.227001} | other: {x: -112.23, y: 16.736, z: 10.93}
+  Wall (5) | PrefabInstance | m_VersionIndex | base: 1197 | other: 1188
+  Wall (5) | PrefabInstance | m_LocalPosition.x | base: -149.3663 | other: -113.1003
+  Wall (5) | PrefabInstance | m_LocalPosition.z | base: 39.817 | other: 37.52
+  Wall (5) | PrefabInstance | m_LocalRotation.x | base: -0 | other: 0.000000014901159
+  Wall (5) | PrefabInstance | m_LocalRotation.z | base: -0 | other: -0.000000014901159
+  Wall (29) | PrefabInstance | m_VersionIndex | base: 1332 | other: 1323
+  Wall (29) | PrefabInstance | m_LocalPosition.x | base: -157.531 | other: -121.265
+  Wall (29) | PrefabInstance | m_LocalPosition.z | base: -13.782999 | other: -16.08
+  Door (10) | PrefabInstance | m_LocalPosition.x | base: -165.47601 | other: -129.21
+  Door (10) | PrefabInstance | m_LocalPosition.z | base: -2.7229996 | other: -5.02
+  Door (10) | PrefabInstance | m_LocalRotation.x | base: -0 | other: -0.000000014901161
+  Door (10) | PrefabInstance | m_LocalRotation.z | base: -0 | other: -0.000000014901161
+  Wall (50) | PrefabInstance | m_VersionIndex | base: 1298 | other: 1289
+  Wall (50) | PrefabInstance | m_Tangents.Array.data[4].x | base: 0.0013627092 | other: -0.000000014051032
+  Wall (50) | PrefabInstance | m_Tangents.Array.data[5].x | base: 0.0006813104 | other: -0.000000051725365
+  Wall (50) | PrefabInstance | m_Tangents.Array.data[5].y | base: -4.888735e-13 | other: 0
+  Wall (50) | PrefabInstance | m_Tangents.Array.data[6].x | base: 0.0006813104 | other: -0.000000051725365
+  Wall (50) | PrefabInstance | m_Tangents.Array.data[6].y | base: -4.888735e-13 | other: 0
+  Wall (50) | PrefabInstance | m_Tangents.Array.data[7].x | base: -0.00000008939969 | other: -0.0000000893997
+  Wall (50) | PrefabInstance | m_Tangents.Array.data[8].y | base: 4.6729604e-20 | other: 0
+  Wall (50) | PrefabInstance | m_Tangents.Array.data[8].z | base: -0.000016290473 | other: -0.00001533652
+  Wall (50) | PrefabInstance | m_Tangents.Array.data[9].z | base: -0.000052524832 | other: -0.000052047857
+  Wall (50) | PrefabInstance | m_Tangents.Array.data[10].z | base: -0.000052524832 | other: -0.000052047857
+  Wall (50) | PrefabInstance | m_Textures0.Array.data[4].x | base: 10.605039 | other: 10.605029
+  Wall (50) | PrefabInstance | m_Textures0.Array.data[6].x | base: 10.605039 | other: 10.605029
+  Wall (50) | PrefabInstance | m_Textures0.Array.data[7].x | base: 0.000019729137 | other: 0.000000029802322
+  Wall (50) | PrefabInstance | m_Textures0.Array.data[22].x | base: 0.24678804 | other: 0.24678819
+  Wall (50) | PrefabInstance | m_Textures0.Array.data[23].x | base: 0 | other: 0.00000014901161
+  Wall (50) | PrefabInstance | m_LocalPosition.x | base: -70.17 | other: -90.05
+  Wall (50) | PrefabInstance | m_LocalPosition.z | base: -44.64 | other: -7.4
+  Wall (50) | PrefabInstance | m_LocalRotation.x | base: -0 | other: 0.00000004470348
+  Wall (50) | PrefabInstance | m_LocalRotation.z | base: -0 | other: 0.000000029802319
+  Wall (50) | PrefabInstance | m_Tangents.Array.data[4].z | base: 0.9999991 | other: (prefab default)
+  Wall (50) | PrefabInstance | m_Tangents.Array.data[5].z | base: 0.99999976 | other: (prefab default)
+  Wall (50) | PrefabInstance | m_Tangents.Array.data[6].z | base: 0.99999976 | other: (prefab default)
+  Wall (50) | PrefabInstance | m_Textures0.Array.data[20].x | base: 0.24678953 | other: (prefab default)
+  Wall (50) | PrefabInstance | m_Textures0.Array.data[21].x | base: 0.014451584 | other: (prefab default)
+  Cube (31) | MeshCollider | m_Mesh | base: {fileID: 1507379154} | other: {fileID: 190701351}
+  Cube (31) | MeshFilter | m_Mesh | base: {fileID: 1507379154} | other: {fileID: 190701351}
+  Cube (31) | MonoBehaviour | m_Mesh | base: {fileID: 1507379154} | other: {fileID: 190701351}
+  Cube (31) | Transform | m_LocalRotation | base: {x: -0.38268328, y: 0.92387956, z: -0.00000112908, w: 0.0000027258416} | other: {x: -0, y: -0, z: -0.38268325, w: 0.9238797}
+  Cube (31) | Transform | m_LocalPosition | base: {x: -44.33156, y: 23.520956, z: 5.509998} | other: {x: -118.91839, y: 17.796124, z: -15.94}
+  Cube (31) | Transform | m_LocalScale | base: {x: 0.23986, y: 0.23986001, z: 0.23986} | other: {x: 0.23986, y: 0.23986, z: 0.23986}
+  Floor (4) | PrefabInstance | m_VersionIndex | base: 1148 | other: 1127
+  Floor (4) | PrefabInstance | m_LocalPosition.x | base: -151.84601 | other: -115.58
+  Floor (4) | PrefabInstance | m_LocalPosition.z | base: 44.577 | other: 42.28
+  Floor (4) | PrefabInstance | m_LocalRotation.x | base: 0 | other: -0
+  Floor (4) | PrefabInstance | m_LocalRotation.y | base: 0 | other: -0
+  Floor (4) | PrefabInstance | m_LocalRotation.z | base: 0 | other: -0
+  Door (4) | PrefabInstance | m_Material | base: (prefab default) | other: {fileID: 13400000, guid: 9cba26d4b5711ab44916bcabf018afea, type: 2}
+  Door (4) | PrefabInstance | m_LocalScale.x | base: (prefab default) | other: 24.4812
+  Door (4) | PrefabInstance | m_LocalScale.y | base: (prefab default) | other: 24.4812
+  Door (4) | PrefabInstance | m_LocalScale.z | base: (prefab default) | other: 24.4812
+  Door (4) | PrefabInstance | m_LocalPosition.x | base: -40.63 | other: -42.05
+  Door (4) | PrefabInstance | m_LocalPosition.y | base: 11.093221 | other: 11.5
+  Door (4) | PrefabInstance | m_LocalPosition.z | base: 29.071 | other: 37.17
+  Door (4) | PrefabInstance | m_LocalRotation.w | base: 0.70710784 | other: 0.70710695
+  Door (4) | PrefabInstance | m_LocalRotation.x | base: -0 | other: -0.000000014901161
+  Door (4) | PrefabInstance | m_LocalRotation.y | base: -0.70710576 | other: -0.70710665
+  Door (4) | PrefabInstance | m_LocalRotation.z | base: -0 | other: -0.000000014901161
+  Door (4) | PrefabInstance | m_LocalScale.y | base: (prefab default) | other: 2.2476
+  Door (4) | PrefabInstance | m_LocalPosition.y | base: (prefab default) | other: 0.0091
+  Wall (47) | PrefabInstance | m_VersionIndex | base: 1203 | other: 1194
+  Wall (47) | PrefabInstance | m_LocalPosition.x | base: -70.453995 | other: -90.334
+  Wall (47) | PrefabInstance | m_LocalPosition.z | base: -44.399998 | other: -7.16
+  Wall (47) | PrefabInstance | m_LocalRotation.z | base: -0 | other: 8.881783e-16
+  Wall (41) | PrefabInstance | m_VersionIndex | base: 1294 | other: 1285
+  Wall (41) | PrefabInstance | m_Tangents.Array.data[1].y | base: 2.4894947e-17 | other: 2.434666e-17
+  Wall (41) | PrefabInstance | m_Tangents.Array.data[1].z | base: 0.00006617456 | other: 0.00006569388
+  Wall (41) | PrefabInstance | m_Tangents.Array.data[2].y | base: 2.4894947e-17 | other: 2.434666e-17
+  Wall (41) | PrefabInstance | m_Tangents.Array.data[2].z | base: 0.00006617456 | other: 0.00006569388
+  Wall (41) | PrefabInstance | m_Tangents.Array.data[3].y | base: 1.7327935e-17 | other: 1.6231361e-17
+  Wall (41) | PrefabInstance | m_Tangents.Array.data[4].x | base: -0.000000089247706 | other: -0.00000032066913
+  Wall (41) | PrefabInstance | m_Tangents.Array.data[4].y | base: -1.8481318e-17 | other: 1.3845427e-20
+  Wall (41) | PrefabInstance | m_Tangents.Array.data[5].x | base: -0.00000008924756 | other: -0.00000020495827
+  Wall (41) | PrefabInstance | m_Tangents.Array.data[6].x | base: -0.00000008924756 | other: -0.00000020495827
+  Wall (41) | PrefabInstance | m_Tangents.Array.data[7].x | base: -0.00000008924741 | other: -0.000000089247415
+  Wall (41) | PrefabInstance | m_Tangents.Array.data[7].y | base: -1.8481316e-17 | other: -2.3992513e-21
+  Wall (41) | PrefabInstance | m_Tangents.Array.data[8].y | base: 0 | other: 1.7314607e-19
+  Wall (41) | PrefabInstance | m_Tangents.Array.data[8].z | base: -0.000016290473 | other: -0.000015336522
+  Wall (41) | PrefabInstance | m_Tangents.Array.data[9].z | base: -0.000015813548 | other: -0.000015336573
+  Wall (41) | PrefabInstance | m_Tangents.Array.data[10].z | base: -0.000015813548 | other: -0.000015336573
+  Wall (41) | PrefabInstance | m_Textures0.Array.data[0].x | base: 0.24679343 | other: 0.24679345
+  Wall (41) | PrefabInstance | m_Textures0.Array.data[1].x | base: 0.014455486 | other: 0.000005412847
+  Wall (41) | PrefabInstance | m_Textures0.Array.data[2].x | base: 0.24678804 | other: 0.24678802
+  Wall (41) | PrefabInstance | m_Textures0.Array.data[4].y | base: -10.11527 | other: -10.11526
+  Wall (41) | PrefabInstance | m_Textures0.Array.data[5].y | base: -10.11527 | other: -10.11526
+  Wall (41) | PrefabInstance | m_LocalPosition.x | base: -148.736 | other: -112.47
+  Wall (41) | PrefabInstance | m_LocalPosition.z | base: 22.617 | other: 20.32
+  Wall (41) | PrefabInstance | m_LocalRotation.z | base: -0 | other: 8.881783e-16
+  Wall (41) | PrefabInstance | m_Tangents.Array.data[0].y | base: 8.11549e-18 | other: (prefab default)
+  Wall (41) | PrefabInstance | m_Tangents.Array.data[0].z | base: 0.000016418742 | other: (prefab default)
+  Wall (41) | PrefabInstance | m_Tangents.Array.data[5].y | base: -1.8481316e-17 | other: (prefab default)
+  Wall (41) | PrefabInstance | m_Tangents.Array.data[6].y | base: -1.8481316e-17 | other: (prefab default)
+  Wall (41) | PrefabInstance | m_Textures0.Array.data[17].x | base: 0.24678802 | other: (prefab default)
+  Cube (27) | MeshCollider | m_Mesh | base: {fileID: 857283606} | other: {fileID: 269054621}
+  Cube (27) | MeshFilter | m_Mesh | base: {fileID: 857283606} | other: {fileID: 269054621}
+  Cube (27) | MonoBehaviour | m_Mesh | base: {fileID: 857283606} | other: {fileID: 269054621}
+  Cube (27) | Transform | m_LocalRotation | base: {x: -0, y: 1, z: -0, w: 0.0000029504295} | other: {x: -0, y: -0, z: -0, w: 1}
+  Cube (27) | Transform | m_LocalPosition | base: {x: -43.671005, y: 23.795832, z: 1.3329988} | other: {x: -119.034, y: 18.071, z: -11.763}
+  Wall (4) | PrefabInstance | m_VersionIndex | base: 1197 | other: 1188
+  Wall (4) | PrefabInstance | m_LocalPosition.x | base: -135.84601 | other: -99.58
+  Wall (4) | PrefabInstance | m_LocalPosition.z | base: 26.071001 | other: 23.774
+  Wall (4) | PrefabInstance | m_LocalRotation.x | base: -0 | other: 0.000000014901159
+  Wall (4) | PrefabInstance | m_LocalRotation.z | base: -0 | other: 0.000000014901159
+  EventSystem | Transform | m_LocalRotation | base: {x: 0, y: 0, z: 0, w: 1} | other: {x: -0, y: -0, z: -0, w: 1}
+  Wall (20) | PrefabInstance | m_VersionIndex | base: 1981 | other: 1972
+  Wall (20) | PrefabInstance | m_LocalPosition.x | base: -166.14899 | other: -129.883
+  Wall (20) | PrefabInstance | m_LocalPosition.z | base: 3.1840003 | other: 0.8869998
+  Wall (20) | PrefabInstance | m_LocalRotation.x | base: -0 | other: 0.000000014901159
+  Wall (20) | PrefabInstance | m_LocalRotation.z | base: -0 | other: 0.000000014901159
+  TTlvl/Sizable Cube (12) | Transform | m_LocalPosition | base: {x: 43.29, y: 15.413, z: 28} | other: {x: -64.16, y: 15.413, z: 51.2}
+  TTlvl/Sizable Cube (12) | Rigidbody | m_Interpolate | base: 2 | other: 1
+  TTlvl/Sizable Cube (12) | Rigidbody | m_CollisionDetection | base: 2 | other: 1
+  Wall (32) | PrefabInstance | m_VersionIndex | base: 1725 | other: 1716
+  Wall (32) | PrefabInstance | m_Tangents.Array.data[0].z | base: 0.000033292454 | other: 0.000029564075
+  Wall (32) | PrefabInstance | m_Tangents.Array.data[1].z | base: 0.000120123055 | other: 0.00011825887
+  Wall (32) | PrefabInstance | m_Tangents.Array.data[2].z | base: 0.000120123055 | other: 0.00011825887
+  Wall (32) | PrefabInstance | m_Tangents.Array.data[4].x | base: -0.0013366372 | other: -0.0000010016644
+  Wall (32) | PrefabInstance | m_Tangents.Array.data[4].y | base: -2.802461e-13 | other: 0
+  Wall (32) | PrefabInstance | m_Tangents.Array.data[5].x | base: -0.00066906965 | other: -0.0000012507893
+  Wall (32) | PrefabInstance | m_Tangents.Array.data[5].y | base: -0.0000016087278 | other: 0
+  Wall (32) | PrefabInstance | m_Tangents.Array.data[6].x | base: -0.00066906965 | other: -0.0000012507893
+  Wall (32) | PrefabInstance | m_Tangents.Array.data[6].y | base: -0.0000016087278 | other: 0
+  Wall (32) | PrefabInstance | m_Textures0.Array.data[0].x | base: 0.12902613 | other: 0.12903151
+  Wall (32) | PrefabInstance | m_Textures0.Array.data[2].x | base: 0.12902832 | other: 0.1290337
+  Wall (32) | PrefabInstance | m_Textures0.Array.data[3].x | base: 0 | other: 0.000005390495
+  Wall (32) | PrefabInstance | m_Textures0.Array.data[4].x | base: 10.818872 | other: 10.818863
+  Wall (32) | PrefabInstance | m_Textures0.Array.data[4].y | base: -5.000371 | other: -5.000354
+  Wall (32) | PrefabInstance | m_Textures0.Array.data[5].y | base: -5.000371 | other: -5.000354
+  Wall (32) | PrefabInstance | m_Textures0.Array.data[6].x | base: 10.818852 | other: 10.818862
+  Wall (32) | PrefabInstance | m_Textures0.Array.data[23].x | base: 0.014460908 | other: 0.0000108368695
+  Wall (32) | PrefabInstance | m_LocalPosition.x | base: -153.386 | other: -117.12
+  Wall (32) | PrefabInstance | m_LocalPosition.z | base: -12.942999 | other: -15.24
+  Wall (32) | PrefabInstance | m_LocalRotation.z | base: -0 | other: 8.881783e-16
+  Wall (32) | PrefabInstance | m_Tangents.Array.data[4].z | base: 0.9999991 | other: (prefab default)
+  Wall (32) | PrefabInstance | m_Tangents.Array.data[5].z | base: 0.99999976 | other: (prefab default)
+  Wall (32) | PrefabInstance | m_Tangents.Array.data[6].z | base: 0.99999976 | other: (prefab default)
+  Wall (32) | PrefabInstance | m_Tangents.Array.data[7].y | base: -0.0000032174564 | other: (prefab default)
+  Wall (32) | PrefabInstance | m_Textures0.Array.data[1].x | base: 0.014444681 | other: (prefab default)
+  Wall (32) | PrefabInstance | m_Textures0.Array.data[7].y | base: 0.9999653 | other: (prefab default)
+  Container (3) | PrefabInstance | m_LocalPosition.x | base: -37.77 | other: -38.960373
+  Container (3) | PrefabInstance | m_LocalPosition.y | base: 7.382 | other: 7.2900004
+  Container (3) | PrefabInstance | m_LocalPosition.z | base: 10.200001 | other: 16.41317
+  Container (3) | PrefabInstance | m_LocalRotation.x | base: 0 | other: -0
+  Container (3) | PrefabInstance | m_Constraints | base: 126 | other: (prefab default)
+  Wall (17) | PrefabInstance | m_VersionIndex | base: 2013 | other: 2004
+  Wall (17) | PrefabInstance | m_LocalPosition.x | base: -168.24301 | other: -131.977
+  Wall (17) | PrefabInstance | m_LocalPosition.z | base: 8.654 | other: 6.357
+  Wall (17) | PrefabInstance | m_LocalRotation.x | base: -0 | other: 0.000000014901159
+  Wall (17) | PrefabInstance | m_LocalRotation.z | base: -0 | other: 0.000000014901159
+  Cube (20) | Transform | m_LocalRotation | base: {x: -0, y: 1, z: -0, w: -0.00000004470348} | other: {x: -0, y: 1, z: 8.881783e-16, w: -0.00000004470348}
+  Cube (20) | Transform | m_LocalPosition | base: {x: -114.926, y: 15.88, z: 56.317} | other: {x: -78.66, y: 15.88, z: 54.02}
+  Wall (11) | PrefabInstance | m_VersionIndex | base: 1301 | other: 1292
+  Wall (11) | PrefabInstance | m_LocalPosition.x | base: -162.806 | other: -126.54
+  Wall (11) | PrefabInstance | m_LocalPosition.z | base: 3.6070004 | other: 1.31
+  Wall (11) | PrefabInstance | m_LocalRotation.z | base: -0 | other: 8.881783e-16
+  Wall (11) | PrefabInstance | m_Tangents.Array.data[0].z | base: 0.000015457385 | other: (prefab default)
+  Wall (11) | PrefabInstance | m_Tangents.Array.data[1].z | base: 0.000015457385 | other: (prefab default)
+  Wall (11) | PrefabInstance | m_Tangents.Array.data[2].z | base: 0.000015457385 | other: (prefab default)
+  Wall (11) | PrefabInstance | m_Tangents.Array.data[3].z | base: 0.000015457385 | other: (prefab default)
+  Wall (33) | PrefabInstance | m_Mesh | base: {fileID: 694206819} | other: {fileID: 78709133}
+  Wall (33) | PrefabInstance | m_VersionIndex | base: 1375 | other: 1363
+  Wall (33) | PrefabInstance | m_SelectedEdges.Array.size | base: 0 | other: 4
+  Wall (33) | PrefabInstance | m_SelectedFaces.Array.size | base: 0 | other: 1
+  Wall (33) | PrefabInstance | m_Tangents.Array.data[4].x | base: 0.002728101 | other: -0.0000004089941
+  Wall (33) | PrefabInstance | m_Tangents.Array.data[4].y | base: 0 | other: 2.844065e-21
+  Wall (33) | PrefabInstance | m_Tangents.Array.data[5].x | base: 0.0013638579 | other: -0.0000004174342
+  Wall (33) | PrefabInstance | m_Tangents.Array.data[5].y | base: -8.038608e-11 | other: 0
+  Wall (33) | PrefabInstance | m_Tangents.Array.data[6].x | base: 0.0013638579 | other: -0.0000004174342
+  Wall (33) | PrefabInstance | m_Tangents.Array.data[6].y | base: -8.038608e-11 | other: 0
+  Wall (33) | PrefabInstance | m_Tangents.Array.data[7].x | base: -0.00000042587422 | other: -0.00000042587425
+  Wall (33) | PrefabInstance | m_Tangents.Array.data[7].y | base: -4.243377e-16 | other: 1.531426e-21
+  Wall (33) | PrefabInstance | m_Tangents.Array.data[8].z | base: -0.000016290473 | other: -0.00001533652
+  Wall (33) | PrefabInstance | m_Tangents.Array.data[9].y | base: -1.5107578e-18 | other: 0
+  Wall (33) | PrefabInstance | m_Tangents.Array.data[9].z | base: -0.000024025157 | other: -0.000023548182
+  Wall (33) | PrefabInstance | m_Tangents.Array.data[10].y | base: -1.5107578e-18 | other: 0
+  Wall (33) | PrefabInstance | m_Tangents.Array.data[10].z | base: -0.000024025157 | other: -0.000023548182
+  Wall (33) | PrefabInstance | m_Textures0.Array.data[4].x | base: 5.296566 | other: 5.2965465
+  Wall (33) | PrefabInstance | m_Textures0.Array.data[5].x | base: 0 | other: 0.0000005364418
+  Wall (33) | PrefabInstance | m_Textures0.Array.data[6].x | base: 5.296567 | other: 5.2965474
+  Wall (33) | PrefabInstance | m_Textures0.Array.data[8].x | base: 0.23233832 | other: 0.24679005
+  Wall (33) | PrefabInstance | m_Textures0.Array.data[22].x | base: 0.24678802 | other: 0.24679019
+  Wall (33) | PrefabInstance | m_Textures0.Array.data[23].x | base: 0 | other: 0.0000021662563
+  Wall (33) | PrefabInstance | m_SelectedVertices.Array.size | base: 0 | other: 4
+  Wall (33) | PrefabInstance | m_LocalPosition.x | base: -47.053097 | other: -116.737
+  Wall (33) | PrefabInstance | m_LocalPosition.y | base: 25.7515 | other: 19.695168
+  Wall (33) | PrefabInstance | m_LocalPosition.z | base: 1.2699852 | other: -11.7
+  Wall (33) | PrefabInstance | m_LocalRotation.w | base: 0.70710915 | other: 0.7071066
+  Wall (33) | PrefabInstance | m_LocalRotation.y | base: 0.7071045 | other: -0.70710707
+  Wall (33) | PrefabInstance | m_LocalRotation.z | base: -0 | other: -0.000000014901161
+  Wall (33) | PrefabInstance | m_Mesh | base: {fileID: 694206819} | other: {fileID: 78709133}
+  Wall (33) | PrefabInstance | m_Tangents.Array.data[4].z | base: 0.9999963 | other: (prefab default)
+  Wall (33) | PrefabInstance | m_Tangents.Array.data[5].z | base: 0.9999991 | other: (prefab default)
+  Wall (33) | PrefabInstance | m_Tangents.Array.data[6].z | base: 0.9999991 | other: (prefab default)
+  Wall (33) | PrefabInstance | m_Textures0.Array.data[7].x | base: 0.00003889203 | other: (prefab default)
+  Wall (33) | PrefabInstance | m_Textures0.Array.data[20].x | base: 0.24678752 | other: (prefab default)
+  Wall (33) | PrefabInstance | m_Textures0.Array.data[21].x | base: 0.014449567 | other: (prefab default)
+  Wall (33) | PrefabInstance | m_LocalScale.y | base: 1.1449413 | other: (prefab default)
+  Wall (53) | PrefabInstance | m_VersionIndex | base: 1278 | other: 1269
+  Wall (53) | PrefabInstance | m_Tangents.Array.data[4].x | base: 0.0016475142 | other: 0.0000014146938
+  Wall (53) | PrefabInstance | m_Tangents.Array.data[5].x | base: 0.0016475142 | other: 0.0000014146938
+  Wall (53) | PrefabInstance | m_Tangents.Array.data[6].x | base: 0.0016475142 | other: 0.0000014146938
+  Wall (53) | PrefabInstance | m_Tangents.Array.data[7].x | base: 0.0016475142 | other: 0.0000014146938
+  Wall (53) | PrefabInstance | m_Tangents.Array.data[17].z | base: 8.9175753e-13 | other: 8.395372e-13
+  Wall (53) | PrefabInstance | m_Tangents.Array.data[18].z | base: 8.9175753e-13 | other: 8.395372e-13
+  Wall (53) | PrefabInstance | m_Tangents.Array.data[19].z | base: 1.7835151e-12 | other: 1.6790745e-12
+  Wall (53) | PrefabInstance | m_Tangents.Array.data[20].z | base: -0.00000012827323 | other: -0.00000012076168
+  Wall (53) | PrefabInstance | m_Tangents.Array.data[21].z | base: -0.000000064136614 | other: -0.00000006038085
+  Wall (53) | PrefabInstance | m_Tangents.Array.data[22].z | base: -0.000000064136614 | other: -0.00000006038085
+  Wall (53) | PrefabInstance | m_Textures0.Array.data[4].x | base: 8.77938 | other: 8.779368
+  Wall (53) | PrefabInstance | m_Textures0.Array.data[6].x | base: 8.77938 | other: 8.779368
+  Wall (53) | PrefabInstance | m_Textures0.Array.data[19].x | base: 0.23233795 | other: 0.24678968
+  Wall (53) | PrefabInstance | m_Textures0.Array.data[21].x | base: 0.014464153 | other: 0.000012420118
+  Wall (53) | PrefabInstance | m_LocalPosition.x | base: -89.92999 | other: -109.81
+  Wall (53) | PrefabInstance | m_LocalPosition.z | base: -54.299995 | other: -17.06
+  Wall (53) | PrefabInstance | m_Tangents.Array.data[4].z | base: 0.9999986 | other: (prefab default)
+  Wall (53) | PrefabInstance | m_Tangents.Array.data[5].z | base: 0.9999986 | other: (prefab default)
+  Wall (53) | PrefabInstance | m_Tangents.Array.data[6].z | base: 0.9999986 | other: (prefab default)
+  Wall (53) | PrefabInstance | m_Tangents.Array.data[7].z | base: 0.9999986 | other: (prefab default)
+  Wall (38) | PrefabInstance | m_Mesh | base: {fileID: 1995352942} | other: {fileID: 1161908719}
+  Wall (38) | PrefabInstance | m_VersionIndex | base: 1381 | other: 1363
+  Wall (38) | PrefabInstance | m_Tangents.Array.data[4].x | base: 0.002728101 | other: -0.0000004089941
+  Wall (38) | PrefabInstance | m_Tangents.Array.data[4].y | base: 0 | other: 2.844065e-21
+  Wall (38) | PrefabInstance | m_Tangents.Array.data[5].x | base: 0.0013638579 | other: -0.0000004174342
+  Wall (38) | PrefabInstance | m_Tangents.Array.data[5].y | base: -8.038608e-11 | other: 0
+  Wall (38) | PrefabInstance | m_Tangents.Array.data[6].x | base: 0.0013638579 | other: -0.0000004174342
+  Wall (38) | PrefabInstance | m_Tangents.Array.data[6].y | base: -8.038608e-11 | other: 0
+  Wall (38) | PrefabInstance | m_Tangents.Array.data[7].x | base: -0.00000042587422 | other: -0.00000042587425
+  Wall (38) | PrefabInstance | m_Tangents.Array.data[7].y | base: -4.243377e-16 | other: 1.531426e-21
+  Wall (38) | PrefabInstance | m_Tangents.Array.data[8].z | base: -0.000016290473 | other: -0.00001533652
+  Wall (38) | PrefabInstance | m_Tangents.Array.data[9].y | base: -1.5107578e-18 | other: 0
+  Wall (38) | PrefabInstance | m_Tangents.Array.data[9].z | base: -0.000024025157 | other: -0.000023548182
+  Wall (38) | PrefabInstance | m_Tangents.Array.data[10].y | base: -1.5107578e-18 | other: 0
+  Wall (38) | PrefabInstance | m_Tangents.Array.data[10].z | base: -0.000024025157 | other: -0.000023548182
+  Wall (38) | PrefabInstance | m_Textures0.Array.data[4].x | base: 5.296566 | other: 5.2965465
+  Wall (38) | PrefabInstance | m_Textures0.Array.data[5].x | base: 0 | other: 0.0000005364418
+  Wall (38) | PrefabInstance | m_Textures0.Array.data[6].x | base: 5.296567 | other: 5.2965474
+  Wall (38) | PrefabInstance | m_Textures0.Array.data[8].x | base: 0.23233832 | other: 0.24679005
+  Wall (38) | PrefabInstance | m_Textures0.Array.data[22].x | base: 0.24678802 | other: 0.24679019
+  Wall (38) | PrefabInstance | m_Textures0.Array.data[23].x | base: 0 | other: 0.0000021662563
+  Wall (38) | PrefabInstance | m_LocalPosition.x | base: -46.871 | other: -116.737
+  Wall (38) | PrefabInstance | m_LocalPosition.y | base: 29.3489 | other: 22.404
+  Wall (38) | PrefabInstance | m_LocalPosition.z | base: 5.445986 | other: -15.876
+  Wall (38) | PrefabInstance | m_LocalRotation.w | base: 0.70710915 | other: 0.7071066
+  Wall (38) | PrefabInstance | m_LocalRotation.y | base: 0.7071045 | other: -0.70710707
+  Wall (38) | PrefabInstance | m_LocalRotation.z | base: -0 | other: -0.000000014901161
+  Wall (38) | PrefabInstance | m_Mesh | base: {fileID: 1995352942} | other: {fileID: 1161908719}
+  Wall (38) | PrefabInstance | m_Tangents.Array.data[4].z | base: 0.9999963 | other: (prefab default)
+  Wall (38) | PrefabInstance | m_Tangents.Array.data[5].z | base: 0.9999991 | other: (prefab default)
+  Wall (38) | PrefabInstance | m_Tangents.Array.data[6].z | base: 0.9999991 | other: (prefab default)
+  Wall (38) | PrefabInstance | m_Textures0.Array.data[7].x | base: 0.00003889203 | other: (prefab default)
+  Wall (38) | PrefabInstance | m_Textures0.Array.data[20].x | base: 0.24678752 | other: (prefab default)
+  Wall (38) | PrefabInstance | m_Textures0.Array.data[21].x | base: 0.014449567 | other: (prefab default)
+  Wall (38) | PrefabInstance | m_LocalScale.y | base: 1.2888452 | other: (prefab default)
+  Wall (38) | PrefabInstance | m_LocalScale.z | base: 0.96733004 | other: (prefab default)
+  Cube (33) | MeshCollider | m_Mesh | base: {fileID: 1899670817} | other: {fileID: 1604714725}
+  Cube (33) | MeshFilter | m_Mesh | base: {fileID: 1899670817} | other: {fileID: 1604714725}
+  Cube (33) | MonoBehaviour | m_Mesh | base: {fileID: 1899670817} | other: {fileID: 1604714725}
+  Cube (33) | Transform | m_LocalRotation | base: {x: -0.38268328, y: 0.92387956, z: -0.00000112908, w: 0.0000027258416} | other: {x: -0, y: -0, z: -0.38268325, w: 0.9238797}
+  Cube (33) | Transform | m_LocalPosition | base: {x: -43.558, y: 23.511047, z: 5.5100026} | other: {x: -119.691956, y: 17.786215, z: -15.94}
+  Cube (33) | Transform | m_LocalScale | base: {x: 0.23986, y: 0.23986001, z: 0.23986} | other: {x: 0.23986, y: 0.23986, z: 0.23986}
+  Wall (18) | PrefabInstance | m_VersionIndex | base: 1735 | other: 1726
+  Wall (18) | PrefabInstance | m_Tangents.Array.data[0].y | base: -3.7949276e-18 | other: 1.8974626e-18
+  Wall (18) | PrefabInstance | m_Tangents.Array.data[0].z | base: 0.00003329245 | other: 0.000029564077
+  Wall (18) | PrefabInstance | m_Tangents.Array.data[1].y | base: -3.7949676e-19 | other: 1.8974807e-19
+  Wall (18) | PrefabInstance | m_Tangents.Array.data[1].z | base: 0.000016646225 | other: 0.000014782038
+  Wall (18) | PrefabInstance | m_Tangents.Array.data[2].y | base: -3.7949676e-19 | other: 1.8974807e-19
+  Wall (18) | PrefabInstance | m_Tangents.Array.data[2].z | base: 0.000016646225 | other: 0.000014782038
+  Wall (18) | PrefabInstance | m_Tangents.Array.data[4].x | base: -0.003377958 | other: -0.000002994832
+  Wall (18) | PrefabInstance | m_Tangents.Array.data[4].y | base: 2.9431887e-12 | other: -3.6818652e-19
+  Wall (18) | PrefabInstance | m_Tangents.Array.data[5].x | base: -0.0016909433 | other: -0.000003442491
+  Wall (18) | PrefabInstance | m_Tangents.Array.data[5].y | base: -0.000010663952 | other: 0
+  Wall (18) | PrefabInstance | m_Tangents.Array.data[6].x | base: -0.0016909433 | other: -0.000003442491
+  Wall (18) | PrefabInstance | m_Tangents.Array.data[6].y | base: -0.000010663952 | other: 0
+  Wall (18) | PrefabInstance | m_Tangents.Array.data[7].x | base: -0.0000038901517 | other: -0.0000038901503
+  Wall (18) | PrefabInstance | m_Textures0.Array.data[0].x | base: 0.12902781 | other: 0.12903151
+  Wall (18) | PrefabInstance | m_Textures0.Array.data[2].x | base: 0.12902832 | other: 0.12903202
+  Wall (18) | PrefabInstance | m_Textures0.Array.data[3].x | base: 0 | other: 0.000003701076
+  Wall (18) | PrefabInstance | m_Textures0.Array.data[4].x | base: 4.28155 | other: 4.2815256
+  Wall (18) | PrefabInstance | m_Textures0.Array.data[4].y | base: -1.2856433 | other: -1.2855978
+  Wall (18) | PrefabInstance | m_Textures0.Array.data[5].y | base: -1.2856433 | other: -1.2855978
+  Wall (18) | PrefabInstance | m_Textures0.Array.data[6].x | base: 4.2815027 | other: 4.281527
+  Wall (18) | PrefabInstance | m_Textures0.Array.data[23].x | base: 0.014462894 | other: 0.000012822449
+  Wall (18) | PrefabInstance | m_LocalPosition.x | base: -166.14899 | other: -129.883
+  Wall (18) | PrefabInstance | m_LocalPosition.z | base: 3.1840003 | other: 0.8869998
+  Wall (18) | PrefabInstance | m_LocalRotation.x | base: -0 | other: 0.000000014901159
+  Wall (18) | PrefabInstance | m_LocalRotation.z | base: -0 | other: 0.000000014901159
+  Wall (18) | PrefabInstance | m_Tangents.Array.data[4].z | base: 0.99999434 | other: (prefab default)
+  Wall (18) | PrefabInstance | m_Tangents.Array.data[5].z | base: 0.99999857 | other: (prefab default)
+  Wall (18) | PrefabInstance | m_Tangents.Array.data[6].z | base: 0.99999857 | other: (prefab default)
+  Wall (18) | PrefabInstance | m_Tangents.Array.data[7].y | base: -0.00002132795 | other: (prefab default)
+  Wall (18) | PrefabInstance | m_Textures0.Array.data[1].x | base: 0.01444637 | other: (prefab default)
+  Wall (18) | PrefabInstance | m_Textures0.Array.data[7].y | base: 0.9999087 | other: (prefab default)
+  Wall (6) | PrefabInstance | m_VersionIndex | base: 1247 | other: 1238
+  Wall (6) | PrefabInstance | m_Tangents.Array.data[4].x | base: -0.0011166605 | other: -0.00000013902874
+  Wall (6) | PrefabInstance | m_Tangents.Array.data[5].x | base: -0.0011166605 | other: -0.00000013902874
+  Wall (6) | PrefabInstance | m_Tangents.Array.data[6].x | base: -0.0011166605 | other: -0.00000013902874
+  Wall (6) | PrefabInstance | m_Tangents.Array.data[7].x | base: -0.0011166605 | other: -0.00000013902874
+  Wall (6) | PrefabInstance | m_Textures0.Array.data[4].x | base: 12.942046 | other: 12.942038
+  Wall (6) | PrefabInstance | m_Textures0.Array.data[6].x | base: 12.942046 | other: 12.942038
+  Wall (6) | PrefabInstance | m_Textures0.Array.data[17].x | base: 0.23233804 | other: 0.24678811
+  Wall (6) | PrefabInstance | m_Textures0.Array.data[23].x | base: 0.014451871 | other: 0.0000017993152
+  Wall (6) | PrefabInstance | m_LocalPosition.x | base: -141.236 | other: -104.97
+  Wall (6) | PrefabInstance | m_LocalPosition.z | base: 10.917 | other: 8.62
+  Wall (6) | PrefabInstance | m_LocalRotation.x | base: -0 | other: 0.000000014901159
+  Wall (6) | PrefabInstance | m_LocalRotation.z | base: -0 | other: 0.000000014901159
+  Wall (6) | PrefabInstance | m_Tangents.Array.data[4].z | base: 0.9999994 | other: (prefab default)
+  Wall (6) | PrefabInstance | m_Tangents.Array.data[5].z | base: 0.9999994 | other: (prefab default)
+  Wall (6) | PrefabInstance | m_Tangents.Array.data[6].z | base: 0.9999994 | other: (prefab default)
+  Wall (6) | PrefabInstance | m_Tangents.Array.data[7].z | base: 0.9999994 | other: (prefab default)
+  Container (4) | PrefabInstance | m_LocalPosition.x | base: -43.39 | other: -42.265175
+  Container (4) | PrefabInstance | m_LocalPosition.z | base: 6.1500006 | other: 16.338787
+  Container (4) | PrefabInstance | m_LocalRotation.x | base: 0 | other: -0
+  Container (4) | PrefabInstance | m_Constraints | base: 126 | other: (prefab default)
+  TTlvl/Sizable Cube (8) | Transform | m_LocalPosition | base: {x: 2.02, y: 12.49, z: 38.95} | other: {x: -46.399998, y: 13.13, z: 48.01}
+  TTlvl/Sizable Cube (8) | Transform | m_LocalScale | base: {x: 0.8409, y: 0.8409, z: 0.8409} | other: {x: 1, y: 1, z: 1}
+  TTlvl/Sizable Cube (8) | Rigidbody | m_Interpolate | base: 2 | other: 0
+  TTlvl/Sizable Cube (8) | Rigidbody | m_CollisionDetection | base: 1 | other: 0
+  TTlvl/Sizable Cube (8) | MeshFilter | m_Mesh | base: {fileID: 186195311} | other: {fileID: 1725348075}
+  TTlvl/Sizable Cube (8) | MonoBehaviour | m_Mesh | base: {fileID: 186195311} | other: {fileID: 1725348075}
+  Player (1)/HandCollider | CapsuleCollider | m_Height | base: 0.54 | other: 0.99
+  Door (17) | PrefabInstance | m_LocalPosition.x | base: -145.746 | other: -109.48
+  Door (17) | PrefabInstance | m_LocalPosition.z | base: 26.027 | other: 23.73
+  Door (17) | PrefabInstance | m_LocalRotation.x | base: -0 | other: -0.000000014901161
+  Door (17) | PrefabInstance | m_LocalRotation.z | base: -0 | other: -0.000000014901161
+  Wall (45) | PrefabInstance | m_VersionIndex | base: 1804 | other: 1795
+  Wall (45) | PrefabInstance | m_LocalPosition.x | base: -156.16 | other: -119.894
+  Wall (45) | PrefabInstance | m_LocalPosition.z | base: 26.917002 | other: 24.62
+  Wall (45) | PrefabInstance | m_LocalRotation.z | base: -0 | other: 8.881783e-16
+  Wall (43) | PrefabInstance | m_VersionIndex | base: 1606 | other: 1597
+  Wall (43) | PrefabInstance | m_Tangents.Array.data[4].x | base: 0.0028312013 | other: 0.00000045095373
+  Wall (43) | PrefabInstance | m_Tangents.Array.data[4].y | base: 2.2239993e-17 | other: 2.0485106e-21
+  Wall (43) | PrefabInstance | m_Tangents.Array.data[5].x | base: 0.0014155597 | other: 0.00000018078276
+  Wall (43) | PrefabInstance | m_Tangents.Array.data[5].y | base: -6.3667418e-12 | other: 4.3949875e-21
+  Wall (43) | PrefabInstance | m_Tangents.Array.data[6].x | base: 0.0014155597 | other: 0.00000018078276
+  Wall (43) | PrefabInstance | m_Tangents.Array.data[6].y | base: -6.3667418e-12 | other: 4.3949875e-21
+  Wall (43) | PrefabInstance | m_Tangents.Array.data[8].y | base: 0 | other: -1.2795139e-17
+  Wall (43) | PrefabInstance | m_Tangents.Array.data[8].z | base: -0.000016290473 | other: -0.000015336522
+  Wall (43) | PrefabInstance | m_Tangents.Array.data[9].y | base: 0 | other: 4.9855638e-17
+  Wall (43) | PrefabInstance | m_Tangents.Array.data[9].z | base: -0.00010082916 | other: -0.00010035218
+  Wall (43) | PrefabInstance | m_Tangents.Array.data[10].y | base: 0 | other: 4.9855638e-17
+  Wall (43) | PrefabInstance | m_Tangents.Array.data[10].z | base: -0.00010082916 | other: -0.00010035218
+  Wall (43) | PrefabInstance | m_Textures0.Array.data[4].x | base: 5.1052656 | other: 5.105286
+  Wall (43) | PrefabInstance | m_Textures0.Array.data[5].x | base: 0 | other: 0.000040903687
+  Wall (43) | PrefabInstance | m_Textures0.Array.data[6].x | base: 5.1052175 | other: 5.105238
+  Wall (43) | PrefabInstance | m_Textures0.Array.data[7].x | base: 0.000000014901161 | other: 0
+  Wall (43) | PrefabInstance | m_Textures0.Array.data[10].x | base: 0.24679285 | other: 0.24679284
+  Wall (43) | PrefabInstance | m_Textures0.Array.data[21].x | base: 0.014454035 | other: 0.0000023022294
+  Wall (43) | PrefabInstance | m_LocalPosition.x | base: -148.736 | other: -112.47
+  Wall (43) | PrefabInstance | m_LocalPosition.z | base: 16.167 | other: 13.87
+  Wall (43) | PrefabInstance | m_LocalRotation.z | base: -0 | other: 8.881783e-16
+  Wall (43) | PrefabInstance | m_Tangents.Array.data[0].z | base: 0.000015457385 | other: (prefab default)
+  Wall (43) | PrefabInstance | m_Tangents.Array.data[4].z | base: 0.999996 | other: (prefab default)
+  Wall (43) | PrefabInstance | m_Tangents.Array.data[5].z | base: 0.99999905 | other: (prefab default)
+  Wall (43) | PrefabInstance | m_Tangents.Array.data[6].z | base: 0.99999905 | other: (prefab default)
+  TTlvl/Broken Stair/Cube | MeshRenderer | m_Enabled | base: 1 | other: 0
+  TTlvl/Broken Stair/Cube | MeshRenderer | m_Materials | base: - {fileID: 2100000, guid: 7e24eda8cdabbbd4aa43fb18a7abcf6f, type: 2} | other: - {fileID: 2100000, guid: c22777d6e868e4f2fb421913386b154e, type: 2}
+  TTlvl/Broken Stair/Cube | Transform | m_LocalPosition | base: {x: 15.689999, y: -4.37, z: -15.660001} | other: {x: 16.62, y: -0.279, z: -13.89}
+  TTlvl/Broken Stair/Cube | Transform | m_LocalScale | base: {x: 1, y: 1, z: 1} | other: {x: 0.5758511, y: 0.14221, z: 0.3092388}
+  Stairs3V2 | PrefabInstance | m_LocalPosition.y | base: (prefab default) | other: 0.0026
+  Stairs3V2 | PrefabInstance | m_LocalPosition.x | base: -34.16 | other: -33.82
+  Stairs3V2 | PrefabInstance | m_LocalPosition.z | base: -11.23 | other: -11.04
+  Stairs3V2 | PrefabInstance | m_LocalRotation.x | base: -0 | other: 0.000000014901161
+  Stairs3V2 | PrefabInstance | m_LocalRotation.z | base: -0 | other: 0.000000014901161
+  Stairs3V2 | PrefabInstance | m_LocalPosition.y | base: (prefab default) | other: 0.0026
+  Stairs3V2 | PrefabInstance | m_LocalPosition.y | base: (prefab default) | other: 0.0026
+  Stairs3V2 | PrefabInstance | m_LocalPosition.x | base: (prefab default) | other: 0.036267005
+  Stairs3V2 | PrefabInstance | m_LocalPosition.y | base: (prefab default) | other: 0.7258
+  Stairs3V2 | PrefabInstance | m_LocalPosition.z | base: (prefab default) | other: 0.00000010643686
+  Stairs3V2 | PrefabInstance | m_LocalRotation.w | base: (prefab default) | other: 0.99144495
+  Stairs3V2 | PrefabInstance | m_LocalRotation.x | base: (prefab default) | other: -0.0000003799796
+  Stairs3V2 | PrefabInstance | m_LocalRotation.y | base: (prefab default) | other: 0.000000029802322
+  Stairs3V2 | PrefabInstance | m_LocalRotation.z | base: (prefab default) | other: 0.13052598
+  Stairs3V2 | PrefabInstance | m_LocalEulerAnglesHint.z | base: (prefab default) | other: 15
+  Stairs3V2 | PrefabInstance | m_LocalPosition.x | base: (prefab default) | other: -0.546
+  Stairs3V2 | PrefabInstance | m_LocalPosition.z | base: (prefab default) | other: -0.114
+  Stairs3V2 | PrefabInstance | m_LocalPosition.y | base: (prefab default) | other: 0.002
+  Stairs3V2 | PrefabInstance | m_LocalRotation.w | base: (prefab default) | other: 0.965926
+  Stairs3V2 | PrefabInstance | m_LocalRotation.x | base: (prefab default) | other: -0
+  Stairs3V2 | PrefabInstance | m_LocalRotation.y | base: (prefab default) | other: -0.2588186
+  Stairs3V2 | PrefabInstance | m_LocalEulerAnglesHint.y | base: (prefab default) | other: -30
+  Stairs3V2 | PrefabInstance | m_LocalPosition.y | base: (prefab default) | other: 0.005
+  Stairs3V2 | PrefabInstance | m_LocalRotation.w | base: (prefab default) | other: 0.99144495
+  Stairs3V2 | PrefabInstance | m_LocalRotation.x | base: (prefab default) | other: -0
+  Stairs3V2 | PrefabInstance | m_LocalRotation.y | base: (prefab default) | other: 0.13052595
+  Stairs3V2 | PrefabInstance | m_LocalEulerAnglesHint.y | base: (prefab default) | other: 15
+  Stairs3V2 | PrefabInstance | m_LocalPosition.x | base: (prefab default) | other: -0.546
+  Stairs3V2 | PrefabInstance | m_LocalPosition.z | base: (prefab default) | other: 0.106
+  Stairs3V2 | PrefabInstance | m_LocalPosition.y | base: (prefab default) | other: 0.0026
+  Stairs3V2 | PrefabInstance | m_LocalPosition.y | base: (prefab default) | other: 0.0026
+  Stairs3V2 | PrefabInstance | m_LocalPosition.y | base: (prefab default) | other: 0.0026
+  Stairs3V2 | PrefabInstance | m_LocalPosition.y | base: (prefab default) | other: 0.0026
+  Stairs3V2 | PrefabInstance | m_LocalPosition.y | base: (prefab default) | other: 0.0026
+  Stairs3V2 | PrefabInstance | m_IsActive | base: 0 | other: (prefab default)
+  Player (1)/Main Camera/Left Hand Target/Ultra Glove | MonoBehaviour | m_Script | base: {fileID: 11500000, guid: a0254d72d2b87edd8a45082df4d07b06, type: 3} | other: {fileID: 11500000, guid: d5717b9ac4e96e340ab94146be120915, type: 3}
+  Player (1)/Main Camera/Left Hand Target/Ultra Glove | MonoBehaviour | defaultHoldDistance | base: 4 | other: 3
+  Player (1)/Main Camera/Left Hand Target/Ultra Glove | MonoBehaviour | minHoldDistance | base: 4 | other: 1
+  Player (1)/Main Camera/Left Hand Target/Ultra Glove | MonoBehaviour | maxHoldDistance | base: 10 | other: 5
+  Player (1)/Main Camera/Left Hand Target/Ultra Glove | MonoBehaviour | scrollDistanceSpeed | base: 0.2 | other: 0.05
+  Player (1)/Main Camera/Left Hand Target/Ultra Glove | MonoBehaviour | maxWeightPull | base: 0.05 | other: 0.1
+  Player (1)/Main Camera/Left Hand Target/Ultra Glove | MonoBehaviour | beamPulseSpeed | base: 8 | other: 3
+  Player (1)/Main Camera/Left Hand Target/Ultra Glove | MonoBehaviour | beamPulseAmount | base: 0.15 | other: 4
+  Player (1)/Main Camera/Left Hand Target/Ultra Glove | MonoBehaviour | moveShakeAmount | base: 0.005 | other: 0
+  Player (1)/Main Camera/Left Hand Target/Ultra Glove | MonoBehaviour | moveShakeThreshold | base: 2 | other: 0
+  Floor (10) | PrefabInstance | m_Mesh | base: {fileID: 1269799824} | other: {fileID: 412581909}
+  Floor (10) | PrefabInstance | m_VersionIndex | base: 1321 | other: 1300
+  Floor (10) | PrefabInstance | m_SelectedEdges.Array.size | base: 0 | other: 4
+  Floor (10) | PrefabInstance | m_SelectedFaces.Array.size | base: 0 | other: 1
+  Floor (10) | PrefabInstance | m_SelectedVertices.Array.size | base: 0 | other: 4
+  Floor (10) | PrefabInstance | m_LocalPosition.x | base: -150.776 | other: -114.51
+  Floor (10) | PrefabInstance | m_LocalPosition.z | base: -16.922998 | other: -19.22
+  Floor (10) | PrefabInstance | m_LocalRotation.x | base: 0 | other: -0
+  Floor (10) | PrefabInstance | m_LocalRotation.y | base: 0 | other: -0
+  Floor (10) | PrefabInstance | m_LocalRotation.z | base: 0 | other: -0
+  Floor (10) | PrefabInstance | m_Mesh | base: {fileID: 1269799824} | other: {fileID: 412581909}
+  Floor (10) | PrefabInstance | m_Mesh | base: {fileID: 1269799824} | other: {fileID: 412581909}
+  Object Blocker (4) | PrefabInstance | m_LocalPosition.x | base: -155.98099 | other: -119.715
+  Object Blocker (4) | PrefabInstance | m_LocalPosition.z | base: 19.279001 | other: 16.982
+  Object Blocker (4) | PrefabInstance | m_LocalRotation.x | base: -0 | other: 0.000000014901159
+  Object Blocker (4) | PrefabInstance | m_LocalRotation.z | base: -0 | other: -0.000000014901159
+  Door (9) | PrefabInstance | m_LocalPosition.x | base: -162.536 | other: -126.27
+  Door (9) | PrefabInstance | m_LocalPosition.z | base: 9.727 | other: 7.43
+  Floor (3) | PrefabInstance | m_VersionIndex | base: 1205 | other: 1184
+  Floor (3) | PrefabInstance | m_LocalPosition.x | base: -142.25 | other: -105.98399
+  Floor (3) | PrefabInstance | m_LocalPosition.z | base: 25.567001 | other: 23.27
+  Floor (3) | PrefabInstance | m_LocalRotation.x | base: 0 | other: -0
+  Floor (3) | PrefabInstance | m_LocalRotation.y | base: 0 | other: -0
+  Floor (3) | PrefabInstance | m_LocalRotation.z | base: 0 | other: -0
+  Cube (2) | MeshCollider | m_Material | base: {fileID: 0} | other: {fileID: 13400000, guid: 9cba26d4b5711ab44916bcabf018afea, type: 2}
+  Cube (2) | MeshRenderer | m_SelectedEditorRenderState | base: 3 | other: 2
+  Cube (2) | MonoBehaviour | m_Positions | base: - {x: 1.4004555, y: -0.5, z: 1.5444331}   - {x: 3.9628677, y: -0.5, z: 1.5444... | other: - {x: 0.7140198, y: -0.5, z: 1.5444331}   - {x: 3.9628677, y: -0.5, z: 1.5444...
+  Cube (2) | MonoBehaviour | m_Textures0 | base: - {x: 2.5624123, y: 0.7285013}   - {x: 0, y: 0.7285013}   - {x: 2.5624123, y:... | other: - {x: 3.248848, y: 0.7285013}   - {x: 0, y: 0.7285013}   - {x: 3.248848, y: 1...
+  Cube (2) | MonoBehaviour | m_VersionIndex | base: 497 | other: 461
+  Cube (2) | Transform | m_LocalRotation | base: {x: 0, y: 0, z: 0, w: 1} | other: {x: -0, y: -0, z: -0, w: 1}
+  TTlvl/Podium | Transform | m_LocalPosition | base: {x: -18.96, y: 8.896, z: 17.79} | other: {x: -18.96, y: 8.56, z: 17.79}
+  Wall (9) | PrefabInstance | m_VersionIndex | base: 1319 | other: 1310
+  Wall (9) | PrefabInstance | m_Tangents.Array.data[4].x | base: -0.0013390003 | other: -0.00000056468207
+  Wall (9) | PrefabInstance | m_Tangents.Array.data[5].x | base: -0.00066954526 | other: -0.00000032702562
+  Wall (9) | PrefabInstance | m_Tangents.Array.data[6].x | base: -0.00066954526 | other: -0.00000032702562
+  Wall (9) | PrefabInstance | m_Textures0.Array.data[0].x | base: 0.24679315 | other: 0.24679317
+  Wall (9) | PrefabInstance | m_Textures0.Array.data[1].x | base: 0.014455203 | other: 0.0000051315874
+  Wall (9) | PrefabInstance | m_Textures0.Array.data[4].x | base: 10.79624 | other: 10.79623
+  Wall (9) | PrefabInstance | m_Textures0.Array.data[4].y | base: -10.146899 | other: -10.14689
+  Wall (9) | PrefabInstance | m_Textures0.Array.data[5].y | base: -10.146899 | other: -10.14689
+  Wall (9) | PrefabInstance | m_Textures0.Array.data[6].x | base: 10.796221 | other: 10.79623
+  Wall (9) | PrefabInstance | m_Textures0.Array.data[23].x | base: 0.014456168 | other: 0.0000060964376
+  Wall (9) | PrefabInstance | m_LocalPosition.x | base: -162.806 | other: -126.54
+  Wall (9) | PrefabInstance | m_LocalPosition.z | base: 19.457 | other: 17.16
+  Wall (9) | PrefabInstance | m_LocalRotation.z | base: -0 | other: 8.881783e-16
+  Wall (9) | PrefabInstance | m_Tangents.Array.data[1].z | base: 0.000015938065 | other: (prefab default)
+  Wall (9) | PrefabInstance | m_Tangents.Array.data[2].z | base: 0.000015938065 | other: (prefab default)
+  Wall (9) | PrefabInstance | m_Tangents.Array.data[3].z | base: 0.000015457385 | other: (prefab default)
+  Wall (9) | PrefabInstance | m_Tangents.Array.data[4].y | base: 1.5096626e-13 | other: (prefab default)
+  Wall (9) | PrefabInstance | m_Tangents.Array.data[4].z | base: 0.9999991 | other: (prefab default)
+  Wall (9) | PrefabInstance | m_Tangents.Array.data[5].y | base: -0.000000883341 | other: (prefab default)
+  Wall (9) | PrefabInstance | m_Tangents.Array.data[5].z | base: 0.99999976 | other: (prefab default)
+  Wall (9) | PrefabInstance | m_Tangents.Array.data[6].y | base: -0.000000883341 | other: (prefab default)
+  Wall (9) | PrefabInstance | m_Tangents.Array.data[6].z | base: 0.99999976 | other: (prefab default)
+  Wall (9) | PrefabInstance | m_Tangents.Array.data[7].y | base: -0.0000017666817 | other: (prefab default)
+  Wall (9) | PrefabInstance | m_Textures0.Array.data[2].x | base: 0.24678802 | other: (prefab default)
+  Wall (9) | PrefabInstance | m_Textures0.Array.data[7].y | base: 0.9999809 | other: (prefab default)
+  Wall (36) | PrefabInstance | m_Mesh | base: {fileID: 357750744} | other: {fileID: 340712463}
+  Wall (36) | PrefabInstance | m_VersionIndex | base: 1637 | other: 1625
+  Wall (36) | PrefabInstance | m_LocalPosition.x | base: -43.3513 | other: -116.459
+  Wall (36) | PrefabInstance | m_LocalPosition.y | base: 27.298832 | other: 21.574
+  Wall (36) | PrefabInstance | m_LocalPosition.z | base: 1.2699838 | other: -11.7
+  Wall (36) | PrefabInstance | m_LocalRotation.w | base: 0.70710915 | other: 0.7071066
+  Wall (36) | PrefabInstance | m_LocalRotation.y | base: 0.7071045 | other: -0.70710707
+  Wall (36) | PrefabInstance | m_LocalRotation.z | base: -0 | other: -0.000000014901161
+  Wall (36) | PrefabInstance | m_Mesh | base: {fileID: 357750744} | other: {fileID: 340712463}
+  Wall (36) | PrefabInstance | m_LocalScale.z | base: 0.7174 | other: (prefab default)
+  Wall (42) | PrefabInstance | m_VersionIndex | base: 1500 | other: 1491
+  Wall (42) | PrefabInstance | m_Tangents.Array.data[4].x | base: 0.0028312015 | other: 0.00000045095376
+  Wall (42) | PrefabInstance | m_Tangents.Array.data[5].x | base: 0.0014155579 | other: 0.00000018078278
+  Wall (42) | PrefabInstance | m_Tangents.Array.data[5].y | base: -2.1249025e-12 | other: 0
+  Wall (42) | PrefabInstance | m_Tangents.Array.data[6].x | base: 0.0014155579 | other: 0.00000018078278
+  Wall (42) | PrefabInstance | m_Tangents.Array.data[6].y | base: -2.1249025e-12 | other: 0
+  Wall (42) | PrefabInstance | m_Tangents.Array.data[7].y | base: -9.263817e-18 | other: 0
+  Wall (42) | PrefabInstance | m_Tangents.Array.data[8].y | base: 2.1221598e-19 | other: 0
+  Wall (42) | PrefabInstance | m_Tangents.Array.data[8].z | base: -0.000016290473 | other: -0.00001533652
+  Wall (42) | PrefabInstance | m_Tangents.Array.data[9].y | base: 1.9290477e-19 | other: 1.735915e-19
+  Wall (42) | PrefabInstance | m_Tangents.Array.data[9].z | base: -0.000015813548 | other: -0.000015336573
+  Wall (42) | PrefabInstance | m_Tangents.Array.data[10].y | base: 1.9290477e-19 | other: 1.735915e-19
+  Wall (42) | PrefabInstance | m_Tangents.Array.data[10].z | base: -0.000015813548 | other: -0.000015336573
+  Wall (42) | PrefabInstance | m_Textures0.Array.data[4].x | base: 5.1052656 | other: 5.105245
+  Wall (42) | PrefabInstance | m_Textures0.Array.data[6].x | base: 5.1052594 | other: 5.105239
+  Wall (42) | PrefabInstance | m_Textures0.Array.data[7].x | base: 0.00004197657 | other: 0.0000010579824
+  Wall (42) | PrefabInstance | m_Textures0.Array.data[21].x | base: 0.014454035 | other: 0.0000023022294
+  Wall (42) | PrefabInstance | m_LocalPosition.x | base: -148.736 | other: -112.47
+  Wall (42) | PrefabInstance | m_LocalPosition.z | base: 11.477001 | other: 9.18
+  Wall (42) | PrefabInstance | m_LocalRotation.z | base: -0 | other: 8.881783e-16
+  Wall (42) | PrefabInstance | m_Tangents.Array.data[0].z | base: 0.000015457385 | other: (prefab default)
+  Wall (42) | PrefabInstance | m_Tangents.Array.data[4].z | base: 0.999996 | other: (prefab default)
+  Wall (42) | PrefabInstance | m_Tangents.Array.data[5].z | base: 0.99999905 | other: (prefab default)
+  Wall (42) | PrefabInstance | m_Tangents.Array.data[6].z | base: 0.99999905 | other: (prefab default)
+  Door (7) | PrefabInstance | m_LocalPosition.x | base: -136.906 | other: -100.64
+  Door (7) | PrefabInstance | m_LocalPosition.z | base: 50.537003 | other: 48.24
+  Door (6) | PrefabInstance | m_LocalPosition.x | base: -114.906 | other: -78.64
+  Door (6) | PrefabInstance | m_LocalPosition.z | base: 50.537003 | other: 48.24
+  Door (19) | PrefabInstance | m_LocalPosition.x | base: -155.89783 | other: -119.631836
+  Door (19) | PrefabInstance | m_LocalPosition.z | base: 19.300001 | other: 17.003
+  Cube (29) | MeshCollider | m_Mesh | base: {fileID: 1886604052} | other: {fileID: 2086049787}
+  Cube (29) | MeshFilter | m_Mesh | base: {fileID: 1886604052} | other: {fileID: 2086049787}
+  Cube (29) | MonoBehaviour | m_Mesh | base: {fileID: 1886604052} | other: {fileID: 2086049787}
+  Cube (29) | Transform | m_LocalRotation | base: {x: -0, y: 1, z: -0, w: 0.0000029504295} | other: {x: -0, y: -0, z: -0, w: 1}
+  Cube (29) | Transform | m_LocalPosition | base: {x: -43.130997, y: 23.241833, z: 1.3330016} | other: {x: -119.574, y: 17.517, z: -11.763}
+  Wall (39) | PrefabInstance | m_Mesh | base: {fileID: 533114782} | other: {fileID: 777633760}
+  Wall (39) | PrefabInstance | m_VersionIndex | base: 1632 | other: 1620
+  Wall (39) | PrefabInstance | m_LocalPosition.x | base: -46.142 | other: -117.385
+  Wall (39) | PrefabInstance | m_LocalPosition.y | base: 26.704832 | other: 20.98
+  Wall (39) | PrefabInstance | m_LocalPosition.z | base: 5.455 | other: -15.876
+  Wall (39) | PrefabInstance | m_LocalRotation.w | base: 0.70710915 | other: 0.7071066
+  Wall (39) | PrefabInstance | m_LocalRotation.y | base: 0.7071045 | other: -0.70710707
+  Wall (39) | PrefabInstance | m_LocalRotation.z | base: -0 | other: -0.000000014901161
+  Wall (39) | PrefabInstance | m_Mesh | base: {fileID: 533114782} | other: {fileID: 777633760}
+  Wall (39) | PrefabInstance | m_LocalScale.z | base: 1.1867 | other: (prefab default)
+  TTlvl/Sizable Cube (28) | Transform | m_LocalPosition | base: {x: -134.387, y: 16.62, z: 12.157} | other: {x: -92.96, y: 15.79, z: 14.62}
+  GameManager | GameObject | m_IsActive | base: 1 | other: 0
+  Wall (48) | PrefabInstance | m_VersionIndex | base: 1298 | other: 1289
+  Wall (48) | PrefabInstance | m_Tangents.Array.data[4].x | base: 0.0013627092 | other: -0.000000014051032
+  Wall (48) | PrefabInstance | m_Tangents.Array.data[5].x | base: 0.0006813104 | other: -0.000000051725365
+  Wall (48) | PrefabInstance | m_Tangents.Array.data[5].y | base: -4.888735e-13 | other: 0
+  Wall (48) | PrefabInstance | m_Tangents.Array.data[6].x | base: 0.0006813104 | other: -0.000000051725365
+  Wall (48) | PrefabInstance | m_Tangents.Array.data[6].y | base: -4.888735e-13 | other: 0
+  Wall (48) | PrefabInstance | m_Tangents.Array.data[7].x | base: -0.00000008939969 | other: -0.0000000893997
+  Wall (48) | PrefabInstance | m_Tangents.Array.data[8].y | base: 4.6729604e-20 | other: 0
+  Wall (48) | PrefabInstance | m_Tangents.Array.data[8].z | base: -0.000016290473 | other: -0.00001533652
+  Wall (48) | PrefabInstance | m_Tangents.Array.data[9].z | base: -0.000052524832 | other: -0.000052047857
+  Wall (48) | PrefabInstance | m_Tangents.Array.data[10].z | base: -0.000052524832 | other: -0.000052047857
+  Wall (48) | PrefabInstance | m_Textures0.Array.data[4].x | base: 10.605039 | other: 10.605029
+  Wall (48) | PrefabInstance | m_Textures0.Array.data[6].x | base: 10.605039 | other: 10.605029
+  Wall (48) | PrefabInstance | m_Textures0.Array.data[7].x | base: 0.000019729137 | other: 0.000000029802322
+  Wall (48) | PrefabInstance | m_Textures0.Array.data[22].x | base: 0.24678804 | other: 0.24678819
+  Wall (48) | PrefabInstance | m_Textures0.Array.data[23].x | base: 0 | other: 0.00000014901161
+  Wall (48) | PrefabInstance | m_LocalPosition.x | base: -70.45 | other: -90.33
+  Wall (48) | PrefabInstance | m_LocalPosition.z | base: -49.969997 | other: -12.73
+  Wall (48) | PrefabInstance | m_LocalRotation.z | base: -0 | other: 8.881783e-16
+  Wall (48) | PrefabInstance | m_Tangents.Array.data[4].z | base: 0.9999991 | other: (prefab default)
+  Wall (48) | PrefabInstance | m_Tangents.Array.data[5].z | base: 0.99999976 | other: (prefab default)
+  Wall (48) | PrefabInstance | m_Tangents.Array.data[6].z | base: 0.99999976 | other: (prefab default)
+  Wall (48) | PrefabInstance | m_Textures0.Array.data[20].x | base: 0.24678953 | other: (prefab default)
+  Wall (48) | PrefabInstance | m_Textures0.Array.data[21].x | base: 0.014451584 | other: (prefab default)
+  Floor (6) | PrefabInstance | m_VersionIndex | base: 1594 | other: 1573
+  Floor (6) | PrefabInstance | m_LocalPosition.x | base: -142.386 | other: -106.12
+  Floor (6) | PrefabInstance | m_LocalPosition.z | base: 1.9470004 | other: -0.35
+  Floor (6) | PrefabInstance | m_LocalRotation.x | base: 0 | other: -0
+  Floor (6) | PrefabInstance | m_LocalRotation.y | base: 0 | other: -0
+  Floor (6) | PrefabInstance | m_LocalRotation.z | base: 0 | other: -0
+  Wall (28) | PrefabInstance | m_VersionIndex | base: 1271 | other: 1262
+  Wall (28) | PrefabInstance | m_Tangents.Array.data[4].x | base: 0.002728101 | other: -0.00000040899414
+  Wall (28) | PrefabInstance | m_Tangents.Array.data[5].x | base: 0.002728101 | other: -0.00000040899414
+  Wall (28) | PrefabInstance | m_Tangents.Array.data[6].x | base: 0.002728101 | other: -0.00000040899414
+  Wall (28) | PrefabInstance | m_Tangents.Array.data[7].x | base: 0.002728101 | other: -0.00000040899414
+  Wall (28) | PrefabInstance | m_Textures0.Array.data[4].x | base: 5.296566 | other: 5.296546
+  Wall (28) | PrefabInstance | m_Textures0.Array.data[6].x | base: 5.296566 | other: 5.296546
+  Wall (28) | PrefabInstance | m_Textures0.Array.data[19].x | base: 0.23233846 | other: 0.24679019
+  Wall (28) | PrefabInstance | m_Textures0.Array.data[22].x | base: 0.24678802 | other: 0.24679019
+  Wall (28) | PrefabInstance | m_Textures0.Array.data[23].x | base: 0 | other: 0.0000021662563
+  Wall (28) | PrefabInstance | m_LocalPosition.x | base: -167.32599 | other: -131.06
+  Wall (28) | PrefabInstance | m_LocalPosition.z | base: -8.372999 | other: -10.67
+  Wall (28) | PrefabInstance | m_Tangents.Array.data[4].z | base: 0.9999963 | other: (prefab default)
+  Wall (28) | PrefabInstance | m_Tangents.Array.data[5].z | base: 0.9999963 | other: (prefab default)
+  Wall (28) | PrefabInstance | m_Tangents.Array.data[6].z | base: 0.9999963 | other: (prefab default)
+  Wall (28) | PrefabInstance | m_Tangents.Array.data[7].z | base: 0.9999963 | other: (prefab default)
+  Wall (28) | PrefabInstance | m_Textures0.Array.data[20].x | base: 0.24678752 | other: (prefab default)
+  Wall (28) | PrefabInstance | m_Textures0.Array.data[21].x | base: 0.014449567 | other: (prefab default)
+  TTlvl/Podium (1) | Transform | m_LocalPosition | base: {x: -42.58, y: 13.701, z: 51.17} | other: {x: -42.58, y: 12.97, z: 51.17}
+  Door (16) | PrefabInstance | m_LocalPosition.x | base: -139.506 | other: -103.24
+  Door (16) | PrefabInstance | m_LocalPosition.z | base: 40.097 | other: 37.8
+  Door (16) | PrefabInstance | m_LocalRotation.x | base: -0 | other: -0.000000014901161
+  Door (16) | PrefabInstance | m_LocalRotation.z | base: -0 | other: -0.000000014901161
+  Floor (7) | PrefabInstance | m_VersionIndex | base: 1214 | other: 1196
+  Floor (7) | PrefabInstance | m_SelectedEdges.Array.size | base: 0 | other: 8
+  Floor (7) | PrefabInstance | m_SelectedFaces.Array.size | base: 0 | other: 2
+  Floor (7) | PrefabInstance | m_Textures0.Array.data[2].y | base: (prefab default) | other: 1
+  Floor (7) | PrefabInstance | m_Textures0.Array.data[3].y | base: (prefab default) | other: 1
+  Floor (7) | PrefabInstance | 'm_SelectedFaces.Array.data[0]' | base: 2 | other: 0
+  Floor (7) | PrefabInstance | 'm_SelectedFaces.Array.data[1]' | base: (prefab default) | other: 4
+  Floor (7) | PrefabInstance | m_SelectedVertices.Array.size | base: 1 | other: 8
+  Floor (7) | PrefabInstance | m_SelectedEdges.Array.data[0].a | base: 8 | other: 0
+  Floor (7) | PrefabInstance | m_SelectedEdges.Array.data[0].b | base: 9 | other: 1
+  Floor (7) | PrefabInstance | m_SelectedEdges.Array.data[1].a | base: 10 | other: 2
+  Floor (7) | PrefabInstance | m_SelectedEdges.Array.data[1].b | base: 8 | other: 0
+  Floor (7) | PrefabInstance | m_SelectedEdges.Array.data[2].a | base: 9 | other: 1
+  Floor (7) | PrefabInstance | m_SelectedEdges.Array.data[2].b | base: 11 | other: 3
+  Floor (7) | PrefabInstance | m_SelectedEdges.Array.data[3].a | base: 11 | other: 3
+  Floor (7) | PrefabInstance | m_SelectedEdges.Array.data[3].b | base: 10 | other: 2
+  Floor (7) | PrefabInstance | m_SelectedEdges.Array.data[4].a | base: (prefab default) | other: 16
+  Floor (7) | PrefabInstance | m_SelectedEdges.Array.data[4].b | base: (prefab default) | other: 17
+  Floor (7) | PrefabInstance | m_SelectedEdges.Array.data[5].a | base: (prefab default) | other: 18
+  Floor (7) | PrefabInstance | m_SelectedEdges.Array.data[5].b | base: (prefab default) | other: 16
+  Floor (7) | PrefabInstance | m_SelectedEdges.Array.data[6].a | base: (prefab default) | other: 17
+  Floor (7) | PrefabInstance | m_SelectedEdges.Array.data[6].b | base: (prefab default) | other: 19
+  Floor (7) | PrefabInstance | m_SelectedEdges.Array.data[7].a | base: (prefab default) | other: 19
+  Floor (7) | PrefabInstance | m_SelectedEdges.Array.data[7].b | base: (prefab default) | other: 18
+  Floor (7) | PrefabInstance | 'm_SelectedVertices.Array.data[0]' | base: 2 | other: 0
+  Floor (7) | PrefabInstance | 'm_SelectedVertices.Array.data[1]' | base: 9 | other: 1
+  Floor (7) | PrefabInstance | 'm_SelectedVertices.Array.data[2]' | base: 10 | other: 2
+  Floor (7) | PrefabInstance | 'm_SelectedVertices.Array.data[3]' | base: 11 | other: 3
+  Floor (7) | PrefabInstance | 'm_SelectedVertices.Array.data[4]' | base: (prefab default) | other: 16
+  Floor (7) | PrefabInstance | 'm_SelectedVertices.Array.data[5]' | base: (prefab default) | other: 17
+  Floor (7) | PrefabInstance | 'm_SelectedVertices.Array.data[6]' | base: (prefab default) | other: 18
+  Floor (7) | PrefabInstance | 'm_SelectedVertices.Array.data[7]' | base: (prefab default) | other: 19
+  Floor (7) | PrefabInstance | m_LocalPosition.x | base: -155.376 | other: -119.11
+  Floor (7) | PrefabInstance | m_LocalPosition.z | base: 7.5570006 | other: 5.26
+  Floor (7) | PrefabInstance | m_LocalRotation.x | base: 0 | other: -0
+  Floor (7) | PrefabInstance | m_LocalRotation.y | base: 0 | other: -0
+  Floor (7) | PrefabInstance | m_LocalRotation.z | base: 0 | other: -0
+  Wall (54) | PrefabInstance | m_VersionIndex | base: 1278 | other: 1269
+  Wall (54) | PrefabInstance | m_Tangents.Array.data[4].x | base: 0.0016475142 | other: 0.0000014146938
+  Wall (54) | PrefabInstance | m_Tangents.Array.data[5].x | base: 0.0016475142 | other: 0.0000014146938
+  Wall (54) | PrefabInstance | m_Tangents.Array.data[6].x | base: 0.0016475142 | other: 0.0000014146938
+  Wall (54) | PrefabInstance | m_Tangents.Array.data[7].x | base: 0.0016475142 | other: 0.0000014146938
+  Wall (54) | PrefabInstance | m_Tangents.Array.data[17].z | base: 8.9175753e-13 | other: 8.395372e-13
+  Wall (54) | PrefabInstance | m_Tangents.Array.data[18].z | base: 8.9175753e-13 | other: 8.395372e-13
+  Wall (54) | PrefabInstance | m_Tangents.Array.data[19].z | base: 1.7835151e-12 | other: 1.6790745e-12
+  Wall (54) | PrefabInstance | m_Tangents.Array.data[20].z | base: -0.00000012827323 | other: -0.00000012076168
+  Wall (54) | PrefabInstance | m_Tangents.Array.data[21].z | base: -0.000000064136614 | other: -0.00000006038085
+  Wall (54) | PrefabInstance | m_Tangents.Array.data[22].z | base: -0.000000064136614 | other: -0.00000006038085
+  Wall (54) | PrefabInstance | m_Textures0.Array.data[4].x | base: 8.77938 | other: 8.779368
+  Wall (54) | PrefabInstance | m_Textures0.Array.data[6].x | base: 8.77938 | other: 8.779368
+  Wall (54) | PrefabInstance | m_Textures0.Array.data[19].x | base: 0.23233795 | other: 0.24678968
+  Wall (54) | PrefabInstance | m_Textures0.Array.data[21].x | base: 0.014464153 | other: 0.000012420118
+  Wall (54) | PrefabInstance | m_LocalPosition.x | base: -89.92999 | other: -109.81
+  Wall (54) | PrefabInstance | m_LocalPosition.z | base: -60.199997 | other: -22.96
+  Wall (54) | PrefabInstance | m_Tangents.Array.data[4].z | base: 0.9999986 | other: (prefab default)
+  Wall (54) | PrefabInstance | m_Tangents.Array.data[5].z | base: 0.9999986 | other: (prefab default)
+  Wall (54) | PrefabInstance | m_Tangents.Array.data[6].z | base: 0.9999986 | other: (prefab default)
+  Wall (54) | PrefabInstance | m_Tangents.Array.data[7].z | base: 0.9999986 | other: (prefab default)
+  Wall (8) | PrefabInstance | m_VersionIndex | base: 1197 | other: 1188
+  Wall (8) | PrefabInstance | m_LocalPosition.x | base: -175.29599 | other: -139.03
+  Wall (8) | PrefabInstance | m_LocalPosition.z | base: -2.9979997 | other: -5.295
+  Wall (8) | PrefabInstance | m_LocalRotation.x | base: -0 | other: 0.000000014901159
+  Wall (8) | PrefabInstance | m_LocalRotation.z | base: -0 | other: -0.000000014901159
+  TTlvl/Broken Stair/Stairs (2) | MeshRenderer | m_Enabled | base: 1 | other: 0
+  TTlvl/Broken Stair/Stairs (2) | MeshRenderer | m_CastShadows | base: 1 | other: 0
+  TTlvl/Broken Stair/Stairs (2) | MeshRenderer | m_Materials | base: - {fileID: 2100000, guid: 7e24eda8cdabbbd4aa43fb18a7abcf6f, type: 2} | other: - {fileID: 2100000, guid: c22777d6e868e4f2fb421913386b154e, type: 2}
+  TTlvl/Broken Stair/Stairs (2) | Transform | m_LocalPosition | base: {x: 12.349998, y: 0.58, z: -2.56} | other: {x: 14.97, y: 0.493, z: -5.56}
+  TTlvl/Broken Stair/Stairs (2) | Transform | m_LocalScale | base: {x: 1, y: 1, z: 1} | other: {x: 0.32899, y: 1, z: 0.61398}
+  Door (12) | PrefabInstance | m_LocalPosition.x | base: -89.60999 | other: -109.49
+  Door (12) | PrefabInstance | m_LocalPosition.z | base: -57.059998 | other: -19.82
+  Wall (35) | PrefabInstance | m_Mesh | base: {fileID: 1325362009} | other: {fileID: 1067374332}
+  Wall (35) | PrefabInstance | m_VersionIndex | base: 1523 | other: 1500
+  Wall (35) | PrefabInstance | m_SelectedEdges.Array.size | base: 4 | other: 0
+  Wall (35) | PrefabInstance | m_SelectedFaces.Array.size | base: 1 | other: 0
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[0].z | base: 0.00000938009 | other: 0.0000009660864
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[1].z | base: 0.00000938009 | other: 0.0000009660864
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[2].z | base: 0.00000938009 | other: 0.0000009660864
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[3].z | base: 0.00000938009 | other: 0.0000009660864
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[4].x | base: 0.0063570873 | other: -0.0000019720026
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[5].x | base: 0.0031778163 | other: -0.000001949053
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[5].y | base: -0.0000000020920707 | other: 0
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[6].x | base: 0.0031778163 | other: -0.000001949053
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[6].y | base: -0.0000000020920707 | other: 0
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[8].y | base: 3.4997223e-19 | other: 0
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[8].z | base: -0.000025547506 | other: -0.00001533652
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[9].y | base: 0 | other: -3.118278e-18
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[9].z | base: -0.000032618358 | other: -0.000023548182
+  Wall (35) | PrefabInstance | m_Positions.Array.data[0].x | base: -0.2817466 | other: -0.2743595
+  Wall (35) | PrefabInstance | m_Positions.Array.data[0].z | base: 2.458004 | other: 2.4580019
+  Wall (35) | PrefabInstance | m_Positions.Array.data[2].x | base: -0.2817466 | other: -0.2743595
+  Wall (35) | PrefabInstance | m_Positions.Array.data[2].z | base: 2.458004 | other: 2.4580019
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[10].y | base: 0 | other: -3.118278e-18
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[10].z | base: -0.000032618358 | other: -0.000023548182
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[11].z | base: -0.00003968921 | other: -0.000031759846
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[12].x | base: 0.0000012589365 | other: 0.0000012589364
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[12].y | base: -4.6773874e-20 | other: 1.1510363e-13
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[13].x | base: 0.0000011802538 | other: 0.0000011736965
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[13].y | base: -2.3386937e-20 | other: 5.755177e-14
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[14].x | base: 0.0000011802538 | other: 0.0000011736965
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[14].y | base: -2.3386937e-20 | other: 5.755177e-14
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[15].x | base: 0.0000011015709 | other: 0.0000010884568
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[16].z | base: 0 | other: 1.0135359e-13
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[17].z | base: 0 | other: 5.0676795e-14
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[18].z | base: 0 | other: 5.0676795e-14
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[20].y | base: 0.000003978222 | other: 6.4865765e-12
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[21].y | base: 0.000001989113 | other: 3.4459948e-12
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[22].y | base: 0.000001989113 | other: 3.4459948e-12
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[23].y | base: 3.9363053e-12 | other: 4.0541306e-13
+  Wall (35) | PrefabInstance | m_Textures0.Array.data[0].x | base: 0.25417516 | other: 0.24678807
+  Wall (35) | PrefabInstance | m_Textures0.Array.data[2].x | base: 0.25417516 | other: 0.24678807
+  Wall (35) | PrefabInstance | m_Textures0.Array.data[4].x | base: 2.2726214 | other: 2.2725759
+  Wall (35) | PrefabInstance | m_Textures0.Array.data[5].x | base: 0 | other: 0.0000005364418
+  Wall (35) | PrefabInstance | m_Textures0.Array.data[6].x | base: 2.2726214 | other: 2.2725759
+  Wall (35) | PrefabInstance | m_Textures0.Array.data[8].x | base: 0.23972541 | other: 0.24679005
+  Wall (35) | PrefabInstance | m_Textures0.Array.data[9].x | base: 0.00000035762787 | other: 0.0000003874302
+  Wall (35) | PrefabInstance | m_Textures0.Array.data[9].y | base: 0.13077354 | other: 0.13077259
+  Wall (35) | PrefabInstance | m_Positions.Array.data[11].x | base: -0.2817441 | other: -0.27435702
+  Wall (35) | PrefabInstance | m_Positions.Array.data[11].z | base: 0.18543573 | other: 0.18543348
+  Wall (35) | PrefabInstance | m_Positions.Array.data[13].x | base: -0.2817466 | other: -0.2743595
+  Wall (35) | PrefabInstance | m_Positions.Array.data[13].z | base: 2.458004 | other: 2.4580019
+  Wall (35) | PrefabInstance | m_Positions.Array.data[14].x | base: -0.2817441 | other: -0.27435702
+  Wall (35) | PrefabInstance | m_Positions.Array.data[14].z | base: 0.18543573 | other: 0.18543348
+  Wall (35) | PrefabInstance | m_Positions.Array.data[15].x | base: -0.2817466 | other: -0.2743595
+  Wall (35) | PrefabInstance | m_Positions.Array.data[15].z | base: 2.458004 | other: 2.4580019
+  Wall (35) | PrefabInstance | m_Positions.Array.data[16].x | base: -0.2817466 | other: -0.2743595
+  Wall (35) | PrefabInstance | m_Positions.Array.data[16].z | base: 2.458004 | other: 2.4580019
+  Wall (35) | PrefabInstance | m_Positions.Array.data[18].x | base: -0.2817441 | other: -0.27435702
+  Wall (35) | PrefabInstance | m_Positions.Array.data[18].z | base: 0.18543573 | other: 0.18543348
+  Wall (35) | PrefabInstance | m_Positions.Array.data[22].x | base: -0.2817466 | other: -0.2743595
+  Wall (35) | PrefabInstance | m_Positions.Array.data[22].z | base: 2.458004 | other: 2.4580019
+  Wall (35) | PrefabInstance | m_Textures0.Array.data[10].x | base: 0.25417703 | other: 0.24678995
+  Wall (35) | PrefabInstance | m_Textures0.Array.data[12].x | base: 2.2725716 | other: 2.2725718
+  Wall (35) | PrefabInstance | m_Textures0.Array.data[12].y | base: 0.13077354 | other: 0.13077259
+  Wall (35) | PrefabInstance | m_Textures0.Array.data[14].y | base: 1 | other: 1.0000002
+  Wall (35) | PrefabInstance | m_Textures0.Array.data[15].y | base: 1 | other: 1.0000002
+  Wall (35) | PrefabInstance | m_Textures0.Array.data[17].x | base: 0.25417516 | other: 0.24678805
+  Wall (35) | PrefabInstance | m_Textures0.Array.data[17].y | base: 0.9999976 | other: 0.99999976
+  Wall (35) | PrefabInstance | m_Textures0.Array.data[18].x | base: 0.000002503395 | other: 0.0000024735928
+  Wall (35) | PrefabInstance | m_Textures0.Array.data[18].y | base: -1.2725682 | other: -1.2725683
+  Wall (35) | PrefabInstance | m_Textures0.Array.data[19].x | base: 0.25417954 | other: 0.24679244
+  Wall (35) | PrefabInstance | m_Textures0.Array.data[19].y | base: -1.2725784 | other: -1.2725762
+  Wall (35) | PrefabInstance | m_Textures0.Array.data[20].y | base: -1.2725717 | other: -1.2725718
+  Wall (35) | PrefabInstance | m_Textures0.Array.data[21].y | base: -1.2725779 | other: -1.2725756
+  Wall (35) | PrefabInstance | m_Textures0.Array.data[22].x | base: 0.25417516 | other: 0.24679254
+  Wall (35) | PrefabInstance | m_Textures0.Array.data[23].x | base: 0 | other: 0.0000044815242
+  Wall (35) | PrefabInstance | m_Textures0.Array.data[23].y | base: 0.9999976 | other: 0.99999976
+  Wall (35) | PrefabInstance | 'm_SelectedFaces.Array.data[0]' | base: 3 | other: 0
+  Wall (35) | PrefabInstance | m_SelectedVertices.Array.size | base: 4 | other: 0
+  Wall (35) | PrefabInstance | m_SelectedEdges.Array.data[0].a | base: 12 | other: 0
+  Wall (35) | PrefabInstance | m_SelectedEdges.Array.data[0].b | base: 13 | other: 1
+  Wall (35) | PrefabInstance | m_SelectedEdges.Array.data[1].a | base: 14 | other: 2
+  Wall (35) | PrefabInstance | m_SelectedEdges.Array.data[1].b | base: 12 | other: 0
+  Wall (35) | PrefabInstance | m_SelectedEdges.Array.data[2].a | base: 13 | other: 1
+  Wall (35) | PrefabInstance | m_SelectedEdges.Array.data[2].b | base: 15 | other: 3
+  Wall (35) | PrefabInstance | m_SelectedEdges.Array.data[3].a | base: 15 | other: 3
+  Wall (35) | PrefabInstance | m_SelectedEdges.Array.data[3].b | base: 14 | other: 2
+  Wall (35) | PrefabInstance | 'm_SelectedVertices.Array.data[0]' | base: 12 | other: 0
+  Wall (35) | PrefabInstance | 'm_SelectedVertices.Array.data[1]' | base: 13 | other: 1
+  Wall (35) | PrefabInstance | 'm_SelectedVertices.Array.data[2]' | base: 14 | other: 2
+  Wall (35) | PrefabInstance | 'm_SelectedVertices.Array.data[3]' | base: 15 | other: 3
+  Wall (35) | PrefabInstance | m_LocalPosition.x | base: -46.8992 | other: -119.506
+  Wall (35) | PrefabInstance | m_LocalPosition.y | base: 27.298832 | other: 21.574
+  Wall (35) | PrefabInstance | m_LocalPosition.z | base: 1.261 | other: -11.7
+  Wall (35) | PrefabInstance | m_LocalRotation.w | base: 0.70710915 | other: 0.7071066
+  Wall (35) | PrefabInstance | m_LocalRotation.y | base: 0.7071045 | other: -0.70710707
+  Wall (35) | PrefabInstance | m_LocalRotation.z | base: -0 | other: -0.000000014901161
+  Wall (35) | PrefabInstance | m_Mesh | base: {fileID: 1325362009} | other: {fileID: 1067374332}
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[4].z | base: 0.9999798 | other: (prefab default)
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[5].z | base: 0.999995 | other: (prefab default)
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[6].z | base: 0.999995 | other: (prefab default)
+  Wall (35) | PrefabInstance | m_Positions.Array.data[9].x | base: -0.28174374 | other: (prefab default)
+  Wall (35) | PrefabInstance | m_Positions.Array.data[9].y | base: -4.223667 | other: (prefab default)
+  Wall (35) | PrefabInstance | m_Positions.Array.data[9].z | base: 0.1854323 | other: (prefab default)
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[20].z | base: -0.00000031079963 | other: (prefab default)
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[21].z | base: -0.00000015539982 | other: (prefab default)
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[22].z | base: -0.00000015539982 | other: (prefab default)
+  Wall (35) | PrefabInstance | m_Tangents.Array.data[23].z | base: 0 | other: (prefab default)
+  Wall (35) | PrefabInstance | m_Textures0.Array.data[7].x | base: 0.00009132922 | other: (prefab default)
+  Wall (35) | PrefabInstance | m_Positions.Array.data[12].x | base: -0.28174374 | other: (prefab default)
+  Wall (35) | PrefabInstance | m_Positions.Array.data[12].y | base: -4.223667 | other: (prefab default)
+  Wall (35) | PrefabInstance | m_Positions.Array.data[12].z | base: 0.1854323 | other: (prefab default)
+  Wall (35) | PrefabInstance | m_Positions.Array.data[20].x | base: -0.28174374 | other: (prefab default)
+  Wall (35) | PrefabInstance | m_Positions.Array.data[20].y | base: -4.223667 | other: (prefab default)
+  Wall (35) | PrefabInstance | m_Positions.Array.data[20].z | base: 0.1854323 | other: (prefab default)
+  Wall (35) | PrefabInstance | m_Textures0.Array.data[20].x | base: 0.2541723 | other: (prefab default)
+  Wall (35) | PrefabInstance | m_Textures0.Array.data[21].x | base: 0.014447253 | other: (prefab default)
+  Wall (35) | PrefabInstance | m_LocalScale.z | base: 1.2692883 | other: (prefab default)
+  Container | PrefabInstance | m_LocalPosition.x | base: -43.48 | other: -45.795803
+  Container | PrefabInstance | m_LocalPosition.y | base: 7.39 | other: 7.29
+  Container | PrefabInstance | m_LocalPosition.z | base: 9.92 | other: 17.521057
+  Container | PrefabInstance | m_LocalRotation.x | base: 0 | other: -0
+  Container | PrefabInstance | m_Constraints | base: 126 | other: (prefab default)
+  Wall (31) | PrefabInstance | m_VersionIndex | base: 1332 | other: 1329
+  Wall (31) | PrefabInstance | m_LocalPosition.x | base: -145.716 | other: -109.45
+  Wall (31) | PrefabInstance | m_LocalPosition.z | base: -8.243 | other: -9.71
+  Cube (21) | Transform | m_LocalRotation | base: {x: -0, y: 1, z: -0, w: -0.00000004470348} | other: {x: -0, y: 1, z: 8.881783e-16, w: -0.00000004470348}
+  Cube (21) | Transform | m_LocalPosition | base: {x: -114.926, y: 15.88, z: 65.966995} | other: {x: -78.66, y: 15.88, z: 63.67}
+  Object Blocker (2) | PrefabInstance | m_LocalPosition.x | base: -145.776 | other: -108.852
+  Object Blocker (2) | PrefabInstance | m_LocalPosition.z | base: 25.927 | other: 23.63
+  Object Blocker (2) | PrefabInstance | m_LocalRotation.w | base: 1 | other: -0.00000035762784
+  Object Blocker (2) | PrefabInstance | m_LocalRotation.y | base: 0.000008389353 | other: 1
+  Object Blocker (2) | PrefabInstance | m_LocalRotation.z | base: -0 | other: 7.1054265e-15
+  Object Blocker (2) | PrefabInstance | m_LocalEulerAnglesHint.y | base: 0.001 | other: 180
+  Object Blocker (2) | PrefabInstance | m_LocalPosition.x | base: 0.12 | other: 0.629
+  Object Blocker (2) | PrefabInstance | m_LocalPosition.z | base: -0 | other: (prefab default)
+  Cube (24) | Transform | m_LocalRotation | base: {x: -0, y: 0.7071222, z: -0, w: 0.7070914} | other: {x: -0, y: 1, z: 8.881783e-16, w: -0.00000004470348}
+  Cube (24) | Transform | m_LocalPosition | base: {x: 12.957, y: 15.182, z: 22.181} | other: {x: -97.86, y: 15.965, z: 54.02}
+  Cube (24) | Transform | m_LocalScale | base: {x: 1, y: 1, z: 1.0135} | other: {x: 1, y: 1, z: 1}
+  Cube (24) | Transform | m_LocalEulerAnglesHint | base: {x: 0, y: 90.002, z: 0} | other: {x: 0, y: 180, z: 0}
+  Cube (28) | MeshCollider | m_Mesh | base: {fileID: 2108632803} | other: {fileID: 128627501}
+  Cube (28) | MeshFilter | m_Mesh | base: {fileID: 2108632803} | other: {fileID: 128627501}
+  Cube (28) | MonoBehaviour | m_Mesh | base: {fileID: 2108632803} | other: {fileID: 128627501}
+  Cube (28) | Transform | m_LocalRotation | base: {x: -0, y: 1, z: -0, w: 0.0000029504295} | other: {x: -0, y: -0, z: -0, w: 1}
+  Cube (28) | Transform | m_LocalPosition | base: {x: -43.671005, y: 23.241833, z: 1.3329988} | other: {x: -119.034, y: 17.517, z: -11.763}
+  Wall (24) | PrefabInstance | m_VersionIndex | base: 1601 | other: 1592
+  Wall (24) | PrefabInstance | m_Tangents.Array.data[0].z | base: 0.000033292454 | other: 0.000029564077
+  Wall (24) | PrefabInstance | m_Tangents.Array.data[1].z | base: 0.00003142863 | other: 0.000029564442
+  Wall (24) | PrefabInstance | m_Tangents.Array.data[2].z | base: 0.00003142863 | other: 0.000029564442
+  Wall (24) | PrefabInstance | m_Tangents.Array.data[3].y | base: -2.031232e-19 | other: -5.410852e-23
+  Wall (24) | PrefabInstance | m_Tangents.Array.data[4].x | base: -0.0023593782 | other: -0.0000019508982
+  Wall (24) | PrefabInstance | m_Tangents.Array.data[5].x | base: -0.0011809833 | other: -0.0000022648046
+  Wall (24) | PrefabInstance | m_Tangents.Array.data[5].y | base: -0.00000445367 | other: -1.143854e-19
+  Wall (24) | PrefabInstance | m_Tangents.Array.data[6].x | base: -0.0011809833 | other: -0.0000022648046
+  Wall (24) | PrefabInstance | m_Tangents.Array.data[6].y | base: -0.00000445367 | other: -1.143854e-19
+  Wall (24) | PrefabInstance | m_Textures0.Array.data[0].x | base: 0.12902766 | other: 0.12903151
+  Wall (24) | PrefabInstance | m_Textures0.Array.data[2].x | base: 0.12902832 | other: 0.12903216
+  Wall (24) | PrefabInstance | m_Textures0.Array.data[3].x | base: 0 | other: 0.000003848225
+  Wall (24) | PrefabInstance | m_Textures0.Array.data[4].x | base: 6.129595 | other: 6.1295776
+  Wall (24) | PrefabInstance | m_Textures0.Array.data[4].y | base: -2.8247504 | other: -2.8247232
+  Wall (24) | PrefabInstance | m_Textures0.Array.data[5].y | base: -2.8247504 | other: -2.8247232
+  Wall (24) | PrefabInstance | m_Textures0.Array.data[6].x | base: 6.1295605 | other: 6.1295776
+  Wall (24) | PrefabInstance | m_Textures0.Array.data[23].x | base: 0.01446203 | other: 0.000011958182
+  Wall (24) | PrefabInstance | m_LocalPosition.x | base: -173.41599 | other: -137.15
+  Wall (24) | PrefabInstance | m_LocalPosition.z | base: 4.387 | other: 2.09
+  Wall (24) | PrefabInstance | m_Tangents.Array.data[4].z | base: 0.99999726 | other: (prefab default)
+  Wall (24) | PrefabInstance | m_Tangents.Array.data[5].z | base: 0.99999934 | other: (prefab default)
+  Wall (24) | PrefabInstance | m_Tangents.Array.data[6].z | base: 0.99999934 | other: (prefab default)
+  Wall (24) | PrefabInstance | m_Tangents.Array.data[7].y | base: -0.000008907343 | other: (prefab default)
+  Wall (24) | PrefabInstance | m_Textures0.Array.data[1].x | base: 0.014446223 | other: (prefab default)
+  Wall (24) | PrefabInstance | m_Textures0.Array.data[7].y | base: 0.9999454 | other: (prefab default)
+  Wall (7) | PrefabInstance | m_VersionIndex | base: 1395 | other: 1386
+  Wall (7) | PrefabInstance | m_LocalPosition.x | base: -151.556 | other: -115.29
+  Wall (7) | PrefabInstance | m_LocalPosition.z | base: 22.247002 | other: 19.95
+  Wall (7) | PrefabInstance | m_LocalRotation.x | base: -0 | other: 0.000000014901159
+  Wall (7) | PrefabInstance | m_LocalRotation.z | base: -0 | other: 0.000000014901159
+  Wall (7) | PrefabInstance | m_Textures0.Array.data[17].x | base: 0.24678802 | other: (prefab default)
+  Wall (27) | PrefabInstance | m_VersionIndex | base: 1321 | other: 1312
+  Wall (27) | PrefabInstance | m_LocalPosition.x | base: -163.186 | other: -126.92
+  Wall (27) | PrefabInstance | m_LocalPosition.z | base: -8.473 | other: -10.77
+  Wall (27) | PrefabInstance | m_LocalRotation.x | base: -0 | other: 0.000000014901159
+  Wall (27) | PrefabInstance | m_LocalRotation.z | base: -0 | other: -0.000000014901159
+  Wall (19) | PrefabInstance | m_VersionIndex | base: 1843 | other: 1834
+  Wall (19) | PrefabInstance | m_Tangents.Array.data[0].y | base: -1.3733688e-17 | other: 0
+  Wall (19) | PrefabInstance | m_Tangents.Array.data[0].z | base: 0.00003329245 | other: 0.000029564077
+  Wall (19) | PrefabInstance | m_Tangents.Array.data[1].y | base: -1.3733833e-18 | other: 6.866905e-19
+  Wall (19) | PrefabInstance | m_Tangents.Array.data[1].z | base: 0.000016646225 | other: 0.000014782038
+  Wall (19) | PrefabInstance | m_Tangents.Array.data[2].y | base: -1.3733833e-18 | other: 6.866905e-19
+  Wall (19) | PrefabInstance | m_Tangents.Array.data[2].z | base: 0.000016646225 | other: 0.000014782038
+  Wall (19) | PrefabInstance | m_Tangents.Array.data[4].x | base: -0.0033779575 | other: -0.000002994832
+  Wall (19) | PrefabInstance | m_Tangents.Array.data[4].y | base: -5.324353e-12 | other: 0
+  Wall (19) | PrefabInstance | m_Tangents.Array.data[5].x | base: -0.0016911465 | other: -0.000003442491
+  Wall (19) | PrefabInstance | m_Tangents.Array.data[5].y | base: -0.000038569837 | other: -6.4241835e-19
+  Wall (19) | PrefabInstance | m_Tangents.Array.data[6].x | base: -0.0016911465 | other: -0.000003442491
+  Wall (19) | PrefabInstance | m_Tangents.Array.data[6].y | base: -0.000038569837 | other: -6.4241835e-19
+  Wall (19) | PrefabInstance | m_Tangents.Array.data[7].x | base: -0.0000038901667 | other: -0.0000038901503
+  Wall (19) | PrefabInstance | m_Tangents.Array.data[7].y | base: -0.00007714448 | other: 9.5230486e-20
+  Wall (19) | PrefabInstance | m_Textures0.Array.data[0].x | base: 0.12902781 | other: 0.12903151
+  Wall (19) | PrefabInstance | m_Textures0.Array.data[2].x | base: 0.12902832 | other: 0.12903202
+  Wall (19) | PrefabInstance | m_Textures0.Array.data[3].x | base: 0 | other: 0.000003701076
+  Wall (19) | PrefabInstance | m_Textures0.Array.data[4].x | base: 4.28155 | other: 4.2815256
+  Wall (19) | PrefabInstance | m_Textures0.Array.data[4].y | base: 0.36827278 | other: 0.36843777
+  Wall (19) | PrefabInstance | m_Textures0.Array.data[5].y | base: 0.36827278 | other: 0.36843777
+  Wall (19) | PrefabInstance | m_Textures0.Array.data[6].x | base: 4.2815027 | other: 4.281527
+  Wall (19) | PrefabInstance | m_Textures0.Array.data[7].y | base: 0.99967 | other: 1.0000002
+  Wall (19) | PrefabInstance | m_Textures0.Array.data[23].x | base: 0.014462894 | other: 0.000012822449
+  Wall (19) | PrefabInstance | m_LocalPosition.x | base: -166.14899 | other: -129.883
+  Wall (19) | PrefabInstance | m_LocalPosition.z | base: 3.1840005 | other: 0.887
+  Wall (19) | PrefabInstance | m_LocalRotation.x | base: -0 | other: 0.000000014901159
+  Wall (19) | PrefabInstance | m_LocalRotation.z | base: -0 | other: 0.000000014901159
+  Wall (19) | PrefabInstance | m_Tangents.Array.data[4].z | base: 0.99999434 | other: (prefab default)
+  Wall (19) | PrefabInstance | m_Tangents.Array.data[5].z | base: 0.99999857 | other: (prefab default)
+  Wall (19) | PrefabInstance | m_Tangents.Array.data[6].z | base: 0.99999857 | other: (prefab default)
+  Wall (19) | PrefabInstance | m_Textures0.Array.data[1].x | base: 0.01444637 | other: (prefab default)
+  Cube Scanner | PrefabInstance | m_VersionIndex | base: 495 | other: 492
+  Cube Scanner | PrefabInstance | m_VersionIndex | base: 473 | other: 470
+  Cube Scanner | PrefabInstance | m_VersionIndex | base: 495 | other: 492
+  Cube Scanner | PrefabInstance | m_VersionIndex | base: 473 | other: 470
+  Cube Scanner | PrefabInstance | m_VersionIndex | base: 1617 | other: 1614
+  Cube Scanner | PrefabInstance | m_LocalPosition.x | base: -170.85599 | other: -134.59
+  Cube Scanner | PrefabInstance | m_LocalPosition.z | base: 1.3970004 | other: -0.9
+  Cube Scanner | PrefabInstance | m_LocalRotation.x | base: -0 | other: 0.000000014901159
+  Cube Scanner | PrefabInstance | m_LocalRotation.z | base: -0 | other: -0.000000014901159
+  Wall (30) | PrefabInstance | m_VersionIndex | base: 1413 | other: 1404
+  Wall (30) | PrefabInstance | m_LocalPosition.x | base: -163.186 | other: -126.92
+  Wall (30) | PrefabInstance | m_LocalPosition.z | base: -20.432999 | other: -22.73
+  Wall (30) | PrefabInstance | m_LocalRotation.x | base: -0 | other: 0.000000014901159
+  Wall (30) | PrefabInstance | m_LocalRotation.z | base: -0 | other: -0.000000014901159
+  Player (1)/Main Camera/Right Hand Target/SizeGun | MonoBehaviour | m_Script | base: {fileID: 11500000, guid: d86555bd6854e7f918533f698b120cbb, type: 3} | other: {fileID: 11500000, guid: db7eaa8804f16f3499fdfa50e724ecb3, type: 3}
+  Player (1)/Main Camera/Right Hand Target/SizeGun | MonoBehaviour | shakeAmount | base: 0.03 | other: 0.02
+  TTlvl/Broken Stair/Stairs | MeshRenderer | m_Enabled | base: 1 | other: 0
+  TTlvl/Broken Stair/Stairs | MeshRenderer | m_CastShadows | base: 1 | other: 0
+  TTlvl/Broken Stair/Stairs | MeshRenderer | m_Materials | base: - {fileID: 2100000, guid: 7e24eda8cdabbbd4aa43fb18a7abcf6f, type: 2} | other: - {fileID: 2100000, guid: c22777d6e868e4f2fb421913386b154e, type: 2}
+  TTlvl/Broken Stair/Stairs | Transform | m_LocalPosition | base: {x: 19.8, y: -3.8, z: -17.15} | other: {x: 20.22, y: -3.138, z: -13.81}
+  TTlvl/Broken Stair/Stairs | Transform | m_LocalScale | base: {x: 1, y: 1, z: 1} | other: {x: 0.25684673, y: 1.8661548, z: 1.1669}
+  Unused/Stair/Stairs (4) | Transform | m_LocalPosition | base: {x: -99.20599, y: 10.22, z: 54.597} | other: {x: -62.94, y: 10.22, z: 52.3}
+  Cube (32) | MeshCollider | m_Mesh | base: {fileID: 741163254} | other: {fileID: 549815632}
+  Cube (32) | MeshFilter | m_Mesh | base: {fileID: 741163254} | other: {fileID: 549815632}
+  Cube (32) | MonoBehaviour | m_Mesh | base: {fileID: 741163254} | other: {fileID: 549815632}
+  Cube (32) | Transform | m_LocalRotation | base: {x: -0.38268328, y: 0.92387956, z: -0.00000112908, w: 0.0000027258416} | other: {x: -0, y: -0, z: -0.38268325, w: 0.9238797}
+  Cube (32) | Transform | m_LocalPosition | base: {x: -43.939835, y: 23.129213, z: 5.51} | other: {x: -119.31011, y: 17.40438, z: -15.94}
+  Cube (32) | Transform | m_LocalScale | base: {x: 0.23986, y: 0.23986001, z: 0.23986} | other: {x: 0.23986, y: 0.23986, z: 0.23986}
+  Wall (52) | PrefabInstance | m_VersionIndex | base: 1197 | other: 1188
+  Wall (52) | PrefabInstance | m_LocalPosition.x | base: -81.17999 | other: -101.06
+  Wall (52) | PrefabInstance | m_LocalPosition.z | base: -54.57 | other: -17.33
+  Wall (52) | PrefabInstance | m_LocalRotation.z | base: -0 | other: 8.881783e-16
+  Door (8) | PrefabInstance | m_LocalPosition.x | base: -148.476 | other: -112.21
+  Door (8) | PrefabInstance | m_LocalPosition.z | base: 13.587 | other: 11.29
+  Door (18) | PrefabInstance | m_LocalPosition.x | base: -139.526 | other: -103.26
+  Door (18) | PrefabInstance | m_LocalPosition.z | base: 16.537 | other: 14.24
+  Door (18) | PrefabInstance | m_LocalRotation.x | base: -0 | other: -0.000000014901161
+  Door (18) | PrefabInstance | m_LocalRotation.z | base: -0 | other: -0.000000014901161
+  Checkpoint (4) | PrefabInstance | m_LocalPosition.x | base: -115.535995 | other: -79.27
+  Checkpoint (4) | PrefabInstance | m_LocalPosition.z | base: 59.257 | other: 48.31
+  Wall (34) | PrefabInstance | m_Mesh | base: {fileID: 1850773416} | other: {fileID: 1839451702}
+  Wall (34) | PrefabInstance | m_VersionIndex | base: 1436 | other: 1424
+  Wall (34) | PrefabInstance | m_LocalPosition.x | base: -47.053093 | other: -116.737
+  Wall (34) | PrefabInstance | m_LocalPosition.y | base: 28.513832 | other: 22.789
+  Wall (34) | PrefabInstance | m_LocalPosition.z | base: 1.2699852 | other: -11.7
+  Wall (34) | PrefabInstance | m_LocalRotation.w | base: 0.70710915 | other: 0.7071066
+  Wall (34) | PrefabInstance | m_LocalRotation.y | base: 0.7071045 | other: -0.70710707
+  Wall (34) | PrefabInstance | m_LocalRotation.z | base: -0 | other: -0.000000014901161
+  Wall (34) | PrefabInstance | m_Mesh | base: {fileID: 1850773416} | other: {fileID: 1839451702}
+  Floor (11) | PrefabInstance | m_VersionIndex | base: 1754 | other: 1733
+  Floor (11) | PrefabInstance | m_LocalPosition.x | base: -83.409996 | other: -103.29
+  Floor (11) | PrefabInstance | m_LocalPosition.z | base: -68.6 | other: -31.36
+  Floor (11) | PrefabInstance | m_LocalRotation.x | base: 0 | other: -0
+  Floor (11) | PrefabInstance | m_LocalRotation.y | base: 0 | other: -0
+  Floor (11) | PrefabInstance | m_LocalRotation.z | base: 0 | other: -0
+  Door (14) | PrefabInstance | m_LocalPosition.x | base: -70.189995 | other: -90.07
+  Door (14) | PrefabInstance | m_LocalPosition.z | base: -47.479996 | other: -10.24
+  Cube (30) | MeshCollider | m_Mesh | base: {fileID: 1979039859} | other: {fileID: 545261119}
+  Cube (30) | MeshFilter | m_Mesh | base: {fileID: 1979039859} | other: {fileID: 545261119}
+  Cube (30) | MonoBehaviour | m_Mesh | base: {fileID: 1979039859} | other: {fileID: 545261119}
+  Cube (30) | Transform | m_LocalRotation | base: {x: -0.38268328, y: 0.92387956, z: -0.00000112908, w: 0.0000027258416} | other: {x: -0, y: -0, z: -0.38268325, w: 0.9238797}
+  Cube (30) | Transform | m_LocalPosition | base: {x: -43.944077, y: 23.908447, z: 5.51} | other: {x: -119.30588, y: 18.183615, z: -15.94}
+  Cube (30) | Transform | m_LocalScale | base: {x: 0.23986, y: 0.23986001, z: 0.23986} | other: {x: 0.23986, y: 0.23986, z: 0.23986}
+  Wall (3) | PrefabInstance | m_VersionIndex | base: 1205 | other: 1196
+  Wall (3) | PrefabInstance | m_Tangents.Array.data[0].z | base: 0.0000021551677 | other: 0.0000020230425
+  Wall (3) | PrefabInstance | m_Tangents.Array.data[1].z | base: 0.0000021551677 | other: 0.0000020230425
+  Wall (3) | PrefabInstance | m_Tangents.Array.data[2].z | base: 0.0000021551677 | other: 0.0000020230425
+  Wall (3) | PrefabInstance | m_Tangents.Array.data[3].z | base: 0.0000021551677 | other: 0.0000020230425
+  Wall (3) | PrefabInstance | m_Tangents.Array.data[8].z | base: -0.000020743439 | other: -0.000019471603
+  Wall (3) | PrefabInstance | m_Tangents.Array.data[9].z | base: -0.000020743439 | other: -0.000019471603
+  Wall (3) | PrefabInstance | m_Tangents.Array.data[10].z | base: -0.000020743439 | other: -0.000019471603
+  Wall (3) | PrefabInstance | m_Tangents.Array.data[11].z | base: -0.000020743439 | other: -0.000019471603
+  Wall (3) | PrefabInstance | m_Tangents.Array.data[17].z | base: -0.0000010775814 | other: -0.0000010115119
+  Wall (3) | PrefabInstance | m_Tangents.Array.data[18].z | base: -0.0000010775814 | other: -0.0000010115119
+  Wall (3) | PrefabInstance | m_Tangents.Array.data[19].z | base: -0.0000021551627 | other: -0.0000020230239
+  Wall (3) | PrefabInstance | m_Tangents.Array.data[20].z | base: 0.0000013469765 | other: 0.0000012643899
+  Wall (3) | PrefabInstance | m_Tangents.Array.data[21].z | base: 0.0000006734883 | other: 0.0000006321949
+  Wall (3) | PrefabInstance | m_Tangents.Array.data[22].z | base: 0.0000006734883 | other: 0.0000006321949
+  Wall (3) | PrefabInstance | m_Textures0.Array.data[0].x | base: 0.22125293 | other: 0.23570299
+  Wall (3) | PrefabInstance | m_Textures0.Array.data[2].x | base: 0.22125293 | other: 0.23570299
+  Wall (3) | PrefabInstance | m_Textures0.Array.data[8].x | base: 0.22125344 | other: 0.23570518
+  Wall (3) | PrefabInstance | m_Textures0.Array.data[10].x | base: 0.22125344 | other: 0.23570518
+  Wall (3) | PrefabInstance | m_Textures0.Array.data[17].x | base: 0.22125292 | other: 0.23570299
+  Wall (3) | PrefabInstance | m_Textures0.Array.data[19].x | base: 0.22125357 | other: 0.2357053
+  Wall (3) | PrefabInstance | m_Textures0.Array.data[20].x | base: 0.22125345 | other: 0.23570518
+  Wall (3) | PrefabInstance | m_Textures0.Array.data[22].x | base: 0.22125357 | other: 0.2357053
+  Wall (3) | PrefabInstance | m_LocalPosition.x | base: -141.236 | other: -104.97
+  Wall (3) | PrefabInstance | m_LocalPosition.z | base: 16.567001 | other: 14.27
+  Wall (3) | PrefabInstance | m_LocalRotation.x | base: -0 | other: 0.000000014901159
+  Wall (3) | PrefabInstance | m_LocalRotation.z | base: -0 | other: 0.000000014901159
+  Wall (37) | PrefabInstance | m_Mesh | base: {fileID: 710322844} | other: {fileID: 239658474}
+  Wall (37) | PrefabInstance | m_VersionIndex | base: 1375 | other: 1363
+  Wall (37) | PrefabInstance | m_Tangents.Array.data[4].x | base: 0.002728101 | other: -0.0000004089941
+  Wall (37) | PrefabInstance | m_Tangents.Array.data[4].y | base: 0 | other: 2.844065e-21
+  Wall (37) | PrefabInstance | m_Tangents.Array.data[5].x | base: 0.0013638579 | other: -0.0000004174342
+  Wall (37) | PrefabInstance | m_Tangents.Array.data[5].y | base: -8.038608e-11 | other: 0
+  Wall (37) | PrefabInstance | m_Tangents.Array.data[6].x | base: 0.0013638579 | other: -0.0000004174342
+  Wall (37) | PrefabInstance | m_Tangents.Array.data[6].y | base: -8.038608e-11 | other: 0
+  Wall (37) | PrefabInstance | m_Tangents.Array.data[7].x | base: -0.00000042587422 | other: -0.00000042587425
+  Wall (37) | PrefabInstance | m_Tangents.Array.data[7].y | base: -4.243377e-16 | other: 1.531426e-21
+  Wall (37) | PrefabInstance | m_Tangents.Array.data[8].z | base: -0.000016290473 | other: -0.00001533652
+  Wall (37) | PrefabInstance | m_Tangents.Array.data[9].y | base: -1.5107578e-18 | other: 0
+  Wall (37) | PrefabInstance | m_Tangents.Array.data[9].z | base: -0.000024025157 | other: -0.000023548182
+  Wall (37) | PrefabInstance | m_Tangents.Array.data[10].y | base: -1.5107578e-18 | other: 0
+  Wall (37) | PrefabInstance | m_Tangents.Array.data[10].z | base: -0.000024025157 | other: -0.000023548182
+  Wall (37) | PrefabInstance | m_Textures0.Array.data[4].x | base: 5.296566 | other: 5.2965465
+  Wall (37) | PrefabInstance | m_Textures0.Array.data[5].x | base: 0 | other: 0.0000005364418
+  Wall (37) | PrefabInstance | m_Textures0.Array.data[6].x | base: 5.296567 | other: 5.2965474
+  Wall (37) | PrefabInstance | m_Textures0.Array.data[8].x | base: 0.23233832 | other: 0.24679005
+  Wall (37) | PrefabInstance | m_Textures0.Array.data[22].x | base: 0.24678802 | other: 0.24679019
+  Wall (37) | PrefabInstance | m_Textures0.Array.data[23].x | base: 0 | other: 0.0000021662563
+  Wall (37) | PrefabInstance | m_LocalPosition.x | base: -47.05312 | other: -116.737
+  Wall (37) | PrefabInstance | m_LocalPosition.y | base: 25.7489 | other: 19.695168
+  Wall (37) | PrefabInstance | m_LocalPosition.z | base: 5.445986 | other: -15.876
+  Wall (37) | PrefabInstance | m_LocalRotation.w | base: 0.70710915 | other: 0.7071066
+  Wall (37) | PrefabInstance | m_LocalRotation.y | base: 0.7071045 | other: -0.70710707
+  Wall (37) | PrefabInstance | m_LocalRotation.z | base: -0 | other: -0.000000014901161
+  Wall (37) | PrefabInstance | m_Mesh | base: {fileID: 710322844} | other: {fileID: 239658474}
+  Wall (37) | PrefabInstance | m_Tangents.Array.data[4].z | base: 0.9999963 | other: (prefab default)
+  Wall (37) | PrefabInstance | m_Tangents.Array.data[5].z | base: 0.9999991 | other: (prefab default)
+  Wall (37) | PrefabInstance | m_Tangents.Array.data[6].z | base: 0.9999991 | other: (prefab default)
+  Wall (37) | PrefabInstance | m_Textures0.Array.data[7].x | base: 0.00003889203 | other: (prefab default)
+  Wall (37) | PrefabInstance | m_Textures0.Array.data[20].x | base: 0.24678752 | other: (prefab default)
+  Wall (37) | PrefabInstance | m_Textures0.Array.data[21].x | base: 0.014449567 | other: (prefab default)
+  Wall (37) | PrefabInstance | m_LocalScale.y | base: 1.1437 | other: (prefab default)
+  Door (11) | PrefabInstance | m_LocalPosition.x | base: -157.556 | other: -121.29
+  Door (11) | PrefabInstance | m_LocalPosition.z | base: -5.5929995 | other: -7.89
+  Wall (16) | PrefabInstance | m_VersionIndex | base: 1981 | other: 1972
+  Wall (16) | PrefabInstance | m_LocalPosition.x | base: -166.14899 | other: -129.883
+  Wall (16) | PrefabInstance | m_LocalPosition.z | base: 8.654 | other: 6.357
+  Wall (16) | PrefabInstance | m_LocalRotation.x | base: -0 | other: 0.000000014901159
+  Wall (16) | PrefabInstance | m_LocalRotation.z | base: -0 | other: 0.000000014901159
+  Door (1) | PrefabInstance | m_LocalScale.y | base: (prefab default) | other: 24.660599
+  Door (1) | PrefabInstance | m_LocalPosition.y | base: 7.29 | other: 7.02
+  Door (1) | PrefabInstance | m_ConstrainProportionsScale | base: (prefab default) | other: 0
+  Door (1) | PrefabInstance | m_Material | base: (prefab default) | other: {fileID: 13400000, guid: 9cba26d4b5711ab44916bcabf018afea, type: 2}
+  Door (1) | PrefabInstance | m_Material | base: (prefab default) | other: {fileID: 13400000, guid: 9cba26d4b5711ab44916bcabf018afea, type: 2}
+  Case | PrefabInstance | m_LocalPosition.x | base: -40.42 | other: -41.96654
+  Case | PrefabInstance | m_LocalPosition.z | base: 27.36 | other: 35.822018
+  Case | PrefabInstance | m_LocalRotation.w | base: 0.00004340708 | other: 0.0000029504295
+  Case | PrefabInstance | m_LocalEulerAnglesHint.y | base: 179.995 | other: 180
+  Case | PrefabInstance | m_Constraints | base: 126 | other: (prefab default)
+  Wall (23) | PrefabInstance | m_VersionIndex | base: 1645 | other: 1636
+  Wall (23) | PrefabInstance | m_Tangents.Array.data[0].z | base: 0.000033292454 | other: 0.000029564077
+  Wall (23) | PrefabInstance | m_Tangents.Array.data[1].z | base: 0.00003142863 | other: 0.000029564442
+  Wall (23) | PrefabInstance | m_Tangents.Array.data[2].z | base: 0.00003142863 | other: 0.000029564442
+  Wall (23) | PrefabInstance | m_Tangents.Array.data[3].y | base: -2.031232e-19 | other: -5.410852e-23
+  Wall (23) | PrefabInstance | m_Tangents.Array.data[4].x | base: -0.0033779577 | other: -0.000002994832
+  Wall (23) | PrefabInstance | m_Tangents.Array.data[5].x | base: -0.0016909341 | other: -0.0000034442307
+  Wall (23) | PrefabInstance | m_Tangents.Array.data[5].y | base: -0.000006376034 | other: 0
+  Wall (23) | PrefabInstance | m_Tangents.Array.data[6].x | base: -0.0016909341 | other: -0.0000034442307
+  Wall (23) | PrefabInstance | m_Tangents.Array.data[6].y | base: -0.000006376034 | other: 0
+  Wall (23) | PrefabInstance | m_Textures0.Array.data[0].x | base: 0.12902766 | other: 0.12903151
+  Wall (23) | PrefabInstance | m_Textures0.Array.data[2].x | base: 0.12902832 | other: 0.12903216
+  Wall (23) | PrefabInstance | m_Textures0.Array.data[3].x | base: 0 | other: 0.000003848225
+  Wall (23) | PrefabInstance | m_Textures0.Array.data[4].x | base: 4.28155 | other: 4.2815256
+  Wall (23) | PrefabInstance | m_Textures0.Array.data[4].y | base: -2.8247502 | other: -2.8247232
+  Wall (23) | PrefabInstance | m_Textures0.Array.data[5].y | base: -2.8247502 | other: -2.8247232
+  Wall (23) | PrefabInstance | m_Textures0.Array.data[6].x | base: 4.2815013 | other: 4.2815256
+  Wall (23) | PrefabInstance | m_Textures0.Array.data[23].x | base: 0.014462894 | other: 0.000012822449
+  Wall (23) | PrefabInstance | m_LocalPosition.x | base: -173.435 | other: -137.169
+  Wall (23) | PrefabInstance | m_LocalPosition.z | base: 15.851 | other: 13.554
+  Wall (23) | PrefabInstance | m_LocalRotation.w | base: -0.000000031610135 | other: -0.00000003161014
+  Wall (23) | PrefabInstance | m_Tangents.Array.data[4].y | base: 8.794049e-13 | other: (prefab default)
+  Wall (23) | PrefabInstance | m_Tangents.Array.data[4].z | base: 0.99999434 | other: (prefab default)
+  Wall (23) | PrefabInstance | m_Tangents.Array.data[5].z | base: 0.99999857 | other: (prefab default)
+  Wall (23) | PrefabInstance | m_Tangents.Array.data[6].z | base: 0.99999857 | other: (prefab default)
+  Wall (23) | PrefabInstance | m_Tangents.Array.data[7].y | base: -0.000012752055 | other: (prefab default)
+  Wall (23) | PrefabInstance | m_Textures0.Array.data[1].x | base: 0.014446223 | other: (prefab default)
+  Wall (23) | PrefabInstance | m_Textures0.Array.data[7].y | base: 0.9999455 | other: (prefab default)
+  Floor (13) | PrefabInstance | m_VersionIndex | base: 1754 | other: 1733
+  Floor (13) | PrefabInstance | m_LocalPosition.x | base: -64.02 | other: -83.9
+  Floor (13) | PrefabInstance | m_LocalPosition.z | base: -59.01 | other: -21.77
+  Floor (13) | PrefabInstance | m_LocalRotation.x | base: 0 | other: -0
+  Floor (13) | PrefabInstance | m_LocalRotation.y | base: 0 | other: -0
+  Floor (13) | PrefabInstance | m_LocalRotation.z | base: 0 | other: -0
+  Cube (6) | MeshFilter | m_Mesh | base: {fileID: 1462945019} | other: {fileID: 374357919}
+  Cube (6) | MeshRenderer | m_SelectedEditorRenderState | base: 2 | other: 3
+  Cube (6) | MonoBehaviour | m_Mesh | base: {fileID: 1462945019} | other: {fileID: 374357919}
+  Cube (6) | Transform | m_LocalRotation | base: {x: 0, y: 0, z: 0, w: 1} | other: {x: -0, y: -0, z: -0, w: 1}
+  Cube (6) | Transform | m_LocalPosition | base: {x: -37.659, y: 11.35, z: -7.1925} | other: {x: -37.659, y: 11.335, z: -7.121}
+  Cube (6) | Transform | m_LocalScale | base: {x: 1, y: 1, z: 0.48059362} | other: {x: 1, y: 0.98798, z: 1}
+  TTlvl/Sizable Cube (29) | Transform | m_LocalPosition | base: {x: 11.070005, y: 26.603998, z: 43.009} | other: {x: -74.592, y: 22.75, z: -11.54}
+  Wall (49) | PrefabInstance | m_VersionIndex | base: 1298 | other: 1289
+  Wall (49) | PrefabInstance | m_Tangents.Array.data[4].x | base: 0.0013627092 | other: -0.000000014051032
+  Wall (49) | PrefabInstance | m_Tangents.Array.data[5].x | base: 0.0006813104 | other: -0.000000051725365
+  Wall (49) | PrefabInstance | m_Tangents.Array.data[5].y | base: -4.888735e-13 | other: 0
+  Wall (49) | PrefabInstance | m_Tangents.Array.data[6].x | base: 0.0006813104 | other: -0.000000051725365
+  Wall (49) | PrefabInstance | m_Tangents.Array.data[6].y | base: -4.888735e-13 | other: 0
+  Wall (49) | PrefabInstance | m_Tangents.Array.data[7].x | base: -0.00000008939969 | other: -0.0000000893997
+  Wall (49) | PrefabInstance | m_Tangents.Array.data[8].y | base: 4.6729604e-20 | other: 0
+  Wall (49) | PrefabInstance | m_Tangents.Array.data[8].z | base: -0.000016290473 | other: -0.00001533652
+  Wall (49) | PrefabInstance | m_Tangents.Array.data[9].z | base: -0.000052524832 | other: -0.000052047857
+  Wall (49) | PrefabInstance | m_Tangents.Array.data[10].z | base: -0.000052524832 | other: -0.000052047857
+  Wall (49) | PrefabInstance | m_Textures0.Array.data[4].x | base: 10.605039 | other: 10.605029
+  Wall (49) | PrefabInstance | m_Textures0.Array.data[6].x | base: 10.605039 | other: 10.605029
+  Wall (49) | PrefabInstance | m_Textures0.Array.data[7].x | base: 0.000019729137 | other: 0.000000029802322
+  Wall (49) | PrefabInstance | m_Textures0.Array.data[22].x | base: 0.24678804 | other: 0.24678819
+  Wall (49) | PrefabInstance | m_Textures0.Array.data[23].x | base: 0 | other: 0.00000014901161
+  Wall (49) | PrefabInstance | m_LocalPosition.x | base: -70.149994 | other: -90.03
+  Wall (49) | PrefabInstance | m_LocalPosition.z | base: -59.699997 | other: -22.46
+  Wall (49) | PrefabInstance | m_LocalRotation.x | base: -0 | other: 0.00000004470348
+  Wall (49) | PrefabInstance | m_LocalRotation.z | base: -0 | other: 0.000000029802319
+  Wall (49) | PrefabInstance | m_Tangents.Array.data[4].z | base: 0.9999991 | other: (prefab default)
+  Wall (49) | PrefabInstance | m_Tangents.Array.data[5].z | base: 0.99999976 | other: (prefab default)
+  Wall (49) | PrefabInstance | m_Tangents.Array.data[6].z | base: 0.99999976 | other: (prefab default)
+  Wall (49) | PrefabInstance | m_Textures0.Array.data[20].x | base: 0.24678953 | other: (prefab default)
+  Wall (49) | PrefabInstance | m_Textures0.Array.data[21].x | base: 0.014451584 | other: (prefab default)
+  Door (3) | PrefabInstance | m_Material | base: (prefab default) | other: {fileID: 13400000, guid: 9cba26d4b5711ab44916bcabf018afea, type: 2}
+  Door (3) | PrefabInstance | m_LocalScale.x | base: (prefab default) | other: 24.4812
+  Door (3) | PrefabInstance | m_LocalScale.y | base: (prefab default) | other: 24.4812
+  Door (3) | PrefabInstance | m_LocalScale.z | base: (prefab default) | other: 24.4812
+  Door (3) | PrefabInstance | m_LocalPosition.x | base: -40.79 | other: -42.47
+  Door (3) | PrefabInstance | m_LocalPosition.y | base: 7.290002 | other: 7.1098
+  Door (3) | PrefabInstance | m_LocalPosition.z | base: 15.06 | other: 23.006
+  Door (3) | PrefabInstance | m_LocalRotation.w | base: 0.7071164 | other: 0.70710695
+  Door (3) | PrefabInstance | m_LocalRotation.x | base: -0 | other: -0.000000014901161
+  Door (3) | PrefabInstance | m_LocalRotation.y | base: -0.70709723 | other: -0.70710665
+  Door (3) | PrefabInstance | m_LocalRotation.z | base: -0 | other: -0.000000014901161
+  Door (3) | PrefabInstance | m_LocalEulerAnglesHint.y | base: -89.998 | other: -90
+  Door (3) | PrefabInstance | m_LocalScale.y | base: (prefab default) | other: 2.2476
+  Door (3) | PrefabInstance | m_LocalPosition.y | base: (prefab default) | other: 0.0091
+  Wall (40) | PrefabInstance | m_Mesh | base: {fileID: 472471508} | other: {fileID: 1557434458}
+  Wall (40) | PrefabInstance | m_VersionIndex | base: 1632 | other: 1620
+  Wall (40) | PrefabInstance | m_LocalPosition.x | base: -43.095 | other: -120.153
+  Wall (40) | PrefabInstance | m_LocalPosition.y | base: 26.704832 | other: 20.98
+  Wall (40) | PrefabInstance | m_LocalPosition.z | base: 5.446006 | other: -15.876
+  Wall (40) | PrefabInstance | m_LocalRotation.w | base: 0.70710915 | other: 0.7071066
+  Wall (40) | PrefabInstance | m_LocalRotation.y | base: 0.7071045 | other: -0.70710707
+  Wall (40) | PrefabInstance | m_LocalRotation.z | base: -0 | other: -0.000000014901161
+  Wall (40) | PrefabInstance | m_Mesh | base: {fileID: 472471508} | other: {fileID: 1557434458}
+  OBS Lights/Directional Light | Transform | m_LocalPosition | base: {x: -0.25, y: 8.43, z: -36.18} | other: {x: -3.84, y: 8.43, z: -25.74}
+  OBS Lights/Directional Light | Light | m_Color | base: {r: 1, g: 0.9646214, b: 0.8254717, a: 1} | other: {r: 1, g: 1, b: 1, a: 1}
+  OBS Lights/Directional Light | Light | m_Intensity | base: 3.96 | other: 1
+  TTlvl/Cube | MeshCollider | m_Mesh | base: {fileID: 2028762800} | other: {fileID: 1681039441}
+  TTlvl/Cube | MeshFilter | m_Mesh | base: {fileID: 2028762800} | other: {fileID: 1681039441}
+  TTlvl/Cube | MonoBehaviour | m_Mesh | base: {fileID: 2028762800} | other: {fileID: 1681039441}
+  TTlvl/Cube | Transform | m_LocalRotation | base: {x: -0, y: 0.7071068, z: -0, w: 0.7071068} | other: {x: 0.000000014901161, y: 0.7071068, z: -0.000000014901161, w: 0.7071068}
+  TTlvl/Cube | Transform | m_LocalPosition | base: {x: -123.256, y: 15.627, z: 31.8099} | other: {x: -86.99, y: 15.627, z: 29.31}
+  TTlvl/Cube | Transform | m_LocalScale | base: {x: 0.50933886, y: 0.93813, z: 0.93813} | other: {x: 0.61218613, y: 0.93813, z: 0.93813}
+  Cube Scanner (3) | PrefabInstance | m_VersionIndex | base: 186 | other: 183
+  Cube Scanner (3) | PrefabInstance | m_VersionIndex | base: 164 | other: 161
+  Cube Scanner (3) | PrefabInstance | m_VersionIndex | base: 186 | other: 183
+  Cube Scanner (3) | PrefabInstance | m_VersionIndex | base: 164 | other: 161
+  Cube Scanner (3) | PrefabInstance | m_VersionIndex | base: 1524 | other: 1521
+  Cube Scanner (3) | PrefabInstance | m_LocalPosition.x | base: -162.006 | other: -125.74
+  Cube Scanner (3) | PrefabInstance | m_LocalPosition.z | base: 13.567001 | other: 11.27
+  Cube Scanner (3) | PrefabInstance | m_Mesh | base: {fileID: 1248944811} | other: (prefab default)
+  Cube (26) | Transform | m_LocalRotation | base: {x: -0, y: 1, z: -0, w: -0.00000004470348} | other: {x: -0, y: 1, z: 8.881783e-16, w: -0.00000004470348}
+  Cube (26) | Transform | m_LocalPosition | base: {x: -142.396, y: 19.49, z: 65.966995} | other: {x: -106.13, y: 19.49, z: 63.67}
+  Wall (12) | PrefabInstance | m_VersionIndex | base: 1601 | other: 1592
+  Wall (12) | PrefabInstance | m_Tangents.Array.data[0].z | base: 0.000033292454 | other: 0.000029564077
+  Wall (12) | PrefabInstance | m_Tangents.Array.data[1].z | base: 0.00003142863 | other: 0.000029564442
+  Wall (12) | PrefabInstance | m_Tangents.Array.data[2].z | base: 0.00003142863 | other: 0.000029564442
+  Wall (12) | PrefabInstance | m_Tangents.Array.data[3].y | base: -2.031232e-19 | other: -5.410852e-23
+  Wall (12) | PrefabInstance | m_Tangents.Array.data[4].x | base: -0.0023593782 | other: -0.0000019508982
+  Wall (12) | PrefabInstance | m_Tangents.Array.data[5].x | base: -0.0011809833 | other: -0.0000022648046
+  Wall (12) | PrefabInstance | m_Tangents.Array.data[5].y | base: -0.00000445367 | other: -1.143854e-19
+  Wall (12) | PrefabInstance | m_Tangents.Array.data[6].x | base: -0.0011809833 | other: -0.0000022648046
+  Wall (12) | PrefabInstance | m_Tangents.Array.data[6].y | base: -0.00000445367 | other: -1.143854e-19
+  Wall (12) | PrefabInstance | m_Textures0.Array.data[0].x | base: 0.12902766 | other: 0.12903151
+  Wall (12) | PrefabInstance | m_Textures0.Array.data[2].x | base: 0.12902832 | other: 0.12903216
+  Wall (12) | PrefabInstance | m_Textures0.Array.data[3].x | base: 0 | other: 0.000003848225
+  Wall (12) | PrefabInstance | m_Textures0.Array.data[4].x | base: 6.129595 | other: 6.1295776
+  Wall (12) | PrefabInstance | m_Textures0.Array.data[4].y | base: -2.8247504 | other: -2.8247232
+  Wall (12) | PrefabInstance | m_Textures0.Array.data[5].y | base: -2.8247504 | other: -2.8247232
+  Wall (12) | PrefabInstance | m_Textures0.Array.data[6].x | base: 6.1295605 | other: 6.1295776
+  Wall (12) | PrefabInstance | m_Textures0.Array.data[23].x | base: 0.01446203 | other: 0.000011958182
+  Wall (12) | PrefabInstance | m_LocalPosition.x | base: -169.34601 | other: -133.08
+  Wall (12) | PrefabInstance | m_LocalPosition.z | base: 4.387 | other: 2.09
+  Wall (12) | PrefabInstance | m_LocalRotation.z | base: -0 | other: 8.881783e-16
+  Wall (12) | PrefabInstance | m_Tangents.Array.data[4].z | base: 0.99999726 | other: (prefab default)
+  Wall (12) | PrefabInstance | m_Tangents.Array.data[5].z | base: 0.99999934 | other: (prefab default)
+  Wall (12) | PrefabInstance | m_Tangents.Array.data[6].z | base: 0.99999934 | other: (prefab default)
+  Wall (12) | PrefabInstance | m_Tangents.Array.data[7].y | base: -0.000008907343 | other: (prefab default)
+  Wall (12) | PrefabInstance | m_Textures0.Array.data[1].x | base: 0.014446223 | other: (prefab default)
+  Wall (12) | PrefabInstance | m_Textures0.Array.data[7].y | base: 0.9999454 | other: (prefab default)
+  Floor (9) | PrefabInstance | m_VersionIndex | base: 1694 | other: 1673
+  Floor (9) | PrefabInstance | m_LocalPosition.x | base: -161.851 | other: -125.585
+  Floor (9) | PrefabInstance | m_LocalPosition.z | base: -17.302 | other: -19.599
+  Floor (9) | PrefabInstance | m_LocalRotation.x | base: 0 | other: -0
+  Floor (9) | PrefabInstance | m_LocalRotation.y | base: 0 | other: -0
+  Floor (9) | PrefabInstance | m_LocalRotation.z | base: 0 | other: -0
+  Floor (8) | PrefabInstance | m_VersionIndex | base: 1311 | other: 1290
+  Floor (8) | PrefabInstance | m_LocalPosition.x | base: -169.426 | other: -133.16
+  Floor (8) | PrefabInstance | m_LocalPosition.z | base: -2.0029998 | other: -4.3
+  Floor (8) | PrefabInstance | m_LocalRotation.x | base: 0 | other: -0
+  Floor (8) | PrefabInstance | m_LocalRotation.y | base: 0 | other: -0
+  Floor (8) | PrefabInstance | m_LocalRotation.z | base: 0 | other: -0
+  Floor (5) | PrefabInstance | m_VersionIndex | base: 1287 | other: 1266
+  Floor (5) | PrefabInstance | m_LocalPosition.x | base: -142.25 | other: -105.98399
+  Floor (5) | PrefabInstance | m_LocalPosition.z | base: 11.507 | other: 9.21
+  Floor (5) | PrefabInstance | m_LocalRotation.x | base: 0 | other: -0
+  Floor (5) | PrefabInstance | m_LocalRotation.y | base: 0 | other: -0
+  Floor (5) | PrefabInstance | m_LocalRotation.z | base: 0 | other: -0
+  Wall (14) | PrefabInstance | m_VersionIndex | base: 1735 | other: 1726
+  Wall (14) | PrefabInstance | m_Tangents.Array.data[0].y | base: -3.7949276e-18 | other: 1.8974626e-18
+  Wall (14) | PrefabInstance | m_Tangents.Array.data[0].z | base: 0.00003329245 | other: 0.000029564077
+  Wall (14) | PrefabInstance | m_Tangents.Array.data[1].y | base: -3.7949676e-19 | other: 1.8974807e-19
+  Wall (14) | PrefabInstance | m_Tangents.Array.data[1].z | base: 0.000016646225 | other: 0.000014782038
+  Wall (14) | PrefabInstance | m_Tangents.Array.data[2].y | base: -3.7949676e-19 | other: 1.8974807e-19
+  Wall (14) | PrefabInstance | m_Tangents.Array.data[2].z | base: 0.000016646225 | other: 0.000014782038
+  Wall (14) | PrefabInstance | m_Tangents.Array.data[4].x | base: -0.003377958 | other: -0.000002994832
+  Wall (14) | PrefabInstance | m_Tangents.Array.data[4].y | base: 2.9431887e-12 | other: -3.6818652e-19
+  Wall (14) | PrefabInstance | m_Tangents.Array.data[5].x | base: -0.0016909433 | other: -0.000003442491
+  Wall (14) | PrefabInstance | m_Tangents.Array.data[5].y | base: -0.000010663952 | other: 0
+  Wall (14) | PrefabInstance | m_Tangents.Array.data[6].x | base: -0.0016909433 | other: -0.000003442491
+  Wall (14) | PrefabInstance | m_Tangents.Array.data[6].y | base: -0.000010663952 | other: 0
+  Wall (14) | PrefabInstance | m_Tangents.Array.data[7].x | base: -0.0000038901517 | other: -0.0000038901503
+  Wall (14) | PrefabInstance | m_Textures0.Array.data[0].x | base: 0.12902781 | other: 0.12903151
+  Wall (14) | PrefabInstance | m_Textures0.Array.data[2].x | base: 0.12902832 | other: 0.12903202
+  Wall (14) | PrefabInstance | m_Textures0.Array.data[3].x | base: 0 | other: 0.000003701076
+  Wall (14) | PrefabInstance | m_Textures0.Array.data[4].x | base: 4.28155 | other: 4.2815256
+  Wall (14) | PrefabInstance | m_Textures0.Array.data[4].y | base: -1.2856433 | other: -1.2855978
+  Wall (14) | PrefabInstance | m_Textures0.Array.data[5].y | base: -1.2856433 | other: -1.2855978
+  Wall (14) | PrefabInstance | m_Textures0.Array.data[6].x | base: 4.2815027 | other: 4.281527
+  Wall (14) | PrefabInstance | m_Textures0.Array.data[23].x | base: 0.014462894 | other: 0.000012822449
+  Wall (14) | PrefabInstance | m_LocalPosition.x | base: -166.14899 | other: -129.883
+  Wall (14) | PrefabInstance | m_LocalPosition.z | base: 8.654 | other: 6.357
+  Wall (14) | PrefabInstance | m_LocalRotation.x | base: -0 | other: 0.000000014901159
+  Wall (14) | PrefabInstance | m_LocalRotation.z | base: -0 | other: 0.000000014901159
+  Wall (14) | PrefabInstance | m_Tangents.Array.data[4].z | base: 0.99999434 | other: (prefab default)
+  Wall (14) | PrefabInstance | m_Tangents.Array.data[5].z | base: 0.99999857 | other: (prefab default)
+  Wall (14) | PrefabInstance | m_Tangents.Array.data[6].z | base: 0.99999857 | other: (prefab default)
+  Wall (14) | PrefabInstance | m_Tangents.Array.data[7].y | base: -0.00002132795 | other: (prefab default)
+  Wall (14) | PrefabInstance | m_Textures0.Array.data[1].x | base: 0.01444637 | other: (prefab default)
+  Wall (14) | PrefabInstance | m_Textures0.Array.data[7].y | base: 0.9999087 | other: (prefab default)
+  Door (13) | PrefabInstance | m_LocalPosition.x | base: -80.909996 | other: -100.79
+  Door (13) | PrefabInstance | m_LocalPosition.z | base: -57.059998 | other: -19.82
+  Wall (15) | PrefabInstance | m_VersionIndex | base: 1843 | other: 1834
+  Wall (15) | PrefabInstance | m_Tangents.Array.data[0].y | base: -1.3733688e-17 | other: 0
+  Wall (15) | PrefabInstance | m_Tangents.Array.data[0].z | base: 0.00003329245 | other: 0.000029564077
+  Wall (15) | PrefabInstance | m_Tangents.Array.data[1].y | base: -1.3733833e-18 | other: 6.866905e-19
+  Wall (15) | PrefabInstance | m_Tangents.Array.data[1].z | base: 0.000016646225 | other: 0.000014782038
+  Wall (15) | PrefabInstance | m_Tangents.Array.data[2].y | base: -1.3733833e-18 | other: 6.866905e-19
+  Wall (15) | PrefabInstance | m_Tangents.Array.data[2].z | base: 0.000016646225 | other: 0.000014782038
+  Wall (15) | PrefabInstance | m_Tangents.Array.data[4].x | base: -0.0033779575 | other: -0.000002994832
+  Wall (15) | PrefabInstance | m_Tangents.Array.data[4].y | base: -5.324353e-12 | other: 0
+  Wall (15) | PrefabInstance | m_Tangents.Array.data[5].x | base: -0.0016911465 | other: -0.000003442491
+  Wall (15) | PrefabInstance | m_Tangents.Array.data[5].y | base: -0.000038569837 | other: -6.4241835e-19
+  Wall (15) | PrefabInstance | m_Tangents.Array.data[6].x | base: -0.0016911465 | other: -0.000003442491
+  Wall (15) | PrefabInstance | m_Tangents.Array.data[6].y | base: -0.000038569837 | other: -6.4241835e-19
+  Wall (15) | PrefabInstance | m_Tangents.Array.data[7].x | base: -0.0000038901667 | other: -0.0000038901503
+  Wall (15) | PrefabInstance | m_Tangents.Array.data[7].y | base: -0.00007714448 | other: 9.5230486e-20
+  Wall (15) | PrefabInstance | m_Textures0.Array.data[0].x | base: 0.12902781 | other: 0.12903151
+  Wall (15) | PrefabInstance | m_Textures0.Array.data[2].x | base: 0.12902832 | other: 0.12903202
+  Wall (15) | PrefabInstance | m_Textures0.Array.data[3].x | base: 0 | other: 0.000003701076
+  Wall (15) | PrefabInstance | m_Textures0.Array.data[4].x | base: 4.28155 | other: 4.2815256
+  Wall (15) | PrefabInstance | m_Textures0.Array.data[4].y | base: 0.36827278 | other: 0.36843777
+  Wall (15) | PrefabInstance | m_Textures0.Array.data[5].y | base: 0.36827278 | other: 0.36843777
+  Wall (15) | PrefabInstance | m_Textures0.Array.data[6].x | base: 4.2815027 | other: 4.281527
+  Wall (15) | PrefabInstance | m_Textures0.Array.data[7].y | base: 0.99967 | other: 1.0000002
+  Wall (15) | PrefabInstance | m_Textures0.Array.data[23].x | base: 0.014462894 | other: 0.000012822449
+  Wall (15) | PrefabInstance | m_LocalPosition.x | base: -166.14899 | other: -129.883
+  Wall (15) | PrefabInstance | m_LocalPosition.z | base: 8.654 | other: 6.357
+  Wall (15) | PrefabInstance | m_LocalRotation.x | base: -0 | other: 0.000000014901159
+  Wall (15) | PrefabInstance | m_LocalRotation.z | base: -0 | other: 0.000000014901159
+  Wall (15) | PrefabInstance | m_Tangents.Array.data[4].z | base: 0.99999434 | other: (prefab default)
+  Wall (15) | PrefabInstance | m_Tangents.Array.data[5].z | base: 0.99999857 | other: (prefab default)
+  Wall (15) | PrefabInstance | m_Tangents.Array.data[6].z | base: 0.99999857 | other: (prefab default)
+  Wall (15) | PrefabInstance | m_Textures0.Array.data[1].x | base: 0.01444637 | other: (prefab default)
+  Cube (22) | Transform | m_LocalRotation | base: {x: -0, y: 1, z: -0, w: -0.00000004470348} | other: {x: -0, y: 1, z: 8.881783e-16, w: -0.00000004470348}
+  Cube (22) | Transform | m_LocalPosition | base: {x: -114.926, y: 9.32, z: 63.627003} | other: {x: -78.66, y: 9.32, z: 61.33}
+  Floor (2) | PrefabInstance | m_VersionIndex | base: 834 | other: 816
+  Floor (2) | PrefabInstance | m_LocalPosition.x | base: -138.96399 | other: -102.698
+  Floor (2) | PrefabInstance | m_LocalPosition.z | base: 52.187 | other: 49.89
+  Floor (2) | PrefabInstance | m_LocalRotation.x | base: 0 | other: -0
+  Floor (2) | PrefabInstance | m_LocalRotation.y | base: 0 | other: -0
+  Floor (2) | PrefabInstance | m_LocalRotation.z | base: 0 | other: -0
+  Wall (10) | PrefabInstance | m_VersionIndex | base: 1415 | other: 1406
+  Wall (10) | PrefabInstance | m_LocalPosition.x | base: -150.976 | other: -114.71
+  Wall (10) | PrefabInstance | m_LocalPosition.z | base: 7.1270003 | other: 4.83
+  Wall (10) | PrefabInstance | m_LocalRotation.x | base: -0 | other: 0.000000014901159
+  Wall (10) | PrefabInstance | m_LocalRotation.z | base: -0 | other: 0.000000014901159
+  Wall (10) | PrefabInstance | m_Textures0.Array.data[17].x | base: 0.24678802 | other: (prefab default)
+  Wall (26) | PrefabInstance | m_VersionIndex | base: 1361 | other: 1352
+  Wall (26) | PrefabInstance | m_Tangents.Array.data[4].x | base: 0.0008272547 | other: 0.00000020232036
+  Wall (26) | PrefabInstance | m_Tangents.Array.data[5].x | base: 0.0008272547 | other: 0.00000020232036
+  Wall (26) | PrefabInstance | m_Tangents.Array.data[6].x | base: 0.0008272547 | other: 0.00000020232036
+  Wall (26) | PrefabInstance | m_Tangents.Array.data[7].x | base: 0.0008272547 | other: 0.00000020232036
+  Wall (26) | PrefabInstance | m_Textures0.Array.data[4].x | base: 17.473783 | other: 17.473776
+  Wall (26) | PrefabInstance | m_Textures0.Array.data[6].x | base: 17.473783 | other: 17.473776
+  Wall (26) | PrefabInstance | m_Textures0.Array.data[19].x | base: 0.23233795 | other: 0.24678968
+  Wall (26) | PrefabInstance | m_Textures0.Array.data[21].x | base: 0.014455268 | other: 0.0000035353005
+  Wall (26) | PrefabInstance | m_LocalPosition.x | base: -163.186 | other: -126.92
+  Wall (26) | PrefabInstance | m_LocalPosition.z | base: -2.9789996 | other: -5.276
+  Wall (26) | PrefabInstance | m_LocalRotation.x | base: -0 | other: 0.000000014901159
+  Wall (26) | PrefabInstance | m_LocalRotation.z | base: -0 | other: -0.000000014901159
+  Wall (26) | PrefabInstance | m_Tangents.Array.data[4].z | base: 0.9999997 | other: (prefab default)
+  Wall (26) | PrefabInstance | m_Tangents.Array.data[5].z | base: 0.9999997 | other: (prefab default)
+  Wall (26) | PrefabInstance | m_Tangents.Array.data[6].z | base: 0.9999997 | other: (prefab default)
+  Wall (26) | PrefabInstance | m_Tangents.Array.data[7].z | base: 0.9999997 | other: (prefab default)
+  Cube (7) | Transform | m_LocalRotation | base: {x: 0, y: 0, z: 0, w: 1} | other: {x: -0, y: -0, z: -0, w: 1}
+  Cube (7) | Transform | m_LocalPosition | base: {x: -37.659, y: 11.35, z: -15.45} | other: {x: -37.659, y: 10.43, z: -15.45}
+  Cube (7) | Transform | m_LocalScale | base: {x: 1, y: 1, z: 1} | other: {x: 1, y: 1.5220438, z: 1}
+  Container (2) | PrefabInstance | minScale | base: 0.15 | other: 0.2
+  Container (2) | PrefabInstance | m_LocalScale.x | base: 70.68185 | other: 58.74
+  Container (2) | PrefabInstance | m_LocalScale.y | base: 70.68185 | other: 58.74
+  Container (2) | PrefabInstance | m_LocalScale.z | base: 70.68185 | other: 58.74
+  Container (2) | PrefabInstance | m_LocalPosition.x | base: -40.819916 | other: -42.399918
+  Container (2) | PrefabInstance | m_LocalPosition.y | base: 7.49 | other: 7.8
+  Container (2) | PrefabInstance | m_LocalPosition.z | base: 12.987 | other: 21.14
+  Container (2) | PrefabInstance | m_LocalRotation.x | base: 0 | other: -0
+  Container (2) | PrefabInstance | m_Constraints | base: 126 | other: (prefab default)
+  Container (2) | PrefabInstance | scaleSpeed | base: 35 | other: (prefab default)
+  Floor (12) | PrefabInstance | m_VersionIndex | base: 1209 | other: 1167
+  Floor (12) | PrefabInstance | m_LocalPosition.x | base: -73.63999 | other: -93.52
+  Floor (12) | PrefabInstance | m_LocalPosition.z | base: -59.18 | other: -21.94
+  Floor (12) | PrefabInstance | m_LocalRotation.x | base: 0 | other: -0
+  Floor (12) | PrefabInstance | m_LocalRotation.y | base: 0 | other: -0
+  Floor (12) | PrefabInstance | m_LocalRotation.z | base: 0 | other: -0
+  Object Blocker (1) | PrefabInstance | m_LocalPosition.x | base: -136.79999 | other: -100.534
+  Object Blocker (1) | PrefabInstance | m_LocalPosition.z | base: 50.562 | other: 48.265
+  Object Blocker (1) | PrefabInstance | m_LocalRotation.x | base: -0 | other: 0.000000014901159
+  Object Blocker (1) | PrefabInstance | m_LocalRotation.z | base: -0 | other: -0.000000014901159
+  Wall (1) | PrefabInstance | m_VersionIndex | base: 1269 | other: 1260
+  Wall (1) | PrefabInstance | m_Tangents.Array.data[4].x | base: -0.0007935673 | other: -0.00000034610926
+  Wall (1) | PrefabInstance | m_Tangents.Array.data[5].x | base: -0.0007935673 | other: -0.0000003461093
+  Wall (1) | PrefabInstance | m_Tangents.Array.data[6].x | base: -0.0007935673 | other: -0.0000003461093
+  Wall (1) | PrefabInstance | m_Tangents.Array.data[7].x | base: -0.00079356733 | other: -0.0000003461093
+  Wall (1) | PrefabInstance | m_Tangents.Array.data[21].y | base: -1.4412794e-12 | other: -1.4161154e-12
+  Wall (1) | PrefabInstance | m_Tangents.Array.data[22].y | base: -1.4412794e-12 | other: -1.4161154e-12
+  Wall (1) | PrefabInstance | m_Tangents.Array.data[23].y | base: -8.5953667e-13 | other: -8.092086e-13
+  Wall (1) | PrefabInstance | m_Textures0.Array.data[4].x | base: 18.216953 | other: 18.216946
+  Wall (1) | PrefabInstance | m_Textures0.Array.data[6].x | base: 18.216953 | other: 18.216946
+  Wall (1) | PrefabInstance | m_Textures0.Array.data[23].x | base: 0.014456376 | other: 0.000006305054
+  Wall (1) | PrefabInstance | m_LocalPosition.x | base: -162.78787 | other: -126.52187
+  Wall (1) | PrefabInstance | m_LocalPosition.z | base: 14.357 | other: 12.06
+  Wall (1) | PrefabInstance | m_LocalRotation.z | base: -0 | other: 8.881783e-16
+  Wall (1) | PrefabInstance | m_Tangents.Array.data[4].z | base: 0.9999997 | other: (prefab default)
+  Wall (1) | PrefabInstance | m_Tangents.Array.data[5].z | base: 0.9999997 | other: (prefab default)
+  Wall (1) | PrefabInstance | m_Tangents.Array.data[6].z | base: 0.9999997 | other: (prefab default)
+  Wall (1) | PrefabInstance | m_Tangents.Array.data[7].z | base: 0.9999997 | other: (prefab default)
+  Wall (1) | PrefabInstance | m_Tangents.Array.data[23].z | base: -2.8379504e-27 | other: (prefab default)
+  Wall (21) | PrefabInstance | m_VersionIndex | base: 2013 | other: 2004
+  Wall (21) | PrefabInstance | m_LocalPosition.x | base: -168.24301 | other: -131.977
+  Wall (21) | PrefabInstance | m_LocalPosition.z | base: 3.1840003 | other: 0.8869998
+  Wall (21) | PrefabInstance | m_LocalRotation.x | base: -0 | other: 0.000000014901159
+  Wall (21) | PrefabInstance | m_LocalRotation.z | base: -0 | other: 0.000000014901159
+  Player (1)/Main Camera | Transform | m_LocalRotation | base: {x: -0, y: -0, z: -0, w: 1} | other: {x: -0.000000021073422, y: -0, z: -0, w: 1}
+  Player (1)/Main Camera | Transform | m_LocalPosition | base: {x: -0.003, y: 1.088, z: 0.3} | other: {x: -0, y: 1.147, z: 0.319}
+  Cube (5) | MeshCollider | m_Mesh | base: {fileID: 1906913304} | other: {fileID: 1541251361}
+  Cube (5) | MeshFilter | m_Mesh | base: {fileID: 1906913304} | other: {fileID: 1541251361}
+  Cube (5) | MonoBehaviour | m_Mesh | base: {fileID: 1906913304} | other: {fileID: 1541251361}
+  Cube (5) | Transform | m_LocalRotation | base: {x: -0, y: 1, z: -0, w: 0.0000029504295} | other: {x: -0, y: -0, z: -0, w: 1}
+  Cube (5) | Transform | m_LocalPosition | base: {x: -43.123, y: 23.795832, z: 1.3330016} | other: {x: -119.582, y: 18.071, z: -11.763}
+  Cube (25) | Transform | m_LocalRotation | base: {x: -0, y: 1, z: -0, w: -0.00000004470348} | other: {x: -0, y: 1, z: 8.881783e-16, w: -0.00000004470348}
+  Cube (25) | Transform | m_LocalPosition | base: {x: -136.936, y: 19.49, z: 65.867} | other: {x: -100.67, y: 19.49, z: 63.57}
+  MainWindow | PrefabInstance | m_ReceiveGI | base: (prefab default) | other: 1
+  MainWindow | PrefabInstance | m_MotionVectors | base: (prefab default) | other: 1
+  MainWindow | PrefabInstance | m_RayTracingMode | base: (prefab default) | other: 2
+  MainWindow | PrefabInstance | m_ScaleInLightmap | base: (prefab default) | other: 1
+  MainWindow | PrefabInstance | m_StaticShadowCaster | base: (prefab default) | other: 0
+  MainWindow | PrefabInstance | m_StaticEditorFlags | base: (prefab default) | other: 1
+  MainWindow | PrefabInstance | m_LocalScale.x | base: (prefab default) | other: 22.204536
+  MainWindow | PrefabInstance | m_LocalScale.y | base: (prefab default) | other: 22.204536
+  MainWindow | PrefabInstance | m_LocalScale.z | base: (prefab default) | other: 22.204536
+  MainWindow | PrefabInstance | m_LocalPosition.x | base: -15.07 | other: -17.013
+  MainWindow | PrefabInstance | m_LocalPosition.y | base: -0.94 | other: -1.3411
+  MainWindow | PrefabInstance | m_LocalPosition.z | base: -16.47 | other: -16.503
+  MainWindow | PrefabInstance | m_LocalRotation.x | base: -0 | other: 0.0000000372529
+  MainWindow | PrefabInstance | m_LocalRotation.z | base: -0 | other: -0.0000000372529
+  Door3 | PrefabInstance | m_LocalPosition.x | base: -138.358 | other: -102.092
+  Door3 | PrefabInstance | m_LocalPosition.z | base: 16.522 | other: 14.224999
+  Object Blocker | PrefabInstance | m_LocalPosition.x | base: -114.831 | other: -78.565
+  Object Blocker | PrefabInstance | m_LocalPosition.z | base: 50.497 | other: 48.2
+  Object Blocker | PrefabInstance | m_LocalRotation.x | base: -0 | other: 0.000000014901159
+  Object Blocker | PrefabInstance | m_LocalRotation.z | base: -0 | other: -0.000000014901159
+  FanV2 | PrefabInstance | m_LocalPosition.x | base: -10.27 | other: -91.62
+  FanV2 | PrefabInstance | m_LocalPosition.y | base: 25.244 | other: 16.57
+  FanV2 | PrefabInstance | m_LocalPosition.z | base: 40.849 | other: -15.43
+  FanV2 | PrefabInstance | m_LocalRotation.w | base: 0.50150007 | other: 0.0028883948
+  FanV2 | PrefabInstance | m_LocalRotation.x | base: 0.5013841 | other: -0
+  FanV2 | PrefabInstance | m_LocalRotation.y | base: 0.4986115 | other: 0.9999958
+  FanV2 | PrefabInstance | m_LocalRotation.z | base: 0.49849606 | other: -0
+  FanV2 | PrefabInstance | m_LocalEulerAnglesHint.x | base: 0.331 | other: 0
+  FanV2 | PrefabInstance | m_LocalEulerAnglesHint.y | base: 90 | other: 179.669
+  FanV2 | PrefabInstance | m_LocalEulerAnglesHint.z | base: 89.987 | other: 0
+  FanV2 | PrefabInstance | maxScale | base: 3.5 | other: (prefab default)
+  TTlvl/Cube Scanner | PrefabInstance | m_VersionIndex | base: 483 | other: 480
+  TTlvl/Cube Scanner | PrefabInstance | m_VersionIndex | base: 461 | other: 458
+  TTlvl/Cube Scanner | PrefabInstance | m_VersionIndex | base: 483 | other: 480
+  TTlvl/Cube Scanner | PrefabInstance | m_VersionIndex | base: 461 | other: 458
+  TTlvl/Cube Scanner | PrefabInstance | m_VersionIndex | base: 1605 | other: 1602
+  TTlvl/Cube Scanner | PrefabInstance | m_LocalPosition.x | base: -119.236 | other: -82.97
+  TTlvl/Cube Scanner | PrefabInstance | m_LocalPosition.z | base: 25.767 | other: 23.47
+  TTlvl/Cube Scanner | PrefabInstance | m_LocalRotation.x | base: -0 | other: -7.1054265e-15
+  TTlvl/Cube Scanner | PrefabInstance | minimumMass | base: 25 | other: (prefab default)
+  Wall | PrefabInstance | m_VersionIndex | base: 1486 | other: 1477
+  Wall | PrefabInstance | m_Tangents.Array.data[4].x | base: 0.00039117417 | other: -0.00000013435806
+  Wall | PrefabInstance | m_Tangents.Array.data[5].x | base: 0.00039117417 | other: -0.00000013435806
+  Wall | PrefabInstance | m_Tangents.Array.data[6].x | base: 0.00039117417 | other: -0.00000013435806
+  Wall | PrefabInstance | m_Tangents.Array.data[7].x | base: 0.00039117417 | other: -0.00000013435806
+  Wall | PrefabInstance | m_Tangents.Array.data[20].z | base: -0.00000012827144 | other: -0.00000012076
+  Wall | PrefabInstance | m_Tangents.Array.data[21].z | base: -0.00000006413572 | other: -0.00000006038
+  Wall | PrefabInstance | m_Tangents.Array.data[22].z | base: -0.00000006413572 | other: -0.00000006038
+  Wall | PrefabInstance | m_Textures0.Array.data[4].x | base: 36.931816 | other: 36.931812
+  Wall | PrefabInstance | m_Textures0.Array.data[6].x | base: 36.931816 | other: 36.931812
+  Wall | PrefabInstance | m_Textures0.Array.data[19].x | base: 0.23234126 | other: 0.24679299
+  Wall | PrefabInstance | m_Textures0.Array.data[22].x | base: 0.24678802 | other: 0.24679299
+  Wall | PrefabInstance | m_Textures0.Array.data[23].x | base: 0 | other: 0.0000049620867
+  Wall | PrefabInstance | m_LocalPosition.x | base: -136.936 | other: -100.67
+  Wall | PrefabInstance | m_LocalPosition.z | base: 44.597702 | other: 45.1
+  Wall | PrefabInstance | m_LocalRotation.z | base: -0 | other: 8.881783e-16
+  Wall | PrefabInstance | m_Tangents.Array.data[4].z | base: 0.99999994 | other: (prefab default)
+  Wall | PrefabInstance | m_Tangents.Array.data[5].z | base: 0.99999994 | other: (prefab default)
+  Wall | PrefabInstance | m_Tangents.Array.data[6].z | base: 0.99999994 | other: (prefab default)
+  Wall | PrefabInstance | m_Tangents.Array.data[7].z | base: 0.99999994 | other: (prefab default)
+  Wall | PrefabInstance | m_Textures0.Array.data[20].x | base: 0.24678472 | other: (prefab default)
+  Wall | PrefabInstance | m_Textures0.Array.data[21].x | base: 0.014446771 | other: (prefab default)
+  Wall | PrefabInstance | m_LocalScale.z | base: 0.9246 | other: (prefab default)
+
+Parts removed inside a prefab differ between the scenes (the base scene's list was kept):
+  Door (4): m_RemovedGameObjects base removes 14, other removes 16
+  Door (3): m_RemovedGameObjects base removes 14, other removes 16
