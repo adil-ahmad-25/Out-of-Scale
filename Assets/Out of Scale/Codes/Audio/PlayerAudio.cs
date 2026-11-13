@@ -26,9 +26,9 @@ namespace OutOfScale
 
         [Header("Size Gun")]
         public SizeGun gun;
-        public string gunGrow = "gun_grow";
-        public string gunShrink = "gun_shrink";
-        public string gunBeamLoop = "gun_beam_loop";
+        public string gunStart = "gun_start";
+        [Tooltip("Starts when gunStart finishes and loops until the player lets go.")]
+        public string gunZoomLoop = "gun_zoom_loop";
         public float growPitch = 1.15f;
         public float shrinkPitch = 0.8f;
 
@@ -46,7 +46,9 @@ namespace OutOfScale
         private float airTime;
         private float fallSpeed;
 
+        private SoundHandle beamStart;
         private SoundHandle beam;
+        private int beamMode;
         private SoundHandle rotate;
 
         void Awake()
@@ -89,7 +91,9 @@ namespace OutOfScale
                 glove.Dropped -= OnDropped;
                 glove.RotatingChanged -= OnRotatingChanged;
             }
+            beamStart.Stop();
             beam.Stop();
+            beamMode = 0;
             rotate.Stop();
         }
 
@@ -117,6 +121,13 @@ namespace OutOfScale
             }
 
             wasGrounded = grounded;
+
+            // Zoom loop takes over once the start sound has finished, while the beam is still on
+            if (beamMode != 0 && !beamStart.IsPlaying && !beam.IsPlaying)
+            {
+                beam = Play(gunZoomLoop);
+                beam.Pitch = beamMode == 1 ? growPitch : shrinkPitch;
+            }
         }
 
         void UpdateFootsteps()
@@ -137,14 +148,24 @@ namespace OutOfScale
             }
         }
 
-        // 0 idle, 1 growing, 2 shrinking: a sting when the beam starts, then a hum pitched up or down while held
+        // 0 idle, 1 growing, 2 shrinking: the start sound, then Update() hands over to the zoom loop
         void OnBeamChanged(int mode)
         {
-            beam.Stop(0.05f);
-            if (mode == 0) return;
-            Play(mode == 1 ? gunGrow : gunShrink);
-            beam = Play(gunBeamLoop);
-            beam.Pitch = mode == 1 ? growPitch : shrinkPitch;
+            bool wasOn = beamMode != 0;
+            beamMode = mode;
+            if (mode == 0)
+            {
+                beamStart.Stop(0.05f);
+                beam.Stop(0.05f);
+                return;
+            }
+            // Switching grow <-> shrink mid-beam keeps the loop going, just re-pitched
+            if (wasOn && beam.IsPlaying)
+            {
+                beam.Pitch = mode == 1 ? growPitch : shrinkPitch;
+                return;
+            }
+            if (!wasOn) beamStart = Play(gunStart);
         }
 
         void OnPickedUp() => Play(pickup);
