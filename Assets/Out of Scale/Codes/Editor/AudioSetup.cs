@@ -101,6 +101,44 @@ namespace OutOfScale
             Finish(report);
         }
 
+        // Gives every grabbable physics object (MoveableObject + Rigidbody) a ContainerDropSound, so loose
+        // scene objects thud like the Container prefab does.
+        [MenuItem("Tools/Out of Scale/Audio/Add Drop Sounds To Open Scenes")]
+        static void AddDropSounds()
+        {
+            var report = new StringBuilder();
+            for (int s = 0; s < SceneManager.sceneCount; s++)
+            {
+                Scene scene = SceneManager.GetSceneAt(s);
+                if (!scene.isLoaded)
+                    continue;
+
+                bool wasDirty = scene.isDirty;
+                int added = 0, had = 0;
+                foreach (GameObject root in scene.GetRootGameObjects())
+                {
+                    foreach (MoveableObject moveable in root.GetComponentsInChildren<MoveableObject>(true))
+                    {
+                        if (moveable.GetComponent<Rigidbody>() == null)
+                            continue;
+                        if (moveable.GetComponent<ContainerDropSound>() != null) { had++; continue; }
+                        Undo.AddComponent<ContainerDropSound>(moveable.gameObject);
+                        added++;
+                    }
+                }
+                report.AppendLine($"{scene.name}: added drop sound to {added} objects ({had} already had one)");
+
+                if (added == 0)
+                    continue;
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!wasDirty)
+                    EditorSceneManager.SaveScene(scene);
+                else
+                    report.AppendLine($"{scene.name}: had unsaved edits, so it was left unsaved");
+            }
+            Finish(report);
+        }
+
         // Puts a SoundEmitter on every cluster of copper pipe pieces (pipe models or copper material).
         // The emitters live under a "Pipe Sounds" object, which is rebuilt from scratch on every run.
         [MenuItem("Tools/Out of Scale/Audio/Add Pipe Sounds To Open Scenes")]

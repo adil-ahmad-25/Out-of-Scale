@@ -37,7 +37,7 @@ namespace OutOfScale
             Time.timeScale = 1f;
         }
 
-        public string mainMenuScene = "MainMenu-Thanh_Testing";
+        public string mainMenuScene = "MainMenu";
         [Tooltip("Dark backdrop behind the pause pages.")]
         public Image dim;
         [Tooltip("The You Died page.")]
