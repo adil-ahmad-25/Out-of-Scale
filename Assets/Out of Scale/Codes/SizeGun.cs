@@ -15,9 +15,9 @@ namespace OutOfScale
         public float range = 100f;
 
         [Header("Sound (empty = default clip from Audio/Resources/Sfx)")]
-        public AudioClip growSound;
-        public AudioClip shrinkSound;
-        public AudioClip beamLoop;
+        public AudioClip startSound;
+        [Tooltip("Starts when startSound finishes and loops until the player lets go.")]
+        public AudioClip zoomLoop;
 
         [Header("Laser Materials")]
         public Material greenLaserMaterial;
@@ -36,10 +36,15 @@ namespace OutOfScale
         private float noFeedbackTimer;
         private Vector3 gunStartRotation;
 
+        // Fired when the beam starts, stops or switches: 0 idle, 1 growing, 2 shrinking
+        public event System.Action<int> BeamChanged;
+        // Set by PlayerAudio, which plays the gun's sounds through the AudioManager instead
+        public bool SilenceOwnSound { get; set; }
 
         private SfxPlayer sfx;
         // 0 idle, 1 growing, 2 shrinking
         private int beamMode;
+        private float loopAt;
 
         private ResizableObject currentTarget;
 
@@ -58,9 +63,8 @@ namespace OutOfScale
             }
 
             sfx = gameObject.AddComponent<SfxPlayer>();
-            if (growSound == null) growSound = SfxPlayer.Load("gun_grow");
-            if (shrinkSound == null) shrinkSound = SfxPlayer.Load("gun_shrink");
-            if (beamLoop == null) beamLoop = SfxPlayer.Load("gun_beam_loop");
+            if (startSound == null) startSound = SfxPlayer.Load("sizegun_shoot_start");
+            if (zoomLoop == null) zoomLoop = SfxPlayer.Load("sizegun_shoot_zoom_loop");
 
             if (gunVisual != null)
             {
@@ -119,20 +123,32 @@ namespace OutOfScale
             UpdateNoFeedback();
         }
 
-        // Magnify / shrink sting when the beam starts, then a beam hum pitched up or down while held
+        // Start sound when the beam comes on, then the zoom loop (pitched up or down) until it goes off
         void UpdateSound(int mode)
         {
+            if (mode != 0 && mode == beamMode && !SilenceOwnSound && Time.time >= loopAt)
+                sfx.Loop(zoomLoop, mode == 1 ? 1.15f : 0.8f);
             if (mode == beamMode)
                 return;
+            bool wasOn = beamMode != 0;
             beamMode = mode;
+            BeamChanged?.Invoke(mode);
 
+            if (SilenceOwnSound)
+            {
+                sfx.Stop();
+                return;
+            }
             if (mode == 0)
             {
                 sfx.Stop();
                 return;
             }
-            sfx.Play(mode == 1 ? growSound : shrinkSound);
-            sfx.Loop(beamLoop, mode == 1 ? 1.15f : 0.8f);
+            if (!wasOn)
+            {
+                sfx.Play(startSound);
+                loopAt = Time.time + (startSound != null ? startSound.length : 0f);
+            }
         }
 
         void DetectTarget()
@@ -149,15 +165,6 @@ namespace OutOfScale
 
                 ResizableObject resizable =
                     hit.collider.GetComponent<ResizableObject>();
-
-                MoveableObject moveable =
-                    hit.collider.GetComponentInParent<MoveableObject>();
-
-                if (moveable != null && moveable.isBeingHeld)
-                {
-                    RemoveHighlight();
-                    return;
-                }
 
                 if (resizable != null)
                 {
@@ -330,17 +337,8 @@ namespace OutOfScale
 
             if (Physics.Raycast(ray, out RaycastHit hit, 1000f, raycastMask))
             {
-                ResizableObject resizable =
-                    hit.collider.GetComponent<ResizableObject>();
-
-                MoveableObject moveable =
-                    hit.collider.GetComponentInParent<MoveableObject>();
-
-                if (moveable != null && moveable.isBeingHeld)
-                    return false;
-
-                return resizable != null &&
-                       hit.distance <= range;
+                return hit.collider.GetComponent<ResizableObject>() != null
+                       && hit.distance <= range;
             }
 
             return false;

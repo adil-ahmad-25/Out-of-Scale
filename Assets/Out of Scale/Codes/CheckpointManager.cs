@@ -1,3 +1,4 @@
+using OutOfScale;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -6,6 +7,7 @@ public class CheckpointManager : MonoBehaviour
     public static CheckpointManager Instance;
 
     private Vector3 lastCheckpointPosition;
+    private Quaternion lastCheckpointRotation;
     private bool checkpointSaved = false;
 
     private void Awake()
@@ -36,9 +38,10 @@ public class CheckpointManager : MonoBehaviour
         }
     }
 
-    public void SetCheckpoint(Vector3 position)
+    public void SetCheckpoint(Vector3 position, Quaternion rotation)
     {
         lastCheckpointPosition = position;
+        lastCheckpointRotation = rotation;
         checkpointSaved = true;
 
         Debug.Log("CHECKPOINT SAVED: " + lastCheckpointPosition);
@@ -61,6 +64,22 @@ public class CheckpointManager : MonoBehaviour
         if (player != null)
         {
             player.transform.position = lastCheckpointPosition;
+
+            Rigidbody rb = player.GetComponent<Rigidbody>();
+
+            if (rb != null)
+            {
+                rb.linearVelocity = Vector3.zero;
+                rb.angularVelocity = Vector3.zero;
+            }
+
+            FPSController controller =
+                player.GetComponent<FPSController>();
+
+            if (controller != null)
+            {
+                controller.SetLookRotation(lastCheckpointRotation);
+            }
 
             Debug.Log("MOVED PLAYER TO " + lastCheckpointPosition);
         }

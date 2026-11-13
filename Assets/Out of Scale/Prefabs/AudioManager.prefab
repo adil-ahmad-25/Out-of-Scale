@@ -1,0 +1,274 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &617433119183039381
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4387277624483682578}
+  - component: {fileID: 3948020660329501008}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4387277624483682578
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 617433119183039381}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3948020660329501008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 617433119183039381}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c697c219c524dfb92ada275d821c874, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.AudioManager
+  sounds:
+  - id: death
+    clips:
+    - {fileID: 8300000, guid: 4ca65742c00f4854c9f86f63682b92f9, type: 3}
+    volume: 0.9
+    volumeVariation: 0
+    pitch: {x: 1, y: 1}
+    channel: 0
+    loop: 0
+    cooldown: 0
+    ignorePause: 1
+    minDistance: 1
+    maxDistance: 30
+    initialised: 1
+  - id: glove_drop
+    clips:
+    - {fileID: 8300000, guid: 689a72a525bec1742bfc6a0f7ec6d1f1, type: 3}
+    volume: 0.8
+    volumeVariation: 0
+    pitch: {x: 1, y: 1}
+    channel: 0
+    loop: 0
+    cooldown: 0
+    ignorePause: 0
+    minDistance: 1
+    maxDistance: 30
+    initialised: 1
+  - id: glove_pickup
+    clips:
+    - {fileID: 8300000, guid: 72a0e40ed8b97cd409cae338976463be, type: 3}
+    volume: 0.8
+    volumeVariation: 0
+    pitch: {x: 1, y: 1}
+    channel: 0
+    loop: 0
+    cooldown: 0
+    ignorePause: 0
+    minDistance: 1
+    maxDistance: 30
+    initialised: 1
+  - id: glove_rotate_loop
+    clips:
+    - {fileID: 8300000, guid: 8f3d694f7be5ec04f9227c7853af5224, type: 3}
+    volume: 0.35
+    volumeVariation: 0
+    pitch: {x: 1, y: 1}
+    channel: 0
+    loop: 1
+    cooldown: 0
+    ignorePause: 0
+    minDistance: 1
+    maxDistance: 30
+    initialised: 1
+  - id: gun_beam_loop
+    clips:
+    - {fileID: 8300000, guid: 30bc69701086f1e4cbd34b08342306c0, type: 3}
+    volume: 0.35
+    volumeVariation: 0
+    pitch: {x: 1, y: 1}
+    channel: 0
+    loop: 1
+    cooldown: 0
+    ignorePause: 0
+    minDistance: 1
+    maxDistance: 30
+    initialised: 1
+  - id: gun_grow
+    clips:
+    - {fileID: 8300000, guid: f41e2da2470331a4396a5aeaeb10baad, type: 3}
+    volume: 0.8
+    volumeVariation: 0
+    pitch: {x: 1, y: 1}
+    channel: 0
+    loop: 0
+    cooldown: 0
+    ignorePause: 0
+    minDistance: 1
+    maxDistance: 30
+    initialised: 1
+  - id: gun_shrink
+    clips:
+    - {fileID: 8300000, guid: df994a85e99f748469f820194a95e255, type: 3}
+    volume: 0.8
+    volumeVariation: 0
+    pitch: {x: 1, y: 1}
+    channel: 0
+    loop: 0
+    cooldown: 0
+    ignorePause: 0
+    minDistance: 1
+    maxDistance: 30
+    initialised: 1
+  - id: ui_click
+    clips:
+    - {fileID: 8300000, guid: f41e1d1834eef0445bb861893a748a8d, type: 3}
+    volume: 0.7
+    volumeVariation: 0
+    pitch: {x: 1, y: 1}
+    channel: 0
+    loop: 0
+    cooldown: 0
+    ignorePause: 1
+    minDistance: 1
+    maxDistance: 30
+    initialised: 1
+  - id: ui_hover
+    clips:
+    - {fileID: 8300000, guid: 2b7eee50cf6e87f479d933cfa23cd2fc, type: 3}
+    volume: 0.35
+    volumeVariation: 0
+    pitch: {x: 1, y: 1}
+    channel: 0
+    loop: 0
+    cooldown: 0
+    ignorePause: 1
+    minDistance: 1
+    maxDistance: 30
+    initialised: 1
+  - id: footstep_wood
+    clips:
+    - {fileID: 8300000, guid: 1130c4b73874ce841b28dfed7d4ec270, type: 3}
+    - {fileID: 8300000, guid: 09f8685de41dade46830f18cffe024c6, type: 3}
+    - {fileID: 8300000, guid: 8858269aa650c34489ad91f3b4a74ecb, type: 3}
+    - {fileID: 8300000, guid: 29de93729592e7a45965220f7d63e8e2, type: 3}
+    - {fileID: 8300000, guid: debebf3a8c4e902468991392cc4046e2, type: 3}
+    - {fileID: 8300000, guid: 2fcd641c62c982e4c9bd3db560bdade8, type: 3}
+    - {fileID: 8300000, guid: db3e6ea4b3273e746accbed1dd12e5c9, type: 3}
+    - {fileID: 8300000, guid: b532ab7b5c5b8334580f69871d808547, type: 3}
+    - {fileID: 8300000, guid: 0e1bfa2902d5f9242b6e7534315994d7, type: 3}
+    - {fileID: 8300000, guid: abd60b4674f65ef409fb4e860fc94981, type: 3}
+    - {fileID: 8300000, guid: abed29238384ccc4e983ccfc72a4a087, type: 3}
+    - {fileID: 8300000, guid: ec9643492a334754dae9f1fc9f73ccaa, type: 3}
+    - {fileID: 8300000, guid: ffe247ead4ae5fa43acdcd5db304144c, type: 3}
+    - {fileID: 8300000, guid: fa0213c91dbdf3f42ae8d2c39e607beb, type: 3}
+    - {fileID: 8300000, guid: 2eba97950deacab41a0bd2f4545b9b51, type: 3}
+    - {fileID: 8300000, guid: a30505ec204746643829fc5d88e891c5, type: 3}
+    - {fileID: 8300000, guid: b59e1102f37c97d43a0c824b4872fe04, type: 3}
+    - {fileID: 8300000, guid: 8c91ceda4859510428bbdf642e81982f, type: 3}
+    - {fileID: 8300000, guid: d66080355092c6842b9887d1fd971856, type: 3}
+    - {fileID: 8300000, guid: c67d107714e8c7b4cbaffb713560c479, type: 3}
+    - {fileID: 8300000, guid: 3add75e52733a544ea031bf3da6df05b, type: 3}
+    - {fileID: 8300000, guid: 28d5408993a0efc42a468e40fbe19ebd, type: 3}
+    - {fileID: 8300000, guid: 0d9747b5768dae649a00eac86ed40dad, type: 3}
+    - {fileID: 8300000, guid: 9cc0d721be9d1af43ba057079ac92c84, type: 3}
+    - {fileID: 8300000, guid: 6c8c7d5bf1a9a154ab204d5a5a151e3a, type: 3}
+    - {fileID: 8300000, guid: bfdfe75956965a148b4ad62b56684f6a, type: 3}
+    - {fileID: 8300000, guid: fb1d610424b0bcf459061adb66be7850, type: 3}
+    - {fileID: 8300000, guid: a61775509f06955478c0e87f8415685e, type: 3}
+    volume: 0.5
+    volumeVariation: 0.15
+    pitch: {x: 0.92, y: 1.08}
+    channel: 0
+    loop: 0
+    cooldown: 0.1
+    ignorePause: 0
+    minDistance: 1
+    maxDistance: 30
+    initialised: 1
+  - id: jump
+    clips:
+    - {fileID: 8300000, guid: 77db31de8e2dcd74f9cdf4bee93f6ce5, type: 3}
+    volume: 0.6
+    volumeVariation: 0
+    pitch: {x: 0.95, y: 1.05}
+    channel: 0
+    loop: 0
+    cooldown: 0.2
+    ignorePause: 0
+    minDistance: 1
+    maxDistance: 30
+    initialised: 1
+  - id: land
+    clips:
+    - {fileID: 8300000, guid: 303dbb6d4e99a6247ab9abb1ee6a69b8, type: 3}
+    volume: 0.7
+    volumeVariation: 0
+    pitch: {x: 0.95, y: 1.05}
+    channel: 0
+    loop: 0
+    cooldown: 0.15
+    ignorePause: 0
+    minDistance: 1
+    maxDistance: 30
+    initialised: 1
+  - id: ambience_room_tone
+    clips:
+    - {fileID: 8300000, guid: 89e09e6749194b9419da1a27c782e8b8, type: 3}
+    volume: 1
+    volumeVariation: 0
+    pitch: {x: 1, y: 1}
+    channel: 0
+    loop: 1
+    cooldown: 0
+    ignorePause: 0
+    minDistance: 1
+    maxDistance: 30
+    initialised: 1
+  - id: pipe_air
+    clips:
+    - {fileID: 8300000, guid: 38ec66e870a81594b9404819ac10c73a, type: 3}
+    volume: 0.5
+    volumeVariation: 0
+    pitch: {x: 0.94, y: 1.06}
+    channel: 0
+    loop: 1
+    cooldown: 0
+    ignorePause: 0
+    minDistance: 1.5
+    maxDistance: 12
+    initialised: 1
+  - id: container_drop
+    clips:
+    - {fileID: 8300000, guid: 069cb53c41f7e82469616fe9eee5ed44, type: 3}
+    volume: 0.5
+    volumeVariation: 0
+    pitch: {x: 0.94, y: 1.06}
+    channel: 0
+    loop: 1
+    cooldown: 0
+    ignorePause: 0
+    minDistance: 1.5
+    maxDistance: 12
+    initialised: 1
+  startVoices: 16
+  maxVoices: 48
+  musicVolume: 1
+  ambience: ambience_room_tone
+  ambienceFade: 2
