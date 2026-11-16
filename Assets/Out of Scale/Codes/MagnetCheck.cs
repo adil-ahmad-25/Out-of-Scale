@@ -1,9 +1,13 @@
 using UnityEngine;
-
+namespace OutOfScale
+{
+    [RequireComponent(typeof(Collider))]
+    [RequireComponent(typeof(Rigidbody))]
 public class MagnetCheck : MonoBehaviour
 {
     [Header("Magnet Object")]
-    public GameObject magnetObject;
+    [SerializeField] private GameObject[] magnetObjectList;
+    [SerializeField] private GameObject magnetObject;
     [Header("Magnet Scale Threshold")]
     [SerializeField] private float scaleThreshold;
     private float magnetScale;
@@ -15,8 +19,23 @@ public class MagnetCheck : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        magnetObjectList = GameObject.FindGameObjectsWithTag("magnet");
         rigidbody = GetComponent<Rigidbody>();
         rigidbody.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionZ;
+    }
+
+    private void GetMagnetObject()
+    {
+        foreach (GameObject obj in magnetObjectList)
+        {
+            if (obj.GetComponent<MoveableObject>().isBeingHeld == true)
+            {
+                magnetObject = obj;
+                magnetScale = (float)obj.transform.localScale.x;
+                Debug.Log("Magnet Object: " + magnetObject.name + " is the current magnet object being held.");
+                break;
+            }
+        }
     }
     private void sizeUnlock()
     {
@@ -39,11 +58,17 @@ public class MagnetCheck : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        magnetScale = (float)magnetObject.transform.localScale.x;
+        GetMagnetObject();
         Debug.Log("Magnet Scale: " + magnetScale + " is the current scale of the magnet.");
         if (magnetScale >= scaleThreshold)
         {
             sizeUnlock();  
         }
-    }
+        else
+        {
+            rigidbody.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionZ;            
+        }
+        
 }    
+}
+}
