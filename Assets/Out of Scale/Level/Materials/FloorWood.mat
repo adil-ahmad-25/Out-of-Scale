@@ -41,9 +41,11 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _Smoothness: 0.3
+    - _BumpScale: 0.1
+    - _Metallic: 0.77
+    - _Smoothness: 0.18
     m_Colors:
-    - _BaseColor: {r: 0.6603774, g: 0.6603774, b: 0.6603774, a: 1}
-    - _Color: {r: 0.6603774, g: 0.6603774, b: 0.6603774, a: 1}
+    - _BaseColor: {r: 0.49056602, g: 0.4354386, b: 0.38643643, a: 1}
+    - _Color: {r: 0.49056596, g: 0.43543857, b: 0.3864364, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

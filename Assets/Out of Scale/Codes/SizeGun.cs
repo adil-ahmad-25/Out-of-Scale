@@ -35,6 +35,12 @@ namespace OutOfScale
         private bool isPlayingNoFeedback;
         private float noFeedbackTimer;
         private Vector3 gunStartRotation;
+        private float lastBlockedFeedbackTime;
+
+        [Header("Resize Block Check")]
+        public Transform playerTransform;
+        public float playerObjectCheckDistance = 3f;
+        public LayerMask resizeBlockLayers;
 
 
         private SfxPlayer sfx;
@@ -88,11 +94,24 @@ namespace OutOfScale
 
             if (currentTarget != null)
             {
+                bool playerAboveObject = IsPlayerAboveObject();
+
                 if (Mouse.current.leftButton.isPressed)
                 {
-                    currentTarget.Grow();
+                    if (playerAboveObject)
+                    {
+                        if (laserLine != null && redLaserMaterial != null)
+                        {
+                            laserLine.material = redLaserMaterial;
+                        }
 
-                    HandleScaleLimitFeedback();
+                        TriggerResizeBlockedFeedback();
+                    }
+                    else
+                    {
+                        currentTarget.Grow();
+                        HandleScaleLimitFeedback();
+                    }
 
                     UpdateLaser();
                     usingLaser = true;
@@ -100,9 +119,20 @@ namespace OutOfScale
                 }
                 else if (Mouse.current.rightButton.isPressed)
                 {
-                    currentTarget.Shrink();
+                    if (playerAboveObject)
+                    {
+                        if (laserLine != null && redLaserMaterial != null)
+                        {
+                            laserLine.material = redLaserMaterial;
+                        }
 
-                    HandleScaleLimitFeedback();
+                        TriggerResizeBlockedFeedback();
+                    }
+                    else
+                    {
+                        currentTarget.Shrink();
+                        HandleScaleLimitFeedback();
+                    }
 
                     UpdateLaser();
                     usingLaser = true;
@@ -344,6 +374,36 @@ namespace OutOfScale
             }
 
             return false;
+        }
+        private bool IsPlayerAboveObject()
+        {
+            if (playerTransform == null || currentTarget == null)
+                return false;
+
+            if (Physics.Raycast(
+                playerTransform.position,
+                Vector3.down,
+                out RaycastHit hit,
+                playerObjectCheckDistance,
+                resizeBlockLayers,
+                QueryTriggerInteraction.Ignore))
+            {
+                ResizableObject objectBelow =
+                    hit.collider.GetComponentInParent<ResizableObject>();
+
+                return objectBelow == currentTarget;
+            }
+
+            return false;
+        }
+        private void TriggerResizeBlockedFeedback()
+        {
+            if (Time.time - lastBlockedFeedbackTime < 0.15f)
+                return;
+
+            lastBlockedFeedbackTime = Time.time;
+
+            TriggerNoFeedback();
         }
 
     }
