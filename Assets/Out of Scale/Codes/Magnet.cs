@@ -5,7 +5,7 @@ public class Magnet : MonoBehaviour
 {
     [Header("Force Settings")]
     [SerializeField] private float minScale = 0.2f;
-    [SerializeField] private float maxScale = 1f;
+    public float maxScale = 1f;
 
     [SerializeField] private float minForce = 20f;
     [SerializeField] private float maxForce = 100f;
