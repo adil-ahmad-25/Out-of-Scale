@@ -11,37 +11,12 @@ public class Magnet : MonoBehaviour
     [SerializeField] private float minForce = 20f;
     [SerializeField] private float maxForce = 100f;
 
-    private readonly List<Rigidbody> nearbyObjects = new();
-
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("MetalObject"))
-        {
-            Rigidbody rb = other.attachedRigidbody;
-
-            if (rb != null && !nearbyObjects.Contains(rb))
-            {
-                nearbyObjects.Add(rb);
-            }
-        }
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.CompareTag("MetalObject"))
-        {
-            Rigidbody rb = other.attachedRigidbody;
-
-            if (rb != null)
-            {
-                nearbyObjects.Remove(rb);
-            }
-        }
-    }
+    [Header("Detection")]
+    [SerializeField] private CapsuleCollider magneticRange;
 
     private void FixedUpdate()
     {
-        if (resizableObject == null)
+        if (resizableObject == null || magneticRange == null)
             return;
 
         float t = Mathf.InverseLerp(
@@ -54,13 +29,34 @@ public class Magnet : MonoBehaviour
             maxForce,
             t);
 
-        foreach (Rigidbody rb in nearbyObjects)
+        float range =
+            magneticRange.radius *
+            Mathf.Max(
+                magneticRange.transform.lossyScale.x,
+                magneticRange.transform.lossyScale.y,
+                magneticRange.transform.lossyScale.z);
+
+        Collider[] hits = Physics.OverlapSphere(
+            magneticRange.transform.position,
+            range);
+
+        HashSet<Rigidbody> affectedBodies = new();
+
+        foreach (Collider hit in hits)
         {
+            if (!hit.CompareTag("MetalObject"))
+                continue;
+
+            Rigidbody rb = hit.attachedRigidbody;
+
             if (rb == null)
                 continue;
 
+            if (!affectedBodies.Add(rb))
+                continue;
+
             Vector3 direction =
-                (transform.position - rb.position).normalized;
+                (transform.position - rb.worldCenterOfMass).normalized;
 
             rb.AddForce(
                 direction * currentForce,

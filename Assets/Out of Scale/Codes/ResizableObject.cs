@@ -77,6 +77,11 @@ namespace OutOfScale
 
         private void Resize(float delta)
         {
+            EnablePhysicsOnInteract activator =
+                GetComponent<EnablePhysicsOnInteract>();
+
+            activator?.ActivatePhysics();
+
             bool groundedBeforeResize = IsGrounded();
             float oldBottomY = 0f;
 

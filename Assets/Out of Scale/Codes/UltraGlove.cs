@@ -282,6 +282,11 @@ namespace OutOfScale
 
                 heldObject = rb;
 
+                EnablePhysicsOnInteract activator =
+                    rb.GetComponent<EnablePhysicsOnInteract>();
+
+                activator?.ActivatePhysics();
+
                 Vector3 euler = heldObject.rotation.eulerAngles;
 
                 euler.x = Mathf.Round(euler.x / 90f) * 90f;

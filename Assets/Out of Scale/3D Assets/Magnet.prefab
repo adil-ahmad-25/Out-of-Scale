@@ -1615,6 +1615,7 @@ MonoBehaviour:
   resizableObject: {fileID: 6450972717887372053}
   minForce: 10
   maxForce: 100
+  magneticRange: {fileID: 7310627439541957501}
 --- !u!1001 &5192058729591168553
 PrefabInstance:
   m_ObjectHideFlags: 0

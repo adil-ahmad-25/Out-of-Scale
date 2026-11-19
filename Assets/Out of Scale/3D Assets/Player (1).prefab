@@ -502,9 +502,9 @@ MonoBehaviour:
   closedHandModel: {fileID: 2148184202833558006}
   grabDistance: 6
   followSpeed: 25
-  defaultHoldDistance: 4
-  minHoldDistance: 3
-  maxHoldDistance: 8
+  defaultHoldDistance: 3.5
+  minHoldDistance: 3.5
+  maxHoldDistance: 7
   scrollDistanceSpeed: 0.2
   rotationSpeed: 100
   glovePoint: {fileID: 8008289990641974474}
