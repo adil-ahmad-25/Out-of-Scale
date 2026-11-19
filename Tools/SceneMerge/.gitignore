@@ -1,0 +1,8 @@
+# The repository root ignores Unity's generated project files, and macOS "*.app" bundles, which also
+# catches the SceneMerge.App folder. These ones are written by hand, so they are kept.
+!*.sln
+!*.csproj
+!src/SceneMerge.App/
+bin/
+obj/
+publish/

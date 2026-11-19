@@ -16,6 +16,27 @@ namespace OutOfScale
 
         private static PauseMenu instance;
 
+        // A tutorial prompt (TutCheckpoint) freezes the game until the player presses Esc. It counts as paused so
+        // look and tools stop, but the pause menu stays shut and the cursor stays locked.
+        public static bool PromptOpen { get; private set; }
+        private static int promptClosedFrame = -1;
+
+        public static void HoldForPrompt()
+        {
+            PromptOpen = true;
+            IsPaused = true;
+            Time.timeScale = 0f;
+        }
+
+        public static void ReleasePrompt()
+        {
+            if (!PromptOpen) return;
+            PromptOpen = false;
+            promptClosedFrame = Time.frameCount;
+            IsPaused = false;
+            Time.timeScale = 1f;
+        }
+
         public string mainMenuScene = "MainMenu";
         [Tooltip("Dark backdrop behind the pause pages.")]
         public Image dim;
@@ -111,6 +132,10 @@ namespace OutOfScale
                 if (Keyboard.current.rKey.wasPressedThisFrame) Restart();
                 return;
             }
+
+            // While a tutorial prompt is up, Esc belongs to the prompt (it also covers the frame the prompt closes in)
+            if (PromptOpen || Time.frameCount <= promptClosedFrame)
+                return;
 
             if (!Keyboard.current.escapeKey.wasPressedThisFrame)
                 return;
