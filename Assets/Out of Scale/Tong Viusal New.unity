@@ -1136,6 +1136,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 69e2ad70e51fe3a45979c8bb40ca8194, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ObjectSwitch
+  requiredObjectID: 
+  minimumMass: 40
+  maximumMass: 60
+  sensorOffset: {x: 0, y: 1, z: 0}
+  sensorSize: {x: 1, y: 1, z: 1}
+  buttonVisual: {fileID: 0}
+  startPressedMass: 10
+  fullyPressedMass: 60
+  pressedDistance: 0.1
+  pressSpeed: 5
 --- !u!43 &8313518
 Mesh:
   m_ObjectHideFlags: 0
@@ -6831,6 +6841,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 69e2ad70e51fe3a45979c8bb40ca8194, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ObjectSwitch
+  requiredObjectID: 
+  minimumMass: 40
+  maximumMass: 60
+  sensorOffset: {x: 0, y: 1, z: 0}
+  sensorSize: {x: 1, y: 1, z: 1}
+  buttonVisual: {fileID: 0}
+  startPressedMass: 10
+  fullyPressedMass: 60
+  pressedDistance: 0.1
+  pressSpeed: 5
 --- !u!1 &59832849
 GameObject:
   m_ObjectHideFlags: 0
@@ -6850,6 +6870,7 @@ GameObject:
   - component: {fileID: 59832851}
   - component: {fileID: 59832860}
   - component: {fileID: 59832859}
+  - component: {fileID: 59832861}
   m_Layer: 7
   m_Name: Sizable Cube (21)
   m_TagString: Untagged
@@ -7289,6 +7310,22 @@ MonoBehaviour:
   idleOutlineWidth: 4
   idleColor: {r: 0, g: 0.733, b: 1, a: 1}
   outlineDistance: 7
+--- !u!114 &59832861
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 59832849}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  sound: container_drop
+  minImpactSpeed: 1.5
+  fullVolumeSpeed: 6
+  silentWhileHeld: 1
 --- !u!1 &60822856
 GameObject:
   m_ObjectHideFlags: 0
@@ -15690,6 +15727,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 77eb1230dc0fc394fa91ccf58bc34edc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.TimedSwitch
+  sensorOffset: {x: 0, y: 1, z: 0}
+  sensorSize: {x: 1, y: 1, z: 1}
+  plateVisual: {fileID: 0}
+  pressDistance: 0.2
+  pressSpeed: 5
 --- !u!1 &104166643
 GameObject:
   m_ObjectHideFlags: 0
@@ -19254,6 +19296,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 77eb1230dc0fc394fa91ccf58bc34edc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.TimedSwitch
+  sensorOffset: {x: 0, y: 1, z: 0}
+  sensorSize: {x: 1, y: 1, z: 1}
+  plateVisual: {fileID: 0}
+  pressDistance: 0.2
+  pressSpeed: 5
 --- !u!43 &142871703
 Mesh:
   m_ObjectHideFlags: 0
@@ -20105,6 +20152,7 @@ GameObject:
   - component: {fileID: 156271687}
   - component: {fileID: 156271686}
   - component: {fileID: 156271685}
+  - component: {fileID: 156271698}
   m_Layer: 7
   m_Name: Cube (77)
   m_TagString: Untagged
@@ -20847,6 +20895,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: -180, z: 0}
+--- !u!114 &156271698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 156271684}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  sound: container_drop
+  minImpactSpeed: 1.5
+  fullVolumeSpeed: 6
+  silentWhileHeld: 1
 --- !u!1001 &160958116
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20924,6 +20988,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9d1a6d5585d874d49abef13c1916bc27, type: 3}
       insertIndex: -1
       addedObject: {fileID: 160958118}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9d1a6d5585d874d49abef13c1916bc27, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 160958125}
   m_SourcePrefab: {fileID: 100100000, guid: 9d1a6d5585d874d49abef13c1916bc27, type: 3}
 --- !u!1 &160958117 stripped
 GameObject:
@@ -21072,6 +21139,22 @@ CapsuleCollider:
   m_Height: 0.6880893
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &160958125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 160958117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  sound: container_drop
+  minImpactSpeed: 1.5
+  fullVolumeSpeed: 6
+  silentWhileHeld: 1
 --- !u!43 &161336882
 Mesh:
   m_ObjectHideFlags: 0
@@ -22931,6 +23014,7 @@ GameObject:
   - component: {fileID: 167994986}
   - component: {fileID: 167994985}
   - component: {fileID: 167994984}
+  - component: {fileID: 167994994}
   m_Layer: 7
   m_Name: Sizable Cube (9)
   m_TagString: Untagged
@@ -23369,6 +23453,22 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
+--- !u!114 &167994994
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 167994982}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  sound: container_drop
+  minImpactSpeed: 1.5
+  fullVolumeSpeed: 6
+  silentWhileHeld: 1
 --- !u!43 &170677947
 Mesh:
   m_ObjectHideFlags: 0
@@ -38350,6 +38450,7 @@ GameObject:
   - component: {fileID: 294410119}
   - component: {fileID: 294410118}
   - component: {fileID: 294410117}
+  - component: {fileID: 294410128}
   m_Layer: 7
   m_Name: Sizable Cube (12)
   m_TagString: Untagged
@@ -38788,6 +38889,22 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.025, y: 0.15, z: 1.05}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &294410128
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 294410115}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  sound: container_drop
+  minImpactSpeed: 1.5
+  fullVolumeSpeed: 6
+  silentWhileHeld: 1
 --- !u!1 &295965843
 GameObject:
   m_ObjectHideFlags: 0
@@ -38955,6 +39072,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14f7dc873276ef6438d0d8d6e12b31e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.MultiSwitchDoor
+  switches: []
+  door: {fileID: 0}
+  pivotOffset: {x: 0, y: 0, z: 0}
+  openAngle: 90
+  rotationSpeed: 90
+  audioSource: {fileID: 0}
+  doorOpenSound: {fileID: 0}
 --- !u!114 &298830177
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45275,6 +45399,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 053ca92d409b98645bca3c645b59f670, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ShapeSocket
+  requiredObject: {fileID: 0}
+  targetScale: 1
+  scaleTolerance: 0.1
+  snapPoint: {fileID: 0}
+  snapDistance: 1
+  rotationTolerance: 10
 --- !u!43 &320082098
 Mesh:
   m_ObjectHideFlags: 0
@@ -49990,6 +50120,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e055deee0388a043ad61a1e9400e74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.PuzzleObject
+  objectID: 
 --- !u!1001 &362471071
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -53523,6 +53654,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41dda3781aa0fa24ca21774b5a72e84a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.SocketDoor
+  sockets: []
+  door: {fileID: 0}
+  pivotOffset: {x: 0, y: 0, z: 0}
+  openAngle: 90
+  rotationSpeed: 90
 --- !u!1001 &380638292
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -137599,6 +137735,7 @@ GameObject:
   - component: {fileID: 462754594}
   - component: {fileID: 462754593}
   - component: {fileID: 462754592}
+  - component: {fileID: 462754602}
   m_Layer: 0
   m_Name: Cube (79)
   m_TagString: Untagged
@@ -137618,6 +137755,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e055deee0388a043ad61a1e9400e74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.PuzzleObject
+  objectID: 
 --- !u!114 &462754593
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -137807,6 +137945,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &462754602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 462754591}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  sound: container_drop
+  minImpactSpeed: 1.5
+  fullVolumeSpeed: 6
+  silentWhileHeld: 1
 --- !u!1 &463832741
 GameObject:
   m_ObjectHideFlags: 0
@@ -138298,6 +138452,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 053ca92d409b98645bca3c645b59f670, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ShapeSocket
+  requiredObject: {fileID: 0}
+  targetScale: 1
+  scaleTolerance: 0.1
+  snapPoint: {fileID: 0}
+  snapDistance: 1
+  rotationTolerance: 10
 --- !u!1 &463917894
 GameObject:
   m_ObjectHideFlags: 0
@@ -164021,6 +164181,7 @@ GameObject:
   - component: {fileID: 545022015}
   - component: {fileID: 545022016}
   - component: {fileID: 545022017}
+  - component: {fileID: 545022018}
   m_Layer: 7
   m_Name: Sizable Cube (8)
   m_TagString: Untagged
@@ -164459,6 +164620,22 @@ MonoBehaviour:
   isBeingHeld: 0
   canBeMoved: 1
   sizeCollider: {fileID: 0}
+--- !u!114 &545022018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 545022003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  sound: container_drop
+  minImpactSpeed: 1.5
+  fullVolumeSpeed: 6
+  silentWhileHeld: 1
 --- !u!43 &547200068
 Mesh:
   m_ObjectHideFlags: 0
@@ -170480,6 +170657,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14f7dc873276ef6438d0d8d6e12b31e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.MultiSwitchDoor
+  switches: []
+  door: {fileID: 0}
+  pivotOffset: {x: 0, y: 0, z: 0}
+  openAngle: 90
+  rotationSpeed: 90
+  audioSource: {fileID: 0}
+  doorOpenSound: {fileID: 0}
 --- !u!1001 &595864111
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -171006,6 +171190,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25da064e0c6bf1443b137943679083d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.MultiPlateDoor
+  switches: []
+  door: {fileID: 0}
+  pivotOffset: {x: 0, y: 0, z: 0}
+  openAngle: 90
+  rotationSpeed: 180
+  audioSource: {fileID: 0}
+  doorOpenSound: {fileID: 0}
 --- !u!43 &604401177
 Mesh:
   m_ObjectHideFlags: 0
@@ -334057,6 +334248,7 @@ GameObject:
   - component: {fileID: 750277406}
   - component: {fileID: 750277405}
   - component: {fileID: 750277404}
+  - component: {fileID: 750277414}
   m_Layer: 0
   m_Name: Cube (81)
   m_TagString: Untagged
@@ -334076,6 +334268,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e055deee0388a043ad61a1e9400e74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.PuzzleObject
+  objectID: 
 --- !u!114 &750277405
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -334265,6 +334458,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &750277414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 750277403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  sound: container_drop
+  minImpactSpeed: 1.5
+  fullVolumeSpeed: 6
+  silentWhileHeld: 1
 --- !u!43 &751935049
 Mesh:
   m_ObjectHideFlags: 0
@@ -362344,6 +362553,7 @@ GameObject:
   - component: {fileID: 867810649}
   - component: {fileID: 867810648}
   - component: {fileID: 867810647}
+  - component: {fileID: 867810657}
   m_Layer: 7
   m_Name: Sizable Cube (28)
   m_TagString: Untagged
@@ -362783,6 +362993,22 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
+--- !u!114 &867810657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 867810645}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  sound: container_drop
+  minImpactSpeed: 1.5
+  fullVolumeSpeed: 6
+  silentWhileHeld: 1
 --- !u!1001 &870097782
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -366466,6 +366692,7 @@ GameObject:
   - component: {fileID: 895181069}
   - component: {fileID: 895181068}
   - component: {fileID: 895181067}
+  - component: {fileID: 895181077}
   m_Layer: 7
   m_Name: Sizable Cube (15)
   m_TagString: Untagged
@@ -366904,6 +367131,22 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
+--- !u!114 &895181077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 895181065}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  sound: container_drop
+  minImpactSpeed: 1.5
+  fullVolumeSpeed: 6
+  silentWhileHeld: 1
 --- !u!1 &895795906
 GameObject:
   m_ObjectHideFlags: 0
@@ -371620,6 +371863,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e055deee0388a043ad61a1e9400e74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.PuzzleObject
+  objectID: 
 --- !u!1001 &927815339
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -377678,6 +377922,7 @@ GameObject:
   - component: {fileID: 974932935}
   - component: {fileID: 974932934}
   - component: {fileID: 974932933}
+  - component: {fileID: 974932943}
   m_Layer: 7
   m_Name: Sizable Cube (11)
   m_TagString: Untagged
@@ -378116,6 +378361,22 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
+--- !u!114 &974932943
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 974932931}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  sound: container_drop
+  minImpactSpeed: 1.5
+  fullVolumeSpeed: 6
+  silentWhileHeld: 1
 --- !u!1001 &975310640
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -398159,6 +398420,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 69e2ad70e51fe3a45979c8bb40ca8194, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ObjectSwitch
+  requiredObjectID: 
+  minimumMass: 40
+  maximumMass: 60
+  sensorOffset: {x: 0, y: 1, z: 0}
+  sensorSize: {x: 1, y: 1, z: 1}
+  buttonVisual: {fileID: 0}
+  startPressedMass: 10
+  fullyPressedMass: 60
+  pressedDistance: 0.1
+  pressSpeed: 5
 --- !u!1 &1003387950
 GameObject:
   m_ObjectHideFlags: 0
@@ -461104,6 +461375,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 69e2ad70e51fe3a45979c8bb40ca8194, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ObjectSwitch
+  requiredObjectID: 
+  minimumMass: 40
+  maximumMass: 60
+  sensorOffset: {x: 0, y: 1, z: 0}
+  sensorSize: {x: 1, y: 1, z: 1}
+  buttonVisual: {fileID: 0}
+  startPressedMass: 10
+  fullyPressedMass: 60
+  pressedDistance: 0.1
+  pressSpeed: 5
 --- !u!43 &1089788462
 Mesh:
   m_ObjectHideFlags: 0
@@ -500421,6 +500702,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 69e2ad70e51fe3a45979c8bb40ca8194, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ObjectSwitch
+  requiredObjectID: 
+  minimumMass: 40
+  maximumMass: 60
+  sensorOffset: {x: 0, y: 1, z: 0}
+  sensorSize: {x: 1, y: 1, z: 1}
+  buttonVisual: {fileID: 0}
+  startPressedMass: 10
+  fullyPressedMass: 60
+  pressedDistance: 0.1
+  pressSpeed: 5
 --- !u!1001 &1140078402
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -581342,6 +581633,7 @@ GameObject:
   - component: {fileID: 1203936307}
   - component: {fileID: 1203936306}
   - component: {fileID: 1203936305}
+  - component: {fileID: 1203936315}
   m_Layer: 7
   m_Name: Sizable Cube (13)
   m_TagString: Untagged
@@ -581780,6 +582072,22 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
+--- !u!114 &1203936315
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1203936303}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  sound: container_drop
+  minImpactSpeed: 1.5
+  fullVolumeSpeed: 6
+  silentWhileHeld: 1
 --- !u!1001 &1205353168
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -641513,6 +641821,7 @@ GameObject:
   - component: {fileID: 1235284039}
   - component: {fileID: 1235284038}
   - component: {fileID: 1235284037}
+  - component: {fileID: 1235284047}
   m_Layer: 7
   m_Name: Sizable Cube (22)
   m_TagString: Untagged
@@ -641952,6 +642261,22 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
+--- !u!114 &1235284047
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1235284035}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  sound: container_drop
+  minImpactSpeed: 1.5
+  fullVolumeSpeed: 6
+  silentWhileHeld: 1
 --- !u!1 &1236035974
 GameObject:
   m_ObjectHideFlags: 0
@@ -642506,6 +642831,7 @@ GameObject:
   - component: {fileID: 1238375545}
   - component: {fileID: 1238375544}
   - component: {fileID: 1238375543}
+  - component: {fileID: 1238375553}
   m_Layer: 0
   m_Name: Cube (80)
   m_TagString: Untagged
@@ -642525,6 +642851,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e055deee0388a043ad61a1e9400e74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.PuzzleObject
+  objectID: 
 --- !u!114 &1238375544
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -642714,6 +643041,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1238375553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1238375542}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  sound: container_drop
+  minImpactSpeed: 1.5
+  fullVolumeSpeed: 6
+  silentWhileHeld: 1
 --- !u!43 &1238920470
 Mesh:
   m_ObjectHideFlags: 0
@@ -646415,9 +646758,8 @@ MonoBehaviour:
   shootPoint: {fileID: 1806537251}
   laserLine: {fileID: 2146838932}
   range: 20
-  growSound: {fileID: 0}
-  shrinkSound: {fileID: 0}
-  beamLoop: {fileID: 0}
+  startSound: {fileID: 0}
+  zoomLoop: {fileID: 0}
   greenLaserMaterial: {fileID: 2100000, guid: 69d4bb99777d61f4bb9734d7274fc672, type: 2}
   redLaserMaterial: {fileID: 2100000, guid: 2100cf8f20f954d4e803f3dc5172bf65, type: 2}
   gunVisual: {fileID: 74869296}
@@ -646425,6 +646767,11 @@ MonoBehaviour:
   shakeDuration: 0.1
   noRotationAngle: 15
   noRotationDuration: 0.4
+  playerTransform: {fileID: 0}
+  playerObjectCheckDistance: 3
+  resizeBlockLayers:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!1 &1268947669
 GameObject:
   m_ObjectHideFlags: 0
@@ -745202,6 +745549,7 @@ GameObject:
   - component: {fileID: 1296793839}
   - component: {fileID: 1296793844}
   - component: {fileID: 1296793845}
+  - component: {fileID: 1296793846}
   m_Layer: 0
   m_Name: Lighter
   m_TagString: Untagged
@@ -745653,6 +746001,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e055deee0388a043ad61a1e9400e74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.PuzzleObject
+  objectID: 
 --- !u!65 &1296793845
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -745674,6 +746023,22 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 2.0047336, z: 0.5094103}
   m_Center: {x: 0, y: 0.50236535, z: -0.24529485}
+--- !u!114 &1296793846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1296793832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  sound: container_drop
+  minImpactSpeed: 1.5
+  fullVolumeSpeed: 6
+  silentWhileHeld: 1
 --- !u!1 &1299106419
 GameObject:
   m_ObjectHideFlags: 0
@@ -810153,6 +810518,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 69e2ad70e51fe3a45979c8bb40ca8194, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ObjectSwitch
+  requiredObjectID: 
+  minimumMass: 40
+  maximumMass: 60
+  sensorOffset: {x: 0, y: 1, z: 0}
+  sensorSize: {x: 1, y: 1, z: 1}
+  buttonVisual: {fileID: 0}
+  startPressedMass: 10
+  fullyPressedMass: 60
+  pressedDistance: 0.1
+  pressSpeed: 5
 --- !u!43 &1353854762
 Mesh:
   m_ObjectHideFlags: 0
@@ -812189,6 +812564,7 @@ GameObject:
   - component: {fileID: 1371839120}
   - component: {fileID: 1371839119}
   - component: {fileID: 1371839125}
+  - component: {fileID: 1371839126}
   m_Layer: 0
   m_Name: Coin
   m_TagString: Untagged
@@ -814787,6 +815163,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e055deee0388a043ad61a1e9400e74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.PuzzleObject
+  objectID: 
 --- !u!114 &1371839120
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -814904,6 +815281,22 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.85, y: 0.22, z: 1.85}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1371839126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1371839112}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  sound: container_drop
+  minImpactSpeed: 1.5
+  fullVolumeSpeed: 6
+  silentWhileHeld: 1
 --- !u!1 &1373393528
 GameObject:
   m_ObjectHideFlags: 0
@@ -834201,6 +834594,7 @@ GameObject:
   - component: {fileID: 1518540357}
   - component: {fileID: 1518540356}
   - component: {fileID: 1518540362}
+  - component: {fileID: 1518540363}
   m_Layer: 0
   m_Name: Telescope
   m_TagString: Untagged
@@ -837239,6 +837633,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e055deee0388a043ad61a1e9400e74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.PuzzleObject
+  objectID: 
 --- !u!114 &1518540357
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -837356,6 +837751,22 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.85, y: 5, z: 0.85}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1518540363
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1518540349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  sound: container_drop
+  minImpactSpeed: 1.5
+  fullVolumeSpeed: 6
+  silentWhileHeld: 1
 --- !u!1 &1520458893
 GameObject:
   m_ObjectHideFlags: 0
@@ -916977,6 +917388,7 @@ GameObject:
   - component: {fileID: 1610217579}
   - component: {fileID: 1610217578}
   - component: {fileID: 1610217577}
+  - component: {fileID: 1610217590}
   m_Layer: 7
   m_Name: Cube (87)
   m_TagString: Untagged
@@ -917719,6 +918131,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: -90, y: -180, z: 180}
+--- !u!114 &1610217590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1610217576}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  sound: container_drop
+  minImpactSpeed: 1.5
+  fullVolumeSpeed: 6
+  silentWhileHeld: 1
 --- !u!1 &1610376117
 GameObject:
   m_ObjectHideFlags: 0
@@ -918337,6 +918765,7 @@ GameObject:
   - component: {fileID: 1613119633}
   - component: {fileID: 1613119632}
   - component: {fileID: 1613119642}
+  - component: {fileID: 1613119643}
   m_Layer: 7
   m_Name: Sizable Cube (29)
   m_TagString: Untagged
@@ -918797,6 +919226,22 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 3.0273209, y: 0.16508102, z: 2.6453066}
   m_Center: {x: 1.2636604, y: -0.16745949, z: 1.0726533}
+--- !u!114 &1613119643
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1613119630}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  sound: container_drop
+  minImpactSpeed: 1.5
+  fullVolumeSpeed: 6
+  silentWhileHeld: 1
 --- !u!1001 &1614932188
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -934321,6 +934766,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 053ca92d409b98645bca3c645b59f670, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ShapeSocket
+  requiredObject: {fileID: 0}
+  targetScale: 1
+  scaleTolerance: 0.1
+  snapPoint: {fileID: 0}
+  snapDistance: 1
+  rotationTolerance: 10
 --- !u!43 &1752605738
 Mesh:
   m_ObjectHideFlags: 0
@@ -934518,6 +934969,7 @@ GameObject:
   - component: {fileID: 1756422035}
   - component: {fileID: 1756422034}
   - component: {fileID: 1756422033}
+  - component: {fileID: 1756422043}
   m_Layer: 7
   m_Name: Sizable Cube (17)
   m_TagString: Untagged
@@ -934956,6 +935408,22 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
+--- !u!114 &1756422043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1756422031}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  sound: container_drop
+  minImpactSpeed: 1.5
+  fullVolumeSpeed: 6
+  silentWhileHeld: 1
 --- !u!1001 &1756922293
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -935032,6 +935500,7 @@ GameObject:
   - component: {fileID: 1757370027}
   - component: {fileID: 1757370026}
   - component: {fileID: 1757370025}
+  - component: {fileID: 1757370035}
   m_Layer: 7
   m_Name: Sizable Cube (10)
   m_TagString: Untagged
@@ -935470,6 +935939,22 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
+--- !u!114 &1757370035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1757370023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  sound: container_drop
+  minImpactSpeed: 1.5
+  fullVolumeSpeed: 6
+  silentWhileHeld: 1
 --- !u!43 &1757776581
 Mesh:
   m_ObjectHideFlags: 0
@@ -956989,6 +957474,7 @@ GameObject:
   - component: {fileID: 1809485702}
   - component: {fileID: 1809485701}
   - component: {fileID: 1809485700}
+  - component: {fileID: 1809485710}
   m_Layer: 7
   m_Name: Sizable Cube (14)
   m_TagString: Untagged
@@ -957427,6 +957913,22 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
+--- !u!114 &1809485710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1809485698}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  sound: container_drop
+  minImpactSpeed: 1.5
+  fullVolumeSpeed: 6
+  silentWhileHeld: 1
 --- !u!43 &1810352959
 Mesh:
   m_ObjectHideFlags: 0
@@ -1158825,6 +1159327,7 @@ GameObject:
   - component: {fileID: 2116225216}
   - component: {fileID: 2116225215}
   - component: {fileID: 2116225214}
+  - component: {fileID: 2116225224}
   m_Layer: 0
   m_Name: Cube (78)
   m_TagString: Untagged
@@ -1158844,6 +1159347,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e055deee0388a043ad61a1e9400e74f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.PuzzleObject
+  objectID: 
 --- !u!114 &2116225215
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1159033,6 +1159537,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2116225224
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2116225213}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  sound: container_drop
+  minImpactSpeed: 1.5
+  fullVolumeSpeed: 6
+  silentWhileHeld: 1
 --- !u!1 &2121132038
 GameObject:
   m_ObjectHideFlags: 0

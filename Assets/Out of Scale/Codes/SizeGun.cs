@@ -15,9 +15,9 @@ namespace OutOfScale
         public float range = 100f;
 
         [Header("Sound (empty = default clip from Audio/Resources/Sfx)")]
-        public AudioClip growSound;
-        public AudioClip shrinkSound;
-        public AudioClip beamLoop;
+        public AudioClip startSound;
+        [Tooltip("Starts when startSound finishes and loops until the player lets go.")]
+        public AudioClip zoomLoop;
 
         [Header("Laser Materials")]
         public Material greenLaserMaterial;
@@ -43,6 +43,12 @@ namespace OutOfScale
         public LayerMask resizeBlockLayers;
 
 
+        // Fired when the beam starts, stops or switches: 0 idle, 1 growing, 2 shrinking
+        public event System.Action<int> BeamChanged;
+        // Set by PlayerAudio, which plays the gun's sounds through the AudioManager instead
+        public bool SilenceOwnSound { get; set; }
+        private float loopAt;
+
         private SfxPlayer sfx;
         // 0 idle, 1 growing, 2 shrinking
         private int beamMode;
@@ -56,17 +62,21 @@ namespace OutOfScale
         private bool shakeRunning;
         private float lastLimitFeedbackTime;
 
+        // Read by ObjectControlPrompt
+        public ResizableObject CurrentTarget => currentTarget;
+
         void Start()
         {
+            ObjectControlPrompt.Create(this);
+
             if (laserLine != null)
             {
                 laserLine.enabled = false;
             }
 
             sfx = gameObject.AddComponent<SfxPlayer>();
-            if (growSound == null) growSound = SfxPlayer.Load("gun_grow");
-            if (shrinkSound == null) shrinkSound = SfxPlayer.Load("gun_shrink");
-            if (beamLoop == null) beamLoop = SfxPlayer.Load("gun_beam_loop");
+            if (startSound == null) startSound = SfxPlayer.Load("sizegun_shoot_start");
+            if (zoomLoop == null) zoomLoop = SfxPlayer.Load("sizegun_shoot_zoom_loop");
 
             if (gunVisual != null)
             {
@@ -152,17 +162,24 @@ namespace OutOfScale
         // Magnify / shrink sting when the beam starts, then a beam hum pitched up or down while held
         void UpdateSound(int mode)
         {
+            if (mode != 0 && mode == beamMode && !SilenceOwnSound && Time.time >= loopAt)
+                sfx.Loop(zoomLoop, mode == 1 ? 1.15f : 0.8f);
             if (mode == beamMode)
                 return;
+            bool wasOn = beamMode != 0;
             beamMode = mode;
+            BeamChanged?.Invoke(mode);
 
-            if (mode == 0)
+            if (SilenceOwnSound || mode == 0)
             {
                 sfx.Stop();
                 return;
             }
-            sfx.Play(mode == 1 ? growSound : shrinkSound);
-            sfx.Loop(beamLoop, mode == 1 ? 1.15f : 0.8f);
+            if (!wasOn)
+            {
+                sfx.Play(startSound);
+                loopAt = Time.time + (startSound != null ? startSound.length : 0f);
+            }
         }
 
         void DetectTarget()

@@ -655,6 +655,7 @@ GameObject:
   - component: {fileID: 7056946315169165547}
   - component: {fileID: 2343933229001072300}
   - component: {fileID: 8708071144076071113}
+  - component: {fileID: 5541200930017001}
   m_Layer: 3
   m_Name: Player (1)
   m_TagString: Player
@@ -1490,3 +1491,15 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c9d7e28c41b070548931a5ef702b3083, type: 3}
   m_PrefabInstance: {fileID: 6552056259722722012}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5541200930017001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6005068579707701073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86335c259ea540a19a4bb2bf159cae05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.PlayerAudio

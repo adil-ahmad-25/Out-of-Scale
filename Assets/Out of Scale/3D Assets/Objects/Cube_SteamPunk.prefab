@@ -78,6 +78,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4f385daaacd86194f8950beb5725ae21, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8300181256043971734}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4f385daaacd86194f8950beb5725ae21, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8288631654366111140}
   m_SourcePrefab: {fileID: 100100000, guid: 4f385daaacd86194f8950beb5725ae21, type: 3}
 --- !u!1 &7346192505741635682 stripped
 GameObject:
@@ -201,3 +204,19 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+--- !u!114 &8288631654366111140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7346192505741635682}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  sound: container_drop
+  minImpactSpeed: 1.5
+  fullVolumeSpeed: 6
+  silentWhileHeld: 1

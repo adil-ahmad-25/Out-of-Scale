@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 6342937865671842822}
   - component: {fileID: 107750586180136127}
   - component: {fileID: 4094880099081525873}
+  - component: {fileID: 1456581721271617557}
   m_Layer: 7
   m_Name: Magnet
   m_TagString: Untagged
@@ -1544,6 +1545,22 @@ MonoBehaviour:
   idleOutlineWidth: 4
   idleColor: {r: 0, g: 0.733, b: 1, a: 1}
   outlineDistance: 7
+--- !u!114 &1456581721271617557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 206166730374297610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  sound: container_drop
+  minImpactSpeed: 1.5
+  fullVolumeSpeed: 6
+  silentWhileHeld: 1
 --- !u!1 &5795968254822259277
 GameObject:
   m_ObjectHideFlags: 0
