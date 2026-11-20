@@ -25,12 +25,17 @@ namespace OutOfScale
         SizeGun gun;
         UltraGlove glove;
         Camera cam;
-        RectTransform canvasRect, root, lookRow, holdLeft, holdRight, grabGroup, grabDivider;
+        RectTransform canvasRect, root, holdLeft, holdRight;
+        RectTransform[] lookRows; // indexed by LookMode
         Image connector;
         CanvasGroup fade;
         Material labelMaterial;
         Object lastTarget;
         bool lastHeld;
+        int lastLook = -1;
+
+        // Which looking prompt to show, from ResizableObject.allowScaling and MoveableObject.canBeMoved
+        const int LookBoth = 0, LookResizeOnly = 1, LookGrabOnly = 2;
 
         public static void Create(SizeGun gun)
         {
@@ -71,16 +76,26 @@ namespace OutOfScale
 
             root = Panel("Looking", all, new Vector2(0.5f, 0f), vertical: true, spacing: 9f); // pivot at the connector tip
 
-            lookRow = Rect("Row", root);
-            Stack(lookRow.gameObject, vertical: false, spacing: 28f);
-            Group(lookRow, "Magnify / Shrink", false, t =>
+            var both = LookRow("Resize And Grab", 28f);
+            Group(both, "Magnify / Shrink", false, t =>
             {
                 MouseIcon(t, MouseButton.Left); Glyph(t, "+");
                 Spacer(t, 9f);
                 MouseIcon(t, MouseButton.Right); Glyph(t, "-");
             });
-            grabDivider = Divider(lookRow);
-            grabGroup = Group(lookRow, "Grab", false, t => MouseIcon(t, MouseButton.Middle));
+            Divider(both);
+            Group(both, "Grab", false, t => MouseIcon(t, MouseButton.Middle));
+
+            // Resize only: one line, each button labelled beside its icon
+            var resize = LookRow("Resize Only", 20f);
+            Inline(resize, MouseButton.Left, "Magnify");
+            Divider(resize, horizontal: false, length: 30f);
+            Inline(resize, MouseButton.Right, "Shrink");
+
+            var grab = LookRow("Grab Only", 0f);
+            Group(grab, "Grab", false, t => MouseIcon(t, MouseButton.Middle));
+
+            lookRows = new[] { both, resize, grab };
 
             // Holding: controls flank the object, Distance/Rotate left, Tilt/Release right
             holdLeft = Panel("Holding Left", all, new Vector2(1f, 0.5f), vertical: true, spacing: 14f);
@@ -105,16 +120,19 @@ namespace OutOfScale
 
             Collider target = null;
             bool held = glove != null && glove.HeldCollider != null;
-            bool canGrab = false;
+            int look = LookBoth;
             if (held)
                 target = glove.HeldCollider;
             else if (gun != null && gun.CurrentTarget != null)
             {
                 var moveable = gun.CurrentTarget.GetComponentInParent<MoveableObject>();
-                canGrab = moveable != null;
-                target = moveable != null && moveable.sizeCollider != null
-                    ? moveable.sizeCollider
-                    : gun.CurrentTarget.GetComponentInChildren<Collider>();
+                bool canGrab = moveable != null && moveable.canBeMoved;
+                bool canResize = gun.CurrentTarget.allowScaling;
+                look = canGrab && canResize ? LookBoth : canResize ? LookResizeOnly : LookGrabOnly;
+                if (canGrab || canResize)
+                    target = moveable != null && moveable.sizeCollider != null
+                        ? moveable.sizeCollider
+                        : gun.CurrentTarget.GetComponentInChildren<Collider>();
             }
 
             UnityEngine.Rect obj = default;
@@ -144,10 +162,12 @@ namespace OutOfScale
             }
 
             Vector2 tip = new Vector2(obj.center.x, obj.yMax + gapAboveObject);
-            if (!held && grabGroup.gameObject.activeSelf != canGrab)
+            // The flags can flip at runtime (sockets lock objects, scaling gets toggled), so check every frame
+            if (look != lastLook)
             {
-                grabGroup.gameObject.SetActive(canGrab);
-                grabDivider.gameObject.SetActive(canGrab);
+                for (int i = 0; i < lookRows.Length; i++)
+                    lookRows[i].gameObject.SetActive(i == look);
+                lastLook = look;
                 LayoutRebuilder.ForceRebuildLayoutImmediate(root);
             }
 
@@ -228,13 +248,30 @@ namespace OutOfScale
             return group;
         }
 
-        RectTransform Divider(Transform parent, bool horizontal = false)
+        RectTransform LookRow(string name, float spacing)
+        {
+            var row = Rect(name, root);
+            Stack(row.gameObject, vertical: false, spacing: spacing);
+            row.gameObject.SetActive(false);
+            return row;
+        }
+
+        // Icon with its label beside it, for the one-line resize-only prompt
+        void Inline(Transform parent, MouseButton button, string label)
+        {
+            var item = Rect(label, parent);
+            Stack(item.gameObject, vertical: false, spacing: 7f);
+            MouseIcon(item, button);
+            Text(item, label.ToUpperInvariant(), 22f, Cream).characterSpacing = 8f;
+        }
+
+        RectTransform Divider(Transform parent, bool horizontal = false, float length = 0f)
         {
             var img = Rect("Divider", parent).gameObject.AddComponent<Image>();
             img.raycastTarget = false;
             img.color = DividerColor;
-            if (horizontal) Size(img.gameObject, 70f, 1.5f);
-            else Size(img.gameObject, 1.5f, 60f);
+            if (horizontal) Size(img.gameObject, length > 0f ? length : 70f, 1.5f);
+            else Size(img.gameObject, 1.5f, length > 0f ? length : 60f);
             return img.rectTransform;
         }
 
