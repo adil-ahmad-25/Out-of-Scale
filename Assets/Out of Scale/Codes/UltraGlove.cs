@@ -81,7 +81,6 @@ namespace OutOfScale
         private FPSController player;
 
         private Quaternion heldRotation;
-        private Vector3 heldStartForward;
 
         private Quaternion targetRotation;
         private Quaternion overshootRotation;
@@ -149,18 +148,12 @@ namespace OutOfScale
 
                 if (Keyboard.current.rKey.wasPressedThisFrame)
                 {
-                    QueueRotation(
-                        playerCamera.transform.right,
-                        rotationIncrement
-                    );
+                    QueueRotation(Vector3.right, rotationIncrement);
                 }
 
                 if (Keyboard.current.fKey.wasPressedThisFrame)
                 {
-                    QueueRotation(
-                        playerCamera.transform.right,
-                        -rotationIncrement
-                    );
+                    QueueRotation(Vector3.right, -rotationIncrement);
                 }
 
                 UpdateRotationAnimation();
@@ -534,8 +527,8 @@ namespace OutOfScale
             Quaternion targetStep =
                 Quaternion.AngleAxis(angle, axis);
 
-            targetRotation =
-                targetStep * heldRotation;
+            targetRotation = targetStep * heldRotation;
+            targetRotation = SnapRotationTo45(targetRotation);
 
             overshootRotation =
                 Quaternion.AngleAxis(
@@ -579,11 +572,23 @@ namespace OutOfScale
             }
             else
             {
-                heldRotation = targetRotation;
+                heldRotation = SnapRotationTo45(targetRotation);
+                targetRotation = heldRotation;
                 isRotationAnimating = false;
             }
 
             heldObject.MoveRotation(heldRotation);
+        }
+
+        private Quaternion SnapRotationTo45(Quaternion rotation)
+        {
+            Vector3 euler = rotation.eulerAngles;
+
+            euler.x = Mathf.Round(euler.x / 45f) * 45f;
+            euler.y = Mathf.Round(euler.y / 45f) * 45f;
+            euler.z = Mathf.Round(euler.z / 45f) * 45f;
+
+            return Quaternion.Euler(euler);
         }
     }
 }
