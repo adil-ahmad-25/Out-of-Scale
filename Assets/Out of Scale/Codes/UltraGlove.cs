@@ -148,12 +148,24 @@ namespace OutOfScale
 
                 if (Keyboard.current.rKey.wasPressedThisFrame)
                 {
-                    QueueRotation(Vector3.right, rotationIncrement);
+                    Vector3 cameraRight =
+                        Vector3.ProjectOnPlane(
+                            playerCamera.transform.right,
+                            Vector3.up
+                        ).normalized;
+
+                    QueueRotation(cameraRight, rotationIncrement);
                 }
 
                 if (Keyboard.current.fKey.wasPressedThisFrame)
                 {
-                    QueueRotation(Vector3.right, -rotationIncrement);
+                    Vector3 cameraRight =
+                        Vector3.ProjectOnPlane(
+                            playerCamera.transform.right,
+                            Vector3.up
+                        ).normalized;
+
+                    QueueRotation(cameraRight, -rotationIncrement);
                 }
 
                 UpdateRotationAnimation();
