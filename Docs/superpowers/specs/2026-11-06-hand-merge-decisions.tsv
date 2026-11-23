@@ -1,0 +1,526 @@
+action	object	room	from	to	why
+left out	GameManager		(-16.50, 0.03, -5.70)		belongs to Final's player, UI or systems
+left out	Player (1)		(-8.84, 1.41, -3.22)		belongs to Final's player, UI or systems
+left out	STANDARD (1)		(-151.84, 15.45, -47.61)		structure, Final's layout wins
+left out	HUD		(0.00, 0.00, 0.00)		belongs to Final's player, UI or systems
+left out	OBS Lights		(-6.76, 9.88, 9.64)		belongs to Final's player, UI or systems
+left out	Perim		(-67.44, 11.26, 31.54)		structure, Final's layout wins
+left out	TTlvl		(-79.65, 10.90, 18.43)		gameplay object, Final decides these
+left out	Unused		(-87.67, 13.06, 46.41)		structure, Final's layout wins
+left out	Area1		(-129.99, 15.95, -12.56)		structure, Final's layout wins
+left out	Checkpoint		(-28.19, 1.76, 2.64)		structure, Final's layout wins
+left out	Cube (1)		(-23.25, -0.34, -10.35)		structure, Final's layout wins
+left out	Cube (2)		(-36.79, 7.13, -10.35)		structure, Final's layout wins
+left out	Cube (3)		(-40.95, 7.15, -3.79)		structure, Final's layout wins
+fitted to room	Point Light	Office	(-17.57, 5.14, -9.38)	(-17.97, 5.14, -9.14)	
+fitted to room	Point Light (1)	Stair hall	(-29.04, 11.29, -10.32)	(-29.60, 11.29, -10.16)	
+fitted to room	Point Light (2)	Stair hall	(-29.04, 6.72, -10.32)	(-29.60, 6.72, -10.16)	
+fitted to room	Point Light (3)	Office	(-17.75, 6.51, -9.32)	(-18.17, 6.51, -9.08)	
+left out	Point Light (14)		(-17.15, 9.00, -21.00)		Final has no room here
+fitted to room	Point Light (37)	Corridor	(-43.27, 11.53, -3.43)	(-42.90, 11.53, -3.72)	
+fitted to room	Point Light (38)	Corridor	(-43.27, 11.53, -11.74)	(-42.90, 11.53, -10.19)	
+fitted to room	Point Light (39)	Corridor	(-43.27, 11.53, 5.54)	(-42.90, 11.53, -0.53)	
+fitted to room	Point Light (4)	Container room	(-40.27, 10.96, 11.07)	(-37.84, 10.96, 2.83)	
+fitted to room	Point Light (20)	Container room	(-40.27, 10.96, 21.18)	(-37.84, 10.96, 13.23)	
+fitted to room	Point Light (13)	Container room	(-44.58, 10.96, 12.21)	(-43.11, 10.96, 4.00)	
+fitted to room	Point Light (5)	Case room	(-41.88, 14.65, 26.79)	(-40.62, 14.65, 18.81)	
+fitted to room	Point Light (40)	Case room	(-41.88, 14.65, 31.80)	(-40.62, 14.65, 23.71)	
+fitted to room	Point Light (6)	Upper room	(-41.62, 15.05, 40.33)	(-39.81, 14.45, 31.79)	
+fitted to room	Point Light (35)	Upper room	(-41.62, 15.05, 46.01)	(-39.81, 14.45, 36.84)	
+fitted to room	Point Light (36)	Upper corridor	(-50.12, 15.05, 47.29)	(-30.59, 14.45, 38.45)	
+left out	Point Light (7)		(-63.63, 16.57, 47.74)		Final has no room here
+left out	Point Light (41)		(-72.51, 16.57, 47.74)		Final has no room here
+moved with room	Point Light (8)	West wing	(-83.79, 18.40, 47.87)	(-120.06, 18.40, 50.17)	
+moved with room	Point Light (42)	West wing	(-92.36, 18.40, 47.87)	(-128.63, 18.40, 50.17)	
+moved with room	Point Light (9)	West wing	(-97.43, 18.92, 48.00)	(-133.70, 18.92, 50.30)	
+moved with room	Point Light (10)	West wing	(-103.17, 18.33, 49.84)	(-139.44, 18.33, 52.14)	
+moved with room	Point Light (21)	West wing	(-104.19, 18.33, 42.41)	(-140.46, 18.33, 44.71)	
+moved with room	Point Light (22)	West wing	(-105.96, 18.33, 35.56)	(-142.23, 18.33, 37.86)	
+moved with room	Point Light (11)	West wing	(-110.18, 18.15, 25.79)	(-146.45, 18.15, 28.09)	
+moved with room	Point Light (12)	West wing	(-107.33, 17.54, 17.95)	(-143.60, 17.54, 20.25)	
+moved with room	Point Light (15)	West wing	(-106.82, 19.14, 11.44)	(-143.09, 19.14, 13.74)	
+moved with room	Point Light (23)	West wing	(-116.34, 18.15, 16.08)	(-152.61, 18.15, 18.38)	
+moved with room	Point Light (28)	West wing	(-116.97, 18.04, 8.58)	(-153.24, 18.04, 10.88)	
+moved with room	Point Light (24)	West wing	(-123.57, 18.15, 8.00)	(-159.84, 18.15, 10.30)	
+moved with room	Point Light (25)	West wing	(-122.90, 18.15, 17.25)	(-159.17, 18.15, 19.55)	
+moved with room	Point Light (26)	West wing	(-131.65, 18.15, 3.14)	(-167.92, 18.15, 5.44)	
+moved with room	Point Light (27)	West wing	(-134.81, 18.74, -2.60)	(-171.08, 18.74, -0.30)	
+moved with room	Point Light (29)	West wing	(-126.29, 18.74, -8.65)	(-162.56, 18.74, -6.35)	
+moved with room	Point Light (30)	West wing	(-117.29, 18.74, -8.36)	(-153.56, 18.74, -6.06)	
+moved with room	Point Light (31)	West wing	(-119.36, 18.74, -19.24)	(-155.63, 18.74, -16.94)	
+moved with room	Point Light (32)	Carton rooms	(-105.71, 18.74, -20.10)	(-85.83, 18.74, -57.34)	
+moved with room	Point Light (33)	Carton rooms	(-96.26, 18.74, -19.88)	(-76.38, 18.74, -57.12)	
+moved with room	Point Light (34)	Carton rooms	(-97.31, 18.74, -12.64)	(-77.43, 18.74, -49.88)	
+left out	Point Light (16)		(-137.68, 18.78, -44.47)		Final has no room here
+left out	Point Light (17)		(-152.67, 18.74, -45.56)		Final has no room here
+left out	Point Light (18)		(-163.27, 18.38, -47.41)		Final has no room here
+left out	Point Light (19)		(-170.23, 18.38, -48.35)		Final has no room here
+left out	MainWindow		(-17.01, 3.99, -16.40)		structure, Final's layout wins
+fitted to room	WallCornerHigher	Office	(-22.48, -0.25, -16.37)	(-23.30, -0.25, -16.34)	
+fitted to room	WallCornerHigher (1)	Office	(-11.67, -0.25, -16.37)	(-11.56, -0.25, -16.34)	
+fitted to room	WallCornerHigher (2)	Office	(-11.67, -0.20, -4.49)	(-11.56, -0.20, -4.12)	
+left out	WallHigher		(-11.69, 3.41, -10.44)		structure, Final's layout wins
+left out	WallHigher (5)		(-37.74, 10.99, 15.85)		structure, Final's layout wins
+left out	WallHigher (9)		(-39.42, 15.23, 44.62)		structure, Final's layout wins
+left out	WallHigher (10)		(-46.83, 15.23, 51.68)		structure, Final's layout wins
+left out	WallHigher (7)		(-36.51, 13.05, 29.87)		structure, Final's layout wins
+left out	WallHigher (8)		(-47.64, 13.05, 29.87)		structure, Final's layout wins
+left out	WallHigher (6)		(-47.69, 12.23, 15.64)		structure, Final's layout wins
+left out	WallHigher (4)		(-43.85, 10.45, -11.88)		structure, Final's layout wins
+left out	WallHigher (13)		(-43.85, 10.45, -2.81)		structure, Final's layout wins
+left out	WallHigher (14)		(-43.85, 10.45, 5.41)		structure, Final's layout wins
+left out	WallHigher (3)		(-35.28, 3.41, -10.47)		structure, Final's layout wins
+left out	WallHigher (2)		(-29.96, 7.58, -16.37)		structure, Final's layout wins
+left out	WallHigher (1)		(-23.22, 7.70, -4.51)		structure, Final's layout wins
+left out	WallHigher (11)		(-44.55, 15.41, 41.00)		structure, Final's layout wins
+left out	WallHigher (12)		(-51.33, 15.41, 44.90)		structure, Final's layout wins
+left out	Door		(-22.42, 2.51, -7.17)		structure, Final's layout wins
+left out	Door (1)		(-37.80, 9.98, -10.01)		structure, Final's layout wins
+left out	Door (2)		(-40.91, 10.05, 8.99)		structure, Final's layout wins
+left out	Door (3)		(-42.47, 10.05, 22.88)		structure, Final's layout wins
+left out	Door (4)		(-42.05, 14.44, 37.05)		structure, Final's layout wins
+left out	Door (5)		(-58.06, 14.44, 48.24)		structure, Final's layout wins
+left out	Door (6)		(-78.52, 18.34, 48.24)		structure, Final's layout wins
+left out	Door (7)		(-100.52, 18.37, 48.24)		structure, Final's layout wins
+left out	WallLower		(-22.43, 7.08, -13.26)		structure, Final's layout wins
+left out	WallLower (1)		(-22.43, 10.07, -7.06)		structure, Final's layout wins
+left out	Cube (6)		(-37.80, 10.06, 0.92)		structure, Final's layout wins
+left out	Cube (8)		(-45.70, 10.06, 8.96)		structure, Final's layout wins
+left out	Cube (9)		(-47.34, 10.06, 22.90)		structure, Final's layout wins
+left out	Cube (10)		(-37.47, 10.06, 22.89)		structure, Final's layout wins
+left out	Cube (14)		(-42.12, 15.78, 22.89)		structure, Final's layout wins
+left out	Cube (11)		(-79.27, 16.83, 54.45)		structure, Final's layout wins
+left out	Cube (15)		(-79.27, 16.83, 42.31)		structure, Final's layout wins
+left out	Cube (16)		(-58.07, 16.83, 52.84)		structure, Final's layout wins
+left out	Cube (18)		(-58.07, 19.58, 47.59)		structure, Final's layout wins
+left out	Cube (22)		(-78.52, 13.02, 48.03)		structure, Final's layout wins
+left out	Cube (17)		(-58.07, 16.83, 43.44)		structure, Final's layout wins
+left out	Cube (20)		(-78.52, 16.83, 43.41)		structure, Final's layout wins
+left out	Cube (23)		(-88.64, 13.60, 48.19)		structure, Final's layout wins
+left out	Cube (24)		(-97.72, 13.61, 48.19)		structure, Final's layout wins
+left out	Cube (21)		(-78.52, 16.83, 53.06)		structure, Final's layout wins
+left out	Cube (25)		(-100.53, 18.32, 57.43)		structure, Final's layout wins
+left out	Wall		(-100.52, 18.32, 26.45)		structure, Final's layout wins
+left out	Cube (26)		(-105.99, 18.32, 50.59)		structure, Final's layout wins
+left out	Cube (13)		(-41.52, 9.41, 37.04)		structure, Final's layout wins
+left out	Cube (12)		(-37.24, 12.30, 37.04)		structure, Final's layout wins
+left out	Cube (19)		(-46.04, 12.30, 37.04)		structure, Final's layout wins
+left out	Cube (7)		(-37.80, 8.47, -14.57)		structure, Final's layout wins
+left out	Door3		(-103.30, 17.54, 14.23)		structure, Final's layout wins
+left out	Cube Scanner		(-134.59, 15.71, -2.19)		structure, Final's layout wins
+left out	Cube Scanner (2)		(-171.25, 15.70, -51.67)		structure, Final's layout wins
+left out	Door3 (1)		(-129.21, 17.54, -5.03)		structure, Final's layout wins
+left out	FanV2		(-92.76, 16.57, -15.44)		gameplay object, Final decides these
+left out	Object Blocker		(-78.57, 17.59, 48.20)		structure, Final's layout wins
+left out	Object Blocker (1)		(-100.53, 17.60, 48.27)		structure, Final's layout wins
+left out	Object Blocker (2)		(-109.51, 17.66, 23.63)		structure, Final's layout wins
+left out	Object Blocker (7)		(-159.93, 17.66, -46.08)		structure, Final's layout wins
+left out	EventSystem		(0.00, 0.00, 0.00)		belongs to Final's player, UI or systems
+left out	GameUI		(0.00, 0.00, 0.00)		belongs to Final's player, UI or systems
+left out	Checkpoint (4)		(-79.27, 17.52, 48.31)		structure, Final's layout wins
+left out	Floor		(-41.87, 11.57, 44.69)		structure, Final's layout wins
+left out	Floor (1)		(-51.20, 11.59, 48.52)		structure, Final's layout wins
+left out	Floor (2)		(-101.75, 15.34, 51.02)		structure, Final's layout wins
+left out	Floor (3)		(-106.25, 15.34, 30.68)		structure, Final's layout wins
+left out	Floor (5)		(-106.25, 15.31, 18.90)		structure, Final's layout wins
+left out	Floor (6)		(-105.86, 15.34, 11.19)		structure, Final's layout wins
+left out	Floor (9)		(-126.69, 15.34, -8.06)		structure, Final's layout wins
+left out	Floor (11)		(-105.29, 15.34, -19.82)		structure, Final's layout wins
+left out	Floor (13)		(-85.90, 20.15, -10.23)		structure, Final's layout wins
+left out	Floor (4)		(-115.85, 15.34, 49.11)		structure, Final's layout wins
+left out	Floor (12)		(-95.58, 15.34, -15.11)		structure, Final's layout wins
+left out	Floor (10)		(-115.78, 15.33, -13.66)		structure, Final's layout wins
+left out	Floor (8)		(-132.09, 15.36, 2.53)		structure, Final's layout wins
+left out	Floor (7)		(-119.38, 15.34, 12.09)		structure, Final's layout wins
+left out	Door (16)		(-103.24, 18.23, 37.69)		structure, Final's layout wins
+left out	Door (17)		(-109.48, 18.23, 23.62)		structure, Final's layout wins
+left out	Door (18)		(-103.26, 18.23, 14.13)		structure, Final's layout wins
+left out	Door (8)		(-112.33, 18.23, 11.29)		structure, Final's layout wins
+left out	Door (9)		(-126.39, 18.23, 7.43)		structure, Final's layout wins
+left out	Wall (3)		(-108.75, 18.52, 14.12)		structure, Final's layout wins
+left out	Wall (7)		(-119.69, 21.03, 19.80)		structure, Final's layout wins
+left out	Wall (10)		(-119.11, 20.90, 4.68)		structure, Final's layout wins
+left out	Wall (6)		(-105.86, 18.52, 8.47)		structure, Final's layout wins
+left out	Wall (4)		(-103.36, 18.52, 23.62)		structure, Final's layout wins
+left out	Wall (5)		(-109.33, 18.52, 37.67)		structure, Final's layout wins
+left out	Wall (46)		(-112.32, 18.52, 28.98)		structure, Final's layout wins
+left out	Door (10)		(-129.21, 18.23, -5.14)		structure, Final's layout wins
+left out	Door (19)		(-119.75, 18.23, 17.00)		structure, Final's layout wins
+left out	Wall (41)		(-112.32, 20.81, 16.54)		structure, Final's layout wins
+left out	Wall (42)		(-112.32, 20.80, 6.44)		structure, Final's layout wins
+left out	Wall (44)		(-119.74, 19.42, 9.19)		structure, Final's layout wins
+left out	Wall (45)		(-119.74, 22.24, 17.27)		structure, Final's layout wins
+left out	Wall (43)		(-112.32, 23.48, 11.13)		structure, Final's layout wins
+left out	Wall (8)		(-135.25, 18.52, -5.14)		structure, Final's layout wins
+left out	Wall (26)		(-118.00, 18.52, -5.13)		structure, Final's layout wins
+left out	Wall (30)		(-115.75, 18.52, -22.58)		structure, Final's layout wins
+left out	Wall (27)		(-126.41, 18.52, -10.62)		structure, Final's layout wins
+left out	Wall (28)		(-131.21, 18.52, -7.84)		structure, Final's layout wins
+left out	Wall (33)		(-119.57, 16.44, -11.85)		structure, Final's layout wins
+left out	Wall (37)		(-119.57, 16.44, -16.03)		structure, Final's layout wins
+left out	Wall (39)		(-117.92, 17.72, -16.03)		structure, Final's layout wins
+left out	Wall (40)		(-120.68, 17.72, -16.03)		structure, Final's layout wins
+left out	Wall (38)		(-119.57, 19.15, -16.03)		structure, Final's layout wins
+left out	Wall (35)		(-120.83, 17.78, -11.85)		structure, Final's layout wins
+left out	Wall (36)		(-117.92, 17.78, -11.85)		structure, Final's layout wins
+left out	Wall (34)		(-119.57, 19.84, -11.85)		structure, Final's layout wins
+left out	Wall (29)		(-121.42, 18.52, -17.06)		structure, Final's layout wins
+left out	Wall (31)		(-109.60, 18.52, -10.69)		structure, Final's layout wins
+left out	Wall (25)		(-131.74, 18.52, 10.20)		structure, Final's layout wins
+left out	Wall (9)		(-126.39, 21.04, 15.19)		structure, Final's layout wins
+left out	Wall (11)		(-126.39, 18.52, -0.19)		structure, Final's layout wins
+left out	Wall (22)		(-136.63, 18.52, 2.24)		structure, Final's layout wins
+left out	Wall (12)		(-132.99, 17.38, -2.21)		structure, Final's layout wins
+left out	Wall (32)		(-117.03, 18.47, -17.20)		structure, Final's layout wins
+left out	Wall (24)		(-134.84, 19.22, -2.21)		structure, Final's layout wins
+left out	Wall (13)		(-132.99, 17.38, 8.33)		structure, Final's layout wins
+left out	Wall (23)		(-134.86, 19.22, 8.33)		structure, Final's layout wins
+left out	Wall (14)		(-135.11, 16.61, 6.26)		structure, Final's layout wins
+left out	Wall (18)		(-135.11, 16.61, 0.79)		structure, Final's layout wins
+left out	Wall (15)		(-135.11, 18.97, 6.26)		structure, Final's layout wins
+left out	Wall (19)		(-135.11, 18.97, 0.79)		structure, Final's layout wins
+left out	Wall (16)		(-133.57, 18.17, 6.26)		structure, Final's layout wins
+left out	Wall (20)		(-133.57, 18.17, 0.79)		structure, Final's layout wins
+left out	Wall (17)		(-136.04, 18.17, 6.26)		structure, Final's layout wins
+left out	Wall (21)		(-136.04, 18.17, 0.79)		structure, Final's layout wins
+left out	Object Blocker (4)		(-119.72, 17.60, 16.98)		structure, Final's layout wins
+left out	Cube Scanner (3)		(-124.34, 15.70, 11.27)		structure, Final's layout wins
+left out	Door3 (4)		(-126.24, 17.54, 7.43)		structure, Final's layout wins
+left out	Pipe		(-134.62, 18.19, 3.53)		structure, Final's layout wins
+left out	CrossPipe		(-114.55, 16.53, -6.99)		gameplay object, Final decides these
+left out	Door (11)		(-121.41, 18.25, -7.89)		structure, Final's layout wins
+left out	Door (12)		(-109.61, 18.22, -19.82)		structure, Final's layout wins
+left out	Door (13)		(-100.91, 18.22, -19.82)		structure, Final's layout wins
+left out	Door (14)		(-90.19, 23.02, -10.24)		structure, Final's layout wins
+left out	Door3 (5)		(-109.70, 17.53, -19.82)		structure, Final's layout wins
+left out	Cube (5)		(-119.58, 18.07, -11.85)		structure, Final's layout wins
+left out	Cube (30)		(-119.31, 18.18, -16.03)		structure, Final's layout wins
+left out	Cube (27)		(-119.03, 18.07, -11.85)		structure, Final's layout wins
+left out	Cube (31)		(-118.92, 17.80, -16.03)		structure, Final's layout wins
+left out	Cube (28)		(-119.03, 17.52, -11.85)		structure, Final's layout wins
+left out	Cube (32)		(-119.31, 17.40, -16.03)		structure, Final's layout wins
+left out	Cube (29)		(-119.57, 17.52, -11.85)		structure, Final's layout wins
+left out	Cube (33)		(-119.69, 17.79, -16.03)		structure, Final's layout wins
+left out	Cube Scanner (4)		(-119.16, 15.69, -19.39)		structure, Final's layout wins
+left out	Wall (1)		(-126.37, 24.04, 13.80)		structure, Final's layout wins
+left out	Wall (2)		(-119.40, 25.93, 12.59)		structure, Final's layout wins
+left out	Container		(-45.80, 8.17, 17.49)		gameplay object, Final decides these
+left out	Container (2)		(-42.40, 9.10, 21.10)		gameplay object, Final decides these
+left out	Container (3)		(-38.96, 8.17, 16.39)		gameplay object, Final decides these
+left out	Container (4)		(-42.27, 8.17, 16.31)		gameplay object, Final decides these
+left out	Container (5)		(-44.48, 7.78, 14.66)		gameplay object, Final decides these
+left out	Container (6)		(-39.24, 7.78, 13.51)		gameplay object, Final decides these
+left out	Container (7)		(-44.91, 7.78, 12.07)		gameplay object, Final decides these
+left out	Case		(-41.97, 8.33, 35.82)		gameplay object, Final decides these
+left out	Wall (47)		(-90.18, 17.21, -10.94)		structure, Final's layout wins
+left out	Wall (48)		(-90.18, 20.63, -18.22)		structure, Final's layout wins
+left out	Wall (49)		(-95.52, 20.63, -22.61)		structure, Final's layout wins
+left out	Wall (50)		(-95.54, 20.63, -7.55)		structure, Final's layout wins
+left out	Wall (51)		(-100.91, 20.63, -12.25)		structure, Final's layout wins
+left out	Wall (52)		(-100.91, 24.03, -21.11)		structure, Final's layout wins
+left out	Wall (53)		(-105.23, 18.52, -16.91)		structure, Final's layout wins
+left out	Wall (54)		(-105.23, 18.52, -22.81)		structure, Final's layout wins
+moved with room	Carton	Carton rooms	(-95.12, 15.87, -14.09)	(-75.24, 15.87, -51.33)	
+moved with room	Carton (9)	Carton rooms	(-95.12, 16.66, -14.09)	(-75.24, 16.66, -51.33)	
+moved with room	Carton (18)	Carton rooms	(-95.12, 17.46, -14.09)	(-75.24, 17.46, -51.33)	
+moved with room	Carton (27)	Carton rooms	(-95.12, 18.25, -14.09)	(-75.24, 18.25, -51.33)	
+moved with room	Carton (36)	Carton rooms	(-95.12, 19.04, -14.09)	(-75.24, 19.04, -51.33)	
+moved with room	Carton (45)	Carton rooms	(-95.12, 19.86, -14.09)	(-75.24, 19.86, -51.33)	
+moved with room	Carton (54)	Carton rooms	(-95.12, 20.70, -14.09)	(-75.24, 20.70, -51.33)	
+moved with room	Carton (63)	Carton rooms	(-95.12, 21.53, -14.09)	(-75.24, 21.53, -51.33)	
+moved with room	Carton (72)	Carton rooms	(-95.12, 22.33, -14.09)	(-75.24, 22.33, -51.33)	
+moved with room	Carton (3)	Carton rooms	(-95.12, 15.87, -13.28)	(-75.24, 15.87, -50.52)	
+moved with room	Carton (10)	Carton rooms	(-95.12, 16.66, -13.28)	(-75.24, 16.66, -50.52)	
+moved with room	Carton (19)	Carton rooms	(-95.12, 17.46, -13.28)	(-75.24, 17.46, -50.52)	
+moved with room	Carton (28)	Carton rooms	(-95.12, 18.25, -13.28)	(-75.24, 18.25, -50.52)	
+moved with room	Carton (37)	Carton rooms	(-95.12, 19.04, -13.28)	(-75.24, 19.04, -50.52)	
+moved with room	Carton (46)	Carton rooms	(-95.12, 19.86, -13.28)	(-75.24, 19.86, -50.52)	
+moved with room	Carton (55)	Carton rooms	(-95.12, 20.70, -13.28)	(-75.24, 20.70, -50.52)	
+moved with room	Carton (64)	Carton rooms	(-95.12, 21.53, -13.28)	(-75.24, 21.53, -50.52)	
+moved with room	Carton (73)	Carton rooms	(-95.12, 22.33, -13.28)	(-75.24, 22.33, -50.52)	
+moved with room	Carton (6)	Carton rooms	(-95.12, 15.87, -12.47)	(-75.24, 15.87, -49.71)	
+moved with room	Carton (11)	Carton rooms	(-95.12, 16.66, -12.47)	(-75.24, 16.66, -49.71)	
+moved with room	Carton (20)	Carton rooms	(-95.12, 17.46, -12.47)	(-75.24, 17.46, -49.71)	
+moved with room	Carton (29)	Carton rooms	(-95.12, 18.25, -12.47)	(-75.24, 18.25, -49.71)	
+moved with room	Carton (38)	Carton rooms	(-95.12, 19.04, -12.47)	(-75.24, 19.04, -49.71)	
+moved with room	Carton (47)	Carton rooms	(-95.12, 19.86, -12.47)	(-75.24, 19.86, -49.71)	
+moved with room	Carton (56)	Carton rooms	(-95.12, 20.70, -12.47)	(-75.24, 20.70, -49.71)	
+moved with room	Carton (65)	Carton rooms	(-95.12, 21.53, -12.47)	(-75.24, 21.53, -49.71)	
+moved with room	Carton (74)	Carton rooms	(-95.12, 22.33, -12.47)	(-75.24, 22.33, -49.71)	
+moved with room	Carton (1)	Carton rooms	(-95.91, 15.87, -14.09)	(-76.03, 15.87, -51.33)	
+moved with room	Carton (12)	Carton rooms	(-95.91, 16.66, -14.09)	(-76.03, 16.66, -51.33)	
+moved with room	Carton (21)	Carton rooms	(-95.91, 17.46, -14.09)	(-76.03, 17.46, -51.33)	
+moved with room	Carton (30)	Carton rooms	(-95.91, 18.25, -14.09)	(-76.03, 18.25, -51.33)	
+moved with room	Carton (39)	Carton rooms	(-95.91, 19.04, -14.09)	(-76.03, 19.04, -51.33)	
+moved with room	Carton (48)	Carton rooms	(-95.91, 19.86, -14.09)	(-76.03, 19.86, -51.33)	
+moved with room	Carton (57)	Carton rooms	(-95.91, 20.70, -14.09)	(-76.03, 20.70, -51.33)	
+moved with room	Carton (66)	Carton rooms	(-95.91, 21.53, -14.09)	(-76.03, 21.53, -51.33)	
+moved with room	Carton (75)	Carton rooms	(-95.91, 22.33, -14.09)	(-76.03, 22.33, -51.33)	
+moved with room	Carton (4)	Carton rooms	(-95.91, 15.87, -13.28)	(-76.03, 15.87, -50.52)	
+moved with room	Carton (13)	Carton rooms	(-95.91, 16.66, -13.28)	(-76.03, 16.66, -50.52)	
+moved with room	Carton (22)	Carton rooms	(-95.91, 17.46, -13.28)	(-76.03, 17.46, -50.52)	
+moved with room	Carton (31)	Carton rooms	(-95.91, 18.25, -13.28)	(-76.03, 18.25, -50.52)	
+moved with room	Carton (40)	Carton rooms	(-95.91, 19.04, -13.28)	(-76.03, 19.04, -50.52)	
+moved with room	Carton (49)	Carton rooms	(-95.91, 19.86, -13.28)	(-76.03, 19.86, -50.52)	
+moved with room	Carton (58)	Carton rooms	(-95.91, 20.70, -13.28)	(-76.03, 20.70, -50.52)	
+moved with room	Carton (67)	Carton rooms	(-95.91, 21.53, -13.28)	(-76.03, 21.53, -50.52)	
+moved with room	Carton (76)	Carton rooms	(-95.91, 22.33, -13.28)	(-76.03, 22.33, -50.52)	
+moved with room	Carton (7)	Carton rooms	(-95.91, 15.87, -12.47)	(-76.03, 15.87, -49.71)	
+moved with room	Carton (14)	Carton rooms	(-95.91, 16.66, -12.47)	(-76.03, 16.66, -49.71)	
+moved with room	Carton (23)	Carton rooms	(-95.91, 17.46, -12.47)	(-76.03, 17.46, -49.71)	
+moved with room	Carton (32)	Carton rooms	(-95.91, 18.25, -12.47)	(-76.03, 18.25, -49.71)	
+moved with room	Carton (41)	Carton rooms	(-95.91, 19.04, -12.47)	(-76.03, 19.04, -49.71)	
+moved with room	Carton (50)	Carton rooms	(-95.91, 19.86, -12.47)	(-76.03, 19.86, -49.71)	
+moved with room	Carton (59)	Carton rooms	(-95.91, 20.70, -12.47)	(-76.03, 20.70, -49.71)	
+moved with room	Carton (68)	Carton rooms	(-95.91, 21.53, -12.47)	(-76.03, 21.53, -49.71)	
+moved with room	Carton (77)	Carton rooms	(-95.91, 22.33, -12.47)	(-76.03, 22.33, -49.71)	
+moved with room	Carton (2)	Carton rooms	(-96.70, 15.87, -14.09)	(-76.82, 15.87, -51.33)	
+moved with room	Carton (15)	Carton rooms	(-96.70, 16.66, -14.09)	(-76.82, 16.66, -51.33)	
+moved with room	Carton (24)	Carton rooms	(-96.70, 17.46, -14.09)	(-76.82, 17.46, -51.33)	
+moved with room	Carton (33)	Carton rooms	(-96.70, 18.25, -14.09)	(-76.82, 18.25, -51.33)	
+moved with room	Carton (42)	Carton rooms	(-96.70, 19.04, -14.09)	(-76.82, 19.04, -51.33)	
+moved with room	Carton (51)	Carton rooms	(-96.70, 19.86, -14.09)	(-76.82, 19.86, -51.33)	
+moved with room	Carton (60)	Carton rooms	(-96.70, 20.70, -14.09)	(-76.82, 20.70, -51.33)	
+moved with room	Carton (69)	Carton rooms	(-96.70, 21.53, -14.09)	(-76.82, 21.53, -51.33)	
+moved with room	Carton (78)	Carton rooms	(-96.70, 22.33, -14.09)	(-76.82, 22.33, -51.33)	
+moved with room	Carton (5)	Carton rooms	(-96.70, 15.87, -13.28)	(-76.82, 15.87, -50.52)	
+moved with room	Carton (16)	Carton rooms	(-96.70, 16.66, -13.28)	(-76.82, 16.66, -50.52)	
+moved with room	Carton (25)	Carton rooms	(-96.70, 17.46, -13.28)	(-76.82, 17.46, -50.52)	
+moved with room	Carton (34)	Carton rooms	(-96.70, 18.25, -13.28)	(-76.82, 18.25, -50.52)	
+moved with room	Carton (43)	Carton rooms	(-96.70, 19.04, -13.28)	(-76.82, 19.04, -50.52)	
+moved with room	Carton (52)	Carton rooms	(-96.70, 19.86, -13.28)	(-76.82, 19.86, -50.52)	
+moved with room	Carton (61)	Carton rooms	(-96.70, 20.70, -13.28)	(-76.82, 20.70, -50.52)	
+moved with room	Carton (70)	Carton rooms	(-96.70, 21.53, -13.28)	(-76.82, 21.53, -50.52)	
+moved with room	Carton (79)	Carton rooms	(-96.70, 22.33, -13.28)	(-76.82, 22.33, -50.52)	
+moved with room	Carton (8)	Carton rooms	(-96.70, 15.87, -12.47)	(-76.82, 15.87, -49.71)	
+moved with room	Carton (17)	Carton rooms	(-96.70, 16.66, -12.47)	(-76.82, 16.66, -49.71)	
+moved with room	Carton (26)	Carton rooms	(-96.70, 17.46, -12.47)	(-76.82, 17.46, -49.71)	
+moved with room	Carton (35)	Carton rooms	(-96.70, 18.25, -12.47)	(-76.82, 18.25, -49.71)	
+moved with room	Carton (44)	Carton rooms	(-96.70, 19.04, -12.47)	(-76.82, 19.04, -49.71)	
+moved with room	Carton (53)	Carton rooms	(-96.70, 19.86, -12.47)	(-76.82, 19.86, -49.71)	
+moved with room	Carton (62)	Carton rooms	(-96.70, 20.70, -12.47)	(-76.82, 20.70, -49.71)	
+moved with room	Carton (71)	Carton rooms	(-96.70, 21.53, -12.47)	(-76.82, 21.53, -49.71)	
+moved with room	Carton (80)	Carton rooms	(-96.70, 22.33, -12.47)	(-76.82, 22.33, -49.71)	
+left out	Stairs3V2		(-29.72, 4.11, -11.06)		structure, Final's layout wins
+fitted to room	Half Circle desk	Office	(-16.92, -0.25, -10.46)	(-17.26, -0.25, -10.26)	
+fitted to room	small_pressure_tank	Office	(-22.00, -0.20, -13.00)	(-22.86, -0.20, -12.89)	
+fitted to room	Valve	Office	(-22.00, 0.28, -12.82)	(-22.86, 0.28, -12.69)	
+fitted to room	Pipe_Extendable_with_Ring	Office	(-22.00, 1.00, -13.00)	(-22.86, 1.00, -12.89)	
+fitted to room	Ceiling	Office	(-22.40, 7.00, -10.00)	(-23.30, 7.00, -9.78)	
+fitted to room	Ceiling (2)	Stair hall	(-37.92, 12.83, -10.00)	(-38.01, 12.83, -9.83)	
+fitted to room	Ceiling (4)	Corridor	(-44.36, 12.83, -3.76)	(-43.92, 12.83, -6.72)	
+fitted to room	Ceiling (3)	Container room	(-48.24, 12.91, 15.69)	(-47.58, 12.91, 7.58)	
+fitted to room	Ceiling (5)	Case room	(-48.01, 17.38, 30.18)	(-47.24, 17.38, 22.13)	
+fitted to room	Ceiling (6)	Upper room	(-45.42, 17.38, 44.96)	(-49.16, 16.78, 35.91)	
+fitted to room	Ceiling (7)	Upper corridor	(-57.93, 17.38, 48.43)	(-35.11, 16.78, 39.41)	
+left out	Ceiling (8)		(-68.17, 21.53, 48.43)		Final has no room here
+moved with room	Ceiling (9)	West wing	(-100.20, 21.17, 48.43)	(-136.47, 21.17, 50.73)	
+moved with room	Ceiling (10)	West wing	(-106.31, 21.17, 50.48)	(-142.58, 21.17, 52.78)	
+moved with room	Ceiling (11)	West wing	(-112.63, 20.98, 30.53)	(-148.90, 20.98, 32.83)	
+moved with room	Ceiling (12)	West wing	(-112.17, 21.00, 19.37)	(-148.44, 21.00, 21.67)	
+moved with room	Ceiling (13)	West wing	(-112.17, 21.17, 11.02)	(-148.44, 21.17, 13.32)	
+moved with room	Ceiling (14)	West wing	(-137.08, 20.85, 2.67)	(-173.35, 20.85, 4.97)	
+moved with room	Ceiling (15)	West wing	(-132.12, 20.85, -8.39)	(-168.39, 20.85, -6.09)	
+moved with room	Ceiling (16)	West wing	(-121.57, 20.85, -14.10)	(-157.84, 20.85, -11.80)	
+moved with room	Ceiling (17)	Carton rooms	(-109.72, 20.85, -19.03)	(-89.84, 20.85, -56.27)	
+moved with room	Ceiling (18)	Carton rooms	(-101.08, 24.82, -15.05)	(-81.20, 24.82, -52.29)	
+fitted to room	Pipe_Curved	Office	(-22.00, 6.00, -13.00)	(-22.86, 6.00, -12.88)	
+fitted to room	Pipe_Extendable_with_Ring (1)	Office	(-22.00, 6.37, -12.67)	(-22.86, 6.37, -12.55)	
+fitted to room	Pipe_Extendable_with_Ring (2)	Office	(-22.06, 6.68, -16.22)	(-22.92, 6.68, -16.21)	
+fitted to room	Pipe_Extendable_with_Ring (3)	Office	(-21.63, 6.40, -16.22)	(-22.45, 6.40, -16.21)	
+fitted to room	Pipe_Curved (1)	Stair hall	(-23.14, 1.00, -5.00)	(-24.02, 1.00, -4.62)	
+fitted to room	Pipe_Curved (2)	Stair hall	(-34.71, 9.00, -5.00)	(-34.96, 9.00, -4.62)	
+fitted to room	Pipe_T	Stair hall	(-28.63, 1.00, -5.00)	(-29.19, 1.00, -4.62)	
+fitted to room	Pipe_Curved (3)	Corridor	(-43.51, 7.28, -7.37)	(-43.13, 7.28, -6.54)	
+fitted to room	Pipe_Curved (4)	Corridor	(-43.51, 8.02, 2.02)	(-43.13, 8.02, -1.70)	
+fitted to room	Pipe_Curved (5)	Corridor	(-43.00, 12.54, 1.30)	(-42.65, 12.54, -2.20)	
+fitted to room	Pipe_Curved (6)	Corridor	(-43.00, 12.21, 1.67)	(-42.65, 12.21, -1.99)	
+fitted to room	Pipe_Curved (7)	Corridor	(-43.00, 11.84, 1.99)	(-42.65, 11.84, -1.95)	
+fitted to room	Pipe_Curved (8)	Corridor	(-43.00, 12.16, 2.36)	(-42.65, 12.16, -1.74)	
+fitted to room	Pipe_Extendable_with_Ring (4)	Corridor	(-43.51, 7.65, -7.01)	(-43.13, 7.65, -6.21)	
+fitted to room	Pipe_Extendable_with_Ring (7)	Corridor	(-43.00, 12.54, -16.00)	(-42.65, 12.54, -13.80)	
+fitted to room	Pipe_Extendable_with_Ring (13)	Corridor	(-38.31, 12.19, -16.00)	(-38.27, 12.19, -13.80)	
+fitted to room	Pipe_Extendable_with_Ring (14)	Corridor	(-38.69, 12.17, -16.00)	(-38.63, 12.17, -13.80)	
+fitted to room	Pipe_Extendable_with_Ring (8)	Corridor	(-43.00, 12.77, 2.74)	(-42.65, 12.77, -1.53)	
+fitted to room	Pipe_Extendable_with_Ring (5)	Corridor	(-43.51, 8.01, 2.02)	(-43.13, 8.01, -1.78)	
+fitted to room	Pipe_T (1)	Corridor	(-43.50, 12.10, 2.01)	(-43.13, 12.10, -1.78)	
+fitted to room	Pipe_Extendable_with_Ring (6)	Corridor	(-43.14, 12.47, 2.01)	(-42.78, 12.47, -1.78)	
+fitted to room	Pipe_Extendable_with_Ring (9)	Stair hall	(-23.14, 1.00, -5.00)	(-24.00, 1.00, -4.62)	
+fitted to room	DoubleDoors	Corridor	(-40.83, 6.87, -16.16)	(-40.62, 6.87, -13.89)	
+moved with room	DoubleDoors (1)	West wing	(-103.22, 15.38, 54.94)	(-139.49, 15.38, 57.24)	
+fitted to room	WallLightHang (1)	Corridor	(-43.76, 11.69, -3.47)	(-43.39, 11.69, -3.73)	
+fitted to room	WallLightHang (2)	Corridor	(-43.76, 11.69, 5.53)	(-43.39, 11.69, -0.53)	
+fitted to room	WallLightHang (3)	Corridor	(-43.76, 11.69, -11.77)	(-43.39, 11.69, -10.22)	
+fitted to room	Container (1)	Office	(-21.46, -0.20, -15.32)	(-22.26, -0.20, -15.29)	
+fitted to room	Container (8)	Office	(-21.46, 1.13, -15.32)	(-22.26, 1.13, -15.29)	
+fitted to room	distiller	Office	(-17.30, 1.01, -11.36)	(-17.68, 1.01, -11.19)	
+fitted to room	Chandelier	Office	(-17.74, 7.01, -9.30)	(-18.16, 7.01, -9.06)	
+fitted to room	Chandelier (1)	Stair hall	(-29.06, 12.84, -10.19)	(-29.61, 12.84, -10.03)	
+fitted to room	SkirtingBoardTop	Stair hall	(-22.45, 6.96, -9.59)	(-23.35, 6.96, -9.40)	
+fitted to room	SkirtingBoardTop (3)	Stair hall	(-22.44, 12.74, -10.59)	(-23.34, 12.74, -10.45)	
+fitted to room	SkirtingBoardTop (1)	Stair hall	(-29.36, 6.96, -4.63)	(-29.90, 6.96, -4.24)	
+fitted to room	SkirtingBoardTop (4)	Stair hall	(-29.85, 12.74, -4.63)	(-30.36, 12.74, -4.24)	
+fitted to room	SkirtingBoardTop (7)	Stair hall	(-37.64, 12.74, -10.51)	(-37.74, 12.74, -10.36)	
+fitted to room	SkirtingBoardTop (2)	Stair hall	(-29.36, 6.96, -16.08)	(-29.90, 6.96, -16.17)	
+fitted to room	SkirtingBoardTop (5)	Stair hall	(-30.14, 12.74, -16.08)	(-30.64, 12.74, -16.17)	
+fitted to room	SkirtingBoardBig	Stair hall	(-23.99, -0.20, -4.63)	(-24.81, -0.20, -4.24)	
+fitted to room	SkirtingBoardBig (4)	Office	(-22.32, -0.20, -12.73)	(-23.21, -0.20, -12.61)	
+fitted to room	SkirtingBoardBig (5)	Office	(-22.32, -0.20, -5.12)	(-23.21, -0.20, -4.74)	
+fitted to room	SkirtingBoardBig (2)	Office	(-11.83, -0.20, -10.46)	(-11.64, -0.20, -10.26)	
+fitted to room	SkirtingBoardBig (1)	Stair hall	(-23.99, -0.20, -16.12)	(-24.81, -0.20, -16.21)	
+fitted to room	SkirtingBoardBig (3)	Stair hall	(-22.49, -0.20, -12.31)	(-23.39, -0.20, -12.24)	
+fitted to room	Pipe_Extendable_with_Ring (10)	Stair hall	(-29.00, 1.33, -5.00)	(-29.55, 1.33, -4.62)	
+fitted to room	Pipe_Extendable_with_Ring (15)	Stair hall	(-34.72, 1.33, -5.00)	(-34.97, 1.33, -4.62)	
+fitted to room	Pressure_gauge	Stair hall	(-28.93, 2.17, -5.00)	(-29.50, 2.17, -4.62)	
+fitted to room	Valve (1)	Stair hall	(-29.00, 1.46, -5.00)	(-29.55, 1.46, -4.63)	
+fitted to room	Pressure_gauge (1)	Corridor	(-43.53, 8.72, 2.11)	(-43.14, 8.72, -1.93)	
+fitted to room	Pipe_Extendable_with_Ring (11)	Stair hall	(-34.33, 9.37, -5.00)	(-34.63, 9.37, -4.62)	
+fitted to room	Pipe_Curved (9)	Corridor	(-37.91, 9.37, -4.98)	(-37.88, 9.37, -4.52)	
+fitted to room	Pipe_Curved (12)	Corridor	(-39.29, 12.53, -4.98)	(-39.18, 12.53, -4.52)	
+fitted to room	Pipe_Extendable_with_Ring (12)	Corridor	(-38.28, 9.37, -4.61)	(-38.24, 9.37, -4.20)	
+fitted to room	Pipe_Extendable_with_Ring (16)	Corridor	(-39.30, 12.18, -4.61)	(-39.19, 12.18, -4.20)	
+fitted to room	Pipe_Curved (10)	Container room	(-38.29, 9.37, 9.11)	(-35.42, 9.37, 0.82)	
+fitted to room	Pipe_Curved (13)	Container room	(-38.29, 12.35, 9.48)	(-35.42, 12.35, 1.19)	
+fitted to room	Pipe_Curved (11)	Stair hall	(-34.34, 1.01, -5.00)	(-34.60, 1.01, -4.62)	
+fitted to room	LongPost (1)	Stair hall	(-22.41, -0.25, -4.61)	(-23.31, -0.25, -4.21)	
+fitted to room	LongPost (3)	Stair hall	(-22.41, -0.25, -16.11)	(-23.31, -0.25, -16.20)	
+fitted to room	Pipe_Extendable_with_Ring (17)	Container room	(-38.29, 9.70, 9.48)	(-35.43, 9.70, 1.19)	
+fitted to room	Pipe_Extendable_with_Ring (18)	Container room	(-38.29, 12.72, 9.82)	(-35.42, 12.72, 1.55)	
+fitted to room	Pipe_Curved (14)	Corridor	(-38.31, 12.19, 1.32)	(-38.28, 12.19, -2.19)	
+fitted to room	Floor (14)	Office	(-22.24, -0.63, -10.37)	(-23.12, -0.63, -10.17)	
+fitted to room	SkirtingBoardTop (6)	Office	(-16.85, 6.96, -16.23)	(-17.18, 6.96, -16.23)	
+fitted to room	SkirtingBoardTop (8)	Office	(-11.82, 6.96, -10.18)	(-11.63, 6.96, -9.97)	
+moved with room	Vent_fan	West wing	(-92.37, 11.81, 53.39)	(-128.64, 11.81, 55.69)	
+moved with room	Pipe_Curved (15)	West wing	(-80.00, 17.00, 54.01)	(-116.27, 17.00, 56.31)	
+moved with room	Pipe_Curved (16)	West wing	(-80.00, 18.00, 54.01)	(-116.27, 18.00, 56.31)	
+moved with room	Pipe_Curved (17)	West wing	(-80.00, 17.75, 54.01)	(-116.27, 17.75, 56.31)	
+moved with room	Pipe_Curved (18)	West wing	(-90.81, 17.98, 54.01)	(-127.08, 17.98, 56.31)	
+moved with room	Pipe_Curved (19)	West wing	(-91.10, 17.75, 54.01)	(-127.37, 17.75, 56.31)	
+moved with room	Pipe_Extendable_with_Ring (19)	West wing	(-80.00, 17.00, 54.00)	(-116.27, 17.00, 56.30)	
+moved with room	Pipe_Extendable_with_Ring (23)	West wing	(-99.63, 17.00, 54.00)	(-135.90, 17.00, 56.30)	
+moved with room	Pipe_Extendable_with_Ring (20)	West wing	(-80.00, 17.74, 54.00)	(-116.27, 17.74, 56.30)	
+moved with room	Pipe_Extendable_with_Ring (21)	West wing	(-80.00, 18.00, 54.00)	(-116.27, 18.00, 56.30)	
+moved with room	Pipe_Extendable_with_Ring (22)	West wing	(-89.87, 17.00, 54.00)	(-126.14, 17.00, 56.30)	
+moved with room	Pipe_Extendable_with_Ring (24)	West wing	(-91.17, 18.35, 54.00)	(-127.44, 18.35, 56.30)	
+moved with room	Pipe_Extendable_with_Ring (25)	West wing	(-91.47, 18.11, 54.00)	(-127.74, 18.11, 56.30)	
+moved with room	Pipe_Extendable_with_Ring (26)	West wing	(-95.41, 21.01, 54.36)	(-131.68, 21.01, 56.66)	
+moved with room	Pipe_Extendable_with_Ring (27)	West wing	(-94.67, 21.01, 54.36)	(-130.94, 21.01, 56.66)	
+moved with room	Pipe_Extendable_with_Ring (28)	West wing	(-95.39, 20.68, 54.36)	(-131.66, 20.68, 56.66)	
+moved with room	Pipe_Curved (20)	West wing	(-94.32, 21.01, 42.58)	(-130.59, 21.01, 44.88)	
+left out	Pipe_Extendable_with_Ring (29)		(-75.86, 21.00, 42.58)		Final has no room here
+fitted to room	PendulumClock	Office	(-21.92, -0.20, -10.40)	(-22.77, -0.20, -10.20)	
+fitted to room	Steampunk_panel	Office	(-20.11, 2.64, -4.75)	(-20.77, 2.64, -4.36)	
+fitted to room	gear	Stair hall	(-31.88, -0.10, -6.98)	(-32.29, -0.10, -6.68)	
+fitted to room	gear (1)	Stair hall	(-30.80, 0.03, -5.77)	(-31.26, 0.03, -5.42)	
+fitted to room	gear (2)	Stair hall	(-30.44, -0.21, -7.37)	(-30.92, -0.21, -7.09)	
+fitted to room	Chair	Office	(-16.85, -0.20, -13.95)	(-17.18, -0.20, -13.87)	
+fitted to room	Hat	Office	(-17.25, 1.81, -14.56)	(-17.62, 1.81, -14.50)	
+fitted to room	StandLmap	Office	(-19.38, 1.03, -12.32)	(-19.98, 1.03, -12.18)	
+fitted to room	Bookshelf2	Office	(-12.34, -0.20, -5.91)	(-12.20, -0.20, -5.56)	
+fitted to room	Bookshelf2 (1)	Office	(-12.30, -0.20, -8.25)	(-12.17, -0.20, -7.97)	
+moved with room	Pipe_Curved (21)	West wing	(-99.63, 17.00, 54.00)	(-135.90, 17.00, 56.30)	
+moved with room	Pipe_Extendable_with_Ring (30)	West wing	(-99.99, 17.37, 54.00)	(-136.26, 17.37, 56.30)	
+fitted to room	LongPost	Corridor	(-37.94, 7.28, -7.21)	(-37.92, 7.28, -6.38)	
+fitted to room	LongPost (2)	Corridor	(-37.83, 7.28, 1.79)	(-37.82, 7.28, -1.86)	
+fitted to room	Pipe_Curved (22)	Case room	(-38.31, 13.06, 23.37)	(-36.76, 13.06, 15.47)	
+fitted to room	Pipe_Extendable_with_Ring (31)	Case room	(-38.30, 13.02, 23.37)	(-36.75, 13.02, 15.46)	
+fitted to room	Pipe_Extendable_with_Ring (32)	Container room	(-47.32, 12.28, 9.08)	(-46.46, 12.28, 0.78)	
+fitted to room	Pipe_Extendable_with_Ring (46)	Container room	(-47.32, 12.00, 9.08)	(-46.46, 12.00, 0.78)	
+fitted to room	Pipe_Curved (23)	Case room	(-47.31, 12.27, 35.88)	(-46.49, 12.27, 27.70)	
+fitted to room	Pipe_Curved (32)	Case room	(-47.31, 12.01, 35.61)	(-46.49, 12.01, 27.44)	
+fitted to room	Pipe_Extendable_with_Ring (33)	Case room	(-47.31, 7.20, 36.23)	(-46.49, 7.20, 28.05)	
+fitted to room	Pipe_Extendable_with_Ring (45)	Case room	(-47.31, 7.24, 35.97)	(-46.49, 7.24, 27.80)	
+fitted to room	Pipe_Extendable_with_Ring (34)	Container room	(-47.62, 12.48, 16.49)	(-46.82, 12.48, 8.41)	
+fitted to room	Pipe_Extendable_with_Ring (35)	Container room	(-47.62, 12.52, 16.20)	(-46.82, 12.52, 8.11)	
+fitted to room	Pipe_Extendable_with_Ring (36)	Container room	(-47.62, 12.51, 15.84)	(-46.82, 12.51, 7.74)	
+fitted to room	SkirtingBoardTop (9)	Case room	(-41.99, 11.57, 36.93)	(-40.74, 11.57, 28.74)	
+left out	LongPost (4)		(-58.31, 16.61, 44.69)		Final has no room here
+left out	LongPost (5)		(-58.31, 16.61, 52.17)		Final has no room here
+fitted to room	Pipe_Curved (24)	Upper room	(-39.40, 15.05, 38.22)	(-34.71, 14.45, 29.89)	
+fitted to room	Pipe_Curved (25)	Upper room	(-39.40, 15.05, 38.22)	(-34.71, 14.45, 29.89)	
+fitted to room	Pipe_Curved (26)	Upper room	(-39.40, 15.35, 38.22)	(-34.71, 14.75, 29.89)	
+fitted to room	Pipe_Curved (27)	Upper room	(-39.78, 15.35, 50.91)	(-35.45, 14.75, 41.18)	
+fitted to room	Pipe_Curved (28)	Upper room	(-39.78, 15.66, 50.92)	(-35.45, 15.06, 41.19)	
+fitted to room	Pipe_Curved (29)	Case room	(-39.78, 16.04, 23.31)	(-38.35, 16.04, 15.40)	
+fitted to room	Pipe_Extendable_with_Ring (37)	Upper room	(-39.77, 15.04, 38.59)	(-35.25, 14.44, 30.24)	
+fitted to room	Pipe_Extendable_with_Ring (38)	Upper room	(-39.77, 15.35, 38.59)	(-35.25, 14.75, 30.24)	
+left out	Pipe_Extendable_with_Ring (39)		(-49.14, 15.35, 51.29)		this corridor runs the other way in Final, only its ceiling and light fit
+left out	Pipe_Extendable_with_Ring (42)		(-49.06, 15.66, 51.29)		this corridor runs the other way in Final, only its ceiling and light fit
+fitted to room	Bookshelf	Office	(-16.91, -0.24, -5.22)	(-17.25, -0.24, -4.84)	
+fitted to room	Pipe_Extendable_with_Ring (40)	Upper room	(-39.78, 15.68, 23.69)	(-35.27, 15.08, 15.77)	
+fitted to room	Pipe_Extendable_with_Ring (41)	Case room	(-39.78, 16.04, 23.31)	(-38.35, 16.04, 15.40)	
+left out	Pipe_Curved (30)		(-58.42, 15.78, 51.27)		Final has no room here
+left out	Pipe_Extendable_with_Ring (43)		(-58.55, 18.62, 51.27)		Final has no room here
+fitted to room	Pipe_Curved (31)	Container room	(-43.02, 12.54, 9.08)	(-41.23, 12.54, 0.79)	
+fitted to room	Pipe_Extendable_with_Ring (44)	Container room	(-43.38, 12.54, 9.45)	(-41.65, 12.54, 1.16)	
+fitted to room	Pipe_Curved (33)	Container room	(-39.35, 12.18, 9.36)	(-36.68, 12.18, 1.07)	
+fitted to room	Pipe_Extendable_with_Ring (47)	Container room	(-39.02, 12.17, 9.73)	(-36.17, 12.17, 1.45)	
+moved with room	Pipe_Cross	West wing	(-104.99, 20.65, 30.61)	(-141.26, 20.65, 32.91)	
+moved with room	Pipe_Extendable_with_Ring (48)	West wing	(-105.36, 20.65, 30.95)	(-141.63, 20.65, 33.25)	
+moved with room	Pipe_Extendable_with_Ring (51)	West wing	(-105.36, 20.65, 30.22)	(-141.63, 20.65, 32.52)	
+moved with room	Pipe_Extendable_with_Ring (49)	West wing	(-105.03, 20.64, 30.62)	(-141.30, 20.64, 32.92)	
+moved with room	Pipe_Extendable_with_Ring (50)	West wing	(-105.70, 20.64, 30.62)	(-141.97, 20.64, 32.92)	
+moved with room	Pipe_Curved (34)	West wing	(-105.35, 20.64, 9.13)	(-141.62, 20.64, 11.43)	
+moved with room	Pipe_Extendable_with_Ring (52)	West wing	(-105.36, 20.64, 8.76)	(-141.63, 20.64, 11.06)	
+moved with room	Pipe_Curved (35)	West wing	(-112.43, 20.65, 8.75)	(-148.70, 20.65, 11.05)	
+moved with room	Pipe_Curved (36)	West wing	(-112.80, 25.29, 8.75)	(-149.07, 25.29, 11.05)	
+moved with room	Pipe_Extendable_with_Ring (53)	West wing	(-112.80, 21.01, 8.76)	(-149.07, 21.01, 11.06)	
+moved with room	Pipe_Extendable_with_Ring (54)	West wing	(-113.13, 25.65, 8.75)	(-149.40, 25.65, 11.05)	
+moved with room	Pipe_Extendable_with_Ring (56)	West wing	(-136.40, 20.64, 10.08)	(-172.67, 20.64, 12.38)	
+moved with room	Pipe_Extendable_with_Ring (59)	West wing	(-130.77, 20.64, 10.08)	(-167.04, 20.64, 12.38)	
+moved with room	Pipe_Extendable_with_Ring (61)	West wing	(-130.32, 20.64, 10.08)	(-166.59, 20.64, 12.38)	
+moved with room	Pipe_Extendable_with_Ring (60)	West wing	(-126.85, 20.63, 8.38)	(-163.12, 20.63, 10.68)	
+moved with room	Pipe_Extendable_with_Ring (57)	West wing	(-136.40, 20.34, 10.08)	(-172.67, 20.34, 12.38)	
+moved with room	Pipe_Extendable_with_Ring (58)	West wing	(-136.40, 20.02, 10.08)	(-172.67, 20.02, 12.38)	
+moved with room	Pipe_Curved (37)	West wing	(-130.32, 20.63, -9.92)	(-166.59, 20.63, -7.62)	
+moved with room	Pipe_Curved (41)	West wing	(-110.26, 20.63, -10.01)	(-146.53, 20.63, -7.71)	
+moved with room	Pipe_Curved (42)	West wing	(-110.57, 20.63, -10.27)	(-146.84, 20.63, -7.97)	
+moved with room	Pipe_Curved (40)	West wing	(-126.86, 20.64, -9.64)	(-163.13, 20.64, -7.34)	
+moved with room	Pipe_Curved (38)	West wing	(-136.76, 20.03, -4.85)	(-173.03, 20.03, -2.55)	
+moved with room	Pipe_Ring	West wing	(-136.52, 20.03, -4.77)	(-172.79, 20.03, -2.47)	
+moved with room	Pipe_Curved (39)	West wing	(-126.48, 20.63, 8.75)	(-162.75, 20.63, 11.05)	
+moved with room	Pipe_Curved (43)	West wing	(-126.28, 20.63, 8.74)	(-162.55, 20.63, 11.04)	
+moved with room	Pipe_Curved (44)	West wing	(-125.91, 25.28, 8.76)	(-162.18, 25.28, 11.06)	
+moved with room	Pipe_Extendable_with_Ring (55)	West wing	(-129.95, 20.63, -10.29)	(-166.22, 20.63, -7.99)	
+moved with room	Pipe_Extendable_with_Ring (62)	West wing	(-126.47, 20.63, -10.01)	(-162.74, 20.63, -7.71)	
+moved with room	Pipe_Extendable	West wing	(-125.92, 20.99, 8.76)	(-162.19, 20.99, 11.06)	
+moved with room	Pipe_Extendable_with_Ring (63)	Carton rooms	(-109.89, 20.63, -10.34)	(-90.01, 20.63, -47.58)	
+moved with room	Pipe_Extendable_with_Ring (64)	West wing	(-110.21, 20.63, -10.63)	(-146.48, 20.63, -8.33)	
+moved with room	Pipe_Curved (46)	Carton rooms	(-109.89, 20.64, -21.52)	(-90.01, 20.64, -58.76)	
+moved with room	Pipe_Curved (47)	West wing	(-110.20, 20.64, -21.80)	(-146.47, 20.64, -19.50)	
+moved with room	Pipe_Cross (1)	West wing	(-115.64, 17.43, -5.49)	(-151.91, 17.43, -3.19)	
+moved with room	Pipe_Ring (1)	Carton rooms	(-109.74, 20.63, -21.81)	(-89.86, 20.63, -59.05)	
+moved with room	Pipe_Extendable_with_Ring (66)	Carton rooms	(-109.50, 20.64, -22.18)	(-89.62, 20.64, -59.42)	
+fitted to room	Statue2	Office	(-17.41, 3.80, -11.99)	(-17.80, 3.80, -11.84)	
+fitted to room	Statue	Office	(-19.26, 3.80, -12.36)	(-19.83, 3.80, -12.22)	
+replaced in Final	Wall (104)		(-11.53, 2.63, -10.22)	(-11.46, -0.42, -10.22)	Tong's wood wall, cut to this wall's size
+replaced in Final	Wall (110)		(-17.11, 2.63, -4.08)	(-17.11, -0.42, -4.01)	Tong's wood wall, cut to this wall's size
+replaced in Final	Wall (113)		(-20.90, 2.81, -16.44)	(-20.90, -0.24, -16.36)	Tong's wood wall, cut to this wall's size
+replaced in Final	Wall (112)		(-23.28, 2.81, -13.15)	(-23.20, -0.24, -13.15)	Tong's wood wall, cut to this wall's size
+replaced in Final	Wall (115)		(-30.73, 6.38, -16.45)	(-30.73, -0.24, -16.37)	Tong's wood wall, cut to this wall's size
+replaced in Final	Wall (116)		(-30.55, 6.38, -4.11)	(-30.55, -0.24, -4.03)	Tong's wood wall, cut to this wall's size
+replaced in Final	Wall (114)		(-35.29, 3.37, -10.33)	(-35.21, -0.30, -10.33)	Tong's wood wall, cut to this wall's size
+replaced in Final	Wall (111)		(-41.39, 10.33, -14.19)	(-41.39, 7.28, -14.12)	Tong's wood wall, cut to this wall's size
+replaced in Final	Wall (132)		(-43.41, 10.19, -6.78)	(-43.34, 7.14, -6.78)	Tong's wood wall, cut to this wall's size
+replaced in Final	Wall (133)		(-36.43, 10.31, 0.69)	(-36.43, 7.26, 0.76)	Tong's wood wall, cut to this wall's size
+replaced in Final	Wall (134)		(-45.26, 10.31, 0.69)	(-45.26, 7.26, 0.76)	Tong's wood wall, cut to this wall's size
+replaced in Final	Wall (135)		(-46.77, 10.31, 7.80)	(-46.70, 7.26, 7.80)	Tong's wood wall, cut to this wall's size
+replaced in Final	Wall (136)		(-36.43, 10.31, 14.95)	(-36.43, 7.26, 15.02)	Tong's wood wall, cut to this wall's size
+replaced in Final	Wall (137)		(-45.38, 10.31, 14.95)	(-45.38, 7.26, 15.02)	Tong's wood wall, cut to this wall's size
+replaced in Final	Wall (138)		(-34.74, 10.31, 7.80)	(-34.67, 7.26, 7.80)	Tong's wood wall, cut to this wall's size
+replaced in Final	Wall (145)		(-46.77, 12.05, 21.93)	(-46.70, 7.26, 21.93)	Tong's wood wall, cut to this wall's size
+replaced in Final	Wall (146)		(-34.76, 12.05, 21.93)	(-34.69, 7.26, 21.93)	Tong's wood wall, cut to this wall's size
+replaced in Final	Wall (139)		(-40.78, 9.18, 28.96)	(-40.78, 7.25, 29.03)	Tong's wood wall, cut to this wall's size
+replaced in Final	Wall (140)		(-36.27, 13.88, 28.96)	(-36.27, 10.83, 29.03)	Tong's wood wall, cut to this wall's size
+replaced in Final	Wall (142)		(-45.35, 13.88, 28.96)	(-45.35, 10.83, 29.03)	Tong's wood wall, cut to this wall's size
+replaced in Final	Wall (141)		(-34.09, 13.88, 32.87)	(-34.02, 10.83, 32.87)	Tong's wood wall, cut to this wall's size
+replaced in Final	Wall (143)		(-46.95, 14.10, 35.50)	(-46.88, 11.05, 35.50)	Tong's wood wall, cut to this wall's size
+replaced in Final	Wall (144)		(-40.50, 14.10, 42.02)	(-40.50, 11.05, 42.09)	Tong's wood wall, cut to this wall's size
+replaced in Final	Wall (148)		(-29.85, 13.88, 36.40)	(-29.85, 10.83, 36.48)	Tong's wood wall, cut to this wall's size
+replaced in Final	Wall (149)		(-29.85, 13.88, 42.04)	(-29.85, 10.83, 42.12)	Tong's wood wall, cut to this wall's size
+replaced in Final	Wall (150)		(-25.60, 13.88, 34.61)	(-25.53, 10.83, 34.61)	Tong's wood wall, cut to this wall's size
+replaced in Final	Wall (151)		(-25.60, 13.88, 44.00)	(-25.53, 10.83, 44.00)	Tong's wood wall, cut to this wall's size
+kept, raised	Wall (147)	Case room			above a door, raised to meet Tong's ceiling
+kept	Wall (131)	Office			above a door, already reaches the ceiling
+added	Wall above MainWindow	Office			closes the gap between Final's window and Tong's ceiling
+replaced in Final	Floor (15) look	Office			Tong's marble floor shows instead; the collider stays
