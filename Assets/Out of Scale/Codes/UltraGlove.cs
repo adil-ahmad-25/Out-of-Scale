@@ -23,10 +23,7 @@ namespace OutOfScale
         public float scrollDistanceSpeed = 0.05f;
 
         [Header("Rotation")]
-        public float rotationLerpSpeed = 12f;
-        public float rotationIncrement = 45f;
-        public float rotationOvershoot = 5f;
-        public float rotationDuration = 0.15f;
+        public float rotationSpeed = 100f;
 
         [Header("Visuals")]
         public Transform glovePoint;
@@ -83,13 +80,6 @@ namespace OutOfScale
         private Quaternion heldRotation;
         private Vector3 heldStartForward;
 
-        private Quaternion targetRotation;
-        private Quaternion overshootRotation;
-        private bool isRotationAnimating;
-        private float rotationAnimTime;
-        private Quaternion startRotation;
-
-
 
         void Start()
         {
@@ -137,33 +127,47 @@ namespace OutOfScale
                     );
 
 
-                if (Keyboard.current.qKey.wasPressedThisFrame)
+                float amount = rotationSpeed * Time.deltaTime;
+
+                // Q = Left
+                if (Keyboard.current.qKey.isPressed)
                 {
-                    QueueRotation(Vector3.up, rotationIncrement);
+                    heldRotation =
+                        Quaternion.AngleAxis(
+                            amount,
+                            Vector3.up
+                        ) * heldRotation;
                 }
 
-                if (Keyboard.current.eKey.wasPressedThisFrame)
+                // E = Right
+                if (Keyboard.current.eKey.isPressed)
                 {
-                    QueueRotation(Vector3.up, -rotationIncrement);
+                    heldRotation =
+                        Quaternion.AngleAxis(
+                            -amount,
+                            Vector3.up
+                        ) * heldRotation;
                 }
 
-                if (Keyboard.current.rKey.wasPressedThisFrame)
+                // R = Up
+                if (Keyboard.current.rKey.isPressed)
                 {
-                    QueueRotation(
-                        playerCamera.transform.right,
-                        rotationIncrement
-                    );
+                    heldRotation =
+                        Quaternion.AngleAxis(
+                            amount,
+                            playerCamera.transform.right
+                        ) * heldRotation;
                 }
 
-                if (Keyboard.current.fKey.wasPressedThisFrame)
+                // F = Down
+                if (Keyboard.current.fKey.isPressed)
                 {
-                    QueueRotation(
-                        playerCamera.transform.right,
-                        -rotationIncrement
-                    );
+                    heldRotation =
+                        Quaternion.AngleAxis(
+                            -amount,
+                            playerCamera.transform.right
+                        ) * heldRotation;
                 }
-
-                UpdateRotationAnimation();
 
                 heldObject.MoveRotation(heldRotation);
 
@@ -195,11 +199,6 @@ namespace OutOfScale
                 playerCamera.transform.position +
                 playerCamera.transform.forward * currentHoldDistance;
 
-            if (PipeGuide.CurrentGuide != null)
-            {
-                targetPosition =
-                    PipeGuide.CurrentGuide.ConstrainPosition(targetPosition);
-            }
 
             Vector3 direction =
                 targetPosition - heldObject.position;
@@ -303,7 +302,6 @@ namespace OutOfScale
                 heldObject.rotation = Quaternion.Euler(euler);
 
                 heldRotation = heldObject.rotation;
-                targetRotation = heldRotation;
 
                 currentHoldDistance = Mathf.Clamp(
                     hit.distance,
@@ -523,67 +521,6 @@ namespace OutOfScale
 
             isPlayingNoFeedback = true;
             noFeedbackTimer = noRotationDuration;
-        }
-
-        private void QueueRotation(Vector3 axis, float angle)
-        {
-            startRotation = heldRotation;
-            if (isRotationAnimating)
-                return;
-
-            Quaternion targetStep =
-                Quaternion.AngleAxis(angle, axis);
-
-            targetRotation =
-                targetStep * heldRotation;
-
-            overshootRotation =
-                Quaternion.AngleAxis(
-                    angle + Mathf.Sign(angle) * rotationOvershoot,
-                    axis
-                ) * heldRotation;
-
-            rotationAnimTime = 0f;
-            isRotationAnimating = true;
-        }
-
-        private void UpdateRotationAnimation()
-        {
-            if (!isRotationAnimating)
-                return;
-
-            rotationAnimTime += Time.deltaTime;
-
-            float overshootPhase = rotationDuration * 0.6f;
-
-            if (rotationAnimTime < overshootPhase)
-            {
-                float t = rotationAnimTime / overshootPhase;
-
-                heldRotation = Quaternion.Slerp(
-                    startRotation,
-                    overshootRotation,
-                    t
-                );
-            }
-            else if (rotationAnimTime < rotationDuration)
-            {
-                float t = (rotationAnimTime - overshootPhase) /
-                          (rotationDuration - overshootPhase);
-
-                heldRotation = Quaternion.Slerp(
-                    overshootRotation,
-                    targetRotation,
-                    t
-                );
-            }
-            else
-            {
-                heldRotation = targetRotation;
-                isRotationAnimating = false;
-            }
-
-            heldObject.MoveRotation(heldRotation);
         }
     }
 }
