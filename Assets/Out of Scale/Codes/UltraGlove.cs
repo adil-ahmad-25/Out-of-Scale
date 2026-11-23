@@ -195,6 +195,11 @@ namespace OutOfScale
                 playerCamera.transform.position +
                 playerCamera.transform.forward * currentHoldDistance;
 
+            if (PipeGuide.CurrentGuide != null)
+            {
+                targetPosition =
+                    PipeGuide.CurrentGuide.ConstrainPosition(targetPosition);
+            }
 
             Vector3 direction =
                 targetPosition - heldObject.position;
