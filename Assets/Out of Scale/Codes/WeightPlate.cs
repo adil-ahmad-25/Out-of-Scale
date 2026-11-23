@@ -49,6 +49,10 @@ namespace OutOfScale
         [Tooltip("How quickly the plate moves.")]
         public float pressSpeed = 5f;
 
+        [Header("Audio")]
+        public AudioSource audioSource;
+        public AudioClip doorOpenSound;
+
         private Vector3 plateStartLocalPos;
 
         private readonly HashSet<Rigidbody> bodies = new HashSet<Rigidbody>();
@@ -110,7 +114,10 @@ namespace OutOfScale
             {
                 open = true;
                 Hud.Show("Perfect weight! The door is open.");
+
+                PlayOpenSound();
             }
+
 
             if (door != null)
             {
@@ -156,5 +163,16 @@ namespace OutOfScale
                 Gizmos.DrawSphere(pivot, 0.1f);
             }
         }
+
+        private void PlayOpenSound()
+        {
+            if (audioSource != null &&
+                doorOpenSound != null &&
+                !audioSource.isPlaying)
+            {
+                audioSource.PlayOneShot(doorOpenSound);
+            }
+        }
+
     }
 }
