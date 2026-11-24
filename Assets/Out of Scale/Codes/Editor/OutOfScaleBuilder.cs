@@ -494,7 +494,7 @@ namespace OutOfScale
             Capture(cam, path);
         }
 
-        static void Capture(Camera cam, string path)
+        internal static void Capture(Camera cam, string path)
         {
             var rt = new RenderTexture(1280, 720, 24, RenderTextureFormat.ARGB32);
             var previousTarget = cam.targetTexture;
