@@ -116,7 +116,6 @@ namespace OutOfScale.EditorTools
             float length = (SkyY - FloorY) / -dir.y;
             var cube = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
             var shaftRot = Quaternion.LookRotation(Vector3.ProjectOnPlane(Vector3.forward, dir), -dir); // local Y up the beam
-            var block = new MaterialPropertyBlock();
             for (int i = 0; i < Shafts.Length; i++)
             {
                 var s = Shafts[i];
@@ -130,8 +129,10 @@ namespace OutOfScale.EditorTools
                 mr.sharedMaterial = rayMat;
                 mr.shadowCastingMode = ShadowCastingMode.Off;
                 mr.receiveShadows = false;
-                block.SetFloat("_Intensity", s[4]);
-                mr.SetPropertyBlock(block);
+                var glow = shaft.AddComponent<MoonRayBrightness>();
+                glow.brightness = s[4];
+                glow.enabled = false; // re-enable so it applies the value set after AddComponent
+                glow.enabled = true;
 
                 // Motes only show where the light catches them, so most dust lives inside the bright shafts
                 if (s[4] >= 0.3f)
