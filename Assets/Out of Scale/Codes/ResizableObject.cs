@@ -42,15 +42,6 @@ namespace OutOfScale
         {
             player = FindFirstObjectByType<FPSController>();
 
-            if (minScale == 1f && maxScale == 1f)
-            {
-                allowScaling = false;
-            }
-            else
-            {
-                allowScaling = true;
-            }
-
             originalScale = transform.localScale;
 
             rb = GetComponent<Rigidbody>();
@@ -77,16 +68,25 @@ namespace OutOfScale
 
         public void Grow()
         {
+            if (!allowScaling)
+                return;
+
             Resize(scaleSpeed * Time.deltaTime);
         }
 
         public void Shrink()
         {
+            if (!allowScaling)
+                return;
+
             Resize(-scaleSpeed * Time.deltaTime);
         }
 
         private void Resize(float delta)
         {
+            if (!allowScaling)
+                return;
+
             EnablePhysicsOnInteract activator =
                 GetComponent<EnablePhysicsOnInteract>();
 

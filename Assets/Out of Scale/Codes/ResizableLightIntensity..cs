@@ -1,34 +1,32 @@
 using UnityEngine;
-using OutOfScale;
 
 public class ResizableLightIntensity : MonoBehaviour
 {
     [SerializeField] private Light targetLight;
 
-    [Header("Light Intensity")]
+    [Header("Scale")]
+    [SerializeField] private float minScale = 0.5f;
+    [SerializeField] private float maxScale = 2f;
+
+    [Header("Intensity")]
     [SerializeField] private float minIntensity = 35f;
     [SerializeField] private float maxIntensity = 75f;
 
-    [Header("Light Range")]
+    [Header("Range")]
     [SerializeField] private float minRange = 5f;
     [SerializeField] private float maxRange = 20f;
 
-    private ResizableObject resizable;
-
-    private void Awake()
-    {
-        resizable = GetComponent<ResizableObject>();
-    }
-
     private void Update()
     {
-        if (resizable == null || targetLight == null)
+        if (targetLight == null)
             return;
 
+        float currentScale = transform.localScale.x;
+
         float t = Mathf.InverseLerp(
-            resizable.minScale,
-            resizable.maxScale,
-            resizable.ScaleMultiplier
+            minScale,
+            maxScale,
+            currentScale
         );
 
         targetLight.intensity = Mathf.Lerp(
