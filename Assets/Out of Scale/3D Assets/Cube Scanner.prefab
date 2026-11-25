@@ -1999,6 +1999,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PushButtonSwitchBaseV2 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 1870701260195960405, guid: fd21352d71ed5a74f9477cb331ddb11e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.063
+      objectReference: {fileID: 0}
     - target: {fileID: 1984495019717072931, guid: fd21352d71ed5a74f9477cb331ddb11e, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -2006,10 +2010,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -7016537936330143565, guid: fd21352d71ed5a74f9477cb331ddb11e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1908222569062188107}
   m_SourcePrefab: {fileID: 100100000, guid: fd21352d71ed5a74f9477cb331ddb11e, type: 3}
 --- !u!4 &3109390658811119937 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: fd21352d71ed5a74f9477cb331ddb11e, type: 3}
   m_PrefabInstance: {fileID: 3219087647882849962}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &3606328616588863001 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -7016537936330143565, guid: fd21352d71ed5a74f9477cb331ddb11e, type: 3}
+  m_PrefabInstance: {fileID: 3219087647882849962}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1908222569062188107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3606328616588863001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a1ee6ddffec36242958394dc834f895, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoRotate
+  rotationAxis: {x: 0, y: 1, z: 0}
+  rotationSpeed: 90

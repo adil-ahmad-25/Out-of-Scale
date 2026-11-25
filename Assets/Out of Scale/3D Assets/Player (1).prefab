@@ -499,7 +499,7 @@ MonoBehaviour:
   playerCamera: {fileID: 4794864238858983349}
   openHandModel: {fileID: 4090422281170130870}
   closedHandModel: {fileID: 2148184202833558006}
-  grabDistance: 6
+  grabDistance: 8
   followSpeed: 25
   defaultHoldDistance: 3.5
   minHoldDistance: 3.5

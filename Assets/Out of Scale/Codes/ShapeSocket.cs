@@ -67,6 +67,16 @@ namespace OutOfScale
         {
             IsSolved = true;
 
+            UltraGlove glove = FindFirstObjectByType<UltraGlove>();
+
+            if (glove != null &&
+                glove.IsHolding &&
+                glove.HeldCollider != null &&
+                glove.HeldCollider.transform.IsChildOf(requiredObject.transform))
+            {
+                glove.ForceRelease();
+            }
+
             requiredObject.transform.SetParent(snapPoint);
             requiredObject.transform.localPosition = Vector3.zero;
             requiredObject.transform.localRotation =
@@ -78,7 +88,6 @@ namespace OutOfScale
             {
                 rb.linearVelocity = Vector3.zero;
                 rb.angularVelocity = Vector3.zero;
-                rb.constraints = RigidbodyConstraints.FreezeAll;
                 rb.isKinematic = true;
             }
 
@@ -108,6 +117,7 @@ namespace OutOfScale
                 Color c = outline.OutlineColor;
                 c.a = 0f;
                 outline.OutlineColor = c;
+                outline.enabled = false;
             }
 
             foreach (OutlineTarget outlineTarget in requiredObject.GetComponentsInChildren<OutlineTarget>(true))
@@ -120,6 +130,26 @@ namespace OutOfScale
             if (boxCollider != null)
             {
                 boxCollider.enabled = false;
+            }
+
+            AutoRotate autoRotate = requiredObject.GetComponent<AutoRotate>();
+
+            if(autoRotate != null)
+            {
+                autoRotate.enabled = true;
+            }
+
+            LightHideObject lightHideObject = requiredObject.GetComponent<LightHideObject>();
+
+            if(lightHideObject != null)
+            {
+                lightHideObject.enabled = false;
+            }
+
+            LightRevealObject lightRevealObject = requiredObject.GetComponent<LightRevealObject>();
+            if (lightRevealObject != null)
+            {
+                lightRevealObject .enabled = false;
             }
         }
     }
