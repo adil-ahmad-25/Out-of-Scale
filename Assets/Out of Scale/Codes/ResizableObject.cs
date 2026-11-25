@@ -6,6 +6,7 @@ namespace OutOfScale
     [RequireComponent(typeof(Rigidbody))]
     public class ResizableObject : MonoBehaviour
     {
+        public bool allowScaling = true;
         [Header("Scaling")]
         public float minScale = 0.5f;
         public float maxScale = 5f;
@@ -59,7 +60,7 @@ namespace OutOfScale
 
             originalMass = rb.mass;
         }
-
+        
         private void UpdateMass()
         {
             rb.mass = originalMass * Mathf.Pow(scaleMultiplier, 2);
@@ -67,16 +68,30 @@ namespace OutOfScale
 
         public void Grow()
         {
+            if (!allowScaling)
+                return;
+
             Resize(scaleSpeed * Time.deltaTime);
         }
 
         public void Shrink()
         {
+            if (!allowScaling)
+                return;
+
             Resize(-scaleSpeed * Time.deltaTime);
         }
 
         private void Resize(float delta)
         {
+            if (!allowScaling)
+                return;
+
+            EnablePhysicsOnInteract activator =
+                GetComponent<EnablePhysicsOnInteract>();
+
+            activator?.ActivatePhysics();
+
             bool groundedBeforeResize = IsGrounded();
             float oldBottomY = 0f;
 

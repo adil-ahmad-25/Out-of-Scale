@@ -1,5 +1,6 @@
 using UnityEngine;
 
+
 namespace OutOfScale
 {
     public class ShapeSocket : MonoBehaviour
@@ -14,7 +15,9 @@ namespace OutOfScale
         [Header("Snap")]
         public Transform snapPoint;
         public float snapDistance = 1f;
-        public float rotationTolerance = 10f;
+
+        [Header("Snap Rotation")]
+        public Vector3 snappedRotationEuler;
 
         public bool IsSolved { get; private set; }
 
@@ -23,30 +26,28 @@ namespace OutOfScale
             if (IsSolved || requiredObject == null)
                 return;
 
+
             float distance = Vector3.Distance(
                 requiredObject.transform.position,
                 snapPoint.position);
 
+
             if (distance > snapDistance)
                 return;
+
 
             float scale =
                 requiredObject.transform.localScale.x;
 
-            float angleDifference =
-                Quaternion.Angle(
-                requiredObject.transform.rotation,
-                snapPoint.rotation);
-
-            if (angleDifference > rotationTolerance)
-                return;
 
             bool correctSize =
                 Mathf.Abs(scale - targetScale)
                 <= scaleTolerance;
 
+
             if (!correctSize)
                 return;
+
 
             SnapObject();
         }
@@ -56,7 +57,9 @@ namespace OutOfScale
             if (IsSolved)
             {
                 requiredObject.transform.position = snapPoint.position;
-                requiredObject.transform.rotation = snapPoint.rotation;
+                requiredObject.transform.rotation =
+                    snapPoint.rotation *
+                    Quaternion.Euler(snappedRotationEuler);
             }
         }
 
@@ -64,9 +67,20 @@ namespace OutOfScale
         {
             IsSolved = true;
 
+            UltraGlove glove = FindFirstObjectByType<UltraGlove>();
+
+            if (glove != null &&
+                glove.IsHolding &&
+                glove.HeldCollider != null &&
+                glove.HeldCollider.transform.IsChildOf(requiredObject.transform))
+            {
+                glove.ForceRelease();
+            }
+
             requiredObject.transform.SetParent(snapPoint);
             requiredObject.transform.localPosition = Vector3.zero;
-            requiredObject.transform.localRotation = Quaternion.identity;
+            requiredObject.transform.localRotation =
+                Quaternion.Euler(snappedRotationEuler);
 
             Rigidbody rb = requiredObject.GetComponent<Rigidbody>();
 
@@ -94,14 +108,28 @@ namespace OutOfScale
             if (resizeable != null)
             {
                 resizeable.enabled = false;
+                resizeable.allowScaling = false;
             }
 
-            Outline outline =
-                requiredObject.GetComponent<Outline>();
+            Outline outline = requiredObject.GetComponent<Outline>();
 
             if (outline != null)
             {
-                outline.enabled = false;
+                Color c = outline.OutlineColor;
+                c.a = 0f;
+                outline.OutlineColor = c;
+            }
+
+            foreach (OutlineTarget outlineTarget in requiredObject.GetComponentsInChildren<OutlineTarget>(true))
+            {
+                outlineTarget.enabled = false;
+            }
+
+            BoxCollider boxCollider = requiredObject.GetComponent<BoxCollider>();
+
+            if (boxCollider != null)
+            {
+                boxCollider.enabled = false;
             }
         }
     }
