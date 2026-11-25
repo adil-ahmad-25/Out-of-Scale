@@ -14,11 +14,26 @@ namespace OutOfScale
         public float openAngle = 90f;
         public float rotationSpeed = 180f;
 
+        [Header("Audio")]
+        public AudioSource audioSource;
+        public AudioClip doorOpenSound;
+
         private float currentAngle;
+        private bool wasOpen;
 
         private void Update()
         {
             bool shouldOpen = true;
+
+            if (shouldOpen && !wasOpen)
+            {
+                if (audioSource != null && doorOpenSound != null)
+                {
+                    audioSource.PlayOneShot(doorOpenSound);
+                }
+            }
+
+            wasOpen = shouldOpen;
 
             foreach (TimedSwitch sw in switches)
             {
@@ -52,5 +67,16 @@ namespace OutOfScale
                 currentAngle = newAngle;
             }
         }
+
+        private void PlayOpenSound()
+        {
+            if (audioSource != null &&
+                doorOpenSound != null &&
+                !audioSource.isPlaying)
+            {
+                audioSource.PlayOneShot(doorOpenSound);
+            }
+        }
+
     }
 }

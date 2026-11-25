@@ -14,6 +14,10 @@ namespace OutOfScale
         public float openAngle = 90f;
         public float rotationSpeed = 90f;
 
+        [Header("Audio")]
+        public AudioSource audioSource;
+        public AudioClip doorOpenSound;
+
         private bool open;
         private float currentAngle;
 
@@ -35,6 +39,11 @@ namespace OutOfScale
             {
                 open = true;
                 Hud.Show("The door is open.");
+
+                if (audioSource != null && doorOpenSound != null)
+                {
+                    audioSource.PlayOneShot(doorOpenSound);
+                }
             }
             else if (!allSolved && open)
             {
@@ -66,5 +75,16 @@ namespace OutOfScale
                 }
             }
         }
+
+        private void PlayOpenSound()
+        {
+            if (audioSource != null &&
+                doorOpenSound != null &&
+                !audioSource.isPlaying)
+            {
+                audioSource.PlayOneShot(doorOpenSound);
+            }
+        }
+
     }
 }

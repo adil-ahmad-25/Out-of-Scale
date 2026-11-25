@@ -980,6 +980,7 @@ namespace SceneMerge.Tests
         }
 
         [Fact]
+<<<<<<< HEAD
         public void AWallCopyIsTheWholePrefabEvenIfThePieceItCameFromHadPartsRemoved()
         {
             // The other scene's piece drops an end post it shares with its neighbour and moves a child: a wall on its own needs both as the prefab has them.
@@ -997,6 +998,8 @@ namespace SceneMerge.Tests
         }
 
         [Fact]
+=======
+>>>>>>> ForEnvDes
         public void ASwapRemovesARootWallAndAddsARootCopyOfTheKit()
         {
             SceneFile b = BaseWithWalls();

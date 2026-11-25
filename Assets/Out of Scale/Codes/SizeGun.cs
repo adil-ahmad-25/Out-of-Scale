@@ -35,16 +35,23 @@ namespace OutOfScale
         private bool isPlayingNoFeedback;
         private float noFeedbackTimer;
         private Vector3 gunStartRotation;
+        private float lastBlockedFeedbackTime;
+
+        [Header("Resize Block Check")]
+        public Transform playerTransform;
+        public float playerObjectCheckDistance = 3f;
+        public LayerMask resizeBlockLayers;
+
 
         // Fired when the beam starts, stops or switches: 0 idle, 1 growing, 2 shrinking
         public event System.Action<int> BeamChanged;
         // Set by PlayerAudio, which plays the gun's sounds through the AudioManager instead
         public bool SilenceOwnSound { get; set; }
+        private float loopAt;
 
         private SfxPlayer sfx;
         // 0 idle, 1 growing, 2 shrinking
         private int beamMode;
-        private float loopAt;
 
         private ResizableObject currentTarget;
 
@@ -55,8 +62,13 @@ namespace OutOfScale
         private bool shakeRunning;
         private float lastLimitFeedbackTime;
 
+        // Read by ObjectControlPrompt
+        public ResizableObject CurrentTarget => currentTarget;
+
         void Start()
         {
+            ObjectControlPrompt.Create(this);
+
             if (laserLine != null)
             {
                 laserLine.enabled = false;
@@ -92,11 +104,24 @@ namespace OutOfScale
 
             if (currentTarget != null)
             {
+                bool playerAboveObject = IsPlayerAboveObject();
+
                 if (Mouse.current.leftButton.isPressed)
                 {
-                    currentTarget.Grow();
+                    if (playerAboveObject)
+                    {
+                        if (laserLine != null && redLaserMaterial != null)
+                        {
+                            laserLine.material = redLaserMaterial;
+                        }
 
-                    HandleScaleLimitFeedback();
+                        TriggerResizeBlockedFeedback();
+                    }
+                    else
+                    {
+                        currentTarget.Grow();
+                        HandleScaleLimitFeedback();
+                    }
 
                     UpdateLaser();
                     usingLaser = true;
@@ -104,9 +129,20 @@ namespace OutOfScale
                 }
                 else if (Mouse.current.rightButton.isPressed)
                 {
-                    currentTarget.Shrink();
+                    if (playerAboveObject)
+                    {
+                        if (laserLine != null && redLaserMaterial != null)
+                        {
+                            laserLine.material = redLaserMaterial;
+                        }
 
-                    HandleScaleLimitFeedback();
+                        TriggerResizeBlockedFeedback();
+                    }
+                    else
+                    {
+                        currentTarget.Shrink();
+                        HandleScaleLimitFeedback();
+                    }
 
                     UpdateLaser();
                     usingLaser = true;
@@ -123,7 +159,7 @@ namespace OutOfScale
             UpdateNoFeedback();
         }
 
-        // Start sound when the beam comes on, then the zoom loop (pitched up or down) until it goes off
+        // Magnify / shrink sting when the beam starts, then a beam hum pitched up or down while held
         void UpdateSound(int mode)
         {
             if (mode != 0 && mode == beamMode && !SilenceOwnSound && Time.time >= loopAt)
@@ -134,12 +170,7 @@ namespace OutOfScale
             beamMode = mode;
             BeamChanged?.Invoke(mode);
 
-            if (SilenceOwnSound)
-            {
-                sfx.Stop();
-                return;
-            }
-            if (mode == 0)
+            if (SilenceOwnSound || mode == 0)
             {
                 sfx.Stop();
                 return;
@@ -165,6 +196,15 @@ namespace OutOfScale
 
                 ResizableObject resizable =
                     hit.collider.GetComponent<ResizableObject>();
+
+                MoveableObject moveable =
+                    hit.collider.GetComponentInParent<MoveableObject>();
+
+                if (moveable != null && moveable.isBeingHeld)
+                {
+                    RemoveHighlight();
+                    return;
+                }
 
                 if (resizable != null)
                 {
@@ -337,11 +377,50 @@ namespace OutOfScale
 
             if (Physics.Raycast(ray, out RaycastHit hit, 1000f, raycastMask))
             {
-                return hit.collider.GetComponent<ResizableObject>() != null
-                       && hit.distance <= range;
+                ResizableObject resizable =
+                    hit.collider.GetComponent<ResizableObject>();
+
+                MoveableObject moveable =
+                    hit.collider.GetComponentInParent<MoveableObject>();
+
+                if (moveable != null && moveable.isBeingHeld)
+                    return false;
+
+                return resizable != null &&
+                       hit.distance <= range;
             }
 
             return false;
+        }
+        private bool IsPlayerAboveObject()
+        {
+            if (playerTransform == null || currentTarget == null)
+                return false;
+
+            if (Physics.Raycast(
+                playerTransform.position,
+                Vector3.down,
+                out RaycastHit hit,
+                playerObjectCheckDistance,
+                resizeBlockLayers,
+                QueryTriggerInteraction.Ignore))
+            {
+                ResizableObject objectBelow =
+                    hit.collider.GetComponentInParent<ResizableObject>();
+
+                return objectBelow == currentTarget;
+            }
+
+            return false;
+        }
+        private void TriggerResizeBlockedFeedback()
+        {
+            if (Time.time - lastBlockedFeedbackTime < 0.15f)
+                return;
+
+            lastBlockedFeedbackTime = Time.time;
+
+            TriggerNoFeedback();
         }
 
     }

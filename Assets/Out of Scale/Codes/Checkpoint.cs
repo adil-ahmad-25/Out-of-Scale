@@ -9,6 +9,9 @@ public class Checkpoint : MonoBehaviour
 
     public Transform spawnDirection;
 
+    [Header("Audio")]
+    public AudioClip checkpointSound;
+
     private void Start()
     {
         meshRenderer = GetComponent<MeshRenderer>();
@@ -25,6 +28,14 @@ public class Checkpoint : MonoBehaviour
                 transform.position,
                 spawnDirection.rotation
             );
+
+            if (checkpointSound != null)
+            {
+                AudioSource.PlayClipAtPoint(
+                    checkpointSound,
+                    transform.position
+                );
+            }
         }
     }
 

@@ -6,6 +6,7 @@ namespace OutOfScale
     [RequireComponent(typeof(Rigidbody))]
     public class ResizableObject : MonoBehaviour
     {
+        public bool allowScaling = true;
         [Header("Scaling")]
         public float minScale = 0.5f;
         public float maxScale = 5f;
@@ -41,6 +42,15 @@ namespace OutOfScale
         {
             player = FindFirstObjectByType<FPSController>();
 
+            if (minScale == 1f && maxScale == 1f)
+            {
+                allowScaling = false;
+            }
+            else
+            {
+                allowScaling = true;
+            }
+
             originalScale = transform.localScale;
 
             rb = GetComponent<Rigidbody>();
@@ -59,7 +69,7 @@ namespace OutOfScale
 
             originalMass = rb.mass;
         }
-
+        
         private void UpdateMass()
         {
             rb.mass = originalMass * Mathf.Pow(scaleMultiplier, 2);
@@ -77,6 +87,11 @@ namespace OutOfScale
 
         private void Resize(float delta)
         {
+            EnablePhysicsOnInteract activator =
+                GetComponent<EnablePhysicsOnInteract>();
+
+            activator?.ActivatePhysics();
+
             bool groundedBeforeResize = IsGrounded();
             float oldBottomY = 0f;
 
