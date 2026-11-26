@@ -1,9 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-
-
-
 namespace OutOfScale
 {
     public class UltraGlove : MonoBehaviour
@@ -100,22 +97,13 @@ namespace OutOfScale
 
 
         private FPSController player;
-
-
-        private Quaternion heldRotation;
-        private Vector3 heldStartForward;
-
+        private Quaternion rotationOffset;
 
         private Quaternion targetRotation;
         private Quaternion overshootRotation;
         private bool isRotationAnimating;
         private float rotationAnimTime;
         private Quaternion startRotation;
-
-
-
-
-
 
         void Start()
         {
@@ -140,9 +128,6 @@ namespace OutOfScale
             }
         }
 
-
-
-
         void Update()
         {
             if (PauseMenu.IsPaused) return;
@@ -156,15 +141,9 @@ namespace OutOfScale
                     ReleaseObject();
             }
 
-
-
-
             if (heldObject != null)
             {
                 float scroll = Mouse.current.scroll.ReadValue().y;
-
-
-
 
                 currentHoldDistance += scroll * scrollDistanceSpeed;
                 currentHoldDistance = Mathf.Clamp(
@@ -173,44 +152,28 @@ namespace OutOfScale
                     maxHoldDistance
                     );
 
-
-
-
                 if (Keyboard.current.qKey.wasPressedThisFrame)
                 {
-                    QueueRotation(Vector3.up, rotationIncrement);
+                    QueueCameraRelativeRotation(playerCamera.transform.up, 45f);
                 }
-
 
                 if (Keyboard.current.eKey.wasPressedThisFrame)
                 {
-                    QueueRotation(Vector3.up, -rotationIncrement);
+                    QueueCameraRelativeRotation(playerCamera.transform.up, -45f);
                 }
-
 
                 if (Keyboard.current.rKey.wasPressedThisFrame)
                 {
-                    QueueRotation(
-                        playerCamera.transform.right,
-                        rotationIncrement
-                    );
+                    QueueCameraRelativeRotation(playerCamera.transform.right, 45f);
                 }
-
 
                 if (Keyboard.current.fKey.wasPressedThisFrame)
                 {
-                    QueueRotation(
-                        playerCamera.transform.right,
-                        -rotationIncrement
-                    );
+                    QueueCameraRelativeRotation(playerCamera.transform.right, -45f);
                 }
 
 
                 UpdateRotationAnimation();
-
-
-                heldObject.MoveRotation(heldRotation);
-
 
                 // Servo whirr while any rotate key is held
                 var kb = Keyboard.current;
@@ -241,9 +204,28 @@ namespace OutOfScale
             }
 
 
+            Collider heldCol = GetSizeCollider();
+
+            float extraDistance = 0f;
+
+            if (heldCol != null)
+            {
+                Bounds b = heldCol.bounds;
+
+                float radius =
+                    Mathf.Max(
+                        b.extents.x,
+                        b.extents.y,
+                        b.extents.z
+                    );
+
+                extraDistance = radius;
+            }
+
             Vector3 targetPosition =
                 playerCamera.transform.position +
-                playerCamera.transform.forward * currentHoldDistance;
+                playerCamera.transform.forward *
+                (currentHoldDistance + extraDistance);
 
 
             if (PipeGuide.CurrentGuide != null)
@@ -262,6 +244,7 @@ namespace OutOfScale
             heldObject.linearVelocity =
                 direction * followSpeed;
 
+            heldObject.MoveRotation(rotationOffset);
 
             if (energyBeam != null)
             {
@@ -284,7 +267,6 @@ namespace OutOfScale
         void GrabObject()
         {
             SetHandClosed(true);
-
 
             if (heldObject != null)
                 return;
@@ -358,6 +340,16 @@ namespace OutOfScale
 
                 heldObject = rb;
 
+                CapsuleCollider playerCol =
+                    player.GetComponent<CapsuleCollider>();
+
+                if (playerCol != null)
+                {
+                    foreach (Collider c in heldObject.GetComponentsInChildren<Collider>())
+                    {
+                        Physics.IgnoreCollision(playerCol, c, true);
+                    }
+                }
 
                 EnablePhysicsOnInteract activator =
                     rb.GetComponent<EnablePhysicsOnInteract>();
@@ -373,13 +365,20 @@ namespace OutOfScale
                 euler.y = Mathf.Round(euler.y / 90f) * 90f;
                 euler.z = Mathf.Round(euler.z / 90f) * 90f;
 
+                // Snap to nearest world 90°
+                Quaternion snappedRotation = Quaternion.Euler(
+                    Mathf.Round(euler.x / 90f) * 90f,
+                    Mathf.Round(euler.y / 90f) * 90f,
+                    Mathf.Round(euler.z / 90f) * 90f
+                );
 
-                heldObject.rotation = Quaternion.Euler(euler);
+                heldObject.rotation = snappedRotation;
 
+                rotationOffset = snappedRotation;
 
-                heldRotation = heldObject.rotation;
-                targetRotation = heldRotation;
-
+                startRotation = rotationOffset;
+                targetRotation = rotationOffset;
+                overshootRotation = rotationOffset;
 
                 currentHoldDistance = Mathf.Clamp(
                     hit.distance,
@@ -437,25 +436,29 @@ namespace OutOfScale
             }
         }
 
-
-
-
         void ReleaseObject()
         {
             SetHandClosed(false);
 
+            if (heldObject != null)
+            {
+                CapsuleCollider playerCol =
+                    player.GetComponent<CapsuleCollider>();
+
+                if (playerCol != null)
+                {
+                    foreach (Collider c in heldObject.GetComponentsInChildren<Collider>())
+                    {
+                        Physics.IgnoreCollision(playerCol, c, false);
+                    }
+                }
+            }
 
             if (heldObject == null)
                 return;
 
-
-
-
             heldObject.useGravity = true;
             heldObject.constraints = originalConstraints;
-
-
-
 
             if (heldMoveable != null)
             {
@@ -490,9 +493,6 @@ namespace OutOfScale
                 energyBeam.widthMultiplier = 1f;
             }
         }
-
-
-
 
         public void ForceRelease()
         {
@@ -648,28 +648,25 @@ namespace OutOfScale
             noFeedbackTimer = noRotationDuration;
         }
 
-
         private void QueueRotation(Vector3 axis, float angle)
         {
-            startRotation = heldRotation;
             if (isRotationAnimating)
                 return;
 
+            startRotation = rotationOffset;
 
-            Quaternion targetStep =
+            Quaternion step =
                 Quaternion.AngleAxis(angle, axis);
 
-
-            targetRotation = targetStep * heldRotation;
-            targetRotation = SnapRotationTo45(targetRotation);
-
+            targetRotation =
+                rotationOffset * step;
 
             overshootRotation =
+                rotationOffset *
                 Quaternion.AngleAxis(
                     angle + Mathf.Sign(angle) * rotationOvershoot,
                     axis
-                ) * heldRotation;
-
+                );
 
             rotationAnimTime = 0f;
             isRotationAnimating = true;
@@ -681,57 +678,99 @@ namespace OutOfScale
             if (!isRotationAnimating)
                 return;
 
-
             rotationAnimTime += Time.deltaTime;
 
-
-            float overshootPhase = rotationDuration * 0.6f;
-
+            float overshootPhase =
+                rotationDuration * 0.6f;
 
             if (rotationAnimTime < overshootPhase)
             {
-                float t = rotationAnimTime / overshootPhase;
+                float t =
+                    rotationAnimTime / overshootPhase;
 
-
-                heldRotation = Quaternion.Slerp(
-                    startRotation,
-                    overshootRotation,
-                    t
-                );
+                rotationOffset =
+                    Quaternion.Slerp(
+                        startRotation,
+                        overshootRotation,
+                        t
+                    );
             }
             else if (rotationAnimTime < rotationDuration)
             {
-                float t = (rotationAnimTime - overshootPhase) /
-                          (rotationDuration - overshootPhase);
+                float t =
+                    (rotationAnimTime - overshootPhase) /
+                    (rotationDuration - overshootPhase);
 
-
-                heldRotation = Quaternion.Slerp(
-                    overshootRotation,
-                    targetRotation,
-                    t
-                );
+                rotationOffset =
+                    Quaternion.Slerp(
+                        overshootRotation,
+                        targetRotation,
+                        t
+                    );
             }
             else
             {
-                heldRotation = SnapRotationTo45(targetRotation);
-                targetRotation = heldRotation;
+                rotationOffset = SnapTo45Degrees(targetRotation);
+                targetRotation = rotationOffset;
+
                 isRotationAnimating = false;
             }
 
-
-            heldObject.MoveRotation(heldRotation);
         }
 
+        private void QueueCameraRelativeRotation(Vector3 cameraAxis, float angle)
+        {
+            if (isRotationAnimating)
+                return;
 
-        private Quaternion SnapRotationTo45(Quaternion rotation)
+            startRotation = rotationOffset;
+
+            Vector3 right = rotationOffset * Vector3.right;
+            Vector3 up = rotationOffset * Vector3.up;
+            Vector3 forward = rotationOffset * Vector3.forward;
+
+            float dotRight = Mathf.Abs(Vector3.Dot(cameraAxis, right));
+            float dotUp = Mathf.Abs(Vector3.Dot(cameraAxis, up));
+            float dotForward = Mathf.Abs(Vector3.Dot(cameraAxis, forward));
+
+            Vector3 chosenAxis;
+
+            if (dotRight > dotUp && dotRight > dotForward)
+            {
+                chosenAxis = right * Mathf.Sign(Vector3.Dot(cameraAxis, right));
+            }
+            else if (dotUp > dotForward)
+            {
+                chosenAxis = up * Mathf.Sign(Vector3.Dot(cameraAxis, up));
+            }
+            else
+            {
+                chosenAxis = forward * Mathf.Sign(Vector3.Dot(cameraAxis, forward));
+            }
+
+            Quaternion step =
+                Quaternion.AngleAxis(angle, chosenAxis);
+
+            targetRotation =
+                SnapTo45Degrees(step * rotationOffset);
+
+            overshootRotation =
+                Quaternion.AngleAxis(
+                    angle + Mathf.Sign(angle) * rotationOvershoot,
+                    chosenAxis
+                ) * rotationOffset;
+
+            rotationAnimTime = 0f;
+            isRotationAnimating = true;
+        }
+
+        private Quaternion SnapTo45Degrees(Quaternion rotation)
         {
             Vector3 euler = rotation.eulerAngles;
-
 
             euler.x = Mathf.Round(euler.x / 45f) * 45f;
             euler.y = Mathf.Round(euler.y / 45f) * 45f;
             euler.z = Mathf.Round(euler.z / 45f) * 45f;
-
 
             return Quaternion.Euler(euler);
         }

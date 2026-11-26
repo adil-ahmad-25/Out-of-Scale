@@ -501,8 +501,8 @@ MonoBehaviour:
   closedHandModel: {fileID: 2148184202833558006}
   grabDistance: 8
   followSpeed: 25
-  defaultHoldDistance: 3.5
-  minHoldDistance: 3.5
+  defaultHoldDistance: 2
+  minHoldDistance: 2
   maxHoldDistance: 7
   scrollDistanceSpeed: 0.2
   rotationLerpSpeed: 0
@@ -658,6 +658,7 @@ GameObject:
   - component: {fileID: 2343933229001072300}
   - component: {fileID: 8708071144076071113}
   - component: {fileID: 5541200930017001}
+  - component: {fileID: 5892538906754981970}
   m_Layer: 3
   m_Name: Player (1)
   m_TagString: Player
@@ -787,6 +788,29 @@ MonoBehaviour:
   pickup: glove_pickup
   drop: glove_drop
   rotateLoop: glove_rotate_loop
+--- !u!136 &5892538906754981970
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6005068579707701073}
+  m_Material: {fileID: 13400000, guid: 9cba26d4b5711ab44916bcabf018afea, type: 2}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.28
+  m_Height: 1
+  m_Direction: 2
+  m_Center: {x: 0, y: -0.79, z: -0.11}
 --- !u!1 &8066031862143765714
 GameObject:
   m_ObjectHideFlags: 0

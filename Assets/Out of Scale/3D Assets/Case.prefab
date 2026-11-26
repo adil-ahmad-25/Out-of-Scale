@@ -129,7 +129,120 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6c0f40051963e344297732d171f71395, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6553677965843858532}
+    - targetCorrespondingSourceObject: {fileID: 7068066531906303913, guid: 6c0f40051963e344297732d171f71395, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4948227772321747089}
+    - targetCorrespondingSourceObject: {fileID: -6450132426753169724, guid: 6c0f40051963e344297732d171f71395, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2529613798367439232}
+    - targetCorrespondingSourceObject: {fileID: 5128007778349862821, guid: 6c0f40051963e344297732d171f71395, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5617978399087426647}
+    - targetCorrespondingSourceObject: {fileID: 5818940659008418004, guid: 6c0f40051963e344297732d171f71395, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1078473935154209910}
+    - targetCorrespondingSourceObject: {fileID: 28740548379122542, guid: 6c0f40051963e344297732d171f71395, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1933137080007951101}
+    - targetCorrespondingSourceObject: {fileID: -2862678465182927926, guid: 6c0f40051963e344297732d171f71395, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3192909765976111732}
   m_SourcePrefab: {fileID: 100100000, guid: 6c0f40051963e344297732d171f71395, type: 3}
+--- !u!1 &250037875233114303 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5128007778349862821, guid: 6c0f40051963e344297732d171f71395, type: 3}
+  m_PrefabInstance: {fileID: 4923006108099020570}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5617978399087426647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 250037875233114303}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a1ee6ddffec36242958394dc834f895, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoRotate
+  rotationAxis: {x: 0, y: 0, z: 1}
+  rotationSpeed: 120
+--- !u!1 &1482529028099553230 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5818940659008418004, guid: 6c0f40051963e344297732d171f71395, type: 3}
+  m_PrefabInstance: {fileID: 4923006108099020570}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1078473935154209910
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1482529028099553230}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a1ee6ddffec36242958394dc834f895, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoRotate
+  rotationAxis: {x: 0, y: 0, z: 1}
+  rotationSpeed: 90
+--- !u!1 &2024296438565860560 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -2862678465182927926, guid: 6c0f40051963e344297732d171f71395, type: 3}
+  m_PrefabInstance: {fileID: 4923006108099020570}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3192909765976111732
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2024296438565860560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a1ee6ddffec36242958394dc834f895, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoRotate
+  rotationAxis: {x: 0, y: 1, z: 0}
+  rotationSpeed: 60
+--- !u!1 &2757565167524393139 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7068066531906303913, guid: 6c0f40051963e344297732d171f71395, type: 3}
+  m_PrefabInstance: {fileID: 4923006108099020570}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4948227772321747089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2757565167524393139}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a1ee6ddffec36242958394dc834f895, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoRotate
+  rotationAxis: {x: 0, y: 0, z: 1}
+  rotationSpeed: 90
+--- !u!1 &4914584535692975220 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 28740548379122542, guid: 6c0f40051963e344297732d171f71395, type: 3}
+  m_PrefabInstance: {fileID: 4923006108099020570}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1933137080007951101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4914584535692975220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a1ee6ddffec36242958394dc834f895, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoRotate
+  rotationAxis: {x: 0, y: 0, z: 1}
+  rotationSpeed: 150
 --- !u!1 &5229644715625757259 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 6c0f40051963e344297732d171f71395, type: 3}
@@ -195,6 +308,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faf5679b7813ebc4983af56f344c0943, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ResizableObject
+  allowScaling: 1
   minScale: 0.8
   maxScale: 3
   scaleSpeed: 4
@@ -268,3 +382,22 @@ MonoBehaviour:
   minImpactSpeed: 1.5
   fullVolumeSpeed: 6
   silentWhileHeld: 1
+--- !u!1 &7074734192385597918 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -6450132426753169724, guid: 6c0f40051963e344297732d171f71395, type: 3}
+  m_PrefabInstance: {fileID: 4923006108099020570}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2529613798367439232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7074734192385597918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a1ee6ddffec36242958394dc834f895, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoRotate
+  rotationAxis: {x: 0, y: 0, z: 1}
+  rotationSpeed: 7.5
