@@ -5,14 +5,18 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Out of Scale/MainMenu.unity
     guid: 082ab249d16bb4d4d98fe47594944752
-  - enabled: 1
+  - enabled: 0
     path: Assets/Out of Scale/OutOfScale.unity
     guid: af66bcbfab9b046489256cb252d835ad
-  - enabled: 1
+  - enabled: 0
     path: Assets/Out of Scale/OutOfScale 1.unity
-    guid: 2e2448dc91736494288e117db75408f0
+    guid: be56a9c281281844093722a02eaa4b17
+  - enabled: 1
+    path: Assets/Out of Scale/OutOfScale Final.unity
+    guid: 34fb80252a0b9c74990193329bd7a135
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 1a5871f177e4efa43b4c9c4030f18667, type: 2}

@@ -53,9 +53,8 @@ MonoBehaviour:
   shootPoint: {fileID: 4932998527655613955}
   laserLine: {fileID: 3305615866722126398}
   range: 10
-  growSound: {fileID: 0}
-  shrinkSound: {fileID: 0}
-  beamLoop: {fileID: 0}
+  startSound: {fileID: 0}
+  zoomLoop: {fileID: 0}
   greenLaserMaterial: {fileID: 2100000, guid: 69d4bb99777d61f4bb9734d7274fc672, type: 2}
   redLaserMaterial: {fileID: 2100000, guid: 2100cf8f20f954d4e803f3dc5172bf65, type: 2}
   gunVisual: {fileID: 6730397686074760503}
@@ -335,7 +334,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5044809463679675956}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0.00000008940696, y: -0.0000000745058, z: -0.000000027939674, w: 1}
   m_LocalPosition: {x: -0.003, y: 1.088, z: 0.3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -500,13 +499,16 @@ MonoBehaviour:
   playerCamera: {fileID: 4794864238858983349}
   openHandModel: {fileID: 4090422281170130870}
   closedHandModel: {fileID: 2148184202833558006}
-  grabDistance: 6
+  grabDistance: 8
   followSpeed: 25
-  defaultHoldDistance: 3.5
-  minHoldDistance: 3.5
+  defaultHoldDistance: 2
+  minHoldDistance: 2
   maxHoldDistance: 7
   scrollDistanceSpeed: 0.2
-  rotationSpeed: 100
+  rotationLerpSpeed: 0
+  rotationIncrement: 45
+  rotationOvershoot: 10
+  rotationDuration: 0.3
   glovePoint: {fileID: 8008289990641974474}
   energyBeam: {fileID: 8504406300577056611}
   pickupSound: {fileID: 0}
@@ -515,8 +517,8 @@ MonoBehaviour:
   gloveVisual: {fileID: 1300748138403840329}
   maxWeightPull: 0.05
   pullReturnSpeed: 5
-  beamPulseSpeed: 8
-  beamPulseAmount: 0.15
+  beamPulseSpeed: 3
+  beamPulseAmount: 2
   moveShakeAmount: 0.005
   moveShakeThreshold: 2
   noRotationAngle: 15
@@ -656,6 +658,7 @@ GameObject:
   - component: {fileID: 2343933229001072300}
   - component: {fileID: 8708071144076071113}
   - component: {fileID: 5541200930017001}
+  - component: {fileID: 5892538906754981970}
   m_Layer: 3
   m_Name: Player (1)
   m_TagString: Player
@@ -671,7 +674,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6005068579707701073}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.70710605, z: -0, w: 0.70710754}
+  m_LocalRotation: {x: -0, y: -0.7071068, z: 0, w: -0.7071068}
   m_LocalPosition: {x: -38.68, y: 39.71, z: -8.33}
   m_LocalScale: {x: 1.3, y: 1.3, z: 1.3}
   m_ConstrainProportionsScale: 0
@@ -757,6 +760,57 @@ MonoBehaviour:
   groundCheck: {fileID: 45202858638242439}
   groundCheckRadius: 0.2
   objectUnderPlayer: {fileID: 0}
+--- !u!114 &5541200930017001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6005068579707701073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86335c259ea540a19a4bb2bf159cae05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.PlayerAudio
+  footstep: footstep_wood
+  stepDistance: 2
+  minStepSpeed: 0.5
+  jump: jump
+  land: land
+  minAirTime: 0.2
+  hardLandingSpeed: 12
+  gun: {fileID: 0}
+  gunStart: gun_start
+  gunZoomLoop: gun_zoom_loop
+  growPitch: 1.15
+  shrinkPitch: 0.8
+  glove: {fileID: 0}
+  pickup: glove_pickup
+  drop: glove_drop
+  rotateLoop: glove_rotate_loop
+--- !u!136 &5892538906754981970
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6005068579707701073}
+  m_Material: {fileID: 13400000, guid: 9cba26d4b5711ab44916bcabf018afea, type: 2}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.28
+  m_Height: 1
+  m_Direction: 2
+  m_Center: {x: 0, y: -0.79, z: -0.11}
 --- !u!1 &8066031862143765714
 GameObject:
   m_ObjectHideFlags: 0
@@ -1491,15 +1545,3 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c9d7e28c41b070548931a5ef702b3083, type: 3}
   m_PrefabInstance: {fileID: 6552056259722722012}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &5541200930017001
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6005068579707701073}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 86335c259ea540a19a4bb2bf159cae05, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.PlayerAudio

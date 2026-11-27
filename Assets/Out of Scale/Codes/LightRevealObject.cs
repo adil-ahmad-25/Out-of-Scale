@@ -8,6 +8,7 @@ public class LightRevealObject : MonoBehaviour
     [SerializeField] private float revealDistance = 5f;
 
     [SerializeField] private Collider objectCollider;
+    [SerializeField] private Rigidbody objectRigidbody;
 
     private Renderer[] childRenderers;
 
@@ -15,11 +16,7 @@ public class LightRevealObject : MonoBehaviour
     {
         childRenderers = GetComponentsInChildren<Renderer>();
 
-        foreach (Renderer r in childRenderers)
-            r.enabled = false;
-
-        if (objectCollider != null)
-            objectCollider.enabled = false;
+        SetActiveState(false);
     }
 
     private void Update()
@@ -36,10 +33,18 @@ public class LightRevealObject : MonoBehaviour
             distance <= revealDistance &&
             puzzleLight.intensity >= revealIntensity;
 
+        SetActiveState(revealed);
+    }
+
+    private void SetActiveState(bool active)
+    {
         foreach (Renderer r in childRenderers)
-            r.enabled = revealed;
+            r.enabled = active;
 
         if (objectCollider != null)
-            objectCollider.enabled = revealed;
+            objectCollider.enabled = active;
+
+        if (objectRigidbody != null)
+            objectRigidbody.isKinematic = !active;
     }
 }

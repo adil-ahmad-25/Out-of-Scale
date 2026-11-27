@@ -68,6 +68,9 @@ PrefabInstance:
       addedObject: {fileID: 2399492641638545367}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 40b987ca205f4c245b455a9c386e0aa3, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 1996386453587291184}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 40b987ca205f4c245b455a9c386e0aa3, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 2354308059571555327}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 40b987ca205f4c245b455a9c386e0aa3, type: 3}
       insertIndex: -1
@@ -129,9 +132,28 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 2
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
+--- !u!114 &1996386453587291184
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7942493821389774905}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faf5679b7813ebc4983af56f344c0943, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ResizableObject
+  allowScaling: 1
+  minScale: 0.5
+  maxScale: 5
+  scaleSpeed: 2
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 192
 --- !u!114 &2354308059571555327
 MonoBehaviour:
   m_ObjectHideFlags: 0

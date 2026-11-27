@@ -1,6 +1,7 @@
 using OutOfScale;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class CheckpointManager : MonoBehaviour
 {
@@ -8,7 +9,7 @@ public class CheckpointManager : MonoBehaviour
 
     private Vector3 lastCheckpointPosition;
     private Quaternion lastCheckpointRotation;
-    private bool checkpointSaved = false;
+    private bool checkpointSaved;
 
     private void Awake()
     {
@@ -25,7 +26,16 @@ public class CheckpointManager : MonoBehaviour
         }
     }
 
-    private void Start()
+    public void SetCheckpoint(Vector3 position, Quaternion rotation)
+    {
+        lastCheckpointPosition = position;
+        lastCheckpointRotation = rotation;
+        checkpointSaved = true;
+
+        Debug.Log("Checkpoint Saved: " + position);
+    }
+
+    public void ReloadFromCheckpoint()
     {
         if (!checkpointSaved)
         {
@@ -34,55 +44,73 @@ public class CheckpointManager : MonoBehaviour
             if (player != null)
             {
                 lastCheckpointPosition = player.transform.position;
+                lastCheckpointRotation = player.transform.rotation;
             }
         }
-    }
 
-    public void SetCheckpoint(Vector3 position, Quaternion rotation)
-    {
-        lastCheckpointPosition = position;
-        lastCheckpointRotation = rotation;
-        checkpointSaved = true;
-
-        Debug.Log("CHECKPOINT SAVED: " + lastCheckpointPosition);
-    }
-
-    public void ReloadFromCheckpoint()
-    {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        Invoke(nameof(MovePlayerToCheckpoint), 0.1f);
+        if (checkpointSaved)
+        {
+            StartCoroutine(RestorePlayer());
+        }
     }
 
-    private void MovePlayerToCheckpoint()
+    private IEnumerator RestorePlayer()
     {
-        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (!checkpointSaved)
+            yield break;
 
-        if (player != null)
+        GameObject player = null;
+
+        float timeout = 5f;
+
+        while (player == null && timeout > 0)
         {
-            player.transform.position = lastCheckpointPosition;
-
-            Rigidbody rb = player.GetComponent<Rigidbody>();
-
-            if (rb != null)
-            {
-                rb.linearVelocity = Vector3.zero;
-                rb.angularVelocity = Vector3.zero;
-            }
-
-            FPSController controller =
-                player.GetComponent<FPSController>();
-
-            if (controller != null)
-            {
-                controller.SetLookRotation(lastCheckpointRotation);
-            }
-
-            Debug.Log("MOVED PLAYER TO " + lastCheckpointPosition);
+            player = GameObject.FindGameObjectWithTag("Player");
+            timeout -= Time.deltaTime;
+            yield return null;
         }
+
+        if (player == null)
+        {
+            Debug.LogError("Player not found after scene load!");
+            yield break;
+        }
+
+        CharacterController cc = player.GetComponent<CharacterController>();
+        if (cc != null)
+            cc.enabled = false;
+
+        Rigidbody rb = player.GetComponent<Rigidbody>();
+        if (rb != null)
+        {
+            rb.isKinematic = true;
+            rb.position = lastCheckpointPosition;
+            rb.rotation = lastCheckpointRotation;
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+            rb.isKinematic = false;
+        }
+        else
+        {
+            player.transform.SetPositionAndRotation(
+                lastCheckpointPosition,
+                lastCheckpointRotation
+            );
+        }
+
+        if (cc != null)
+            cc.enabled = true;
+
+        FPSController controller = player.GetComponent<FPSController>();
+        if (controller != null)
+            controller.SetLookRotation(lastCheckpointRotation);
+
+        Debug.Log("Player restored to checkpoint");
     }
 
     private void OnDestroy()
