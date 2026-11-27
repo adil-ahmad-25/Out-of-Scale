@@ -39,6 +39,8 @@ namespace OutOfScale.SceneMerge
             return new Vector3(MapX(p.x), p.y + Dy, MapZ(p.z));
         }
 
+        const float EdgeBand = 0.5f;
+
         static float Piecewise(float v, float s0, float s1, float t0, float t1, bool flip, List<Vector2> knots)
         {
             var nodes = new List<Vector2> { new Vector2(s0, flip ? t1 : t0) };
@@ -49,6 +51,18 @@ namespace OutOfScale.SceneMerge
                     if (k.x > last.x + 0.05f && k.x < s1 - 0.05f && k.y > last.y + 0.05f && k.y < t1 - 0.05f) nodes.Add(k);
                 }
             nodes.Add(new Vector2(s1, flip ? t0 : t1));
+
+            // Within EdgeBand of each wall, distances to the wall are kept as they are: what stands against a wall (a door, a
+            // cabinet, a pipe along it) stays against it, and only the middle of the room stretches.
+            float sign = flip ? -1f : 1f;
+            if (s1 - s0 > 4f * EdgeBand && Mathf.Abs(t1 - t0) > 4f * EdgeBand)
+            {
+                var first = new Vector2(s0 + EdgeBand, nodes[0].y + sign * EdgeBand);
+                var last = new Vector2(s1 - EdgeBand, nodes[nodes.Count - 1].y - sign * EdgeBand);
+                if (first.x < nodes[1].x - 0.05f && (flip ? first.y > nodes[1].y + 0.05f : first.y < nodes[1].y - 0.05f)) nodes.Insert(1, first);
+                Vector2 before = nodes[nodes.Count - 2];
+                if (last.x > before.x + 0.05f && (flip ? last.y < before.y - 0.05f : last.y > before.y + 0.05f)) nodes.Insert(nodes.Count - 1, last);
+            }
 
             int at = 0;
             while (at < nodes.Count - 2 && v > nodes[at + 1].x) at++;
@@ -177,6 +191,8 @@ namespace OutOfScale.SceneMerge
             FindKit();
             ProcessCandidates(otherScene);
             PlanWalls();
+            FinishPipes();
+            PushOffWalls();
             WriteNotes();
         }
 
@@ -514,7 +530,8 @@ namespace OutOfScale.SceneMerge
                 if (p.y < m.S.Floor - 5f || p.y > m.S.Floor + RoomHeight) continue;
                 float dx = Mathf.Max(m.S.X0 - p.x, p.x - m.S.X1, 0f), dz = Mathf.Max(m.S.Z0 - p.z, p.z - m.S.Z1, 0f);
                 float distance = Mathf.Sqrt(dx * dx + dz * dz);
-                if (distance >= bestDistance || !FloorUnder(p + m.Shift, NearReach)) continue;
+                // Something hung under a floor (a vent below a room) counts too: a base floor just above it shows the part is there.
+                if (distance >= bestDistance || (!FloorUnder(p + m.Shift, NearReach) && !FloorUnder(p + m.Shift + Vector3.up * 5f, NearReach))) continue;
                 bestDistance = distance;
                 best = m;
             }
@@ -535,8 +552,9 @@ namespace OutOfScale.SceneMerge
 
         /// <summary>
         /// The matched room a point of the other scene belongs to. Where it is within reach of two rooms (an object sitting at the
-        /// shared edge), the room whose shift is the one the merge's aligner gave this object wins, then the room most of the
-        /// object's bounds lie in. A point far above a room's floor (a roof slab) is not in that room.
+        /// shared edge), the room clearly holding most of the object wins, then the room the point is inside, then the room
+        /// moved the way the merge's aligner moved the object, then the larger share. A point far above a room's floor (a roof
+        /// slab) is not in that room.
         /// </summary>
         RoomMap MapAt(Vector3 p, bool mirrored, Vector3? preferred = null, Bounds? size = null)
         {
@@ -554,17 +572,30 @@ namespace OutOfScale.SceneMerge
             if (candidates.Count == 0) return null;
             if (candidates.Count == 1) return candidates[0];
 
-            List<RoomMap> pool = candidates;
-            if (preferred.HasValue)
+            // An object that clearly lies in one room goes with that room, whatever shift the aligner guessed for it
+            // (a pipe along the wall between two parts that move differently).
+            if (size.HasValue)
             {
-                List<RoomMap> same = candidates.Where(m => SameShift(m, preferred.Value)).ToList();
-                if (same.Count > 0) pool = same;
+                float area = Mathf.Max(0.01f, size.Value.size.x * size.Value.size.z);
+                RoomMap most = null;
+                float first = 0f, second = 0f;
+                foreach (RoomMap m in candidates)
+                {
+                    float share = Overlap(size.Value, m.S) / area;
+                    if (share > first) { second = first; first = share; most = m; }
+                    else if (share > second) second = share;
+                }
+                if (most != null && first >= 0.6f && second <= first * 0.5f) return most;
             }
-            if (pool == candidates)
+
+            // A room the point is inside beats one it is only close to; among those, the aligner's shift breaks the tie.
+            List<RoomMap> pool = candidates;
+            List<RoomMap> inside = candidates.Where(m => away[m] <= 0.001f).ToList();
+            if (inside.Count > 0) pool = inside;
+            if (preferred.HasValue && pool.Count > 1)
             {
-                // Without a shift to go by, a room the point is inside beats one it is only close to.
-                List<RoomMap> inside = candidates.Where(m => away[m] <= 0.001f).ToList();
-                if (inside.Count > 0) pool = inside;
+                List<RoomMap> same = pool.Where(m => SameShift(m, preferred.Value)).ToList();
+                if (same.Count > 0) pool = same;
             }
             if (pool.Count == 1) return pool[0];
 
@@ -712,10 +743,20 @@ namespace OutOfScale.SceneMerge
             kitRef = byKind[best].First(Upright);
             log.AppendLine("wall kit: " + best + ", " + byKind[best].Count + " pieces along matched rooms");
 
-            // The kit's size in its own units, so a copy can be fitted to any length and height.
-            Matrix4x4 toLocal = kitRef.Go.transform.worldToLocalMatrix;
+            // The kit's size in its own units, so a copy can be fitted to any length and height. Copies are made whole, as the
+            // prefab makes them (the merge drops parts a piece had removed), so the size is measured on a whole copy of the prefab.
+            GameObject asset = PrefabUtility.GetCorrespondingObjectFromSource(kitRef.Go);
+            GameObject whole = asset != null ? (GameObject)PrefabUtility.InstantiatePrefab(asset, kitRef.Go.scene) : null;
+            GameObject measured = whole ?? kitRef.Go;
+            if (whole != null)
+            {
+                whole.hideFlags = HideFlags.HideAndDontSave;
+                whole.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+                whole.transform.localScale = Vector3.one;
+            }
+            Matrix4x4 toLocal = measured.transform.worldToLocalMatrix;
             bool any = false;
-            foreach (Renderer r in kitRef.Go.GetComponentsInChildren<Renderer>())
+            foreach (Renderer r in measured.GetComponentsInChildren<Renderer>())
             {
                 if (r is ParticleSystemRenderer) continue;
                 Box box = Box.FromRenderer(r);
@@ -734,6 +775,7 @@ namespace OutOfScale.SceneMerge
                     }
                 }
             }
+            if (whole != null) UnityEngine.Object.DestroyImmediate(whole);
             if (!any)
             {
                 kitRef = null;
@@ -741,16 +783,9 @@ namespace OutOfScale.SceneMerge
             }
             kitLongIndex = kitLocal.size.x * Mathf.Abs(kitRef.LocalScale.x) > kitLocal.size.z * Mathf.Abs(kitRef.LocalScale.z) ? 0 : 2;
 
-            // Which way the kit's good face looks in the source room: the thin local axis and sign that point into the room.
+            // Copies keep the prefab's own facing, turned only to lie along the wall they replace, as the other scene's
+            // pieces do. (Turning each copy to face "into" its room flipped half the walls against the reference merge.)
             kitInward = Vector3.zero;
-            RoomMap refMap = kitAlong[kitRef.Id].FirstOrDefault();
-            if (refMap != null)
-            {
-                int refSide = SideOf(kitRef.WallBounds, refMap.S, 1.5f, out float rlo, out float rhi);
-                Vector3 thin = kitLongIndex == 2 ? Vector3.right : Vector3.forward;
-                Vector3 world = kitRef.Rotation * Vector3.Scale(kitRef.LocalScale, thin);
-                if (refSide >= 0) kitInward = thin * (Vector3.Dot(world, Inward(refSide)) >= 0f ? 1f : -1f);
-            }
 
             // A room uses the kit if kit pieces cover enough of its edges.
             foreach (RoomMap m in maps)
@@ -909,11 +944,170 @@ namespace OutOfScale.SceneMerge
                 }
                 FitIn(u, m, lo != null, ao, preferred);
             }
+            placedUnits = found;
+        }
+
+        List<PlanUnit> placedUnits = new List<PlanUnit>();
+
+        /// <summary>The box each fitted or moved object fills where it lands.</summary>
+        readonly Dictionary<long, Bounds> placedBox = new Dictionary<long, Bounds>();
+
+        /// <summary>The base walls swapped for the kit: the old wall's box, the room side it faces, and its new top.</summary>
+        readonly List<(Bounds Wall, int Side, float Top)> newWalls = new List<(Bounds, int, float)>();
+
+        const float FlatDepth = 0.9f;
+        const float MostPushOut = 0.4f;
+
+        /// <summary>
+        /// A flat piece (a door with its frame, a panel, a picture) whose back sinks into the face of a swapped wall is pushed
+        /// out until it sits on the wall. In the other scene its back often filled a gap in that scene's wall, which the base
+        /// wall does not have, so the new wall would cover it.
+        /// </summary>
+        void PushOffWalls()
+        {
+            foreach (PlanUnit u in placedUnits)
+            {
+                if (!placedBox.TryGetValue(u.Id, out Bounds box) || plan.LeaveOut.ContainsKey(u.Id)) continue;
+                if (!plan.Fits.ContainsKey(u.Id) && !spots.ContainsKey(u.Id)) continue;
+                foreach (var (wall, side, top) in newWalls)
+                {
+                    int n = side < 2 ? 0 : 2, along = 2 - n;
+                    if (box.size[n] >= FlatDepth || box.size[along] < 0.5f) continue;
+                    if (box.min.y >= top || box.max.y <= wall.min.y) continue;
+                    float overlap = Mathf.Min(box.max[along], wall.max[along]) - Mathf.Max(box.min[along], wall.min[along]);
+                    if (overlap < 0.5f * box.size[along]) continue;
+
+                    float d = Inward(side)[n];
+                    // The new wall is the kit panel, centred where the old wall was: its face is at most 0.1 from that centre.
+                    float front = wall.center[n] + d * Mathf.Min(wall.size[n] / 2f, 0.1f);
+                    // Its middle goes just in front of the wall face: a thin panel then rests on the wall, and a door with deep
+                    // posts keeps them set into the wall, as in the reference merge.
+                    float face = d > 0 ? box.max[n] : box.min[n];
+                    float stand = Mathf.Min(box.size[n] / 2f + 0.01f, 0.06f);
+                    float sunk = (front + d * stand - box.center[n]) * d;
+                    if (sunk <= 0.01f || sunk > MostPushOut || (face - front) * d <= 0f) continue;
+
+                    Vector3 move = Vector3.zero;
+                    move[n] = d * (sunk + 0.01f);
+                    if (plan.Fits.TryGetValue(u.Id, out ObjectFit fit) && fit.Place != null)
+                        fit.Place = new double[] { fit.Place[0] + move.x, fit.Place[1] + move.y, fit.Place[2] + move.z };
+                    else
+                        plan.Fits[u.Id] = new ObjectFit { Place = D(u.Pivot + (box.center - u.Render.center) + move) };
+                    box.center += move;
+                    placedBox[u.Id] = box;
+                    if (spots.TryGetValue(u.Id, out Vector4 spot) && spot.x > spot.y) spots[u.Id] = new Vector4(box.min.x - 1f, box.max.x + 1f, box.min.z - 1f, box.max.z + 1f);
+                    log.AppendLine("pushed off wall: " + u.Name + " by " + (sunk + 0.01f).ToString("0.00"));
+                }
+            }
+        }
+
+        /// <summary>A long thin piece (pipe, trim) as fitted: its ends in the other scene and in the base scene.</summary>
+        sealed class PipeRun
+        {
+            public PlanUnit U;
+            public Bounds Source;
+            public Vector3 C0, C1, Middle;
+            public int Axis;
+        }
+
+        readonly Dictionary<long, PipeRun> pipeRuns = new Dictionary<long, PipeRun>();
+
+        /// <summary>How high each swapped or raised base wall reaches now.</summary>
+        readonly Dictionary<long, float> wallTop = new Dictionary<long, float>();
+
+        /// <summary>Where a pipe's end was in the other scene, and where it ends up.</summary>
+        sealed class PipeEnd
+        {
+            public long Pipe;
+            public Vector3 Source, Target;
+        }
+
+        readonly Dictionary<string, PipeEnd> pipeEnds = new Dictionary<string, PipeEnd>();
+
+        /// <summary>
+        /// Once the walls are known, each kept pipe's loose ends are run to a wall or drawn back out of one, and the fit is
+        /// redone if they moved. Then fittings are kept on the pipe ends they sat on.
+        /// </summary>
+        void FinishPipes()
+        {
+            foreach (PipeRun r in pipeRuns.Values)
+            {
+                PlanUnit u = r.U;
+                if (!plan.Fits.ContainsKey(u.Id) && !spots.ContainsKey(u.Id)) continue;
+                if (plan.LeaveOut.ContainsKey(u.Id)) continue;
+                Vector3 c0 = r.C0, c1 = r.C1;
+                ReachWalls(u, r.Source, ref c0, ref c1, r.Axis, r.Middle);
+
+                // Only round runs (pipes) carry fittings; trim and skirting do not.
+                int across = r.Axis == 0 ? 2 : 0;
+                bool round = Mathf.Abs(r.Source.size.y - r.Source.size[across]) < 0.05f;
+                for (int end = 0; round && end < 2; end++)
+                {
+                    Vector3 from = r.Source.center, to = r.Middle;
+                    from[r.Axis] = end == 0 ? r.Source.min[r.Axis] : r.Source.max[r.Axis];
+                    to[r.Axis] = end == 0 ? c0[r.Axis] : c1[r.Axis];
+                    to.y = (c0.y + c1.y) / 2f;
+                    pipeEnds[u.Id + ":" + end] = new PipeEnd { Pipe = u.Id, Source = from, Target = to };
+                }
+                if (Mathf.Abs(c0[r.Axis] - r.C0[r.Axis]) < 0.001f && Mathf.Abs(c1[r.Axis] - r.C1[r.Axis]) < 0.001f) continue;
+
+                Vector3 size = r.Source.size;
+                size[r.Axis] = Mathf.Abs(c1[r.Axis] - c0[r.Axis]);
+                var target = new Bounds((c0 + c1) / 2f, size);
+                bool aligned = FitTo(u, target, out Vector3 pivot, out Vector3 scale);
+                if (!aligned) continue;
+                plan.Fits[u.Id] = new ObjectFit { Place = D(pivot), Scale = D(scale) };
+                if (!spots.TryGetValue(u.Id, out Vector4 spot) || spot.x > spot.y)
+                    spots[u.Id] = new Vector4(target.min.x - 1f, target.max.x + 1f, target.min.z - 1f, target.max.z + 1f);
+            }
+            KeepJoints(placedUnits);
+        }
+
+        /// <summary>
+        /// A small fitting (elbow, valve, gauge) that sat on a pipe's end in the other scene stays on that end: it can lie in
+        /// another room than the pipe, whose own fit would pull the joint apart.
+        /// </summary>
+        void KeepJoints(List<PlanUnit> found)
+        {
+            foreach (PlanUnit u in found)
+            {
+                if (!u.HasRenderer || !plan.Fits.ContainsKey(u.Id) && !spots.ContainsKey(u.Id)) continue;
+                Vector3 s = u.Render.size;
+                if (Mathf.Max(s.x, Mathf.Max(s.y, s.z)) > 1f) continue;
+                var probe = new Bounds(u.Render.center, u.Render.size + Vector3.one * 0.1f);
+
+                PipeEnd best = null;
+                float bestDistance = float.MaxValue;
+                foreach (PipeEnd e in pipeEnds.Values)
+                {
+                    if (e.Pipe == u.Id || !probe.Contains(e.Source)) continue;
+                    float d = (e.Source - u.Render.center).sqrMagnitude;
+                    if (d < bestDistance) { bestDistance = d; best = e; }
+                }
+                if (best == null) continue;
+
+                Vector3 centre = best.Target + (u.Render.center - best.Source);
+                ObjectFit fit = plan.Fits.TryGetValue(u.Id, out ObjectFit held) ? held : null;
+                Vector3 now = fit != null && fit.Place != null ? u.Render.center + (new Vector3((float)fit.Place[0], (float)fit.Place[1], (float)fit.Place[2]) - u.Pivot) : u.Render.center + PureShiftOf(u);
+                if ((now - centre).sqrMagnitude < 0.0025f) continue;
+                Vector3 place = u.Pivot + (centre - u.Render.center);
+                plan.Fits[u.Id] = new ObjectFit { Place = D(place), Scale = fit?.Scale };
+                if (!spots.TryGetValue(u.Id, out Vector4 spot) || spot.x > spot.y) spots[u.Id] = new Vector4(centre.x - 2f, centre.x + 2f, centre.z - 2f, centre.z + 2f);
+                log.AppendLine("joint kept: " + u.Name + " follows its pipe's end, moved " + (centre - now).magnitude.ToString("0.00"));
+            }
+        }
+
+        /// <summary>The shift an object gets from the room it moves with, when it has no fit of its own.</summary>
+        Vector3 PureShiftOf(PlanUnit u)
+        {
+            RoomMap m = MapAt(u.Bounds.center, false, null, u.Bounds);
+            return m != null ? m.Map(u.Pivot) - u.Pivot : Vector3.zero;
         }
 
         void FitIn(PlanUnit u, RoomMap m, bool keep, AddedObject ao, Vector3? preferred, bool inRoom = true)
         {
-            ObjectFit fit = MakeFit(u, m, preferred);
+            ObjectFit fit = MakeFit(u, m, preferred, out Bounds box);
+            placedBox[u.Id] = box;
 
             // Where the checks expect to find it: in its target room, or for an object that only moves with a part of the scene, around where it lands.
             float reach = 1f + Mathf.Max(u.Bounds.size.x, u.Bounds.size.z);
@@ -984,7 +1178,7 @@ namespace OutOfScale.SceneMerge
             {
                 RoomMap e0 = MapAt(new Vector3(b.min.x, b.center.y, b.center.z), false, preferred) ?? m;
                 RoomMap e1 = MapAt(new Vector3(b.max.x, b.center.y, b.center.z), false, preferred) ?? m;
-                if (EndsApart(e0, e1)) e0 = e1 = Agreed(preferred, m, e0, e1);
+                if (EndsApart(e0, e1) || EndsApart(e0, m) || EndsApart(e1, m)) e0 = e1 = m;
                 c0.x = e0.MapX(b.min.x);
                 c1.x = e1.MapX(b.max.x);
                 c0.z = c1.z = middle.z;
@@ -993,11 +1187,13 @@ namespace OutOfScale.SceneMerge
             {
                 RoomMap e0 = MapAt(new Vector3(b.center.x, b.center.y, b.min.z), false, preferred) ?? m;
                 RoomMap e1 = MapAt(new Vector3(b.center.x, b.center.y, b.max.z), false, preferred) ?? m;
-                if (EndsApart(e0, e1)) e0 = e1 = Agreed(preferred, m, e0, e1);
+                if (EndsApart(e0, e1) || EndsApart(e0, m) || EndsApart(e1, m)) e0 = e1 = m;
                 c0.z = e0.MapZ(b.min.z);
                 c1.z = e1.MapZ(b.max.z);
                 c0.x = c1.x = middle.x;
             }
+            // Its ends are checked against the walls once the walls are planned (they may be raised).
+            if (pipeX || pipeZ) pipeRuns[u.Id] = new PipeRun { U = u, Source = b, C0 = c0, C1 = c1, Middle = middle, Axis = pipeX ? 0 : 2 };
 
             // Only what is made to fit a room's length stretches: ceilings, pipes, trim, and anything that spans most of the room.
             bool shaped = u.CeilingLike || NamedLikeTrim(u);
@@ -1020,16 +1216,105 @@ namespace OutOfScale.SceneMerge
             return new ObjectFit { Place = D(pivot), Scale = aligned ? D(scale) : null };
         }
 
-        /// <summary>Of the rooms a pipe touches, the one moved the way the merge's aligner moved the pipe, else the centre room.</summary>
-        static RoomMap Agreed(Vector3? preferred, RoomMap centre, RoomMap a, RoomMap b)
+        const float PipeReach = 3f;
+        const float PipeTuck = 0.1f;
+
+        /// <summary>
+        /// A pipe end that was free in the other scene (not joined to an elbow, valve or other fitting) and now stops in mid-air
+        /// is run on to the nearest base wall straight ahead, up to PipeReach, and tucked into it. In the other scene such an
+        /// end went into a wall that the base scene has somewhere else.
+        /// </summary>
+        void ReachWalls(PlanUnit u, Bounds source, ref Vector3 c0, ref Vector3 c1, int axis, Vector3 middle)
         {
-            if (preferred.HasValue)
-                foreach (RoomMap r in new[] { centre, a, b })
-                    if (SameShift(r, preferred.Value)) return r;
-            return centre;
+            for (int end = 0; end < 2; end++)
+            {
+                Vector3 from = source.center;
+                from[axis] = end == 0 ? source.min[axis] : source.max[axis];
+                if (JoinedInSource(u, from, axis)) continue;
+
+                Vector3 at = middle;
+                at[axis] = end == 0 ? c0[axis] : c1[axis];
+                float dir = end == 0 ? -1f : 1f;
+                float? gap = WallAhead(at, axis, dir);
+
+                // An end just through a thin wall shows as a stub in the next room: it is drawn back into the wall.
+                if (!gap.HasValue || gap.Value > 0f)
+                {
+                    float? back = StubThroughWall(at, axis, dir);
+                    if (back.HasValue)
+                    {
+                        if (end == 0) c0[axis] -= back.Value * dir; else c1[axis] -= back.Value * dir;
+                        log.AppendLine("pipe end drawn back into wall: " + u.Name + " by " + back.Value.ToString("0.00"));
+                        continue;
+                    }
+                }
+                if (!gap.HasValue || gap.Value <= 0f) continue;
+                float moved = (gap.Value + PipeTuck) * dir;
+                if (end == 0) c0[axis] += moved; else c1[axis] += moved;
+                log.AppendLine("pipe end run to wall: " + u.Name + " by " + Mathf.Abs(moved).ToString("0.00"));
+            }
         }
 
-        /// <summary>Two end rooms that are moved by very different amounts are not one run of pipe: both ends follow the centre room.</summary>
+        /// <summary>
+        /// How far to draw a pipe end back so it stops in the middle of a thin wall it has just passed through: the wall's far
+        /// face is behind the end by at most a metre. Null if the end is not just past a wall.
+        /// </summary>
+        float? StubThroughWall(Vector3 p, int axis, float dir)
+        {
+            int a1 = axis == 0 ? 2 : 0;
+            float? best = null;
+            foreach (PlanUnit w in tgt.Units)
+            {
+                if (!w.HasSolid) continue;
+                Bounds s = w.Solid;
+                if (s.size[axis] > 1f || s.size[a1] < 1f) continue;
+                float top = wallTop.TryGetValue(w.Id, out float raised) ? Mathf.Max(s.max.y, raised) : s.max.y;
+                if (p.y < s.min.y || p.y > top || p[a1] < s.min[a1] || p[a1] > s.max[a1]) continue;
+                float past = dir > 0 ? p[axis] - s.max[axis] : s.min[axis] - p[axis];
+                if (past <= 0.02f || past > 1f) continue;
+                float back = past + s.size[axis] / 2f;
+                if (!best.HasValue || back < best.Value) best = back;
+            }
+            return best;
+        }
+
+        /// <summary>Whether a pipe end touches a small piece (elbow, valve, gauge) in the other scene. Walls and floors don't count.</summary>
+        bool JoinedInSource(PlanUnit u, Vector3 end, int axis)
+        {
+            var probe = new Bounds(end, Vector3.one * 0.3f);
+            foreach (PlanUnit o in src.Units)
+            {
+                if (o.Id == u.Id || !o.HasRenderer) continue;
+                Vector3 s = o.Render.size;
+                if (Mathf.Max(s.x, Mathf.Max(s.y, s.z)) > StretchOver) continue;
+                if (o.Render.Intersects(probe)) return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// How far ahead of a point, along an axis, the nearest solid base object starts, within PipeReach. 0 if the point is
+        /// already in one, null if there is none.
+        /// </summary>
+        float? WallAhead(Vector3 p, int axis, float dir)
+        {
+            int a1 = axis == 0 ? 2 : 0;
+            float? best = null;
+            foreach (PlanUnit w in tgt.Units)
+            {
+                if (!w.HasSolid) continue;
+                Bounds s = w.Solid;
+                float top = wallTop.TryGetValue(w.Id, out float raised) ? Mathf.Max(s.max.y, raised) : s.max.y;
+                if (p.y < s.min.y || p.y > top || p[a1] < s.min[a1] || p[a1] > s.max[a1]) continue;
+                if (p[axis] >= s.min[axis] - 0.02f && p[axis] <= s.max[axis] + 0.02f) return 0f;
+                float gap = dir > 0 ? s.min[axis] - p[axis] : p[axis] - s.max[axis];
+                if (gap <= 0f || gap > PipeReach) continue;
+                if (!best.HasValue || gap < best.Value) best = gap;
+            }
+            return best;
+        }
+
+        /// <summary>Two rooms moved by very different amounts: a pipe touching both is not one run, so its ends follow its own room.</summary>
         static bool EndsApart(RoomMap a, RoomMap b)
         {
             return RigidShift(a, out Vector3 sa) && RigidShift(b, out Vector3 sb) && (sa - sb).magnitude > DifferentShift;
@@ -1126,6 +1411,18 @@ namespace OutOfScale.SceneMerge
                 alongOf[m] = along;
             }
 
+            // Each wall belongs to the kit room it runs along the furthest (a wall can touch the end of a neighbouring room).
+            var owner = new Dictionary<long, RoomMap>();
+            var ownLength = new Dictionary<long, float>();
+            foreach (RoomMap m in kitMaps)
+                foreach (WallInfo w in alongOf[m])
+                {
+                    float length = w.Hi - w.Lo;
+                    if (ownLength.TryGetValue(w.U.Id, out float held) && held >= length) continue;
+                    owner[w.U.Id] = m;
+                    ownLength[w.U.Id] = length;
+                }
+
             // First the walls that stand on the floor are swapped, in every room, then the ones above doors are raised.
             foreach (RoomMap m in kitMaps)
             {
@@ -1135,6 +1432,7 @@ namespace OutOfScale.SceneMerge
                     PlanUnit u = w.U;
                     Bounds b = u.Bounds;
                     if (swapped.Contains(u.Id)) continue;
+                    if (owner.TryGetValue(u.Id, out RoomMap own) && own != m) continue;
                     if (!MaySwap(u, out string why))
                     {
                         log.AppendLine("wall kept: " + u.Name + " " + why);
@@ -1142,9 +1440,20 @@ namespace OutOfScale.SceneMerge
                     }
                     if (b.size.y >= StretchOver && Mathf.Abs(b.min.y - m.T.Floor) <= 1f)
                     {
-                        float top = ceiling.HasValue ? Mathf.Max(b.max.y, ceiling.Value) : b.max.y;
+                        // A wall reaches its room's ceiling, but not past the room on its far side: that room's ceiling, or
+                        // its floor if it is on a higher level. It never ends up lower than it was.
+                        float top = ceiling.HasValue ? ceiling.Value : b.max.y;
+                        float? cap = NeighbourCap(u.WallBounds, m, w.Side);
+                        if (cap.HasValue && cap.Value < top)
+                        {
+                            top = cap.Value;
+                            log.AppendLine("wall held to the room behind it: " + u.Name + " at " + top.ToString("0.00"));
+                        }
+                        top = Mathf.Max(b.max.y, top);
                         SwapWall(u, b, top, w.Side);
+                        newWalls.Add((b, w.Side, top));
                         w.NewTop = top;
+                        wallTop[u.Id] = top;
                         swapped.Add(u.Id);
                     }
                 }
@@ -1167,6 +1476,7 @@ namespace OutOfScale.SceneMerge
                     plan.BaseResizes.Add(new BaseResize { BaseObject = u.Id, Position = D(pivot), Scale = D(scale) });
                     resizes++;
                     w.NewTop = ceiling;
+                    wallTop[u.Id] = ceiling;
                     swapped.Add(u.Id);
                     log.AppendLine("wall raised: " + u.Name + " to " + ceiling.ToString("0.00"));
                 }
@@ -1174,6 +1484,34 @@ namespace OutOfScale.SceneMerge
 
             foreach (RoomMap m in kitMaps)
                 if (ceilingTop.TryGetValue(m.T, out float ceiling)) PlanStrips(m, ceiling, alongOf[m]);
+        }
+
+        /// <summary>
+        /// The highest a wall may reach without cutting into the room on its far side: that room's ceiling, or its floor when it
+        /// lies on a higher level (a wall under a landing stops where the landing starts). Null when no matched room is there.
+        /// </summary>
+        float? NeighbourCap(Bounds wall, RoomMap m, int side)
+        {
+            int opposite = side ^ 1;
+            bool alongZ = wall.size.z >= wall.size.x;
+            if ((opposite < 2) != alongZ) return null;
+            float line = opposite < 2 ? wall.center.x : wall.center.z;
+            float a0 = alongZ ? wall.min.z : wall.min.x, a1 = alongZ ? wall.max.z : wall.max.x;
+            float? cap = null;
+            foreach (RoomMap other in maps)
+            {
+                if (other == m || other.Mirrored) continue;
+                if (Mathf.Abs(line - other.T.Line(opposite)) > RoomMargin) continue;
+                float e0 = alongZ ? other.T.Z0 : other.T.X0, e1 = alongZ ? other.T.Z1 : other.T.X1;
+                if (Mathf.Min(a1, e1) - Mathf.Max(a0, e0) < 0.5f) continue;
+                if (other.T.Floor > wall.max.y + RoomHeight || other.T.Floor < wall.min.y - FloorSlack) continue;
+                float limit;
+                if (other.T.Floor > wall.min.y + 1f) limit = other.T.Floor;
+                else if (ceilingTop.TryGetValue(other.T, out float c)) limit = c;
+                else continue;
+                cap = cap.HasValue ? Mathf.Min(cap.Value, limit) : limit;
+            }
+            return cap;
         }
 
         /// <summary>

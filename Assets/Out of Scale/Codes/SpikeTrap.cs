@@ -6,7 +6,7 @@ public class SpikeTrap : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            CheckpointManager.Instance.ReloadFromCheckpoint();
+            OutOfScale.PauseMenu.Die();
         }
     }
 }

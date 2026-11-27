@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text;
 using TMPro;
 using UnityEditor;
 using UnityEditor.Events;
@@ -16,7 +17,7 @@ using UnityEngine.UI;
 namespace OutOfScale
 {
     // Builds the game UI from the "Out of Scale UI – Simple" design. Safe to re-run.
-    //   Tools > Out of Scale > Build UI    generates sprites, fonts and title materials, MainMenu.unity,
+    //   Tools > Out of Scale > Build UI    generates sprites, fonts and title materials, MainMenu-Thanh_Testing.unity,
     //                                      UI/GameUI.prefab (pause, settings, controls, hint box),
     //                                      drops GameUI into the level scenes, puts MainMenu first in Build Settings
     //   Tools > Out of Scale > Capture UI  renders the pages to Temp/Captures/ui_*.png
@@ -28,10 +29,12 @@ namespace OutOfScale
         const string UIFolder = Root + "/UI";
         const string SpriteFolder = UIFolder + "/Sprites";
         const string FontFolder = UIFolder + "/Fonts";
-        const string MenuScenePath = Root + "/MainMenu.unity";
-        const string GameScenePath = Root + "/OutOfScale 1.unity";
+        const string MenuScenePath = Root + "/MainMenu-Thanh_Testing.unity";
+        // The level the main menu's Play loads (MainMenu.gameScene)
+        const string GameScenePath = Root + "/OutOfScale 1-Thanh_Testing.unity";
         // Every level that gets the pause menu; the first is the one Play loads
-        static readonly string[] LevelScenePaths = { GameScenePath, Root + "/OutOfScale.unity" };
+        static readonly string[] LevelScenePaths = { GameScenePath, Root + "/OutOfScale-Thanh_Testing.unity", Root + "/OutOfScale_Test.unity" };
+        const string ReportPath = "Temp/ClaudeCommands/UIBuilder.report";
         const string PrefabPath = UIFolder + "/GameUI.prefab";
         const string BackgroundPath = UIFolder + "/MainMenuBackground.png";
 
@@ -62,34 +65,64 @@ namespace OutOfScale
             PrepareAssets();
             BuildMenuScene();
             BuildGameUIPrefab();
+
             AddGameUIToLevels();
-            Debug.Log("[UIBuilder] Built MainMenu.unity, GameUI.prefab and added GameUI to the level scenes");
+            Debug.Log("[UIBuilder] Built MainMenu-Thanh_Testing.unity, GameUI.prefab and added GameUI to the level scenes");
         }
 
-        // Drops the existing GameUI.prefab into the level scenes without regenerating any UI assets
+        // Only the level half of Build UI: drops the existing GameUI prefab into the level scenes and fixes
+        // Build Settings, without regenerating MainMenu-Thanh_Testing.unity or the prefab.
+        // A level that is open with unsaved edits gets the UI but is left for you to save.
         [MenuItem("Tools/Out of Scale/Add Game UI To Levels")]
         public static void AddGameUIToLevels()
         {
+            var report = new StringBuilder();
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath) == null)
+            {
+                report.AppendLine($"No {PrefabPath}; run Tools/Out of Scale/Build UI first.");
+                FinishReport(report);
+                return;
+            }
+
             foreach (string path in LevelScenePaths.Where(File.Exists))
             {
                 Scene game = SceneManager.GetSceneByPath(path);
                 bool openedHere = !game.IsValid() || !game.isLoaded;
                 if (openedHere)
                     game = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+                bool hadUnsavedEdits = !openedHere && game.isDirty;
+
                 AddGameUI(game);
-                EditorSceneManager.SaveScene(game);
+                if (hadUnsavedEdits)
+                    report.AppendLine($"{game.name}: added GameUI; it had unsaved edits, so save it yourself");
+                else
+                {
+                    EditorSceneManager.SaveScene(game);
+                    report.AppendLine($"{game.name}: added GameUI and saved");
+                }
                 if (openedHere)
                     EditorSceneManager.CloseScene(game, true);
             }
 
-            var scenes = EditorBuildSettings.scenes.Where(s => s.path != MenuScenePath).ToList();
+            // Main menu first, the Play level after it; entries whose scene file is gone are dropped
+            var scenes = EditorBuildSettings.scenes
+                .Where(s => s.path != MenuScenePath && File.Exists(s.path))
+                .ToList();
             scenes.Insert(0, new EditorBuildSettingsScene(MenuScenePath, true));
-            foreach (string path in LevelScenePaths.Where(File.Exists))
-                if (!scenes.Any(s => s.path == path))
-                    scenes.Add(new EditorBuildSettingsScene(path, true));
+            if (!scenes.Any(s => s.path == GameScenePath))
+                scenes.Add(new EditorBuildSettingsScene(GameScenePath, true));
             EditorBuildSettings.scenes = scenes.ToArray();
+            report.AppendLine("Build Settings: " + string.Join(", ", scenes.Select(s => Path.GetFileNameWithoutExtension(s.path))));
 
             AssetDatabase.SaveAssets();
+            FinishReport(report);
+        }
+
+        static void FinishReport(StringBuilder report)
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(ReportPath));
+            File.WriteAllText(ReportPath, report.ToString());
+            Debug.Log("[UIBuilder]\n" + report);
         }
 
         // Also called by OutOfScaleBuilder so a level rebuild keeps the menus.
@@ -315,6 +348,7 @@ namespace OutOfScale
             var t = canvas.transform;
 
             HintBox(t);
+            AddContextPrompt(t);
 
             var dim = Img(t, "Dim", null, new Color(0f, 0f, 0f, 0f));
             dim.raycastTarget = true;
@@ -340,13 +374,72 @@ namespace OutOfScale
 
             pause.settings = SettingsPage(t, pause.Back);
             pause.controls = ControlsPage(t, pause.Back);
+            pause.died = DiedPage(t, pause);
+            pause.complete = CompletePage(t, pause);
             pause.fade = Fade(t);
 
             PrefabUtility.SaveAsPrefabAsset(canvas.gameObject, PrefabPath);
             Object.DestroyImmediate(canvas.gameObject);
         }
 
+        // Game Over, shown by PauseMenu.Die() over a dark red tint: title, Retry, Main Menu
+        static UIPanel DiedPage(Transform parent, PauseMenu pause)
+        {
+            var page = Page(parent, "Died", false);
+            var title = Title(page.transform, "GAME OVER", 138f, TextAlignmentOptions.Center, new Vector2(1300f, 180f));
+            title.anchoredPosition = new Vector2(0f, 150f);
+            page.stagger = new[]
+            {
+                MenuButton(page.transform, "Retry", new Vector2(0f, -10f), 30f, false, pause.Restart),
+                MenuButton(page.transform, "Main Menu", new Vector2(0f, -85f), 30f, false, pause.MainMenu),
+            };
+            var hint = Text(page.transform, "Hint", "R to retry", bodyFont, 21f, Dim, TextAlignmentOptions.Center);
+            Place(hint.rectTransform, new Vector2(0f, -180f), new Vector2(400f, 40f));
+            return page;
+        }
+
+        // Shown by PauseMenu.Win() at the goal: Continue (next level, or replay on the last one), Main Menu
+        static UIPanel CompletePage(Transform parent, PauseMenu pause)
+        {
+            var page = Page(parent, "Complete", false);
+            var title = Title(page.transform, "LEVEL COMPLETE", 120f, TextAlignmentOptions.Center, new Vector2(1500f, 170f));
+            title.anchoredPosition = new Vector2(0f, 150f);
+            page.stagger = new[]
+            {
+                MenuButton(page.transform, "Continue", new Vector2(0f, -10f), 30f, false, pause.NextLevel),
+                MenuButton(page.transform, "Main Menu", new Vector2(0f, -85f), 30f, false, pause.MainMenu),
+            };
+            return page;
+        }
+
         // Bottom-left box of tool keys; H slides it away
+        // The keybind line under the crosshair (ContextPrompt builds its own label at runtime)
+        static void AddContextPrompt(Transform parent)
+        {
+            var go = new GameObject("Context Prompt", typeof(RectTransform), typeof(CanvasGroup), typeof(ContextPrompt));
+            go.transform.SetParent(parent, false);
+            go.transform.SetSiblingIndex(parent.Find("Hint Box") != null ? parent.Find("Hint Box").GetSiblingIndex() + 1 : 0);
+        }
+
+        // Adds the context prompt to the existing GameUI prefab without rebuilding anything else.
+        // Every level with GameUI picks it up through the prefab.
+        [MenuItem("Tools/Out of Scale/Add Context Prompt To Game UI")]
+        public static void AddContextPromptToPrefab()
+        {
+            var root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                if (root.GetComponentInChildren<ContextPrompt>(true) == null)
+                {
+                    AddContextPrompt(root.transform);
+                    PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
+                    Debug.Log("[UIBuilder] Added Context Prompt to " + PrefabPath);
+                }
+                else Debug.Log("[UIBuilder] GameUI already has a Context Prompt");
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+        }
+
         static void HintBox(Transform parent)
         {
             var binds = ControlsList.Hud;
@@ -872,6 +965,8 @@ namespace OutOfScale
             var pause = ui.GetComponent<PauseMenu>();
             pause.dim.color = new Color(0f, 0f, 0f, 0.7f);
             CapturePage(ui.GetComponent<Canvas>(), pause.home, "Temp/Captures/ui_pause.png");
+            pause.dim.color = new Color(0.12f, 0.02f, 0.01f, 0.85f);
+            CapturePage(ui.GetComponent<Canvas>(), pause.died, "Temp/Captures/ui_died.png");
             Object.DestroyImmediate(ui);
             Debug.Log("[UIBuilder] Captured Temp/Captures/ui_*.png");
         }

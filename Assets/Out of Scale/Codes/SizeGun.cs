@@ -47,11 +47,11 @@ namespace OutOfScale
         public event System.Action<int> BeamChanged;
         // Set by PlayerAudio, which plays the gun's sounds through the AudioManager instead
         public bool SilenceOwnSound { get; set; }
-        private float loopAt;
 
         private SfxPlayer sfx;
         // 0 idle, 1 growing, 2 shrinking
         private int beamMode;
+        private float loopAt;
 
         private ResizableObject currentTarget;
 
@@ -159,7 +159,7 @@ namespace OutOfScale
             UpdateNoFeedback();
         }
 
-        // Magnify / shrink sting when the beam starts, then a beam hum pitched up or down while held
+        // Start sound when the beam comes on, then the zoom loop (pitched up or down) until it goes off
         void UpdateSound(int mode)
         {
             if (mode != 0 && mode == beamMode && !SilenceOwnSound && Time.time >= loopAt)
@@ -196,15 +196,6 @@ namespace OutOfScale
 
                 ResizableObject resizable =
                     hit.collider.GetComponent<ResizableObject>();
-
-                MoveableObject moveable =
-                    hit.collider.GetComponentInParent<MoveableObject>();
-
-                if (moveable != null && moveable.isBeingHeld)
-                {
-                    RemoveHighlight();
-                    return;
-                }
 
                 if (resizable != null)
                 {
@@ -377,17 +368,8 @@ namespace OutOfScale
 
             if (Physics.Raycast(ray, out RaycastHit hit, 1000f, raycastMask))
             {
-                ResizableObject resizable =
-                    hit.collider.GetComponent<ResizableObject>();
-
-                MoveableObject moveable =
-                    hit.collider.GetComponentInParent<MoveableObject>();
-
-                if (moveable != null && moveable.isBeingHeld)
-                    return false;
-
-                return resizable != null &&
-                       hit.distance <= range;
+                return hit.collider.GetComponent<ResizableObject>() != null
+                       && hit.distance <= range;
             }
 
             return false;

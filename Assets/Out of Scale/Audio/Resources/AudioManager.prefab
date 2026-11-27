@@ -293,6 +293,32 @@ MonoBehaviour:
     minDistance: 1.5
     maxDistance: 12
     initialised: 1
+  - id: sizegun_shoot_start
+    clips:
+    - {fileID: 8300000, guid: 664836ce12704ca586bd87c6f813ebb5, type: 3}
+    volume: 0.8
+    volumeVariation: 0
+    pitch: {x: 1, y: 1}
+    channel: 0
+    loop: 0
+    cooldown: 0
+    ignorePause: 0
+    minDistance: 1
+    maxDistance: 30
+    initialised: 1
+  - id: sizegun_shoot_zoom_loop
+    clips:
+    - {fileID: 8300000, guid: 9fbd58d8505f4e15b44c8534e48350ad, type: 3}
+    volume: 0.35
+    volumeVariation: 0
+    pitch: {x: 1, y: 1}
+    channel: 0
+    loop: 1
+    cooldown: 0
+    ignorePause: 0
+    minDistance: 1
+    maxDistance: 30
+    initialised: 1
   startVoices: 16
   maxVoices: 48
   musicVolume: 1
