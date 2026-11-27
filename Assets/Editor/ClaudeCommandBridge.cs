@@ -13,6 +13,7 @@ public static class ClaudeCommandBridge
     const double PollInterval = 1.0;
 
     static double nextPoll;
+    static readonly System.Collections.Generic.HashSet<string> refreshedFor = new System.Collections.Generic.HashSet<string>();
 
     static ClaudeCommandBridge()
     {
@@ -30,18 +31,37 @@ public static class ClaudeCommandBridge
         if (!Directory.Exists(CommandFolder))
             return;
 
-        foreach (string file in Directory.GetFiles(CommandFolder, "*.cmd"))
+        string[] commands = Directory.GetFiles(CommandFolder, "*.cmd");
+        if (commands.Length == 0)
+            return;
+
+        // Pick up script edits made outside Unity first; if that starts a compile, run the commands after it
+        AssetDatabase.Refresh();
+        if (EditorApplication.isCompiling || EditorApplication.isUpdating)
+            return;
+
+        foreach (string file in commands)
         {
             string menuPath = File.ReadAllText(file).Trim();
-            File.Delete(file);
 
             string result;
             if (!System.Array.Exists(AllowedPrefixes, menuPath.StartsWith))
                 result = $"failed: only '{string.Join("', '", AllowedPrefixes)}' menu items are allowed";
             else if (EditorApplication.ExecuteMenuItem(menuPath))
                 result = "ok";
+            else if (!refreshedFor.Contains(file))
+            {
+                // The item may live in a script Unity hasn't imported yet (editor not focused): import, recompile,
+                // and keep the command for the next poll
+                refreshedFor.Add(file);
+                AssetDatabase.Refresh();
+                continue;
+            }
             else
                 result = $"failed: menu item '{menuPath}' not found";
+
+            refreshedFor.Remove(file);
+            File.Delete(file);
 
             File.WriteAllText(Path.ChangeExtension(file, ".result"), result);
             Debug.Log($"[ClaudeCommandBridge] {menuPath} -> {result}");
