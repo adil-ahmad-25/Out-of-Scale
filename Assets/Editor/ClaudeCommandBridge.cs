@@ -20,6 +20,16 @@ public static class ClaudeCommandBridge
         EditorApplication.update += Poll;
     }
 
+    static void ImportMissedChanges()
+    {
+        string dll = "Library/ScriptAssemblies/Assembly-CSharp-Editor.dll";
+        if (!File.Exists(dll)) return;
+        var compiled = File.GetLastWriteTimeUtc(dll);
+        foreach (string path in Directory.GetFiles("Assets", "*.cs", SearchOption.AllDirectories))
+            if (File.GetLastWriteTimeUtc(path) > compiled.AddSeconds(1))
+                AssetDatabase.ImportAsset(path.Replace('\\', '/'), ImportAssetOptions.ForceUpdate);
+    }
+
     static void Poll()
     {
         if (EditorApplication.timeSinceStartup < nextPoll)
@@ -35,7 +45,10 @@ public static class ClaudeCommandBridge
         if (commands.Length == 0)
             return;
 
-        // Pick up script edits made outside Unity first; if that starts a compile, run the commands after it
+        // Pick up script edits made outside Unity first; if that starts a compile, run the commands after it.
+        // The file watcher can miss writes made while the editor is in the background, so also import any script
+        // newer than the last compile directly.
+        ImportMissedChanges();
         AssetDatabase.Refresh();
         if (EditorApplication.isCompiling || EditorApplication.isUpdating)
             return;

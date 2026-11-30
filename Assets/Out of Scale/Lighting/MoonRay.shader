@@ -67,7 +67,7 @@ Shader "Out of Scale/Moon Ray"
                 float3 rayOS = TransformWorldToObject(i.positionWS) - camOS;
                 float2 p = camOS.xz, v = rayOS.xz;
                 float vv = max(dot(v, v), 1e-6);
-                float t = -dot(p, v) / vv;
+                float t = clamp(-dot(p, v) / vv, -4.0, 4.0);         // looking straight along the beam: keep it finite
                 float dist = abs(p.x * v.y - p.y * v.x) * rsqrt(vv); // 0 on the axis, 0.5 at the box side
                 float2 nearest = p + v * t;                          // where across the beam that point is
                 float along = saturate(camOS.y + rayOS.y * t + 0.5); // 0 floor, 1 sky
@@ -87,7 +87,16 @@ Shader "Out of Scale/Moon Ray"
                 half dust = noise(i.positionWS * _DustScale + float3(0, -_Time.y * _DustSpeed, _Time.y * _DustSpeed * 0.5));
                 dust = lerp(1.0, 0.4 + dust * 1.2, _DustAmount);
 
-                return half4(_Color.rgb * _Intensity * core * ends * streak * phase * dust, 0);
+                // fade the beam where it passes right by the camera: standing in a shaft shouldn't fog the whole view
+                float3 closestWS = TransformObjectToWorld(camOS + rayOS * max(t, 0.0));
+                half nearFade = smoothstep(0.6, 3.0, distance(closestWS, _WorldSpaceCameraPos));
+                // camera inside this beam's volume: only a trace of it, the dust motes carry the effect
+                float edgeOS = max(abs(camOS.x), abs(camOS.z));
+                half inside = (abs(camOS.y) < 0.5) ? smoothstep(0.25, 0.55, edgeOS) : 1.0;
+                nearFade *= lerp(0.08, 1.0, inside);
+                float3 col = _Color.rgb * _Intensity * core * ends * streak * phase * dust * nearFade;
+                col = (any(isnan(col)) || any(isinf(col))) ? 0 : max(col, 0);   // never feed NaN/inf to bloom (black holes)
+                return half4(col, 0);
             }
             ENDHLSL
         }

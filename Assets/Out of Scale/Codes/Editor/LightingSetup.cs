@@ -441,12 +441,16 @@ namespace OutOfScale
             EditorSceneManager.MarkSceneDirty(scene);
         }
 
-        static bool IsDynamic(GameObject go)
+        internal static bool IsDynamic(GameObject go)
         {
             for (Transform t = go.transform; t != null; t = t.parent)
+            {
+                // the sky world moves and is far away; the moonlight volumes and dust are air, not surfaces
+                if (t.name == "Sky World" || t.name == "Moonlight Through Windows") return true;
                 foreach (var type in DynamicTypes)
                     if (t.GetComponent(type) != null)
                         return true;
+            }
             return false;
         }
 

@@ -1,0 +1,79 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.ProBuilder;
+using UnityEngine.SceneManagement;
+
+namespace OutOfScale
+{
+    // Gets the lamps ready to bake, so they cost nothing at runtime.
+    //   Prepare Lamps For Baking   every lamp light (in a lamp model or Level Lamps) becomes Baked with soft baked
+    //                              shadows; lamps on moving or resizable puzzle objects stay realtime. ProBuilder level
+    //                              geometry without lightmap UVs gets them, so walls take baked light instead of
+    //                              probe light. Saves the scene; refuses to run on a scene with unsaved edits.
+    //                              Then run Lighting > Set Up And Bake Lighting.
+    public static class LampBake
+    {
+        const string ReportPath = "Temp/ClaudeCommands/LampBake.report";
+
+        [MenuItem("Tools/Out of Scale/Lighting/Prepare Lamps For Baking")]
+        static void PrepareMenu()
+        {
+            var sb = new StringBuilder();
+            Scene scene = SceneManager.GetActiveScene();
+            if (scene.isDirty) { Write($"{scene.name} has unsaved edits. Save it (Ctrl+S) and run this again."); return; }
+            Undo.IncrementCurrentGroup();
+            int group = Undo.GetCurrentGroup();
+            Undo.SetCurrentGroupName("Prepare Lamps For Baking");
+
+            // 1. lamp lights -> baked
+            int baked = 0, live = 0, other = 0;
+            var lampRoots = new HashSet<GameObject>(LampLights.FindLampsPublic(scene));
+            foreach (var l in scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Light>(true)))
+            {
+                bool isLamp = l.type != LightType.Directional &&
+                              (SceneOrganizer.IsUnder(l.transform, "Level Lamps") || lampRoots.Any(r => l.transform.IsChildOf(r.transform)));
+                if (!isLamp) { other++; continue; }
+                if (LightingSetup.IsDynamic(l.gameObject)) { live++; continue; }   // moving / resizable lamps keep live light
+                if (l.lightmapBakeType == LightmapBakeType.Baked && l.shadows != LightShadows.None) { baked++; continue; }
+                Undo.RecordObject(l, "Prepare Lamps For Baking");
+                l.lightmapBakeType = LightmapBakeType.Baked;
+                l.shadows = LightShadows.Soft;      // baked soft shadows: free at runtime
+                l.shapeRadius = 0.08f;
+                EditorUtility.SetDirty(l);
+                baked++;
+            }
+            sb.AppendLine($"lamp lights baked: {baked}; kept realtime (moving/resizable lamps): {live}; other lights untouched: {other}");
+
+            // 2. lightmap UVs for ProBuilder level geometry
+            var meshes = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<ProBuilderMesh>(true))
+                .Where(pb => !LightingSetup.IsDynamic(pb.gameObject))
+                .Where(pb => { var mf = pb.GetComponent<MeshFilter>(); return mf != null && mf.sharedMesh != null && !mf.sharedMesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.TexCoord1); })
+                .ToList();
+            int unwrapped = 0;
+            foreach (var pb in meshes)
+            {
+                UnityEditor.ProBuilder.EditorMeshUtility.Optimize(pb, true);   // rebuilds the mesh with lightmap UVs
+                unwrapped++;
+            }
+            sb.AppendLine($"lightmap UVs generated for {unwrapped} of {meshes.Count} ProBuilder meshes that lacked them");
+
+            Undo.CollapseUndoOperations(group);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            sb.AppendLine($"{scene.name}: saved. Next: Tools > Out of Scale > Lighting > Set Up And Bake Lighting");
+            Write(sb.ToString());
+        }
+
+        static void Write(string text)
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(ReportPath));
+            File.WriteAllText(ReportPath, text);
+            Debug.Log("[LampBake]\n" + text);
+        }
+    }
+}

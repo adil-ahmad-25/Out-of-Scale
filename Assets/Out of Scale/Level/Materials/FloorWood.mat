@@ -42,7 +42,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _BumpScale: 0.1
-    - _Metallic: 0.77
+    - _Metallic: 0
     - _Smoothness: 0.18
     m_Colors:
     - _BaseColor: {r: 0.49056602, g: 0.4354386, b: 0.38643643, a: 1}

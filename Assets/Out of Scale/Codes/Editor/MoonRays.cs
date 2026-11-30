@@ -175,7 +175,7 @@ namespace OutOfScale.EditorTools
             return mat;
         }
 
-        static void Dust(GameObject parent, string name, Vector3 pos, Quaternion rot, Vector3 box, int count, float brightness, Material mat)
+        internal static void Dust(GameObject parent, string name, Vector3 pos, Quaternion rot, Vector3 box, int count, float brightness, Material mat)
         {
             var go = Child(parent, name);
             go.transform.SetPositionAndRotation(pos, rot);
