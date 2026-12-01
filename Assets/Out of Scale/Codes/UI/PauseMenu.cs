@@ -7,19 +7,54 @@ using UnityEngine.UI;
 namespace OutOfScale
 {
     // Esc pauses: freezes time, frees the cursor, opens Resume / Restart / Settings / Controls / Main Menu / Quit.
-    // Gameplay scripts check IsPaused so mouse look and tools stop too.
+    // Die() shows the You Died page instead (Retry / Main Menu, R retries). Gameplay scripts check IsPaused
+    // so mouse look and tools stop in both cases.
     public class PauseMenu : MenuPages
     {
         public static bool IsPaused { get; private set; }
+        public static bool IsDead { get; private set; }
+
+        private static PauseMenu instance;
+
+        // A tutorial prompt (TutCheckpoint) freezes the game until the player presses Esc. It counts as paused so
+        // look and tools stop, but the pause menu stays shut and the cursor stays locked.
+        public static bool PromptOpen { get; private set; }
+        private static int promptClosedFrame = -1;
+
+        public static void HoldForPrompt()
+        {
+            PromptOpen = true;
+            IsPaused = true;
+            Time.timeScale = 0f;
+        }
+
+        public static void ReleasePrompt()
+        {
+            if (!PromptOpen) return;
+            PromptOpen = false;
+            promptClosedFrame = Time.frameCount;
+            IsPaused = false;
+            Time.timeScale = 1f;
+        }
 
         public string mainMenuScene = "MainMenu";
         [Tooltip("Dark backdrop behind the pause pages.")]
         public Image dim;
+        [Tooltip("The You Died page.")]
+        public UIPanel died;
+        [Tooltip("The Level Complete page.")]
+        public UIPanel complete;
+
+        private string nextScene;
+
+        static readonly Color DeathTint = new Color(0.12f, 0.02f, 0.01f, 0f);
 
         protected override void Start()
         {
             base.Start();
+            instance = this;
             IsPaused = false;
+            IsDead = false;
             if (dim != null)
             {
                 dim.gameObject.SetActive(false);
@@ -27,9 +62,82 @@ namespace OutOfScale
             }
         }
 
+        // Called by hazards. Without a GameUI in the scene it falls back to reloading straight away.
+        public static void Die()
+        {
+            if (instance == null || instance.died == null)
+            {
+                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+                return;
+            }
+            instance.ShowDeath();
+        }
+
+        // Called by the goal pad. Empty next = last level, so Continue replays the current one.
+        public static void Win(string next)
+        {
+            if (instance == null || instance.complete == null) return;
+            instance.ShowComplete(next);
+        }
+
+        void ShowComplete(string next)
+        {
+            if (IsPaused) return;
+            nextScene = next;
+            IsPaused = true;
+            Time.timeScale = 0f;
+            AudioListener.pause = true;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+
+            if (dim != null)
+            {
+                dim.gameObject.SetActive(true);
+                dim.DOKill();
+                dim.DOFade(0.7f, 0.5f).SetUpdate(true);
+            }
+            Open(complete);
+        }
+
+        public void NextLevel() => LoadScene(string.IsNullOrEmpty(nextScene) ? SceneManager.GetActiveScene().name : nextScene);
+
+        void ShowDeath()
+        {
+            if (IsDead) return;
+            IsDead = true;
+            IsPaused = true;
+            Time.timeScale = 0f;
+            AudioListener.pause = true;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            UIAudio.Death();
+
+            if (dim != null)
+            {
+                dim.gameObject.SetActive(true);
+                dim.DOKill();
+                dim.color = DeathTint;
+                dim.DOFade(0.85f, 0.6f).SetUpdate(true);
+            }
+            Open(died);
+        }
+
         void Update()
         {
-            if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame)
+            if (Keyboard.current == null)
+                return;
+
+            if (IsDead)
+            {
+                if (Keyboard.current.rKey.wasPressedThisFrame) Restart();
+                return;
+            }
+
+            // While a tutorial prompt is up, Esc belongs to the prompt (it also covers the frame the prompt closes in)
+            if (PromptOpen || Time.frameCount <= promptClosedFrame)
+                return;
+
+            if (!Keyboard.current.escapeKey.wasPressedThisFrame)
                 return;
 
             if (!IsPaused) Pause();
@@ -76,6 +184,8 @@ namespace OutOfScale
         void OnDestroy()
         {
             IsPaused = false;
+            IsDead = false;
+            if (instance == this) instance = null;
         }
     }
 }

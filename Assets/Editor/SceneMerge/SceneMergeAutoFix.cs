@@ -47,6 +47,13 @@ namespace OutOfScale.SceneMerge
                 {
                     var rooms = new Dictionary<long, Vector4>();
                     LastPlanLog = RoomPlanner.Plan(basePath, otherPath, preview, options, rooms);
+                    // Kept beside the project for tracing a placement: what room each object went with and why.
+                    try
+                    {
+                        System.IO.Directory.CreateDirectory("Temp/SceneMerge");
+                        System.IO.File.WriteAllText("Temp/SceneMerge/room-plan.log", LastPlanLog);
+                    }
+                    catch (System.IO.IOException) { }
                     fixer.PlannedRooms = rooms;
                 }
                 catch (Exception e)
@@ -530,10 +537,13 @@ namespace OutOfScale.SceneMerge
             return names;
         }
 
-        /// <summary>An object the room planner placed on purpose. Its place is not the merge's guess, so the checks go easy on it.</summary>
+        /// <summary>
+        /// An object the room planner placed on purpose, fitted or moved with its matched room. Its place is not the merge's
+        /// guess, so the checks go easy on it (the hand merge never nudges what moves with its room).
+        /// </summary>
         bool IsPlanned(long otherId)
         {
-            return options.Fits.ContainsKey(otherId) || options.Keep.Contains(otherId);
+            return options.Fits.ContainsKey(otherId) || options.Keep.Contains(otherId) || (PlannedRooms != null && PlannedRooms.ContainsKey(otherId));
         }
 
         /// <summary>Whether an object ended up outside the room the planner put it in, or off every floor if the planner has no say.</summary>
@@ -744,11 +754,23 @@ namespace OutOfScale.SceneMerge
         /// </summary>
         static bool IsBadOverlap(AddedThing a, Baseline before, SceneGeometry g, float buried, bool planned)
         {
-            if (!before.PokesThrough && PokesThrough(a.Visuals, g.BaseSolids, planned ? PlannedPoke : PokeDistance)) return true;
+            // A planned pipe run is laid from room to room, so crossing the wall between them is what it is meant to do.
+            bool run = planned && IsLongRun(a.Visuals);
+            if (!run && !before.PokesThrough && PokesThrough(a.Visuals, g.BaseSolids, planned ? PlannedPoke : PokeDistance)) return true;
             if (!planned && buried >= PartlyBuriedLimit && buried > before.Buried + 0.1f) return true;
             if (!Deepest(a.Visuals, g.BaseSolids, out Vector3 push, out Box worst)) return false;
             float depth = push.magnitude;
             return worst.SmallestHalf > ThinSolid && depth > VisibleCut && depth > before.Deepest + (planned ? PlannedDepthMargin : ToleratedDepth);
+        }
+
+        /// <summary>A long thin horizontal object, such as a pipe: longer than 2.5 one way and under 1 the other two.</summary>
+        static bool IsLongRun(List<Box> parts)
+        {
+            if (parts.Count == 0) return false;
+            Bounds b = parts[0].World;
+            foreach (Box p in parts) b.Encapsulate(p.World);
+            Vector3 s = b.size;
+            return s.y < 1f && ((s.x > 2.5f && s.z < 1f) || (s.z > 2.5f && s.x < 1f));
         }
 
         /// <summary>Whether part of an object sticks out of both sides of a wall or floor it passes through.</summary>
