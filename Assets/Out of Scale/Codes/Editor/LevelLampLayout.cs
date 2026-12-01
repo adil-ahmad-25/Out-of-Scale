@@ -269,7 +269,7 @@ namespace OutOfScale
         const float SconceSpacingWithChandelier = 6f, SconceSpacingAlone = 4.5f;
         const float MinWallRun = 2.5f;           // shorter stretches of solid wall get no lamp
         const int MaxSconcesPerRoom = 8, MaxTableLampsPerRoom = 2;
-        const int MinLitRoomCells = 15;          // smaller areas borrow light from their neighbours
+        internal const int MinLitRoomCells = 15;          // smaller areas borrow light from their neighbours
         const float LanternSpacing = 7f;
 
         static string KindOf(GameObject lamp) =>
@@ -518,7 +518,7 @@ namespace OutOfScale
             return escapes > 3; // a window or open doorway lets one or two through; open air lets many
         }
 
-        static bool RoomIsOutdoor(Grid g, Room room)
+        internal static bool RoomIsOutdoor(Grid g, Room room)
         {
             var sample = room.Cells.Where((c, i) => i % 3 == 0).ToList();
             int outside = sample.Count(c => IsOutdoor(g.World(c.x, c.y, room.Floor)));

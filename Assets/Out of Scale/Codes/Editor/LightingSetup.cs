@@ -407,7 +407,7 @@ namespace OutOfScale
 
         // ---------------------------------------------------------------- set up
 
-        static void SetUp(Scene scene, StringBuilder report)
+        internal static void SetUp(Scene scene, StringBuilder report)
         {
             slabs = null;
             var renderers = scene.GetRootGameObjects()
@@ -500,12 +500,13 @@ namespace OutOfScale
         static void SetUpLights(Scene scene, StringBuilder report)
         {
             int baked = 0, mixed = 0, kept = 0;
+            var interactive = LightModes.Interactive(scene); // puzzle lights keep the mode they were given
             foreach (Light light in scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Light>(true)))
             {
                 // A sun without shadows lights every room through the roof; left as is because it may be deliberate
                 if (light.type == LightType.Directional && light.shadows == LightShadows.None)
                     report.AppendLine($"  Note: directional light '{light.name}' ({(light.transform.parent != null ? light.transform.parent.name : "root")}) has no shadows, so it lights indoors through walls and ceilings");
-                if (IsDynamic(light.gameObject) || light.type == LightType.Rectangle || light.type == LightType.Disc)
+                if (IsDynamic(light.gameObject) || interactive.ContainsKey(light) || light.type == LightType.Rectangle || light.type == LightType.Disc)
                 {
                     kept++;
                     continue;
@@ -712,8 +713,12 @@ namespace OutOfScale
             new System.Text.RegularExpressions.Regex(@"floor|marble|mable|wood|wall|ceiling|plank|tile",
                 System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
+        // Set by Rebake Lamps: leave the artist's materials and the bounce/resolution settings as they are
+        internal static bool KeepLook;
+
         static void FixSurfaceMaterials(Scene scene, StringBuilder report)
         {
+            if (KeepLook) { report.AppendLine("Surface materials: left as they are"); return; }
             var fixedNames = new List<string>();
             var materials = scene.GetRootGameObjects()
                 .SelectMany(g => g.GetComponentsInChildren<Renderer>(true))
@@ -766,7 +771,7 @@ namespace OutOfScale
                 AssetDatabase.CreateAsset(settings, path);
             }
             // Full bounce light: the walls are dark, so without it rooms go black away from the lamps
-            if (settings.indirectScale < 1f || settings.maxBounces < 3)
+            if (!KeepLook && (settings.indirectScale < 1f || settings.maxBounces < 3))
             {
                 settings.indirectScale = 1f;
                 settings.maxBounces = 3;
@@ -802,7 +807,7 @@ namespace OutOfScale
 
         // ---------------------------------------------------------------- bake
 
-        static void StartBake(Scene scene, StringBuilder report)
+        internal static void StartBake(Scene scene, StringBuilder report)
         {
             if (Lightmapping.isRunning)
             {

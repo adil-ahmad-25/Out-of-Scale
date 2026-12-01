@@ -16,7 +16,8 @@ namespace OutOfScale
     //                          --- Systems ---    player, game manager, UI, audio
     //                          --- Gameplay ---   Checkpoints & Zones, then puzzle objects by floor
     //                          --- Level ---      by floor: Rooms, Walls, Floors & Stairs, Doors & Windows, Pipes & Vents, Props
-    //                          --- Lighting ---   lamps, chandeliers, moonlight
+    //                          --- Lighting ---   Level Lamps by floor and lamp type, Interactive Lamps (the ones on
+    //                                             puzzle objects), moonlight
     //                          --- Sky ---        the sky world
     //                          --- Unused ---
     //                        World positions don't change; groups sit at the origin. Children of each group are sorted by
@@ -40,7 +41,7 @@ namespace OutOfScale
             "TimedSwitch", "MazeGoal", "MultiPlateDoor", "SocketDoor", "Checkpoint", "ReleaseHeldObjectZone", "LightRevealObject",
             "LightHideObject", "FanBladeSpinner", "ResettableObject", "AxisLimiter", "ResizableLightIntensity", "CheckpointManager",
         };
-        static readonly string[] LightingNames = { "Level Lamps", "Added Lamps", "Moonlight Through Windows", "OBS Lights", "Light_N_Chandelier", "Moonlight" };
+        static readonly string[] LightingNames = { "Level Lamps", "Added Lamps", "Moonlight Through Windows", "OBS Lights", "Light_N_Chandelier", "Moonlight", "Dust Motes" };
 
         // storeys: an object belongs to the floor its base stands on
         static readonly float[] FloorBreaks = { 6f, 13f, 20f, 28f, 37f, 43f };
@@ -163,7 +164,31 @@ namespace OutOfScale
             Undo.IncrementCurrentGroup();
             int group = Undo.GetCurrentGroup();
             Undo.SetCurrentGroupName("Organize Hierarchy");
+            Organize(scene, sb);
+            Undo.CollapseUndoOperations(group);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            sb.AppendLine($"{scene.name}: saved");
+            Write(sb.ToString());
+        }
 
+        // Everything Organize would file: loose top-level objects and whatever sits directly in an organizer group
+        static List<GameObject> Candidates(Scene scene)
+        {
+            var candidates = scene.GetRootGameObjects().Where(g => !SectionOrder.Contains(g.name) && !KeepAtRoot.Contains(g.name)).ToList();
+            foreach (var section in scene.GetRootGameObjects().Where(g => SectionOrder.Contains(g.name)))
+                foreach (var t in section.GetComponentsInChildren<Transform>(true))
+                    if (t.parent != null && IsOrganizerGroup(t.parent) && !IsOrganizerGroup(t)) candidates.Add(t.gameObject);
+            return candidates;
+        }
+
+        // Where each object would go, for a dry run
+        internal static List<(GameObject go, string path)> Plan(Scene scene) =>
+            Candidates(scene).Select(g => (g, Classify(g))).ToList();
+
+        // Files and sorts without saving
+        internal static void Organize(Scene scene, StringBuilder sb)
+        {
             int before = scene.rootCount;
             var groups = new Dictionary<string, Transform>();
             Transform Group(string path)
@@ -195,14 +220,9 @@ namespace OutOfScale
             }
 
             var counts = new Dictionary<string, int>();
-            var candidates = scene.GetRootGameObjects().Where(g => !SectionOrder.Contains(g.name) && !KeepAtRoot.Contains(g.name)).ToList();
-            foreach (var section in scene.GetRootGameObjects().Where(g => SectionOrder.Contains(g.name)))
-                foreach (var t in section.GetComponentsInChildren<Transform>(true))
-                    if (t.parent != null && IsOrganizerGroup(t.parent) && !IsOrganizerGroup(t)) candidates.Add(t.gameObject);
             int moved = 0;
-            foreach (var g in candidates)
+            foreach (var (g, path) in Plan(scene)) // classified before anything moves, so the current parents still count
             {
-                string path = Classify(g);
                 Transform target = Group(path);
                 if (g.transform.parent != target) { Undo.SetTransformParent(g.transform, target, "Organize Hierarchy"); moved++; }
                 counts[path] = (counts.TryGetValue(path, out int c) ? c : 0) + 1;
@@ -217,7 +237,7 @@ namespace OutOfScale
             foreach (var t in groups.Values.Distinct().Where(t => t != null))
             {
                 var kids = t.Cast<Transform>().OrderBy(k => SectionOrder.Contains(k.name) ? 0 : 1).ThenBy(k => NaturalKey(k.name)).ToList();
-                for (int i = 0; i < kids.Count; i++) if (kids[i].GetSiblingIndex() != i) { Undo.RegisterFullObjectHierarchyUndo(t.gameObject, "Organize Hierarchy"); kids[i].SetSiblingIndex(i); }
+                for (int i = 0; i < kids.Count; i++) if (kids[i].GetSiblingIndex() != i) Undo.SetSiblingIndex(kids[i], i, "Organize Hierarchy");
             }
             // sections in a fixed order at the top, kept-at-root groups after them
             int idx = 0;
@@ -227,13 +247,8 @@ namespace OutOfScale
                 if (root != null) root.transform.SetSiblingIndex(idx++);
             }
 
-            Undo.CollapseUndoOperations(group);
             sb.AppendLine($"top-level objects: {before} -> {scene.rootCount}");
             foreach (var kv in counts.OrderBy(k => k.Key)) sb.AppendLine($"  {kv.Key}: {kv.Value}");
-            EditorSceneManager.MarkSceneDirty(scene);
-            EditorSceneManager.SaveScene(scene);
-            sb.AppendLine($"{scene.name}: saved");
-            Write(sb.ToString());
         }
 
         static string Classify(GameObject g)
@@ -246,6 +261,8 @@ namespace OutOfScale
             if (SystemNames.Contains(n) || g.GetComponentInChildren<FPSController>(true) != null || ownScripts.Contains("CheckpointManager")) return Systems;
             string floor = FloorOf(g);
             bool gameplay = ownScripts.Any(GameplayScripts.Contains);
+            if (!LightingNames.Any(l => n.StartsWith(l)) && IsLamp(g))
+                return gameplay ? $"{Lighting}/{InteractiveLamps}" : $"{Lighting}/{LevelLamps}/{floor}/{LampType(g)}";
             if (!gameplay && (LightingNames.Any(l => n.StartsWith(l)) || IsLampOnly(g))) return Lighting;
             if (ownScripts.Contains("Checkpoint") || ownScripts.Contains("ReleaseHeldObjectZone") || low.Contains("checkpoint")) return $"{Gameplay}/Checkpoints & Zones";
             if (gameplay || low.Contains("scanner") || low.Contains("puzzle") || low.Contains("maze") || low.StartsWith("area"))
@@ -267,8 +284,36 @@ namespace OutOfScale
         {
             if (t.GetComponents<Component>().Length != 1) return false;
             string n = t.name;
-            return SectionOrder.Contains(n) || n.StartsWith("Floor ") || n.StartsWith("Puzzles · ") || n == "Checkpoints & Zones"
+            return SectionOrder.Contains(n) || n == LevelLamps || n == "Proposal Lamps" || n == InteractiveLamps || LampTypes.Contains(n) || n.StartsWith("Floor ") || n.StartsWith("Puzzles · ") || n == "Checkpoints & Zones"
                 || n == "Rooms" || n == "Walls" || n == "Floors & Stairs" || n == "Doors & Windows" || n == "Pipes & Vents" || n == "Props";
+        }
+
+        const string LevelLamps = "Level Lamps", InteractiveLamps = "Interactive Lamps";
+        static readonly string[] LampTypes = { "Chandeliers & Pendants", "Wall Lamps", "Hanging Wall Lamps", "Lanterns", "Table & Standing Lamps", "Other Lamps" };
+
+        // A lamp model (or a bare light), or anything already filed as one in a lamp group
+        static bool IsLamp(GameObject g)
+        {
+            if (IsLampOnly(g)) return true;
+            var p = g.transform.parent;
+            return p != null && (p.name == LevelLamps || p.name == "Proposal Lamps" || p.name == InteractiveLamps || LampTypes.Contains(p.name))
+                   && g.GetComponentInChildren<Light>(true) != null;
+        }
+
+        // by the lamp model it is made from
+        static string LampType(GameObject g)
+        {
+            var names = g.GetComponentsInChildren<Transform>(true)
+                .Where(t => PrefabUtility.IsAnyPrefabInstanceRoot(t.gameObject))
+                .Select(t => Path.GetFileNameWithoutExtension(PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(t.gameObject)))
+                .Append(g.name).Select(s => s.ToLowerInvariant()).ToList();
+            bool Has(string word) => names.Any(s => s.Contains(word));
+            if (Has("walllighthang")) return "Hanging Wall Lamps";
+            if (Has("walllight")) return "Wall Lamps";
+            if (Has("chandelier") || Has("pendant")) return "Chandeliers & Pendants";
+            if (Has("beglamp") || Has("standlmap")) return "Table & Standing Lamps";
+            if (Has("lmap")) return "Lanterns";
+            return "Other Lamps";
         }
 
         static bool IsLampOnly(GameObject g)
