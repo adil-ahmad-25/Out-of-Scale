@@ -42,6 +42,20 @@ namespace OutOfScale
         public float playerObjectCheckDistance = 3f;
         public LayerMask resizeBlockLayers;
 
+        [System.Serializable]
+        public class GunMaterialTarget
+        {
+            public Renderer renderer;
+
+            public Material baseMaterial;
+            public Material targetMaterial;
+            public Material resizingMaterial;
+            public Material limitReachedMaterial;
+        }
+
+        [Header("Gun Material Feedback")]
+        public GunMaterialTarget[] materialTargets;
+
 
         // Fired when the beam starts, stops or switches: 0 idle, 1 growing, 2 shrinking
         public event System.Action<int> BeamChanged;
@@ -157,6 +171,7 @@ namespace OutOfScale
 
             UpdateSound(mode);
             UpdateNoFeedback();
+            UpdateGunMaterials();
         }
 
         // Magnify / shrink sting when the beam starts, then a beam hum pitched up or down while held
@@ -423,5 +438,82 @@ namespace OutOfScale
             TriggerNoFeedback();
         }
 
+        private void UpdateGunMaterials()
+        {
+            bool isResizing =
+                currentTarget != null &&
+                (Mouse.current.leftButton.isPressed ||
+                Mouse.current.rightButton.isPressed);
+
+            bool blocked =
+                currentTarget != null &&
+                IsPlayerAboveObject();
+
+            if (isResizing)
+            {
+                if (blocked || currentTarget.ScaleLimitReached)
+                {
+                    SetLimitReachedMaterials();
+                }
+                else
+                {
+                    SetResizingMaterials();
+                }
+
+                return;
+            }
+
+            if (currentTarget != null)
+            {
+                SetTargetMaterials();
+            }
+            else
+            {
+                SetBaseMaterials();
+            }
+        }
+
+        private void SetMaterial(Material material, Renderer renderer)
+        {
+            if (renderer == null || material == null)
+                return;
+
+            if (renderer.sharedMaterial == material)
+                return;
+
+            renderer.material = material;
+        }
+
+        private void SetBaseMaterials()
+        {
+            foreach (var target in materialTargets)
+            {
+                SetMaterial(target.baseMaterial, target.renderer);
+            }
+        }
+
+        private void SetTargetMaterials()
+        {
+            foreach (var target in materialTargets)
+            {
+                SetMaterial(target.targetMaterial, target.renderer);
+            }
+        }
+
+        private void SetResizingMaterials()
+        {
+            foreach (var target in materialTargets)
+            {
+                SetMaterial(target.resizingMaterial, target.renderer);
+            }
+        }
+
+        private void SetLimitReachedMaterials()
+        {
+            foreach (var target in materialTargets)
+            {
+                SetMaterial(target.limitReachedMaterial, target.renderer);
+            }
+        }
     }
 }

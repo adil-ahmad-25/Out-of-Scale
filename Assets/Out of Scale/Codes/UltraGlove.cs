@@ -67,6 +67,20 @@ namespace OutOfScale
         public float noRotationSpeed = 12f;
         public float noRotationDuration = 0.4f;
 
+        [System.Serializable]
+        public class GloveMaterialTarget
+        {
+            public Renderer renderer;
+
+            public Material baseMaterial;
+            public Material targetMaterial;
+            public Material holdingMaterial;
+            public Material blockedMaterial;
+        }
+
+        [Header("Glove Material Feedback")]
+        public GloveMaterialTarget[] materialTargets;
+
 
         private bool isPlayingNoFeedback;
         private float noFeedbackTimer;
@@ -183,6 +197,7 @@ namespace OutOfScale
 
             UpdateGloveFeedback();
             UpdateBeamPulse();
+            UpdateGloveMaterials();
         }
 
 
@@ -773,6 +788,104 @@ namespace OutOfScale
             euler.z = Mathf.Round(euler.z / 45f) * 45f;
 
             return Quaternion.Euler(euler);
+        }
+
+        private void UpdateGloveMaterials()
+        {
+            if (heldObject != null)
+            {
+                SetHoldingMaterials();
+                return;
+            }
+
+            Ray ray = playerCamera.ViewportPointToRay(
+                new Vector3(0.5f, 0.5f, 0f));
+
+            int raycastMask =
+                ~LayerMask.GetMask(
+                    "ObjectBarrier",
+                    "Glass",
+                    "GlassNoScale");
+
+            if (Physics.Raycast(ray, out RaycastHit hit, 1000f, raycastMask))
+            {
+                MoveableObject moveable =
+                    hit.collider.GetComponentInParent<MoveableObject>();
+
+                if (moveable != null)
+                {
+                    bool canGrab =
+                        hit.distance <= grabDistance &&
+                        moveable.canBeMoved &&
+                        !(player != null &&
+                          player.objectUnderPlayer == moveable) &&
+                        moveable.GetComponent<Rigidbody>() != null;
+
+                    if (canGrab)
+                    {
+                        SetTargetMaterials();
+                    }
+                    else
+                    {
+                        SetBlockedMaterials();
+                    }
+
+                    return;
+                }
+            }
+
+            SetBaseMaterials();
+        }
+
+        private void SetMaterial(Material material, Renderer renderer)
+        {
+            if (renderer == null || material == null)
+                return;
+
+            if (renderer.sharedMaterial == material)
+                return;
+
+            renderer.material = material;
+        }
+
+        private void SetBaseMaterials()
+        {
+            foreach (var target in materialTargets)
+            {
+                SetMaterial(
+                    target.baseMaterial,
+                    target.renderer);
+            }
+        }
+
+        private void SetTargetMaterials()
+        {
+            foreach (var target in materialTargets)
+            {
+                SetMaterial(
+                    target.targetMaterial,
+                    target.renderer);
+            }
+        }
+
+        private void SetHoldingMaterials()
+        {
+            foreach (var target in materialTargets)
+            {
+                SetMaterial(
+                    target.holdingMaterial,
+                    target.renderer);
+            }
+        }
+
+        private void SetBlockedMaterials()
+        {
+            foreach (var target in materialTargets)
+            {
+                SetMaterial(
+                    target.blockedMaterial,
+                    target.renderer);
+            }
         }
     }
 }
