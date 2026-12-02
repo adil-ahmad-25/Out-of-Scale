@@ -1162154,6 +1162154,7 @@ Transform:
   - {fileID: 3245234465144397111}
   - {fileID: 2206777015214102295}
   - {fileID: 1301266553356301652}
+  - {fileID: 5665563494913972129}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6318841913216025484
@@ -1823814,68 +1823815,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6ce24c20213721b45be87becfe66c252, type: 3}
   m_PrefabInstance: {fileID: 1441002934554874971}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &1443790785368829845
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 4734158906002001773}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 3e93ffaa9ab701c4883cad375200a840, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 4.25226
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 3e93ffaa9ab701c4883cad375200a840, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.119809866
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 3e93ffaa9ab701c4883cad375200a840, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 9.05678
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 3e93ffaa9ab701c4883cad375200a840, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.0000029504295
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 3e93ffaa9ab701c4883cad375200a840, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 3e93ffaa9ab701c4883cad375200a840, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 3e93ffaa9ab701c4883cad375200a840, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 3e93ffaa9ab701c4883cad375200a840, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 3e93ffaa9ab701c4883cad375200a840, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -180
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 3e93ffaa9ab701c4883cad375200a840, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 3e93ffaa9ab701c4883cad375200a840, type: 3}
-      propertyPath: m_Name
-      value: Steampunk_panel
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 3e93ffaa9ab701c4883cad375200a840, type: 3}
---- !u!4 &1406206569323513982 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3e93ffaa9ab701c4883cad375200a840, type: 3}
-  m_PrefabInstance: {fileID: 1443790785368829845}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1447775198081251275
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1859009,6 +1858948,68 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 625f634d993c7c64a98cdff747787476, type: 3}
   m_PrefabInstance: {fileID: 4166817038891814640}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4167249961728507238
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7687366308157395122}
+    m_Modifications:
+    - target: {fileID: 8607808501958503111, guid: bcc45d900a56da34ca6b7332d536328f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -17.15162
+      objectReference: {fileID: 0}
+    - target: {fileID: 8607808501958503111, guid: bcc45d900a56da34ca6b7332d536328f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.1774507
+      objectReference: {fileID: 0}
+    - target: {fileID: 8607808501958503111, guid: bcc45d900a56da34ca6b7332d536328f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -4.319
+      objectReference: {fileID: 0}
+    - target: {fileID: 8607808501958503111, guid: bcc45d900a56da34ca6b7332d536328f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.0000029504295
+      objectReference: {fileID: 0}
+    - target: {fileID: 8607808501958503111, guid: bcc45d900a56da34ca6b7332d536328f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8607808501958503111, guid: bcc45d900a56da34ca6b7332d536328f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8607808501958503111, guid: bcc45d900a56da34ca6b7332d536328f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8607808501958503111, guid: bcc45d900a56da34ca6b7332d536328f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8607808501958503111, guid: bcc45d900a56da34ca6b7332d536328f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -180
+      objectReference: {fileID: 0}
+    - target: {fileID: 8607808501958503111, guid: bcc45d900a56da34ca6b7332d536328f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8952809255357034621, guid: bcc45d900a56da34ca6b7332d536328f, type: 3}
+      propertyPath: m_Name
+      value: Steampunk_panel
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bcc45d900a56da34ca6b7332d536328f, type: 3}
+--- !u!4 &5665563494913972129 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8607808501958503111, guid: bcc45d900a56da34ca6b7332d536328f, type: 3}
+  m_PrefabInstance: {fileID: 4167249961728507238}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4169606779492886617
 PrefabInstance:
@@ -1901980,6 +1901981,68 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 4353573390459894486, guid: c3128fcac883bc34d9890811d7cd165f, type: 3}
   m_PrefabInstance: {fileID: 7263758081941679985}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7275228014370857657
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4734158906002001773}
+    m_Modifications:
+    - target: {fileID: 8607808501958503111, guid: bcc45d900a56da34ca6b7332d536328f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4.25226
+      objectReference: {fileID: 0}
+    - target: {fileID: 8607808501958503111, guid: bcc45d900a56da34ca6b7332d536328f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.119809866
+      objectReference: {fileID: 0}
+    - target: {fileID: 8607808501958503111, guid: bcc45d900a56da34ca6b7332d536328f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 9.05678
+      objectReference: {fileID: 0}
+    - target: {fileID: 8607808501958503111, guid: bcc45d900a56da34ca6b7332d536328f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.0000029504295
+      objectReference: {fileID: 0}
+    - target: {fileID: 8607808501958503111, guid: bcc45d900a56da34ca6b7332d536328f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8607808501958503111, guid: bcc45d900a56da34ca6b7332d536328f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8607808501958503111, guid: bcc45d900a56da34ca6b7332d536328f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8607808501958503111, guid: bcc45d900a56da34ca6b7332d536328f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8607808501958503111, guid: bcc45d900a56da34ca6b7332d536328f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -180
+      objectReference: {fileID: 0}
+    - target: {fileID: 8607808501958503111, guid: bcc45d900a56da34ca6b7332d536328f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8952809255357034621, guid: bcc45d900a56da34ca6b7332d536328f, type: 3}
+      propertyPath: m_Name
+      value: Steampunk_panel
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bcc45d900a56da34ca6b7332d536328f, type: 3}
+--- !u!4 &1406206569323513982 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8607808501958503111, guid: bcc45d900a56da34ca6b7332d536328f, type: 3}
+  m_PrefabInstance: {fileID: 7275228014370857657}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7275665509999636284
 PrefabInstance:

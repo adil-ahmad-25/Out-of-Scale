@@ -64,9 +64,61 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -4918334890637124894, guid: 0a650a4db167d7740a17513addc38c2b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.348
+      objectReference: {fileID: 0}
+    - target: {fileID: -4238741611361556314, guid: 0a650a4db167d7740a17513addc38c2b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.348
+      objectReference: {fileID: 0}
+    - target: {fileID: -2882988770600919116, guid: 0a650a4db167d7740a17513addc38c2b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.723
+      objectReference: {fileID: 0}
+    - target: {fileID: -2874414884616388389, guid: 0a650a4db167d7740a17513addc38c2b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.348
+      objectReference: {fileID: 0}
+    - target: {fileID: -116270122719663247, guid: 0a650a4db167d7740a17513addc38c2b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.348
+      objectReference: {fileID: 0}
+    - target: {fileID: 901852194166581958, guid: 0a650a4db167d7740a17513addc38c2b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.31
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 0a650a4db167d7740a17513addc38c2b, type: 3}
       propertyPath: m_Name
       value: PendulumClockCenterPivot
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 0a650a4db167d7740a17513addc38c2b, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1023552905363114175, guid: 0a650a4db167d7740a17513addc38c2b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.274
+      objectReference: {fileID: 0}
+    - target: {fileID: 2273464202207320729, guid: 0a650a4db167d7740a17513addc38c2b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.348
+      objectReference: {fileID: 0}
+    - target: {fileID: 5104633674281003490, guid: 0a650a4db167d7740a17513addc38c2b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.514
+      objectReference: {fileID: 0}
+    - target: {fileID: 6591943369454044197, guid: 0a650a4db167d7740a17513addc38c2b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.302
+      objectReference: {fileID: 0}
+    - target: {fileID: 6739025725701604425, guid: 0a650a4db167d7740a17513addc38c2b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.886
+      objectReference: {fileID: 0}
+    - target: {fileID: 8070560346956865366, guid: 0a650a4db167d7740a17513addc38c2b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.56
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
