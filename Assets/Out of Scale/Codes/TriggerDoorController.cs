@@ -10,7 +10,7 @@ public class TriggerDoorController : MonoBehaviour
     }
 
     [Header("Detection")]
-    [SerializeField] private string requiredTag = "Player";
+    [SerializeField] private string requiredTag = "";
 
     [Header("Door Settings")]
     [SerializeField] private Transform door;
@@ -20,6 +20,8 @@ public class TriggerDoorController : MonoBehaviour
 
     private Quaternion closedRotation;
     private Quaternion openRotation;
+
+    private bool opened;
 
     private void Start()
     {
@@ -50,19 +52,15 @@ public class TriggerDoorController : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        if (opened)
+            return;
+
         if (other.CompareTag(requiredTag))
         {
+            opened = true;
+
             StopAllCoroutines();
             StartCoroutine(RotateDoor(openRotation));
-        }
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.CompareTag(requiredTag))
-        {
-            StopAllCoroutines();
-            StartCoroutine(RotateDoor(closedRotation));
         }
     }
 

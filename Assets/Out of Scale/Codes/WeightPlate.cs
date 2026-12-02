@@ -1,178 +1,178 @@
-using System.Collections.Generic;
-using UnityEngine;
+    using System.Collections.Generic;
+    using UnityEngine;
 
-namespace OutOfScale
-{
-    public class WeightPlate : MonoBehaviour
+    namespace OutOfScale
     {
-        [Header("Mass Range")]
-        public float minimumMass = 40f;
-        public float maximumMass = 60f;
-
-        // Keeps compatibility with older scripts that still reference requiredMass
-        [HideInInspector]
-        public float requiredMass = 40f;
-
-        [Header("Door Settings")]
-        public Transform door;
-
-        [Tooltip("Local hinge position relative to the door.")]
-        public Vector3 pivotOffset = new Vector3(0f, 0f, 0f);
-
-        [Tooltip("Degrees to rotate around the Y axis.")]
-        public float openAngle = 90f;
-
-        [Tooltip("Rotation speed in degrees per second.")]
-        public float rotationSpeed = 90f;
-
-        [Header("Sensor Settings")]
-        [Tooltip("Local position of the sensor box relative to the weight plate.")]
-        public Vector3 sensorOffset = new Vector3(0f, 1f, 0f);
-
-        [Tooltip("Size of the sensor box (X = Width, Y = Height, Z = Depth).")]
-        public Vector3 sensorSize = new Vector3(1f, 1f, 1f);
-
-        [Tooltip("Only bodies with this tag count, e.g. MetalObject. Empty counts everything, the player included.")]
-        public string requiredTag = "";
-
-        [Tooltip("Seconds the mass must stay in range before the door opens. 0 opens on the first touch.")]
-        public float holdTime = 0f;
-
-        private float inRangeFor;
-
-        [Header("Plate Movement")]
-        public Transform plateVisual;
-
-        [Tooltip("How far down the plate can move.")]
-        public float pressDistance = 0.2f;
-
-        [Tooltip("How quickly the plate moves.")]
-        public float pressSpeed = 5f;
-
-        [Header("Audio")]
-        public AudioSource audioSource;
-        public AudioClip doorOpenSound;
-
-        private Vector3 plateStartLocalPos;
-
-        private readonly HashSet<Rigidbody> bodies = new HashSet<Rigidbody>();
-
-        private bool open;
-        private float currentAngle;
-
-        public float CurrentMass { get; private set; }
-
-        private void Start()
+        public class WeightPlate : MonoBehaviour
         {
-            if (plateVisual != null)
-                plateStartLocalPos = plateVisual.localPosition;
-        }
+            [Header("Mass Range")]
+            public float minimumMass = 40f;
+            public float maximumMass = 60f;
 
-        private void FixedUpdate()
-        {
-            Vector3 center = transform.TransformPoint(sensorOffset);
-            Vector3 halfExtents = sensorSize * 0.5f;
+            // Keeps compatibility with older scripts that still reference requiredMass
+            [HideInInspector]
+            public float requiredMass = 40f;
 
-            bodies.Clear();
+            [Header("Door Settings")]
+            public Transform door;
 
-            foreach (Collider hit in Physics.OverlapBox(
-                center,
-                halfExtents,
-                transform.rotation))
+            [Tooltip("Local hinge position relative to the door.")]
+            public Vector3 pivotOffset = new Vector3(0f, 0f, 0f);
+
+            [Tooltip("Degrees to rotate around the Y axis.")]
+            public float openAngle = 90f;
+
+            [Tooltip("Rotation speed in degrees per second.")]
+            public float rotationSpeed = 90f;
+
+            [Header("Sensor Settings")]
+            [Tooltip("Local position of the sensor box relative to the weight plate.")]
+            public Vector3 sensorOffset = new Vector3(0f, 1f, 0f);
+
+            [Tooltip("Size of the sensor box (X = Width, Y = Height, Z = Depth).")]
+            public Vector3 sensorSize = new Vector3(1f, 1f, 1f);
+
+            [Tooltip("Only bodies with this tag count, e.g. MetalObject. Empty counts everything, the player included.")]
+            public string requiredTag = "";
+
+            [Tooltip("Seconds the mass must stay in range before the door opens. 0 opens on the first touch.")]
+            public float holdTime = 0f;
+
+            private float inRangeFor;
+
+            [Header("Plate Movement")]
+            public Transform plateVisual;
+
+            [Tooltip("How far down the plate can move.")]
+            public float pressDistance = 0.2f;
+
+            [Tooltip("How quickly the plate moves.")]
+            public float pressSpeed = 5f;
+
+            [Header("Audio")]
+            public AudioSource audioSource;
+            public AudioClip doorOpenSound;
+
+            private Vector3 plateStartLocalPos;
+
+            private readonly HashSet<Rigidbody> bodies = new HashSet<Rigidbody>();
+
+            private bool open;
+            private float currentAngle;
+
+            public float CurrentMass { get; private set; }
+
+            private void Start()
             {
-                if (hit.attachedRigidbody != null &&
-                    (requiredTag.Length == 0 || hit.attachedRigidbody.CompareTag(requiredTag)))
-                    bodies.Add(hit.attachedRigidbody);
+                if (plateVisual != null)
+                    plateStartLocalPos = plateVisual.localPosition;
             }
 
-            float mass = 0f;
-
-            foreach (Rigidbody body in bodies)
-                mass += body.mass;
-
-            CurrentMass = mass;
-
-            if (plateVisual != null)
+            private void FixedUpdate()
             {
-                float pressPercent = Mathf.Clamp01(mass / maximumMass);
+                Vector3 center = transform.TransformPoint(sensorOffset);
+                Vector3 halfExtents = sensorSize * 0.5f;
 
-                Vector3 targetPos =
-                    plateStartLocalPos +
-                    Vector3.down * (pressDistance * pressPercent);
+                bodies.Clear();
 
-                plateVisual.localPosition = Vector3.Lerp(
-                    plateVisual.localPosition,
-                    targetPos,
-                    pressSpeed * Time.fixedDeltaTime);
-            }
-
-            // Opens permanently once correct weight is reached
-            bool inRange = mass >= minimumMass && mass <= maximumMass;
-            inRangeFor = inRange ? inRangeFor + Time.fixedDeltaTime : 0f;
-
-            if (!open && inRange && inRangeFor >= holdTime)
-            {
-                open = true;
-                Hud.Show("Perfect weight! The door is open.");
-
-                PlayOpenSound();
-            }
-
-
-            if (door != null)
-            {
-                float targetAngle = open ? openAngle : 0f;
-
-                float newAngle = Mathf.MoveTowards(
-                    currentAngle,
-                    targetAngle,
-                    rotationSpeed * Time.fixedDeltaTime);
-
-                float deltaAngle = newAngle - currentAngle;
-
-                if (Mathf.Abs(deltaAngle) > 0.001f)
+                foreach (Collider hit in Physics.OverlapBox(
+                    center,
+                    halfExtents,
+                    transform.rotation))
                 {
-                    Vector3 pivot = door.TransformPoint(pivotOffset);
+                    if (hit.attachedRigidbody != null &&
+                        (requiredTag.Length == 0 || hit.attachedRigidbody.CompareTag(requiredTag)))
+                        bodies.Add(hit.attachedRigidbody);
+                }
 
-                    door.RotateAround(
-                        pivot,
-                        Vector3.up,
-                        deltaAngle);
+                float mass = 0f;
 
-                    currentAngle = newAngle;
+                foreach (Rigidbody body in bodies)
+                    mass += body.mass;
+
+                CurrentMass = mass;
+
+                if (plateVisual != null)
+                {
+                    float pressPercent = Mathf.Clamp01(mass / maximumMass);
+
+                    Vector3 targetPos =
+                        plateStartLocalPos +
+                        Vector3.down * (pressDistance * pressPercent);
+
+                    plateVisual.localPosition = Vector3.Lerp(
+                        plateVisual.localPosition,
+                        targetPos,
+                        pressSpeed * Time.fixedDeltaTime);
+                }
+
+                // Opens permanently once correct weight is reached
+                bool inRange = mass >= minimumMass && mass <= maximumMass;
+                inRangeFor = inRange ? inRangeFor + Time.fixedDeltaTime : 0f;
+
+                if (!open && inRange && inRangeFor >= holdTime)
+                {
+                    open = true;
+                    Hud.Show("Perfect weight! The door is open.");
+
+                    PlayOpenSound();
+                }
+
+
+                if (door != null)
+                {
+                    float targetAngle = open ? openAngle : 0f;
+
+                    float newAngle = Mathf.MoveTowards(
+                        currentAngle,
+                        targetAngle,
+                        rotationSpeed * Time.fixedDeltaTime);
+
+                    float deltaAngle = newAngle - currentAngle;
+
+                    if (Mathf.Abs(deltaAngle) > 0.001f)
+                    {
+                        Vector3 pivot = door.TransformPoint(pivotOffset);
+
+                        door.RotateAround(
+                            pivot,
+                            Vector3.up,
+                            deltaAngle);
+
+                        currentAngle = newAngle;
+                    }
                 }
             }
-        }
 
-        private void OnDrawGizmosSelected()
-        {
-            Vector3 center = transform.TransformPoint(sensorOffset);
-
-            Gizmos.color = Color.yellow;
-            Gizmos.matrix = Matrix4x4.TRS(
-                center,
-                transform.rotation,
-                Vector3.one);
-
-            Gizmos.DrawWireCube(Vector3.zero, sensorSize);
-
-            if (door != null)
+            private void OnDrawGizmosSelected()
             {
-                Gizmos.color = Color.red;
-                Vector3 pivot = door.TransformPoint(pivotOffset);
-                Gizmos.DrawSphere(pivot, 0.1f);
-            }
-        }
+                Vector3 center = transform.TransformPoint(sensorOffset);
 
-        private void PlayOpenSound()
-        {
-            if (audioSource != null &&
-                doorOpenSound != null &&
-                !audioSource.isPlaying)
+                Gizmos.color = Color.yellow;
+                Gizmos.matrix = Matrix4x4.TRS(
+                    center,
+                    transform.rotation,
+                    Vector3.one);
+
+                Gizmos.DrawWireCube(Vector3.zero, sensorSize);
+
+                if (door != null)
+                {
+                    Gizmos.color = Color.red;
+                    Vector3 pivot = door.TransformPoint(pivotOffset);
+                    Gizmos.DrawSphere(pivot, 0.1f);
+                }
+            }
+
+            private void PlayOpenSound()
             {
-                audioSource.PlayOneShot(doorOpenSound);
+                if (audioSource != null &&
+                    doorOpenSound != null &&
+                    !audioSource.isPlaying)
+                {
+                    audioSource.PlayOneShot(doorOpenSound);
+                }
             }
-        }
 
+        }
     }
-}

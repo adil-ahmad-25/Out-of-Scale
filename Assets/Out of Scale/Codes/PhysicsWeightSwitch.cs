@@ -1,0 +1,94 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace OutOfScale
+{
+    public class PhysicsWeightSwitch : MonoBehaviour
+    {
+        [Header("Mass Range")]
+        public float minimumMass = 40f;
+        public float maximumMass = 60f;
+
+        [Header("Physics Target")]
+        public Rigidbody targetRigidbody;
+
+        [Header("Sensor Settings")]
+        public Vector3 sensorOffset = new Vector3(0f, 1f, 0f);
+        public Vector3 sensorSize = new Vector3(1f, 1f, 1f);
+
+        public string requiredTag = "";
+
+        private readonly HashSet<Rigidbody> bodies = new HashSet<Rigidbody>();
+
+        private bool activated;
+
+        public float CurrentMass { get; private set; }
+
+        private void Start()
+        {
+            if (targetRigidbody != null)
+            {
+                targetRigidbody.isKinematic = true;
+                targetRigidbody.useGravity = false;
+            }
+        }
+
+        private void FixedUpdate()
+        {
+            if (activated)
+                return;
+
+            Vector3 center = transform.TransformPoint(sensorOffset);
+            Vector3 halfExtents = sensorSize * 0.5f;
+
+            bodies.Clear();
+
+            foreach (Collider hit in Physics.OverlapBox(
+                center,
+                halfExtents,
+                transform.rotation))
+            {
+                if (hit.attachedRigidbody != null &&
+                    (string.IsNullOrEmpty(requiredTag) ||
+                     hit.attachedRigidbody.CompareTag(requiredTag)))
+                {
+                    bodies.Add(hit.attachedRigidbody);
+                }
+            }
+
+            float mass = 0f;
+
+            foreach (Rigidbody body in bodies)
+                mass += body.mass;
+
+            CurrentMass = mass;
+
+            bool inRange = mass >= minimumMass &&
+                           mass <= maximumMass;
+
+            if (inRange)
+            {
+                activated = true;
+
+                if (targetRigidbody != null)
+                {
+                    targetRigidbody.isKinematic = false;
+                    targetRigidbody.useGravity = true;
+                }
+            }
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            Vector3 center = transform.TransformPoint(sensorOffset);
+
+            Gizmos.color = Color.green;
+            Gizmos.matrix = Matrix4x4.TRS(
+                center,
+                transform.rotation,
+                Vector3.one);
+
+            Gizmos.DrawWireCube(Vector3.zero, sensorSize);
+        }
+    }
+}
