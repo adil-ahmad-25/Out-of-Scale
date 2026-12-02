@@ -7,6 +7,10 @@ TagManager:
   - Clone
   - MetalObject
   - Water
+  - PipeObject
+  - magnet
+  - Box
+  - Gear
   layers:
   - Default
   - TransparentFX
