@@ -92,6 +92,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PendulumClockCenterPivot
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 0a650a4db167d7740a17513addc38c2b, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 1023552905363114175, guid: 0a650a4db167d7740a17513addc38c2b, type: 3}
       propertyPath: m_LocalPosition.y
       value: -0.274
