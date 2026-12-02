@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 using UnityEngine.InputSystem;
 
 namespace OutOfScale
@@ -80,6 +81,11 @@ namespace OutOfScale
 
         [Header("Glove Material Feedback")]
         public GloveMaterialTarget[] materialTargets;
+
+        [Tooltip("How fast the glow eases to the next state. About 95% of the way in 3 / this many seconds. 0 = instant.")]
+        public float glowFadeSpeed = 8f;
+
+        private readonly Dictionary<Renderer, GlowFader> glowFaders = new Dictionary<Renderer, GlowFader>();
 
 
         private bool isPlayingNoFeedback;
@@ -842,10 +848,21 @@ namespace OutOfScale
             if (renderer == null || material == null)
                 return;
 
-            if (renderer.sharedMaterial == material)
-                return;
+            if (!glowFaders.TryGetValue(renderer, out GlowFader fader))
+            {
+                fader = new GlowFader(renderer);
+                glowFaders[renderer] = fader;
+            }
 
-            renderer.material = material;
+            fader.MoveTowards(material, glowFadeSpeed, Time.deltaTime);
+        }
+
+        private void OnDestroy()
+        {
+            foreach (var fader in glowFaders.Values)
+                fader.Dispose();
+
+            glowFaders.Clear();
         }
 
         private void SetBaseMaterials()

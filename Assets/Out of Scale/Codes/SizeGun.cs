@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using System.Collections;
 
@@ -55,6 +56,11 @@ namespace OutOfScale
 
         [Header("Gun Material Feedback")]
         public GunMaterialTarget[] materialTargets;
+
+        [Tooltip("How fast the glow eases to the next state. About 95% of the way in 3 / this many seconds. 0 = instant.")]
+        public float glowFadeSpeed = 8f;
+
+        private readonly Dictionary<Renderer, GlowFader> glowFaders = new Dictionary<Renderer, GlowFader>();
 
 
         // Fired when the beam starts, stops or switches: 0 idle, 1 growing, 2 shrinking
@@ -478,10 +484,21 @@ namespace OutOfScale
             if (renderer == null || material == null)
                 return;
 
-            if (renderer.sharedMaterial == material)
-                return;
+            if (!glowFaders.TryGetValue(renderer, out GlowFader fader))
+            {
+                fader = new GlowFader(renderer);
+                glowFaders[renderer] = fader;
+            }
 
-            renderer.material = material;
+            fader.MoveTowards(material, glowFadeSpeed, Time.deltaTime);
+        }
+
+        private void OnDestroy()
+        {
+            foreach (var fader in glowFaders.Values)
+                fader.Dispose();
+
+            glowFaders.Clear();
         }
 
         private void SetBaseMaterials()
