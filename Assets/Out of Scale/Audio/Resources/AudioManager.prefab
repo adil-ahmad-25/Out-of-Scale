@@ -1103,6 +1103,19 @@ MonoBehaviour:
     minDistance: 1
     maxDistance: 15
     initialised: 1
+  - id: music_menu_layer
+    clips:
+    - {fileID: 8300000, guid: 21bab9c6663bced4b9a4942d9080070a, type: 3}
+    volume: 0.25
+    volumeVariation: 0
+    pitch: {x: 1, y: 1}
+    channel: 1
+    loop: 1
+    cooldown: 0
+    ignorePause: 1
+    minDistance: 1
+    maxDistance: 30
+    initialised: 1
   startVoices: 16
   maxVoices: 48
   musicVolume: 1

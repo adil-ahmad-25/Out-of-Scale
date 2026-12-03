@@ -157,7 +157,7 @@ namespace OutOfScale
 
                 foreach (GameObject root in scene.GetRootGameObjects())
                 {
-                    if (root.name == PipeSoundsRoot)
+                    if (root.name == PipeSoundsRoot || root.name == "--- Sky ---")
                         continue;
                     foreach (Renderer renderer in root.GetComponentsInChildren<Renderer>(true))
                     {
@@ -175,7 +175,7 @@ namespace OutOfScale
                     }
                 }
 
-                GameObject old = scene.GetRootGameObjects().FirstOrDefault(g => g.name == PipeSoundsRoot);
+                GameObject old = SceneOrganizer.FindAnywhere(scene, PipeSoundsRoot);
                 if (clusters.Count == 0 && old == null)
                     continue;
                 if (old != null)
@@ -186,6 +186,7 @@ namespace OutOfScale
                     var parent = new GameObject(PipeSoundsRoot);
                     SceneManager.MoveGameObjectToScene(parent, scene);
                     Undo.RegisterCreatedObjectUndo(parent, "Add Pipe Sounds");
+                    SceneOrganizer.PlaceInSection(parent, SceneOrganizer.Audio);
                     int n = 0;
                     foreach (Bounds b in clusters.Values)
                     {

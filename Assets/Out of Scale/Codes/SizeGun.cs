@@ -207,6 +207,8 @@ namespace OutOfScale
                         RemoveHighlight();
 
                         currentTarget = resizable;
+                        // The library entry has a cooldown, so sweeping across objects doesn't rattle
+                        AudioManager.Play("gun_lock_on");
 
                         currentOutline =
                             currentTarget.GetComponent<OutlineTarget>();

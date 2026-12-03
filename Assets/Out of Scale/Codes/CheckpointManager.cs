@@ -16,6 +16,8 @@ public class CheckpointManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
+            // The scene keeps GameManager filed under "--- Systems ---"; DontDestroyOnLoad only works on root objects
+            if (transform.parent != null) transform.SetParent(null);
             DontDestroyOnLoad(gameObject);
 
             SceneManager.sceneLoaded += OnSceneLoaded;

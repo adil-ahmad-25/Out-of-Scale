@@ -13,9 +13,21 @@ namespace OutOfScale
         [Tooltip("Optional background loop for this scene. AmbienceZones fall back to it.")]
         [SoundId] public string ambience;
         [Min(0f)] public float ambienceFade = 2f;
+        [Tooltip("Optional loop layered over the music while this scene is open (the menu's music box).")]
+        [SoundId] public string layer;
+
+        private SoundHandle layerHandle;
+
+        void OnDestroy() => layerHandle.Stop(1f);
 
         void Start()
         {
+            if (!string.IsNullOrEmpty(layer))
+            {
+                layerHandle = AudioManager.Play(layer);
+                layerHandle.FadeIn(3f);
+            }
+
             if (!string.IsNullOrEmpty(music))
                 AudioManager.PlayMusic(music, musicFade);
 

@@ -95,6 +95,7 @@ namespace OutOfScale
             yield return new Def { id = "socket_ratchet", clips = new[] { "Interaction/socket_ratchet.wav" }, volume = 0.5f, cooldown = 0.3f, min = 1, max = 15 };
 
             // Ambience and environment
+            yield return new Def { id = "music_menu_layer", clips = new[] { "Assets/Out of Scale/Audio/Music/Layers/menu_layer_music_box.wav" }, volume = 0.25f, loop = true, channel = Ch.Bgm, ui = true };
             yield return new Def { id = "ambience_menu_hall", clips = new[] { "Ambience/ambience_menu_hall_clock.wav" }, volume = 0.5f, loop = true, channel = Ch.Ambience };
             yield return new Def { id = "ambience_factory_hall", clips = new[] { "Ambience/ambience_factory_hall.wav" }, volume = 0.4f, loop = true, channel = Ch.Ambience };
             yield return new Def { id = "ambience_steam_valves", clips = new[] { "Ambience/ambience_steam_valves.wav" }, volume = 0.4f, loop = true, min = 2, max = 15 };
@@ -179,7 +180,7 @@ namespace OutOfScale
 
         static bool SetClips(SerializedProperty el, Def d, StringBuilder report)
         {
-            var clips = d.clips.Select(p => AssetDatabase.LoadAssetAtPath<AudioClip>(Sfx + p)).ToArray();
+            var clips = d.clips.Select(p => AssetDatabase.LoadAssetAtPath<AudioClip>(p.StartsWith("Assets/") ? p : Sfx + p)).ToArray();
             if (clips.Any(c => c == null))
             {
                 report.AppendLine($"  SKIPPED {d.id}: missing clip(s) " +

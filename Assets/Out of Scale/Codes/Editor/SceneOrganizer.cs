@@ -27,14 +27,21 @@ namespace OutOfScale
     {
         const string ReportPath = "Temp/ClaudeCommands/Hierarchy.report";
 
-        internal const string Systems = "--- Systems ---", Gameplay = "--- Gameplay ---", Level = "--- Level ---",
+        internal const string Systems = "--- Systems ---", Audio = "--- Audio ---", Gameplay = "--- Gameplay ---", Level = "--- Level ---",
             Lighting = "--- Lighting ---", Sky = "--- Sky ---", Unused = "--- Unused ---";
-        static readonly string[] SectionOrder = { Systems, Gameplay, Level, Lighting, Sky, Unused };
+        static readonly string[] SectionOrder = { Systems, Audio, Gameplay, Level, Lighting, Sky, Unused };
+
+        // Sound objects: music cue, ambience/reverb zones, pipe and ambient emitters
+        static readonly HashSet<string> AudioNames = new HashSet<string> { "Audio Zones", "Pipe Sounds", "Ambient Sounds", "MusicCue", "AudioManager" };
+        static readonly HashSet<string> AudioScripts = new HashSet<string> { "SoundEmitter", "RandomSoundEmitter", "AmbienceZone", "MusicCue", "AudioManager" };
+
+        // The user places the lamps in the moonlit level by hand: there, lamps are never re-filed
+        static bool LeaveLamps(Scene scene) => scene.name.Contains("Moon");
 
         // other tools look these up at the top level, so they stay there
-        static readonly HashSet<string> KeepAtRoot = new HashSet<string> { "[Lighting]", "Pipe Sounds", "Menu Camera", "Level" };
+        static readonly HashSet<string> KeepAtRoot = new HashSet<string> { "[Lighting]", "Menu Camera", "Level" };
 
-        static readonly HashSet<string> SystemNames = new HashSet<string> { "GameManager", "HUD", "Canvas", "GameUI", "EventSystem", "AudioManager" };
+        static readonly HashSet<string> SystemNames = new HashSet<string> { "GameManager", "HUD", "Canvas", "GameUI", "EventSystem" };
         static readonly HashSet<string> GameplayScripts = new HashSet<string>
         {
             "ResizableObject", "MoveableObject", "PuzzleObject", "ObjectSwitch", "ShapeSocket", "MultiSwitchDoor", "WeightPlate",
@@ -184,7 +191,7 @@ namespace OutOfScale
 
         // Where each object would go, for a dry run
         internal static List<(GameObject go, string path)> Plan(Scene scene) =>
-            Candidates(scene).Select(g => (g, Classify(g))).ToList();
+            Candidates(scene).Where(g => !(LeaveLamps(scene) && IsLamp(g))).Select(g => (g, Classify(g))).ToList();
 
         // Files and sorts without saving
         internal static void Organize(Scene scene, StringBuilder sb)
@@ -258,6 +265,7 @@ namespace OutOfScale
 
             if (low.StartsWith("unused")) return Unused;
             if (n == "Sky World") return Sky;
+            if (AudioNames.Contains(n) || ownScripts.Any(AudioScripts.Contains) || g.GetComponent<AudioReverbZone>() != null) return Audio;
             if (SystemNames.Contains(n) || g.GetComponentInChildren<FPSController>(true) != null || ownScripts.Contains("CheckpointManager")) return Systems;
             string floor = FloorOf(g);
             bool gameplay = ownScripts.Any(GameplayScripts.Contains);

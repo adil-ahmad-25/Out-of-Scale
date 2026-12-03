@@ -729,6 +729,12 @@ namespace OutOfScale
             if (instance != null) instance.FadeIn(v, fade);
         }
 
+        internal static void VolumeHandle(Voice v, float volume)
+        {
+            v.volume = Mathf.Max(0f, volume);
+            if (instance != null) instance.ApplyVolume(v);
+        }
+
         internal static void StopHandle(Voice v, float fade)
         {
             if (instance != null) instance.StopVoice(v, fade);
@@ -772,6 +778,13 @@ namespace OutOfScale
                 if (IsPlaying && voice.source.clip != null)
                     voice.source.time = Mathf.Repeat(value, voice.source.clip.length);
             }
+        }
+
+        // This play's own volume (library volume x the volume it was played with), before fades and sliders
+        public float Volume
+        {
+            get => IsPlaying ? voice.volume : 0f;
+            set { if (IsPlaying) AudioManager.VolumeHandle(voice, value); }
         }
 
         public float Pitch

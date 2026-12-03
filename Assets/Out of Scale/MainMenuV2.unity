@@ -4677,6 +4677,7 @@ MonoBehaviour:
   musicFade: 1.5
   ambience: ambience_menu_hall
   ambienceFade: 2
+  layer: music_menu_layer
 --- !u!4 &529132723
 Transform:
   m_ObjectHideFlags: 0

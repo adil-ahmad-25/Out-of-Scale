@@ -21,6 +21,11 @@ namespace OutOfScale
 
         [Header("Sound id (AudioManager library)")]
         [SoundId] public string snapSound = "socket_snap";
+        [Tooltip("Ratchet as the object comes close to its socket, before it snaps in. Empty = none.")]
+        [SoundId] public string alignSound = "socket_ratchet";
+        [Tooltip("The ratchet plays inside Snap Distance x this.")]
+        [Min(1f)] public float alignRange = 2.5f;
+        private bool alignPlayed;
 
         public bool IsSolved { get; private set; }
 
@@ -34,6 +39,15 @@ namespace OutOfScale
                 requiredObject.transform.position,
                 snapPoint.position);
 
+
+            // Ratchet once per approach; re-arms when the object is taken well away again
+            if (!alignPlayed && distance <= snapDistance * alignRange && !string.IsNullOrEmpty(alignSound))
+            {
+                alignPlayed = true;
+                AudioManager.PlayAt(alignSound, snapPoint.position);
+            }
+            else if (alignPlayed && distance > snapDistance * alignRange * 1.3f)
+                alignPlayed = false;
 
             if (distance > snapDistance)
                 return;
