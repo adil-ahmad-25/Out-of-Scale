@@ -1,9 +1,5 @@
 fileFormatVersion: 2
-<<<<<<<< HEAD:Assets/Settings/URP/OutOfScale_URP_Renderer.asset.meta
 guid: ed2292d4189f4a245b896412a7abbd99
-========
-guid: 29231d5b5a3b77d4582505deaccd2700
->>>>>>>> Thanh_Proto_Out-of-Scale:Assets/Settings/URP/OutOfScale_URP.asset.meta
 NativeFormatImporter:
   externalObjects: {}
   mainObjectFileID: 11400000
