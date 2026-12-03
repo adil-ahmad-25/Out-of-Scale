@@ -6,6 +6,8 @@ public class SpikeTrap : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            if (!OutOfScale.PauseMenu.IsDead)
+                OutOfScale.AudioManager.PlayAt("spike_stab", other.transform.position);
             OutOfScale.PauseMenu.Die();
         }
     }

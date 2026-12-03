@@ -1,0 +1,27 @@
+using UnityEngine;
+
+namespace OutOfScale
+{
+    // Starts a scene's music (and optionally its background ambience) when the scene starts.
+    // Menu: Music = music_menu, Ambience = ambience_menu_hall. Game: Music = music_game.
+    // With no Ambience set, the AudioManager prefab's default ambience plays.
+    public class MusicCue : MonoBehaviour
+    {
+        [SoundId] public string music;
+        [Tooltip("Seconds to crossfade from whatever music is playing.")]
+        [Min(0f)] public float musicFade = 1.5f;
+        [Tooltip("Optional background loop for this scene. AmbienceZones fall back to it.")]
+        [SoundId] public string ambience;
+        [Min(0f)] public float ambienceFade = 2f;
+
+        void Start()
+        {
+            if (!string.IsNullOrEmpty(music))
+                AudioManager.PlayMusic(music, musicFade);
+
+            // Empty = go back to the prefab's own default (also undoes the previous scene's ambience)
+            AudioManager.SetDefaultAmbience(ambience);
+            AudioManager.PlayAmbience(AudioManager.DefaultAmbience, ambienceFade);
+        }
+    }
+}

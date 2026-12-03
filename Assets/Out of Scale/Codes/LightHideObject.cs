@@ -37,8 +37,15 @@ public class LightHideObject : MonoBehaviour
         SetVisible(!shouldHide);
     }
 
+    // Chime when the object appears or disappears (not on the first call from Awake)
+    private bool? shownState;
+
     private void SetVisible(bool visible)
     {
+        if (shownState.HasValue && shownState.Value != visible)
+            OutOfScale.AudioManager.PlayAt(visible ? "reveal_chime" : "hide_chime", transform.position);
+        shownState = visible;
+
         foreach (Renderer r in childRenderers)
             r.enabled = visible;
 

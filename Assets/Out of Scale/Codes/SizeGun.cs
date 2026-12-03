@@ -15,11 +15,6 @@ namespace OutOfScale
         [Header("Settings")]
         public float range = 100f;
 
-        [Header("Sound (empty = default clip from Audio/Resources/Sfx)")]
-        public AudioClip startSound;
-        [Tooltip("Starts when startSound finishes and loops until the player lets go.")]
-        public AudioClip zoomLoop;
-
         [Header("Laser Materials")]
         public Material greenLaserMaterial;
         public Material redLaserMaterial;
@@ -65,11 +60,6 @@ namespace OutOfScale
 
         // Fired when the beam starts, stops or switches: 0 idle, 1 growing, 2 shrinking
         public event System.Action<int> BeamChanged;
-        // Set by PlayerAudio, which plays the gun's sounds through the AudioManager instead
-        public bool SilenceOwnSound { get; set; }
-        private float loopAt;
-
-        private SfxPlayer sfx;
         // 0 idle, 1 growing, 2 shrinking
         private int beamMode;
 
@@ -94,10 +84,6 @@ namespace OutOfScale
                 laserLine.enabled = false;
             }
 
-            sfx = gameObject.AddComponent<SfxPlayer>();
-            if (startSound == null) startSound = SfxPlayer.Load("sizegun_shoot_start");
-            if (zoomLoop == null) zoomLoop = SfxPlayer.Load("sizegun_shoot_zoom_loop");
-
             if (gunVisual != null)
             {
                 gunStartRotation = gunVisual.localEulerAngles;
@@ -119,6 +105,7 @@ namespace OutOfScale
                 if (!HasValidTarget())
                 {
                     TriggerNoFeedback();
+                    AudioManager.Play("gun_dry_fire");
                 }
             }
 
@@ -180,27 +167,13 @@ namespace OutOfScale
             UpdateGunMaterials();
         }
 
-        // Magnify / shrink sting when the beam starts, then a beam hum pitched up or down while held
+        // Tells listeners (PlayerAudio) when the beam starts, stops or switches
         void UpdateSound(int mode)
         {
-            if (mode != 0 && mode == beamMode && !SilenceOwnSound && Time.time >= loopAt)
-                sfx.Loop(zoomLoop, mode == 1 ? 1.15f : 0.8f);
             if (mode == beamMode)
                 return;
-            bool wasOn = beamMode != 0;
             beamMode = mode;
             BeamChanged?.Invoke(mode);
-
-            if (SilenceOwnSound || mode == 0)
-            {
-                sfx.Stop();
-                return;
-            }
-            if (!wasOn)
-            {
-                sfx.Play(startSound);
-                loopAt = Time.time + (startSound != null ? startSound.length : 0f);
-            }
         }
 
         void DetectTarget()
@@ -297,6 +270,8 @@ namespace OutOfScale
 
             lastLimitFeedbackTime = Time.time;
 
+            // The strain sound has its own 0.3 s cooldown in the AudioManager library
+            AudioManager.Play("gun_size_limit");
             currentTarget.Pulse();
 
             if (currentOutline != null)
@@ -442,6 +417,9 @@ namespace OutOfScale
             lastBlockedFeedbackTime = Time.time;
 
             TriggerNoFeedback();
+            // Only on the click itself, not every 0.15 s while the button is held
+            if (Mouse.current.leftButton.wasPressedThisFrame || Mouse.current.rightButton.wasPressedThisFrame)
+                AudioManager.Play("gun_dry_fire");
         }
 
         private void UpdateGunMaterials()

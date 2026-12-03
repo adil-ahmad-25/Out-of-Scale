@@ -18,12 +18,12 @@ namespace OutOfScale
         const string PrefabFolder = "Assets/Out of Scale/Audio/Resources";
         const string PrefabPath = PrefabFolder + "/AudioManager.prefab";
         const string SfxFolder = "Assets/Out of Scale/Audio/Resources/Sfx";
-        const string FootstepFolder = "Assets/Out of Scale/Audio/SFX/Footsteps";
-        const string JumpClip = "Assets/SFX LIB/jump.wav";
-        const string LandClip = "Assets/SFX LIB/land.wav";
-        const string RoomToneClip = "Assets/Out of Scale/Audio/SFX/ambience_room_tone_loop.ogg";
+        const string FootstepFolder = "Assets/Out of Scale/Audio/SFX/Player/Footsteps/Original";
+        const string JumpClip = "Assets/Out of Scale/Audio/SFX/Player/jump.wav";
+        const string LandClip = "Assets/Out of Scale/Audio/SFX/Player/land.wav";
+        const string RoomToneClip = "Assets/Out of Scale/Audio/SFX/Ambience/ambience_room_tone_loop.ogg";
         const string RoomToneId = "ambience_room_tone";
-        const string PipeClip = "Assets/Out of Scale/Audio/SFX/pipe_air_loop.ogg";
+        const string PipeClip = "Assets/Out of Scale/Audio/SFX/Ambience/pipe_air_loop.ogg";
         const string PipeId = "pipe_air";
         const string PipeModelFolder = "Assets/Out of Scale/3D Assets/Pipe/";
         const string PipeSoundsRoot = "Pipe Sounds";

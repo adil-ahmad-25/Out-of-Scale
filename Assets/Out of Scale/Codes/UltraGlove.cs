@@ -38,12 +38,6 @@ namespace OutOfScale
         public LineRenderer energyBeam;
 
 
-        [Header("Sound (empty = default clip from Audio/Resources/Sfx)")]
-        public AudioClip pickupSound;
-        public AudioClip dropSound;
-        public AudioClip rotateLoop;
-
-
         [Header("Glove Feedback")]
         public Transform gloveVisual;
 
@@ -96,12 +90,9 @@ namespace OutOfScale
         public event System.Action Dropped;
         // True while a rotate key is held on a held object
         public event System.Action<bool> RotatingChanged;
-        // Set by PlayerAudio, which plays the glove's sounds through the AudioManager instead
-        public bool SilenceOwnSound { get; set; }
         public bool IsHolding => heldObject != null;
 
 
-        private SfxPlayer sfx;
         private bool rotating;
 
 
@@ -134,12 +125,6 @@ namespace OutOfScale
 
 
             currentHoldDistance = defaultHoldDistance;
-
-
-            sfx = gameObject.AddComponent<SfxPlayer>();
-            if (pickupSound == null) pickupSound = SfxPlayer.Load("glove_pickup");
-            if (dropSound == null) dropSound = SfxPlayer.Load("glove_drop");
-            if (rotateLoop == null) rotateLoop = SfxPlayer.Load("glove_rotate_loop");
 
 
             if (gloveVisual != null)
@@ -195,7 +180,7 @@ namespace OutOfScale
 
                 UpdateRotationAnimation();
 
-                // Servo whirr while any rotate key is held
+                // Fires RotatingChanged while any rotate key is held; PlayerAudio plays the servo whirr
                 var kb = Keyboard.current;
                 SetRotating(kb.qKey.isPressed || kb.eKey.isPressed || kb.rKey.isPressed || kb.fKey.isPressed);
             }
@@ -446,7 +431,6 @@ namespace OutOfScale
                 heldObject.angularVelocity = Vector3.zero;
 
 
-                if (!SilenceOwnSound) sfx.Play(pickupSound);
                 PickedUp?.Invoke();
             }
             else
@@ -505,7 +489,6 @@ namespace OutOfScale
 
 
             SetRotating(false);
-            if (!SilenceOwnSound) sfx.Play(dropSound);
             Dropped?.Invoke();
 
 
@@ -524,11 +507,6 @@ namespace OutOfScale
         // Servo whirr while any rotate key is held
         void SetRotating(bool on)
         {
-            if (!SilenceOwnSound)
-            {
-                if (on) sfx.Loop(rotateLoop);
-                else sfx.Stop();
-            }
             if (on == rotating)
                 return;
             rotating = on;

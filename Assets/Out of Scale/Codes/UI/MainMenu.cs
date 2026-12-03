@@ -34,6 +34,10 @@ namespace OutOfScale
             titleGroup.DOFade(page == home ? 1f : 0f, 0.3f).SetUpdate(true);
         }
 
-        public void Play() => LoadScene(gameScene);
+        public void Play()
+        {
+            AudioManager.PlayUI("ui_start");
+            LoadScene(gameScene);
+        }
     }
 }

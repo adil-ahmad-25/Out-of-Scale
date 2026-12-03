@@ -19,6 +19,9 @@ namespace OutOfScale
         [Header("Snap Rotation")]
         public Vector3 snappedRotationEuler;
 
+        [Header("Sound id (AudioManager library)")]
+        [SoundId] public string snapSound = "socket_snap";
+
         public bool IsSolved { get; private set; }
 
         private void Update()
@@ -66,6 +69,7 @@ namespace OutOfScale
         private void SnapObject()
         {
             IsSolved = true;
+            float snapPitch = 1f;
 
             UltraGlove glove = FindFirstObjectByType<UltraGlove>();
 
@@ -106,9 +110,14 @@ namespace OutOfScale
 
             if (resizeable != null)
             {
+                // Read the size before the component is switched off
+                snapPitch = SoundSize.Pitch(resizeable);
                 resizeable.enabled = false;
                 resizeable.allowScaling = false;
             }
+
+            if (!string.IsNullOrEmpty(snapSound))
+                AudioManager.PlayAt(snapSound, snapPoint.position, 1f, snapPitch);
 
             Outline outline = requiredObject.GetComponent<Outline>();
 

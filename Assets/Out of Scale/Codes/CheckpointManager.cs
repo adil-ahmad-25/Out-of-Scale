@@ -110,6 +110,9 @@ public class CheckpointManager : MonoBehaviour
         if (controller != null)
             controller.SetLookRotation(lastCheckpointRotation);
 
+        // Clockwork rewind as the player comes back at the checkpoint
+        OutOfScale.AudioManager.PlayUI("respawn");
+
         Debug.Log("Player restored to checkpoint");
     }
 
