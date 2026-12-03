@@ -1806,8 +1806,8 @@
     "m_PerRendererData": false,
     "m_customAttributes": [],
     "m_Value": {
-        "r": 0.8000000715255737,
-        "g": 0.6078431606292725,
+        "r": 0.0,
+        "g": 0.0,
         "b": 0.0,
         "a": 1.0
     },
@@ -2171,7 +2171,7 @@
     "m_PerRendererData": false,
     "m_customAttributes": [],
     "m_Value": {
-        "r": 1.1920928955078126e-7,
+        "r": 0.36964428424835207,
         "g": 0.0,
         "b": 1.0,
         "a": 1.0
