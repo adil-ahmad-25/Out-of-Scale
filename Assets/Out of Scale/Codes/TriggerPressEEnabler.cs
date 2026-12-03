@@ -15,6 +15,8 @@ public class TriggerPressEEnabler : MonoBehaviour
     private bool playerInTrigger;
     private bool activated;
 
+    public bool Activated => activated;
+
     private void Update()
     {
         if (activated)
@@ -37,16 +39,12 @@ public class TriggerPressEEnabler : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag(requiredTag))
-        {
             playerInTrigger = true;
-        }
     }
 
     private void OnTriggerExit(Collider other)
     {
         if (other.CompareTag(requiredTag))
-        {
             playerInTrigger = false;
-        }
     }
 }
