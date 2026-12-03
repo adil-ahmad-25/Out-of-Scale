@@ -1364,18 +1364,7 @@ namespace OutOfScale.SceneMerge
                 problem = "the wall piece " + swap.KitInstance + " is not a prefab in the other scene";
                 return null;
             }
-            SceneDocument copy = CopyInstance(kit, otherIndex, swap.Name, swap.Position, swap.Rotation, swap.Scale, false, nl, out problem, out warning);
-            if (copy == null) return null;
-
-            // The copy is the kit as its prefab makes it: a piece in the other scene may have parts removed (end posts it shares
-            // with the piece next to it) or changed, and a wall standing on its own needs all of them.
-            PrefabBlock block = PrefabBlock.Parse(copy);
-            string root = SceneIndex.RootTarget(block);
-            block.SetSub("m_RemovedGameObjects", "    m_RemovedGameObjects: []" + nl);
-            block.SetSub("m_RemovedComponents", "    m_RemovedComponents: []" + nl);
-            block.Mods.RemoveAll(e => e.Target != root && e.Path != "m_Name");
-            block.WriteTo(copy, nl);
-            return copy;
+            return CopyInstance(kit, otherIndex, swap.Name, swap.Position, swap.Rotation, swap.Scale, false, nl, out problem, out warning);
         }
 
         /// <summary>
