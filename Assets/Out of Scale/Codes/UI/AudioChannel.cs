@@ -6,7 +6,7 @@ namespace OutOfScale
     [RequireComponent(typeof(AudioSource))]
     public class AudioChannel : MonoBehaviour
     {
-        public enum Channel { Sfx, Bgm }
+        public enum Channel { Sfx, Bgm, Ambience }
 
         public Channel channel = Channel.Sfx;
 

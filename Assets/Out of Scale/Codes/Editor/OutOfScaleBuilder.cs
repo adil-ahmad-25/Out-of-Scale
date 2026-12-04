@@ -12,7 +12,7 @@ namespace OutOfScale
 {
     // Builds the Out of Scale test level: Gridbox greybox rooms,
     // sun + fill lighting, Banana Man player whose own hands hold the Scale Gun and Ultra Glove.
-    //   Tools > Out of Scale > Build Scene      (writes OutOfScale.unity, safe to re-run)
+    //   Tools > Out of Scale > Build Scene      (writes OutOfScale-Thanh_Testing.unity, safe to re-run)
     //   Tools > Out of Scale > Capture Preview  (renders Temp/Captures/oos_*.png)
     // The scene is built additively and closed again, so whatever is open stays untouched.
     //
@@ -26,9 +26,9 @@ namespace OutOfScale
     public static class OutOfScaleBuilder
     {
         const string Root = "Assets/Out of Scale";
-        const string ScenePath = Root + "/OutOfScale.unity";
+        const string ScenePath = Root + "/OutOfScale-Thanh_Testing.unity";
         const string LevelFolder = Root + "/Level";
-        const string MaterialFolder = LevelFolder + "/Materials";
+        internal const string MaterialFolder = LevelFolder + "/Materials";
         const string VolumeProfilePath = LevelFolder + "/OutOfScaleSkyAndFog.asset";
         const string SourceProfilePath = "Assets/Settings/SkyandFogSettingsProfile.asset";
         const string GridboxFolder = "Assets/Thirdparty/Ciathyza/Gridbox Prototype Materials/Materials/URP/";
@@ -41,12 +41,15 @@ namespace OutOfScale
         const int IgnoreRaycastLayer = 2;
 
         [MenuItem("Tools/Out of Scale/Build Scene")]
-        public static void BuildScene()
+        public static void BuildScene() => BuildInto(ScenePath, Populate);
+
+        // Builds the scene at scenePath with populate(), additively, so whatever is open stays untouched
+        internal static void BuildInto(string scenePath, System.Action populate)
         {
             EnsureFolder(MaterialFolder);
 
             Scene previousActive = SceneManager.GetActiveScene();
-            Scene scene = SceneManager.GetSceneByPath(ScenePath);
+            Scene scene = SceneManager.GetSceneByPath(scenePath);
             bool openedHere = !scene.IsValid() || !scene.isLoaded;
             if (openedHere)
             {
@@ -62,9 +65,9 @@ namespace OutOfScale
             SceneManager.SetActiveScene(scene);
             try
             {
-                Populate();
-                EditorSceneManager.SaveScene(scene, ScenePath);
-                Debug.Log($"Built {ScenePath}");
+                populate();
+                EditorSceneManager.SaveScene(scene, scenePath);
+                Debug.Log($"Built {scenePath}");
             }
             finally
             {
@@ -156,7 +159,7 @@ namespace OutOfScale
             SetupLighting();
         }
 
-        static void BuildPlayer(LayerMask standable)
+        internal static Transform BuildPlayer(LayerMask standable)
         {
             // Ignore Raycast so the Scale Gun and Glove rays never hit the player
             var player = new GameObject("Player") { layer = IgnoreRaycastLayer };
@@ -178,6 +181,8 @@ namespace OutOfScale
             groundCheck.SetParent(player.transform, false);
             groundCheck.localPosition = new Vector3(0f, -1f, 0f);
             fps.groundCheck = groundCheck;
+
+            player.AddComponent<PlayerAudio>();
 
             Animator model = AddBananaModel(player.transform, capsule);
 
@@ -207,7 +212,7 @@ namespace OutOfScale
             Visual(glove, "Knuckle Plate", PrimitiveType.Cube, new Vector3(0f, 0.03f, 0.03f), Vector3.zero, new Vector3(0.06f, 0.015f, 0.05f), GridboxMaterial("Purple"));
 
             if (model == null)
-                return;
+                return player.transform;
 
             var walk = model.gameObject.AddComponent<PlayerAnimator>();
             walk.controller = fps;
@@ -215,6 +220,7 @@ namespace OutOfScale
             var arms = model.gameObject.AddComponent<BananaArms>();
             arms.leftHandTarget = leftTarget;
             arms.rightHandTarget = rightTarget;
+            return player.transform;
         }
 
         // Camera a little above the head bone; PlayerAnimator hides the head in Play mode
@@ -274,7 +280,7 @@ namespace OutOfScale
             return b;
         }
 
-        static void SetupLighting()
+        internal static void SetupLighting()
         {
             // Sun angled so walls and floor read differently, soft shadows for depth
             var sun = NewDirectionalLight("Sun", Quaternion.Euler(50f, -35f, 0f), SunIntensity, Color.white, true);
@@ -319,7 +325,7 @@ namespace OutOfScale
             return AssetDatabase.LoadAssetAtPath<VolumeProfile>(VolumeProfilePath);
         }
 
-        static Transform Group(Transform parent, string name)
+        internal static Transform Group(Transform parent, string name)
         {
             var t = new GameObject(name).transform;
             t.SetParent(parent, false);
@@ -367,7 +373,7 @@ namespace OutOfScale
             return go.transform;
         }
 
-        static Transform Box(Transform parent, string name, Vector3 position, Vector3 size, Material material, int layer, bool isStatic = true)
+        internal static Transform Box(Transform parent, string name, Vector3 position, Vector3 size, Material material, int layer, bool isStatic = true)
         {
             var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
             go.name = name;
@@ -381,7 +387,7 @@ namespace OutOfScale
             return go.transform;
         }
 
-        static Material GridboxMaterial(string colour)
+        internal static Material GridboxMaterial(string colour)
         {
             var mat = AssetDatabase.LoadAssetAtPath<Material>($"{GridboxFolder}Prototype_512x512_{colour}.mat");
             if (mat == null)
@@ -391,7 +397,7 @@ namespace OutOfScale
 
         // Copy of a Gridbox material using world-space triplanar mapping, so the grid stays 1 m
         // per tile on any box size instead of stretching with the cube's UVs
-        static Material GridMaterial(string colour)
+        internal static Material GridMaterial(string colour)
         {
             string path = $"{MaterialFolder}/Grid_{colour}.mat";
             var existing = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -418,7 +424,7 @@ namespace OutOfScale
             AssetDatabase.Refresh();
         }
 
-        // Opens OutOfScale.unity on its own, renders a player view and an overview, then reopens
+        // Opens OutOfScale-Thanh_Testing.unity on its own, renders a player view and an overview, then reopens
         // whatever was open before. Refuses if an open scene has unsaved changes.
         [MenuItem("Tools/Out of Scale/Capture Preview")]
         public static void CapturePreview()
@@ -488,7 +494,7 @@ namespace OutOfScale
             Capture(cam, path);
         }
 
-        static void Capture(Camera cam, string path)
+        internal static void Capture(Camera cam, string path)
         {
             var rt = new RenderTexture(1280, 720, 24, RenderTextureFormat.ARGB32);
             var previousTarget = cam.targetTexture;

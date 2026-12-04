@@ -71,7 +71,7 @@ namespace OutOfScale
         {
             IsSolved = true;
 
-            UltraGlove glove = FindFirstObjectByType<UltraGlove>();
+            UltraGlove glove = FindAnyObjectByType<UltraGlove>();
 
             if (glove != null &&
                 glove.IsHolding &&

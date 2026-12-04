@@ -16,6 +16,8 @@ public class CheckpointManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
+            // The scene keeps GameManager filed under "--- Systems ---"; DontDestroyOnLoad only works on root objects
+            if (transform.parent != null) transform.SetParent(null);
             DontDestroyOnLoad(gameObject);
 
             SceneManager.sceneLoaded += OnSceneLoaded;
@@ -109,6 +111,9 @@ public class CheckpointManager : MonoBehaviour
         FPSController controller = player.GetComponent<FPSController>();
         if (controller != null)
             controller.SetLookRotation(lastCheckpointRotation);
+
+        // Clockwork rewind as the player comes back at the checkpoint
+        OutOfScale.AudioManager.PlayUI("respawn");
 
         Debug.Log("Player restored to checkpoint");
     }

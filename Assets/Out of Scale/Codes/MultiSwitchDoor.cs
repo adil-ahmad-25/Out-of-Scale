@@ -18,7 +18,14 @@ namespace OutOfScale
         public AudioSource audioSource;
         public AudioClip doorOpenSound;
 
+        [Header("Sound ids (AudioManager library)")]
+        [SoundId] public string openSound = "door_open";
+        [SoundId] public string closeSound = "door_close";
+        [Tooltip("Plays when the door has finished opening.")]
+        [SoundId] public string lockSound = "door_lock";
+
         private bool open;
+        private bool locked;
         private float currentAngle;
 
         private void Update()
@@ -38,17 +45,21 @@ namespace OutOfScale
             if (allSolved && !open)
             {
                 open = true;
+                locked = false;
                 Hud.Show("The door is open.");
 
                 if (audioSource != null && doorOpenSound != null)
                 {
                     audioSource.PlayOneShot(doorOpenSound);
                 }
+                PlayAt(openSound);
             }
             else if (!allSolved && open)
             {
                 open = false;
+                locked = false;
                 Hud.Show("The door is closed.");
+                PlayAt(closeSound);
             }
 
             if (door != null)
@@ -73,7 +84,19 @@ namespace OutOfScale
 
                     currentAngle = newAngle;
                 }
+
+                if (open && !locked && Mathf.Abs(currentAngle - openAngle) < 0.01f)
+                {
+                    locked = true;
+                    PlayAt(lockSound);
+                }
             }
+        }
+
+        private void PlayAt(string id)
+        {
+            if (!string.IsNullOrEmpty(id))
+                AudioManager.PlayAt(id, door != null ? door.position : transform.position);
         }
 
         private void PlayOpenSound()

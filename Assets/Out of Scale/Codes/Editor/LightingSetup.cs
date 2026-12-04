@@ -407,7 +407,7 @@ namespace OutOfScale
 
         // ---------------------------------------------------------------- set up
 
-        static void SetUp(Scene scene, StringBuilder report)
+        internal static void SetUp(Scene scene, StringBuilder report)
         {
             slabs = null;
             var renderers = scene.GetRootGameObjects()
@@ -441,12 +441,16 @@ namespace OutOfScale
             EditorSceneManager.MarkSceneDirty(scene);
         }
 
-        static bool IsDynamic(GameObject go)
+        internal static bool IsDynamic(GameObject go)
         {
             for (Transform t = go.transform; t != null; t = t.parent)
+            {
+                // the sky world moves and is far away; the moonlight volumes and dust are air, not surfaces
+                if (t.name == "Sky World" || t.name == "Moonlight Through Windows") return true;
                 foreach (var type in DynamicTypes)
                     if (t.GetComponent(type) != null)
                         return true;
+            }
             return false;
         }
 
@@ -496,12 +500,13 @@ namespace OutOfScale
         static void SetUpLights(Scene scene, StringBuilder report)
         {
             int baked = 0, mixed = 0, kept = 0;
+            var interactive = LightModes.Interactive(scene); // puzzle lights keep the mode they were given
             foreach (Light light in scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Light>(true)))
             {
                 // A sun without shadows lights every room through the roof; left as is because it may be deliberate
                 if (light.type == LightType.Directional && light.shadows == LightShadows.None)
                     report.AppendLine($"  Note: directional light '{light.name}' ({(light.transform.parent != null ? light.transform.parent.name : "root")}) has no shadows, so it lights indoors through walls and ceilings");
-                if (IsDynamic(light.gameObject) || light.type == LightType.Rectangle || light.type == LightType.Disc)
+                if (IsDynamic(light.gameObject) || interactive.ContainsKey(light) || light.type == LightType.Rectangle || light.type == LightType.Disc)
                 {
                     kept++;
                     continue;
@@ -532,7 +537,7 @@ namespace OutOfScale
 
         static Transform GetLightingFolder(Scene scene)
         {
-            var folder = scene.GetRootGameObjects().FirstOrDefault(g => g.name == LightingFolder);
+            var folder = SceneOrganizer.FindAnywhere(scene, LightingFolder);   // may be filed inside a section
             if (folder != null) return folder.transform;
             var go = new GameObject(LightingFolder);
             SceneManager.MoveGameObjectToScene(go, scene);
@@ -708,8 +713,12 @@ namespace OutOfScale
             new System.Text.RegularExpressions.Regex(@"floor|marble|mable|wood|wall|ceiling|plank|tile",
                 System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
+        // Set by Rebake Lamps: leave the artist's materials and the bounce/resolution settings as they are
+        internal static bool KeepLook;
+
         static void FixSurfaceMaterials(Scene scene, StringBuilder report)
         {
+            if (KeepLook) { report.AppendLine("Surface materials: left as they are"); return; }
             var fixedNames = new List<string>();
             var materials = scene.GetRootGameObjects()
                 .SelectMany(g => g.GetComponentsInChildren<Renderer>(true))
@@ -762,7 +771,7 @@ namespace OutOfScale
                 AssetDatabase.CreateAsset(settings, path);
             }
             // Full bounce light: the walls are dark, so without it rooms go black away from the lamps
-            if (settings.indirectScale < 1f || settings.maxBounces < 3)
+            if (!KeepLook && (settings.indirectScale < 1f || settings.maxBounces < 3))
             {
                 settings.indirectScale = 1f;
                 settings.maxBounces = 3;
@@ -798,7 +807,7 @@ namespace OutOfScale
 
         // ---------------------------------------------------------------- bake
 
-        static void StartBake(Scene scene, StringBuilder report)
+        internal static void StartBake(Scene scene, StringBuilder report)
         {
             if (Lightmapping.isRunning)
             {
@@ -807,6 +816,7 @@ namespace OutOfScale
             }
             bakingScene = scene;
             bakeStarted = EditorApplication.timeSinceStartup;
+            SessionState.SetFloat(BakeStartedKey, (float)bakeStarted);
             Lightmapping.bakeCompleted -= OnBakeCompleted;
             Lightmapping.bakeCompleted += OnBakeCompleted;
             if (Lightmapping.BakeAsync())
@@ -816,6 +826,21 @@ namespace OutOfScale
                 Lightmapping.bakeCompleted -= OnBakeCompleted;
                 report.AppendLine($"{scene.name}: the bake couldn't start (see the Console)");
             }
+        }
+
+        // A script reload during a bake drops the completion hook and the start time; put them back, so the
+        // report is still written when the bake ends
+        const string BakeStartedKey = "OutOfScale.LightingSetup.BakeStarted";
+
+        [InitializeOnLoadMethod]
+        static void RehookBake()
+        {
+            if (!Lightmapping.isRunning)
+                return;
+            bakingScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            bakeStarted = SessionState.GetFloat(BakeStartedKey, (float)EditorApplication.timeSinceStartup);
+            Lightmapping.bakeCompleted -= OnBakeCompleted;
+            Lightmapping.bakeCompleted += OnBakeCompleted;
         }
 
         static void OnBakeCompleted()

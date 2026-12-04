@@ -116,6 +116,25 @@ namespace OutOfScale
             Finish(new StringBuilder($"{scene.name}: {(saved ? "saved" : "save failed")}\n"));
         }
 
+        // Turns the GameUI root (HUD, hints, pause menu) back on in the active scene. Leaves saving to you.
+        [MenuItem("Tools/Out of Scale/Scene/Enable GameUI")]
+        public static void EnableGameUI()
+        {
+            Scene scene = SceneManager.GetActiveScene();
+            var report = new StringBuilder();
+            foreach (GameObject go in scene.GetRootGameObjects())
+            {
+                if (go.name != "GameUI") continue;
+                if (go.activeSelf) { report.AppendLine($"{scene.name}: GameUI was already on"); continue; }
+                Undo.RecordObject(go, "Enable GameUI");
+                go.SetActive(true);
+                EditorSceneManager.MarkSceneDirty(scene);
+                report.AppendLine($"{scene.name}: GameUI switched on (not saved)");
+            }
+            if (report.Length == 0) report.AppendLine($"{scene.name}: no root GameUI found");
+            Finish(report);
+        }
+
         static bool IsSystem(GameObject go) =>
             SystemOrder.Contains(go.name) ||
             go.GetComponentInChildren<FPSController>(true) != null ||

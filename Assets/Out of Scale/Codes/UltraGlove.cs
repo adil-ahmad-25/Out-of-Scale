@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 using UnityEngine.InputSystem;
 
 namespace OutOfScale
@@ -35,12 +36,6 @@ namespace OutOfScale
         [Header("Visuals")]
         public Transform glovePoint;
         public LineRenderer energyBeam;
-
-
-        [Header("Sound (empty = default clip from Audio/Resources/Sfx)")]
-        public AudioClip pickupSound;
-        public AudioClip dropSound;
-        public AudioClip rotateLoop;
 
 
         [Header("Glove Feedback")]
@@ -81,6 +76,11 @@ namespace OutOfScale
         [Header("Glove Material Feedback")]
         public GloveMaterialTarget[] materialTargets;
 
+        [Tooltip("How fast the glow eases to the next state. About 95% of the way in 3 / this many seconds. 0 = instant.")]
+        public float glowFadeSpeed = 6f;
+
+        private readonly Dictionary<Renderer, GlowFader> glowFaders = new Dictionary<Renderer, GlowFader>();
+
 
         private bool isPlayingNoFeedback;
         private float noFeedbackTimer;
@@ -90,12 +90,9 @@ namespace OutOfScale
         public event System.Action Dropped;
         // True while a rotate key is held on a held object
         public event System.Action<bool> RotatingChanged;
-        // Set by PlayerAudio, which plays the glove's sounds through the AudioManager instead
-        public bool SilenceOwnSound { get; set; }
         public bool IsHolding => heldObject != null;
 
 
-        private SfxPlayer sfx;
         private bool rotating;
 
 
@@ -121,19 +118,13 @@ namespace OutOfScale
 
         void Start()
         {
-            player = FindFirstObjectByType<FPSController>();
+            player = FindAnyObjectByType<FPSController>();
 
 
             SetHandClosed(false);
 
 
             currentHoldDistance = defaultHoldDistance;
-
-
-            sfx = gameObject.AddComponent<SfxPlayer>();
-            if (pickupSound == null) pickupSound = SfxPlayer.Load("glove_pickup");
-            if (dropSound == null) dropSound = SfxPlayer.Load("glove_drop");
-            if (rotateLoop == null) rotateLoop = SfxPlayer.Load("glove_rotate_loop");
 
 
             if (gloveVisual != null)
@@ -189,7 +180,7 @@ namespace OutOfScale
 
                 UpdateRotationAnimation();
 
-                // Servo whirr while any rotate key is held
+                // Fires RotatingChanged while any rotate key is held; PlayerAudio plays the servo whirr
                 var kb = Keyboard.current;
                 SetRotating(kb.qKey.isPressed || kb.eKey.isPressed || kb.rKey.isPressed || kb.fKey.isPressed);
             }
@@ -440,7 +431,6 @@ namespace OutOfScale
                 heldObject.angularVelocity = Vector3.zero;
 
 
-                if (!SilenceOwnSound) sfx.Play(pickupSound);
                 PickedUp?.Invoke();
             }
             else
@@ -499,7 +489,6 @@ namespace OutOfScale
 
 
             SetRotating(false);
-            if (!SilenceOwnSound) sfx.Play(dropSound);
             Dropped?.Invoke();
 
 
@@ -518,11 +507,6 @@ namespace OutOfScale
         // Servo whirr while any rotate key is held
         void SetRotating(bool on)
         {
-            if (!SilenceOwnSound)
-            {
-                if (on) sfx.Loop(rotateLoop);
-                else sfx.Stop();
-            }
             if (on == rotating)
                 return;
             rotating = on;
@@ -644,6 +628,10 @@ namespace OutOfScale
 
         private void SetHandClosed(bool closed)
         {
+            bool wasClosed = closedHandModel != null && closedHandModel.activeSelf;
+            if (closed != wasClosed)
+                CarryGlowAcross(closed ? openHandModel : closedHandModel, closed ? closedHandModel : openHandModel);
+
             if (openHandModel != null)
                 openHandModel.SetActive(!closed);
 
@@ -837,15 +825,56 @@ namespace OutOfScale
             SetBaseMaterials();
         }
 
+        // The open hand and the fist each have their own glowing parts. When one replaces the other, start the new
+        // hand's parts from the old hand's current glow (matched by name), so the glow carries on instead of
+        // dropping to the resting look and fading up again.
+        private void CarryGlowAcross(GameObject from, GameObject to)
+        {
+            if (from == null || to == null || materialTargets == null)
+                return;
+
+            foreach (var t in materialTargets)
+            {
+                if (t == null || t.renderer == null || !t.renderer.transform.IsChildOf(to.transform))
+                    continue;
+
+                Renderer source = null;
+                foreach (var o in materialTargets)
+                    if (o != null && o.renderer != null && o.renderer.name == t.renderer.name &&
+                        o.renderer.transform.IsChildOf(from.transform))
+                    { source = o.renderer; break; }
+                if (source == null)
+                    continue;
+
+                if (!glowFaders.TryGetValue(t.renderer, out GlowFader fader))
+                {
+                    fader = new GlowFader(t.renderer);
+                    glowFaders[t.renderer] = fader;
+                }
+                fader.StartFrom(source);
+            }
+        }
+
         private void SetMaterial(Material material, Renderer renderer)
         {
             if (renderer == null || material == null)
                 return;
 
-            if (renderer.sharedMaterial == material)
-                return;
+            if (!glowFaders.TryGetValue(renderer, out GlowFader fader))
+            {
+                fader = new GlowFader(renderer);
+                glowFaders[renderer] = fader;
+            }
 
-            renderer.material = material;
+            fader.MoveTowards(material, glowFadeSpeed, Time.deltaTime);
+        }
+
+        private void OnDestroy()
+        {
+            foreach (var fader in glowFaders.Values)
+                fader.Dispose();
+
+            glowFaders.Clear();
         }
 
         private void SetBaseMaterials()

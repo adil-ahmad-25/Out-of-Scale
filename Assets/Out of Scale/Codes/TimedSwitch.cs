@@ -13,7 +13,15 @@ namespace OutOfScale
         public float pressDistance = 0.2f;
         public float pressSpeed = 5f;
 
+        [Header("Sound ids (AudioManager library)")]
+        [SoundId] public string pressSound = "plate_press";
+        [SoundId] public string releaseSound = "plate_release";
+
+        // Objects landing as the level loads shouldn't click the plate
+        private const float QuietAfterLoad = 1.5f;
+
         private Vector3 plateStartLocalPos;
+        private float pressPitch = 1f;
 
         public float CurrentMass { get; private set; }
 
@@ -35,7 +43,9 @@ namespace OutOfScale
                 transform.rotation);
 
             float totalMass = 0f;
+            bool wasPressed = IsPressed;
             IsPressed = false;
+            Rigidbody heaviest = null;
 
             foreach (Collider hit in hits)
             {
@@ -43,7 +53,17 @@ namespace OutOfScale
                 {
                     totalMass += hit.attachedRigidbody.mass;
                     IsPressed = true;
+                    if (heaviest == null || hit.attachedRigidbody.mass > heaviest.mass)
+                        heaviest = hit.attachedRigidbody;
                 }
+            }
+
+            if (IsPressed != wasPressed)
+            {
+                if (IsPressed) pressPitch = SoundSize.Pitch(heaviest);
+                string id = IsPressed ? pressSound : releaseSound;
+                if (Time.timeSinceLevelLoad >= QuietAfterLoad && !string.IsNullOrEmpty(id))
+                    AudioManager.PlayAt(id, transform.position, 1f, pressPitch);
             }
 
             CurrentMass = totalMass;

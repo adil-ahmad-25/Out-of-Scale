@@ -18,12 +18,12 @@ namespace OutOfScale
         const string PrefabFolder = "Assets/Out of Scale/Audio/Resources";
         const string PrefabPath = PrefabFolder + "/AudioManager.prefab";
         const string SfxFolder = "Assets/Out of Scale/Audio/Resources/Sfx";
-        const string FootstepFolder = "Assets/Out of Scale/Audio/SFX/Footsteps";
-        const string JumpClip = "Assets/SFX LIB/jump.wav";
-        const string LandClip = "Assets/SFX LIB/land.wav";
-        const string RoomToneClip = "Assets/Out of Scale/Audio/SFX/ambience_room_tone_loop.ogg";
+        const string FootstepFolder = "Assets/Out of Scale/Audio/SFX/Player/Footsteps/Original";
+        const string JumpClip = "Assets/Out of Scale/Audio/SFX/Player/jump.wav";
+        const string LandClip = "Assets/Out of Scale/Audio/SFX/Player/land.wav";
+        const string RoomToneClip = "Assets/Out of Scale/Audio/SFX/Ambience/ambience_room_tone_loop.ogg";
         const string RoomToneId = "ambience_room_tone";
-        const string PipeClip = "Assets/Out of Scale/Audio/SFX/pipe_air_loop.ogg";
+        const string PipeClip = "Assets/Out of Scale/Audio/SFX/Ambience/pipe_air_loop.ogg";
         const string PipeId = "pipe_air";
         const string PipeModelFolder = "Assets/Out of Scale/3D Assets/Pipe/";
         const string PipeSoundsRoot = "Pipe Sounds";
@@ -157,10 +157,12 @@ namespace OutOfScale
 
                 foreach (GameObject root in scene.GetRootGameObjects())
                 {
-                    if (root.name == PipeSoundsRoot)
+                    if (root.name == PipeSoundsRoot || root.name == "--- Sky ---")
                         continue;
                     foreach (Renderer renderer in root.GetComponentsInChildren<Renderer>(true))
                     {
+                        if (SceneOrganizer.IsUnder(renderer.transform, PipeSoundsRoot) || SceneOrganizer.IsUnder(renderer.transform, "Sky World"))
+                            continue;
                         if (!IsPipe(renderer))
                             continue;
                         pieces++;
@@ -175,17 +177,19 @@ namespace OutOfScale
                     }
                 }
 
-                GameObject old = scene.GetRootGameObjects().FirstOrDefault(g => g.name == PipeSoundsRoot);
-                if (clusters.Count == 0 && old == null)
+                // the organizer may have split the emitters into one "Pipe Sounds" group per floor: remove them all
+                var olds = SceneOrganizer.FindAllAnywhere(scene, PipeSoundsRoot);
+                if (clusters.Count == 0 && olds.Count == 0)
                     continue;
-                if (old != null)
-                    Undo.DestroyObjectImmediate(old);
+                foreach (var old in olds)
+                    if (old != null) Undo.DestroyObjectImmediate(old);
 
                 if (clusters.Count > 0)
                 {
                     var parent = new GameObject(PipeSoundsRoot);
                     SceneManager.MoveGameObjectToScene(parent, scene);
                     Undo.RegisterCreatedObjectUndo(parent, "Add Pipe Sounds");
+                    SceneOrganizer.PlaceInSection(parent, SceneOrganizer.Audio);
                     int n = 0;
                     foreach (Bounds b in clusters.Values)
                     {
@@ -195,7 +199,7 @@ namespace OutOfScale
                         emitter.AddComponent<SoundEmitter>().sound = PipeId;
                     }
                 }
-                report.AppendLine($"{scene.name}: {pieces} pipe pieces -> {clusters.Count} emitters{(old != null ? " (replaced the old set)" : "")}");
+                report.AppendLine($"{scene.name}: {pieces} pipe pieces -> {clusters.Count} emitters{(olds.Count > 0 ? " (replaced the old set)" : "")}");
 
                 EditorSceneManager.MarkSceneDirty(scene);
                 if (!wasDirty)

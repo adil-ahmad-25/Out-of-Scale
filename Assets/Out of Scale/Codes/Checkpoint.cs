@@ -11,6 +11,7 @@ public class Checkpoint : MonoBehaviour
 
     [Header("Audio")]
     public AudioClip checkpointSound;
+    [Range(0f, 1f)] public float checkpointVolume = 0.45f;
 
     private void Start()
     {
@@ -20,10 +21,26 @@ public class Checkpoint : MonoBehaviour
             meshRenderer.enabled = false;
     }
 
+    // The player has more than one Player-tagged collider, so OnTriggerEnter fires once per collider.
+    // Track which are inside and only react when the first one enters.
+    private readonly System.Collections.Generic.HashSet<Collider> playerCollidersInside =
+        new System.Collections.Generic.HashSet<Collider>();
+
+    private void OnDisable() => playerCollidersInside.Clear();
+
+    private void OnTriggerExit(Collider other) => playerCollidersInside.Remove(other);
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
+            // Drop colliders that were destroyed or disabled while inside (they never send OnTriggerExit)
+            playerCollidersInside.RemoveWhere(c => c == null || !c.enabled || !c.gameObject.activeInHierarchy);
+            bool firstIn = playerCollidersInside.Count == 0;
+            playerCollidersInside.Add(other);
+            if (!firstIn)
+                return;
+
             CheckpointManager.Instance.SetCheckpoint(
                 transform.position,
                 spawnDirection.rotation
@@ -31,9 +48,11 @@ public class Checkpoint : MonoBehaviour
 
             if (checkpointSound != null)
             {
-                AudioSource.PlayClipAtPoint(
+                // Through the AudioManager so the SFX slider applies
+                OutOfScale.AudioManager.PlayAt(
                     checkpointSound,
-                    transform.position
+                    transform.position,
+                    checkpointVolume
                 );
             }
         }
