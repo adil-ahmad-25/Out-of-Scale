@@ -76,7 +76,9 @@ namespace OutOfScale
         [Header("Glove Material Feedback")]
         public GloveMaterialTarget[] materialTargets;
 
-        [Tooltip("How fast the glow eases to the next state. About 95% of the way in 3 / this many seconds. 0 = instant.")]
+        [Tooltip("Off = the glow swaps straight to each state's material (Adil's original). On = it eases between states (GlowFader, saved in GlowMats/Saved Teal Glow (Thanh)).")]
+        public bool smoothGlow = false;
+        [Tooltip("Smooth Glow only: how fast the glow eases to the next state. About 95% of the way in 3 / this many seconds.")]
         public float glowFadeSpeed = 6f;
 
         private readonly Dictionary<Renderer, GlowFader> glowFaders = new Dictionary<Renderer, GlowFader>();
@@ -629,7 +631,7 @@ namespace OutOfScale
         private void SetHandClosed(bool closed)
         {
             bool wasClosed = closedHandModel != null && closedHandModel.activeSelf;
-            if (closed != wasClosed)
+            if (smoothGlow && closed != wasClosed)
                 CarryGlowAcross(closed ? openHandModel : closedHandModel, closed ? closedHandModel : openHandModel);
 
             if (openHandModel != null)
@@ -859,6 +861,15 @@ namespace OutOfScale
         {
             if (renderer == null || material == null)
                 return;
+
+            if (!smoothGlow)
+            {
+                if (renderer.sharedMaterial == material)
+                    return;
+
+                renderer.material = material;
+                return;
+            }
 
             if (!glowFaders.TryGetValue(renderer, out GlowFader fader))
             {

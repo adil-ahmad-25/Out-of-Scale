@@ -1,2 +1,0 @@
-Assets/Out of Scale/GlowMats/GunMax.mat
-Assets/Out of Scale/GlowMats/GloveGlow.mat
