@@ -373,7 +373,7 @@ namespace OutOfScale
                 euler.y = Mathf.Round(euler.y / 90f) * 90f;
                 euler.z = Mathf.Round(euler.z / 90f) * 90f;
 
-                // Snap to nearest world 90°
+                // Snap to nearest world 90ï¿½
                 Quaternion snappedRotation = Quaternion.Euler(
                     Mathf.Round(euler.x / 90f) * 90f,
                     Mathf.Round(euler.y / 90f) * 90f,
@@ -853,7 +853,7 @@ namespace OutOfScale
                     fader = new GlowFader(t.renderer);
                     glowFaders[t.renderer] = fader;
                 }
-                fader.StartFrom(source);
+                //fader.StartFrom(source);
             }
         }
 

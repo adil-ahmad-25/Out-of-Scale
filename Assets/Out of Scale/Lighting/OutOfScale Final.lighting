@@ -45,9 +45,9 @@ LightingSettings:
   m_ForceUpdates: 0
   m_PVRCulling: 1
   m_PVRSampling: 1
-  m_PVRDirectSampleCount: 128
-  m_PVRSampleCount: 1024
-  m_PVREnvironmentSampleCount: 512
+  m_PVRDirectSampleCount: 1024
+  m_PVRSampleCount: 2048
+  m_PVREnvironmentSampleCount: 2048
   m_PVREnvironmentReferencePointCount: 2048
   m_LightProbeSampleCountMultiplier: 4
   m_PVRBounces: 3
