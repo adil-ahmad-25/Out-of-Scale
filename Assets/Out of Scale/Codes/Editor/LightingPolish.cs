@@ -275,6 +275,23 @@ namespace OutOfScale
                   $"(texels/m {s.lightmapResolution}, mode {s.mixedBakeMode}, bounce x{s.indirectScale}, AO distance {s.aoMaxDistance}, unchanged)");
         }
 
+        // Better bake: more texels per metre (lightmaps stay 2048, there are just more of them), twice the direct and
+        // indirect samples, one more bounce. Sharper lamp pools, less blotchy fill; the bake takes several times longer.
+        [MenuItem("Tools/Out of Scale/Lighting/Polish/Quality Bake Settings")]
+        static void QualityBakeMenu()
+        {
+            var s = Lightmapping.lightingSettings;
+            string was = $"texels/m {s.lightmapResolution}, direct samples {s.directSampleCount}, indirect {s.indirectSampleCount}, bounces {s.maxBounces}, max size {s.lightmapMaxSize}";
+            s.lightmapResolution = Mathf.Max(s.lightmapResolution, 32f);
+            s.directSampleCount = Mathf.Max(s.directSampleCount, 128);
+            s.indirectSampleCount = Mathf.Max(s.indirectSampleCount, 1024);
+            s.maxBounces = Mathf.Max(s.maxBounces, 3);
+            s.lightmapMaxSize = LightmapMaxSize;
+            EditorUtility.SetDirty(s);
+            AssetDatabase.SaveAssetIfDirty(s);
+            Write($"{s.name}: {was}\n -> texels/m {s.lightmapResolution}, direct samples {s.directSampleCount}, indirect {s.indirectSampleCount}, bounces {s.maxBounces}, max size {s.lightmapMaxSize}");
+        }
+
         // What the last bake did with each light: Mixed lamps that got a shadowmask channel, and Mixed lamps Unity had to
         // bake fully because more than 4 overlapped (they then light moving objects only through light probes)
         [MenuItem("Tools/Out of Scale/Lighting/Polish/Bake Result Report")]

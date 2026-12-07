@@ -143,14 +143,20 @@ MonoBehaviour:
   shootPoint: {fileID: 7169681665119570824}
   laserLine: {fileID: 967065550014449321}
   range: 20
-  growSound: {fileID: 0}
-  shrinkSound: {fileID: 0}
-  beamLoop: {fileID: 0}
   greenLaserMaterial: {fileID: 2100000, guid: 69d4bb99777d61f4bb9734d7274fc672, type: 2}
   redLaserMaterial: {fileID: 2100000, guid: 2100cf8f20f954d4e803f3dc5172bf65, type: 2}
   gunVisual: {fileID: 3253454994764206939}
   shakeAmount: 0.02
   shakeDuration: 0.1
+  noRotationAngle: 15
+  noRotationDuration: 0.4
+  playerTransform: {fileID: 0}
+  playerObjectCheckDistance: 3
+  resizeBlockLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  materialTargets: []
+  glowFadeSpeed: 6
 --- !u!1 &4238551153409249138
 GameObject:
   m_ObjectHideFlags: 0
@@ -625,14 +631,17 @@ MonoBehaviour:
   openHandModel: {fileID: 6631913327324748779}
   closedHandModel: {fileID: 2442992504973702775}
   grabDistance: 5.5
-  holdDistance: 4
   followSpeed: 25
-  rotationSpeed: 100
+  defaultHoldDistance: 3
+  minHoldDistance: 1
+  maxHoldDistance: 5
+  scrollDistanceSpeed: 0.05
+  rotationLerpSpeed: 12
+  rotationIncrement: 45
+  rotationOvershoot: 5
+  rotationDuration: 0.15
   glovePoint: {fileID: 5853653505647836443}
   energyBeam: {fileID: 6186749559200715000}
-  pickupSound: {fileID: 0}
-  dropSound: {fileID: 0}
-  rotateLoop: {fileID: 0}
   gloveVisual: {fileID: 6106901224929613647}
   maxWeightPull: 0.1
   pullReturnSpeed: 5
@@ -640,6 +649,11 @@ MonoBehaviour:
   beamPulseAmount: 4
   moveShakeAmount: 0
   moveShakeThreshold: 0
+  noRotationAngle: 15
+  noRotationSpeed: 12
+  noRotationDuration: 0.4
+  materialTargets: []
+  glowFadeSpeed: 6
 --- !u!1 &7264675306923167980
 GameObject:
   m_ObjectHideFlags: 0
@@ -822,6 +836,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.PlayerAudio
   footstep: footstep_wood
+  footstepMetal: footstep_metal
+  footstepStone: footstep_stone
+  metalWords:
+  - metal
+  - iron
+  - steel
+  - grate
+  - grill
+  - brass
+  - copper
+  - pipe
+  stoneWords:
+  - stone
+  - brick
+  - concrete
+  - rock
+  - cobble
+  - tile
+  - marble
   stepDistance: 2
   minStepSpeed: 0.5
   jump: jump
@@ -829,15 +862,19 @@ MonoBehaviour:
   minAirTime: 0.2
   hardLandingSpeed: 12
   gun: {fileID: 0}
-  gunGrow: gun_grow
-  gunShrink: gun_shrink
-  gunBeamLoop: gun_beam_loop
+  gunSoundSet: 0
+  gunStart: gun_start
+  gunGrowStart: gun_grow_start
+  gunShrinkStart: gun_shrink_start
+  gunZoomLoop: gun_zoom_loop
   growPitch: 1.15
   shrinkPitch: 0.8
   glove: {fileID: 0}
+  gloveSoundSet: 0
   pickup: glove_pickup
   drop: glove_drop
   rotateLoop: glove_rotate_loop
+  carryHum: glove_carry_hum
 --- !u!1 &8432115024561193005
 GameObject:
   m_ObjectHideFlags: 0

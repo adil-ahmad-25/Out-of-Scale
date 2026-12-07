@@ -70,6 +70,81 @@ namespace OutOfScale
             Write(sb.ToString());
         }
 
+        // The reverse of the above, for when Final is the newer scene: copies the music cue and the ambience/reverb
+        // zones from Moon into Final at the same world positions, then adds the player, drop, pipe and ambient sounds
+        // to Final with the same tools. Moon is opened read-only and closed without saving. Lamps and lighting are
+        // never touched. Saves Final.
+        [MenuItem("Tools/Out of Scale/Audio/Bring Final Scene Audio From Moon")]
+        static void FinalFromMoonMenu()
+        {
+            var sb = new StringBuilder();
+            foreach (var s in Enumerable.Range(0, SceneManager.sceneCount).Select(SceneManager.GetSceneAt))
+                if (s.isDirty) { Write($"{s.name} has unsaved edits. Save it and run this again."); return; }
+
+            Scene final = EditorSceneManager.OpenScene(FinalPath, OpenSceneMode.Single);
+            Scene moon = EditorSceneManager.OpenScene(MoonPath, OpenSceneMode.Additive);
+            SceneManager.SetActiveScene(final);
+
+            foreach (string name in CopyGroups)
+            {
+                foreach (var old in SceneOrganizer.FindAllAnywhere(final, name)) Object.DestroyImmediate(old);
+                var src = SceneOrganizer.FindAnywhere(moon, name);
+                if (src == null) { sb.AppendLine($"  {name}: not in Moon, skipped"); continue; }
+                var copy = Object.Instantiate(src);
+                copy.name = src.name;
+                SceneManager.MoveGameObjectToScene(copy, final);
+                copy.transform.SetPositionAndRotation(src.transform.position, src.transform.rotation);
+                copy.transform.localScale = src.transform.lossyScale;
+                SceneOrganizer.PlaceInSection(copy, SceneOrganizer.Audio);
+                sb.AppendLine($"  copied {name} ({copy.GetComponentsInChildren<Transform>(true).Length - 1} children)");
+            }
+            EditorSceneManager.CloseScene(moon, true);
+
+            EditorSceneManager.MarkSceneDirty(final);
+            EditorSceneManager.SaveScene(final);
+
+            foreach (string item in new[]
+            {
+                "Tools/Out of Scale/Audio/Add Player Audio To Open Scenes",
+                "Tools/Out of Scale/Audio/Add Drop Sounds To Open Scenes",
+                "Tools/Out of Scale/Audio/Add Pipe Sounds To Open Scenes",
+            })
+                sb.AppendLine($"  {item.Split('/').Last()}: {(EditorApplication.ExecuteMenuItem(item) ? "ran" : "NOT FOUND")}");
+            if (final.isDirty) EditorSceneManager.SaveScene(final);
+
+            AmbientSoundPlacer.Place(final, sb);
+            EditorSceneManager.MarkSceneDirty(final);
+            EditorSceneManager.SaveScene(final);
+            sb.AppendLine($"{final.name}: saved");
+            Write(sb.ToString());
+        }
+
+        [MenuItem("Tools/Out of Scale/Scene/Save Open Scenes")]
+        static void SaveOpenMenu()
+        {
+            var saved = Enumerable.Range(0, SceneManager.sceneCount).Select(SceneManager.GetSceneAt).Where(s => s.isDirty).ToList();
+            foreach (var s in saved) EditorSceneManager.SaveScene(s);
+            Write(saved.Count == 0 ? "nothing to save" : "saved " + string.Join(", ", saved.Select(s => s.name)));
+        }
+
+        // Deletes AudioManager prefab instances whose prefab no longer exists (the live one comes from Resources at runtime)
+        // in the open scenes, and saves them.
+        [MenuItem("Tools/Out of Scale/Audio/Remove Broken Audio Manager Copies")]
+        static void RemoveBrokenAudioManagers()
+        {
+            var sb = new StringBuilder();
+            foreach (var s in Enumerable.Range(0, SceneManager.sceneCount).Select(SceneManager.GetSceneAt))
+            {
+                var broken = s.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Transform>(true))
+                    .Select(t => t.gameObject)
+                    .Where(g => g.name.StartsWith("AudioManager") && PrefabUtility.IsPrefabAssetMissing(g) && PrefabUtility.IsOutermostPrefabInstanceRoot(g))
+                    .ToList();
+                foreach (var g in broken) { sb.AppendLine($"{s.name}: removed {g.name}"); Object.DestroyImmediate(g); }
+                if (broken.Count > 0) { EditorSceneManager.MarkSceneDirty(s); EditorSceneManager.SaveScene(s); }
+            }
+            Write(sb.Length == 0 ? "none found" : sb.ToString());
+        }
+
         // Opens the scene whose path is written in Temp/ClaudeCommands/open.scene (refuses if the open scene has unsaved edits)
         [MenuItem("Tools/Out of Scale/Scene/Open Scene From File")]
         static void OpenMenu()

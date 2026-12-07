@@ -20,6 +20,12 @@ namespace OutOfScale
 
         void OnDestroy() => layerHandle.Stop(1f);
 
+        // Re-reads the layer's library volume (after it was changed in the Inspector during Play mode)
+        public void RefreshLayerVolume(float libraryVolume)
+        {
+            if (layerHandle.IsPlaying) layerHandle.Volume = libraryVolume;
+        }
+
         void Start()
         {
             if (!string.IsNullOrEmpty(layer))
@@ -28,7 +34,8 @@ namespace OutOfScale
                 layerHandle.FadeIn(3f);
             }
 
-            if (!string.IsNullOrEmpty(music))
+            // The scene's Audio Manager board picks the music when there is one
+            if (!string.IsNullOrEmpty(music) && !AudioBoard.ControlsMusic)
                 AudioManager.PlayMusic(music, musicFade);
 
             // Empty = go back to the prefab's own default (also undoes the previous scene's ambience)

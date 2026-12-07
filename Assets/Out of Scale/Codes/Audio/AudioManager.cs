@@ -21,10 +21,16 @@ namespace OutOfScale
     [DisallowMultipleComponent]
     public class AudioManager : MonoBehaviour
     {
+        // What a sound is for, to group the library (the scene's Audio Manager board shows sounds by this).
+        // Auto = worked out from the id and channel (see ResolveCategory).
+        public enum Category { Auto, Environment, Player, Interact, Music, UI }
+
         [Serializable]
         public class Sound
         {
             public string id;
+            [Tooltip("Group shown on the scene's Audio Manager board. Auto works it out from the id.")]
+            public Category category = Category.Auto;
             [Tooltip("One is picked at random each play, never the same one twice in a row.")]
             public AudioClip[] clips;
             [Range(0f, 1f)] public float volume = 0.8f;
@@ -82,6 +88,7 @@ namespace OutOfScale
             public bool following;
             public bool ignorePause;
             public float started;
+            public Category category;
         }
 
         const string PrefabPath = "AudioManager";
@@ -92,6 +99,16 @@ namespace OutOfScale
         [Tooltip("When every voice is busy the oldest non-looping sound is cut off.")]
         [SerializeField, Min(1)] int maxVoices = 48;
         [SerializeField, Range(0f, 1f)] float musicVolume = 1f;
+
+        [Header("Group volumes (scale every sound in the group, on top of its own volume)")]
+        [SerializeField, Range(0f, 1f)] float environmentVolume = 1f;
+        [SerializeField, Range(0f, 1f)] float playerVolume = 1f;
+        [SerializeField, Range(0f, 1f)] float interactVolume = 1f;
+        [Tooltip("Background music, and music-like loops such as the menu's music box")]
+        [SerializeField, Range(0f, 1f)] float musicGroupVolume = 1f;
+        [SerializeField, Range(0f, 1f)] float uiVolume = 1f;
+        [Tooltip("Off = no background music in any scene (menu and levels). Ambience and sound effects still play. Tick to bring music back.")]
+        [SerializeField] bool backgroundMusic = false;
         [Tooltip("Sound id that loops in the background from game start, in every scene. Empty = none.")]
         [SerializeField] string ambience;
         [Tooltip("Seconds the ambience takes to fade in at game start.")]
@@ -124,6 +141,7 @@ namespace OutOfScale
         readonly float[] ambFade = new float[2];
         readonly float[] ambTarget = new float[2];
         readonly float[] ambBase = new float[2];
+        readonly Category[] ambCategory = new Category[2];
         float ambFadeSpeed = 1f;
         int ambCurrent;
         string sceneAmbience;
@@ -205,6 +223,65 @@ namespace OutOfScale
 
         // ---------- Public API ----------
 
+        // The category a sound is shown under: its own setting, or a guess from its channel and id
+        public static Category ResolveCategory(Sound s)
+        {
+            if (s == null) return Category.Interact;
+            if (s.category != Category.Auto) return s.category;
+            string id = (s.id ?? "").ToLowerInvariant();
+            if (s.channel == AudioChannel.Channel.Bgm || id.StartsWith("music")) return Category.Music;
+            if (id.StartsWith("ui_")) return Category.UI;
+            if (s.channel == AudioChannel.Channel.Ambience || id.StartsWith("ambience")) return Category.Environment;
+            foreach (var p in PlayerPrefixes) if (id.StartsWith(p)) return Category.Player;
+            foreach (var p in EnvironmentPrefixes) if (id.StartsWith(p)) return Category.Environment;
+            return Category.Interact;
+        }
+
+        // A group's volume (1 = as authored). Category.Auto (clips played without a library entry) is always 1.
+        public float GroupVolume(Category c)
+        {
+            switch (c)
+            {
+                case Category.Environment: return environmentVolume;
+                case Category.Player: return playerVolume;
+                case Category.Interact: return interactVolume;
+                case Category.Music: return musicGroupVolume;
+                case Category.UI: return uiVolume;
+                default: return 1f;
+            }
+        }
+
+        // Sets a group's volume for this play session (sounds already playing follow at once). The scene's
+        // Audio Manager board does this when its group sliders move in Play mode; the saved value is the prefab's.
+        public static void SetGroupVolume(Category c, float volume)
+        {
+            var m = Instance;
+            if (m == null) return;
+            volume = Mathf.Clamp01(volume);
+            switch (c)
+            {
+                case Category.Environment: m.environmentVolume = volume; break;
+                case Category.Player: m.playerVolume = volume; break;
+                case Category.Interact: m.interactVolume = volume; break;
+                case Category.Music: m.musicGroupVolume = volume; break;
+                case Category.UI: m.uiVolume = volume; break;
+            }
+            m.ApplyVolumes();
+        }
+
+        static readonly string[] PlayerPrefixes =
+            { "gun_", "sizegun_", "glove_", "footstep", "jump", "land", "death", "respawn" };
+        static readonly string[] EnvironmentPrefixes =
+            { "pipe_air", "pipe_knock", "gas_lamp", "window_wind", "steam_", "clockwork_texture", "hum" };
+
+        // Background music on or off for this play session (the prefab's Background Music box is the default).
+        // The scene's Audio Manager board turns it on when it picks a track.
+        public static bool MusicEnabled
+        {
+            get { var m = Instance; return m != null && m.backgroundMusic; }
+            set { var m = Instance; if (m != null) { m.backgroundMusic = value; if (!value) StopMusic(1f); } }
+        }
+
         // 2D sound. volume multiplies the sound's own volume.
         public static SoundHandle Play(string id, float volume = 1f)
         {
@@ -270,6 +347,26 @@ namespace OutOfScale
         {
             var m = Instance;
             if (m != null) m.StartMusic(clip, volume, fade);
+        }
+
+        // Changes the volume of the music that's playing now (as PlayMusic's volume)
+        public static void SetMusicVolume(float volume)
+        {
+            var m = Instance;
+            if (m == null) return;
+            m.musicBase[m.musicCurrent] = Mathf.Max(0f, volume);
+            m.ApplyMusicVolume(m.musicCurrent);
+        }
+
+        // Re-reads the playing ambience's library volume (after it was changed in the Inspector during Play mode)
+        public static void RefreshAmbienceVolume()
+        {
+            var m = Instance;
+            if (m == null || string.IsNullOrEmpty(m.ambienceId)) return;
+            var s = m.Find(m.ambienceId);
+            if (s == null) return;
+            m.ambBase[m.ambCurrent] = s.volume;
+            m.ApplyAmbienceVolume(m.ambCurrent);
         }
 
         public static void StopMusic(float fade = 1f)
@@ -467,11 +564,12 @@ namespace OutOfScale
             float vol = s.volume * volume * (1f - Random.Range(0f, s.volumeVariation));
             float lo = Mathf.Min(s.pitch.x, s.pitch.y), hi = Mathf.Max(s.pitch.x, s.pitch.y);
             float pitch = (hi > 0f ? Random.Range(lo, hi) : 1f) * pitchMul;
-            return StartClip(clip, vol, pitch, s.channel, s.loop, s.ignorePause || forceIgnorePause, spatial, position, follow, s.minDistance, s.maxDistance);
+            return StartClip(clip, vol, pitch, s.channel, s.loop, s.ignorePause || forceIgnorePause, spatial, position, follow, s.minDistance, s.maxDistance, ResolveCategory(s));
         }
 
         SoundHandle StartClip(AudioClip clip, float volume, float pitch, AudioChannel.Channel channel, bool loop,
-            bool ignorePause, bool spatial, Vector3 position, Transform follow, float minDistance, float maxDistance)
+            bool ignorePause, bool spatial, Vector3 position, Transform follow, float minDistance, float maxDistance,
+            Category category = Category.Auto)
         {
             if (clip == null) return default;
 
@@ -498,6 +596,7 @@ namespace OutOfScale
             v.following = follow != null;
             v.ignorePause = ignorePause;
             v.started = Time.unscaledTime;
+            v.category = category;
             ApplyVolume(v);
             src.Play();
             return new SoundHandle(v);
@@ -579,6 +678,7 @@ namespace OutOfScale
             src.pitch = 1f;
             src.ignoreListenerPause = false;
             ambBase[next] = s.volume;
+            ambCategory[next] = ResolveCategory(s);
             ambFade[next] = fade > 0f ? 0f : 1f;
             ambTarget[next] = 1f;
             ApplyAmbienceVolume(next);
@@ -596,7 +696,7 @@ namespace OutOfScale
 
         void StartMusic(AudioClip clip, float volume, float fade)
         {
-            if (clip == null) return;
+            if (clip == null || !backgroundMusic) return;
             var cur = music[musicCurrent];
             if (cur.clip == clip && cur.isPlaying && musicTarget[musicCurrent] > 0f) return;
 
@@ -683,13 +783,13 @@ namespace OutOfScale
         }
 
         void ApplyAmbienceVolume(int i) =>
-            amb[i].volume = Mathf.Clamp01(ambBase[i] * ambFade[i] * GameSettings.Sfx);
+            amb[i].volume = Mathf.Clamp01(ambBase[i] * ambFade[i] * GroupVolume(ambCategory[i]) * GameSettings.Sfx);
 
         void ApplyVolume(Voice v) =>
-            v.source.volume = Mathf.Clamp01(v.volume * v.fade * ChannelVolume(v.channel));
+            v.source.volume = Mathf.Clamp01(v.volume * v.fade * GroupVolume(v.category) * ChannelVolume(v.channel));
 
         void ApplyMusicVolume(int i) =>
-            music[i].volume = Mathf.Clamp01(musicBase[i] * musicFade[i] * musicVolume * GameSettings.Bgm);
+            music[i].volume = Mathf.Clamp01(musicBase[i] * musicFade[i] * musicVolume * musicGroupVolume * GameSettings.Bgm);
 
         void ApplyVolumes()
         {

@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Out of Scale/3D Assets/Brick/Materials.meta
 guid: 720992fc91d5f5a49a15d2f2e86e0172
+========
+guid: f38aed352f77ac7439798e5190384185
+>>>>>>>> origin/ForEnvDes:Assets/Out of Scale/Audio/Library.meta
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}

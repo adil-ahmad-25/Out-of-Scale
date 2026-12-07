@@ -11,6 +11,12 @@ public class CheckpointManager : MonoBehaviour
     private Quaternion lastCheckpointRotation;
     private bool checkpointSaved;
 
+    private bool hasGun;
+    private bool hasGlove;
+
+    [SerializeField] private GameObject gun;
+    [SerializeField] private GameObject glove;
+
     private void Awake()
     {
         if (Instance == null)
@@ -107,6 +113,12 @@ public class CheckpointManager : MonoBehaviour
 
         if (cc != null)
             cc.enabled = true;
+
+        if (gun != null)
+            gun.SetActive(hasGun);
+
+        if (glove != null)
+            glove.SetActive(hasGlove);
 
         FPSController controller = player.GetComponent<FPSController>();
         if (controller != null)

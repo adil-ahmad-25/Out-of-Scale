@@ -161,6 +161,8 @@ namespace OutOfScale
                         continue;
                     foreach (Renderer renderer in root.GetComponentsInChildren<Renderer>(true))
                     {
+                        if (SceneOrganizer.IsUnder(renderer.transform, PipeSoundsRoot) || SceneOrganizer.IsUnder(renderer.transform, "Sky World"))
+                            continue;
                         if (!IsPipe(renderer))
                             continue;
                         pieces++;
@@ -175,11 +177,12 @@ namespace OutOfScale
                     }
                 }
 
-                GameObject old = SceneOrganizer.FindAnywhere(scene, PipeSoundsRoot);
-                if (clusters.Count == 0 && old == null)
+                // the organizer may have split the emitters into one "Pipe Sounds" group per floor: remove them all
+                var olds = SceneOrganizer.FindAllAnywhere(scene, PipeSoundsRoot);
+                if (clusters.Count == 0 && olds.Count == 0)
                     continue;
-                if (old != null)
-                    Undo.DestroyObjectImmediate(old);
+                foreach (var old in olds)
+                    if (old != null) Undo.DestroyObjectImmediate(old);
 
                 if (clusters.Count > 0)
                 {
@@ -196,7 +199,7 @@ namespace OutOfScale
                         emitter.AddComponent<SoundEmitter>().sound = PipeId;
                     }
                 }
-                report.AppendLine($"{scene.name}: {pieces} pipe pieces -> {clusters.Count} emitters{(old != null ? " (replaced the old set)" : "")}");
+                report.AppendLine($"{scene.name}: {pieces} pipe pieces -> {clusters.Count} emitters{(olds.Count > 0 ? " (replaced the old set)" : "")}");
 
                 EditorSceneManager.MarkSceneDirty(scene);
                 if (!wasDirty)

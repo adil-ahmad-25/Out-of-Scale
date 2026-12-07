@@ -258,7 +258,7 @@ namespace OutOfScale
             foreach (var kv in counts.OrderBy(k => k.Key)) sb.AppendLine($"  {kv.Key}: {kv.Value}");
         }
 
-        static string Classify(GameObject g)
+        internal static string Classify(GameObject g)
         {
             string n = g.name, low = n.ToLowerInvariant();
             var ownScripts = g.GetComponents<MonoBehaviour>().Where(m => m != null).Select(m => m.GetType().Name).ToList();
@@ -332,7 +332,7 @@ namespace OutOfScale
             return comps.Any(c => c is Light) && comps.All(c => c is Transform || c is Light || c.GetType().Name == "UniversalAdditionalLightData");
         }
 
-        static string FloorOf(GameObject g)
+        internal static string FloorOf(GameObject g)
         {
             var rs = g.GetComponentsInChildren<Renderer>(true);
             float y;
@@ -345,7 +345,7 @@ namespace OutOfScale
             return $"Floor {i + 1} ({range})";
         }
 
-        static string NaturalKey(string s) => Regex.Replace(s, @"\d+", m => m.Value.PadLeft(8, '0'));
+        internal static string NaturalKey(string s) => Regex.Replace(s, @"\d+", m => m.Value.PadLeft(8, '0'));
 
         static void Write(string text)
         {

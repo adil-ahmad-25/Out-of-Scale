@@ -45,7 +45,7 @@ namespace OutOfScale
             var all = scene.GetRootGameObjects()
                 .Where(r => r.name != "--- Sky ---" && r.name != "--- Unused ---" && !r.name.StartsWith("Unused"))
                 .SelectMany(r => r.GetComponentsInChildren<Transform>(true))
-                .Where(t => !SceneOrganizer.IsUnder(t, "Sky World") && !SceneOrganizer.IsUnder(t, "Pipe Sounds") && !SceneOrganizer.IsUnder(t, "Audio Zones"))
+                .Where(t => !SceneOrganizer.IsUnder(t, "Sky World") && !SceneOrganizer.IsUnder(t, "Pipe Sounds") && !SceneOrganizer.IsUnder(t, "Audio Zones") && !SceneOrganizer.IsUnder(t, FloorOrganizer.UnusedHeader))
                 .ToList();
 
             var root = new GameObject(GroupName);

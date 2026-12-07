@@ -17,9 +17,12 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Out of Scale/OutOfScale 1.unity
     guid: be56a9c281281844093722a02eaa4b17
-  - enabled: 1
-    path: Assets/Out of Scale/OutOfScale Final.unity
+  - enabled: 0
+    path: Assets/Out of Scale/TongVisualWeek09.unity
     guid: 34fb80252a0b9c74990193329bd7a135
+  - enabled: 1
+    path: Assets/Out of Scale/OutOfScale Final Lit.unity
+    guid: f4e5c14f6d8cf374f822ae1d566051a0
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 1a5871f177e4efa43b4c9c4030f18667, type: 2}

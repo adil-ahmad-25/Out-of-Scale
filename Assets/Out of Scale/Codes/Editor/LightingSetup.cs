@@ -537,7 +537,7 @@ namespace OutOfScale
 
         static Transform GetLightingFolder(Scene scene)
         {
-            var folder = scene.GetRootGameObjects().FirstOrDefault(g => g.name == LightingFolder);
+            var folder = SceneOrganizer.FindAnywhere(scene, LightingFolder);   // may be filed inside a section
             if (folder != null) return folder.transform;
             var go = new GameObject(LightingFolder);
             SceneManager.MoveGameObjectToScene(go, scene);
@@ -816,6 +816,7 @@ namespace OutOfScale
             }
             bakingScene = scene;
             bakeStarted = EditorApplication.timeSinceStartup;
+            SessionState.SetFloat(BakeStartedKey, (float)bakeStarted);
             Lightmapping.bakeCompleted -= OnBakeCompleted;
             Lightmapping.bakeCompleted += OnBakeCompleted;
             if (Lightmapping.BakeAsync())
@@ -825,6 +826,21 @@ namespace OutOfScale
                 Lightmapping.bakeCompleted -= OnBakeCompleted;
                 report.AppendLine($"{scene.name}: the bake couldn't start (see the Console)");
             }
+        }
+
+        // A script reload during a bake drops the completion hook and the start time; put them back, so the
+        // report is still written when the bake ends
+        const string BakeStartedKey = "OutOfScale.LightingSetup.BakeStarted";
+
+        [InitializeOnLoadMethod]
+        static void RehookBake()
+        {
+            if (!Lightmapping.isRunning)
+                return;
+            bakingScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            bakeStarted = SessionState.GetFloat(BakeStartedKey, (float)EditorApplication.timeSinceStartup);
+            Lightmapping.bakeCompleted -= OnBakeCompleted;
+            Lightmapping.bakeCompleted += OnBakeCompleted;
         }
 
         static void OnBakeCompleted()

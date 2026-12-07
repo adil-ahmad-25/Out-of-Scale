@@ -76,8 +76,10 @@ namespace OutOfScale
         [Header("Glove Material Feedback")]
         public GloveMaterialTarget[] materialTargets;
 
-        [Tooltip("How fast the glow eases to the next state. About 95% of the way in 3 / this many seconds. 0 = instant.")]
-        public float glowFadeSpeed = 8f;
+        [Tooltip("Off = the glow swaps straight to each state's material (Adil's original). On = it eases between states (GlowFader, saved in GlowMats/Saved Teal Glow (Thanh)).")]
+        public bool smoothGlow = false;
+        [Tooltip("Smooth Glow only: how fast the glow eases to the next state. About 95% of the way in 3 / this many seconds.")]
+        public float glowFadeSpeed = 6f;
 
         private readonly Dictionary<Renderer, GlowFader> glowFaders = new Dictionary<Renderer, GlowFader>();
 
@@ -118,7 +120,7 @@ namespace OutOfScale
 
         void Start()
         {
-            player = FindFirstObjectByType<FPSController>();
+            player = FindAnyObjectByType<FPSController>();
 
 
             SetHandClosed(false);
@@ -628,6 +630,10 @@ namespace OutOfScale
 
         private void SetHandClosed(bool closed)
         {
+            bool wasClosed = closedHandModel != null && closedHandModel.activeSelf;
+            if (smoothGlow && closed != wasClosed)
+                CarryGlowAcross(closed ? openHandModel : closedHandModel, closed ? closedHandModel : openHandModel);
+
             if (openHandModel != null)
                 openHandModel.SetActive(!closed);
 
@@ -821,10 +827,49 @@ namespace OutOfScale
             SetBaseMaterials();
         }
 
+        // The open hand and the fist each have their own glowing parts. When one replaces the other, start the new
+        // hand's parts from the old hand's current glow (matched by name), so the glow carries on instead of
+        // dropping to the resting look and fading up again.
+        private void CarryGlowAcross(GameObject from, GameObject to)
+        {
+            if (from == null || to == null || materialTargets == null)
+                return;
+
+            foreach (var t in materialTargets)
+            {
+                if (t == null || t.renderer == null || !t.renderer.transform.IsChildOf(to.transform))
+                    continue;
+
+                Renderer source = null;
+                foreach (var o in materialTargets)
+                    if (o != null && o.renderer != null && o.renderer.name == t.renderer.name &&
+                        o.renderer.transform.IsChildOf(from.transform))
+                    { source = o.renderer; break; }
+                if (source == null)
+                    continue;
+
+                if (!glowFaders.TryGetValue(t.renderer, out GlowFader fader))
+                {
+                    fader = new GlowFader(t.renderer);
+                    glowFaders[t.renderer] = fader;
+                }
+                fader.StartFrom(source);
+            }
+        }
+
         private void SetMaterial(Material material, Renderer renderer)
         {
             if (renderer == null || material == null)
                 return;
+
+            if (!smoothGlow)
+            {
+                if (renderer.sharedMaterial == material)
+                    return;
+
+                renderer.material = material;
+                return;
+            }
 
             if (!glowFaders.TryGetValue(renderer, out GlowFader fader))
             {

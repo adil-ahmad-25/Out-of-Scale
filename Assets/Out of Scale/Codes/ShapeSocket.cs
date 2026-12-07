@@ -85,7 +85,7 @@ namespace OutOfScale
             IsSolved = true;
             float snapPitch = 1f;
 
-            UltraGlove glove = FindFirstObjectByType<UltraGlove>();
+            UltraGlove glove = FindAnyObjectByType<UltraGlove>();
 
             if (glove != null &&
                 glove.IsHolding &&
