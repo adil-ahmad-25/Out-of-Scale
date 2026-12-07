@@ -16366,6 +16366,9 @@ MonoBehaviour:
   fullyPressedMass: 35
   pressedDistance: 0.4
   pressSpeed: 5
+  pressSound: plate_press
+  releaseSound: plate_release
+  wrongSound: plate_wrong
 --- !u!4 &44089318 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6249861922419206451, guid: 2c4ee2fe0f71f92408c8d06b04b7e1e1, type: 3}
@@ -79091,6 +79094,9 @@ MonoBehaviour:
   fullyPressedMass: 11
   pressedDistance: 0.35
   pressSpeed: 5
+  pressSound: plate_press
+  releaseSound: plate_release
+  wrongSound: plate_wrong
 --- !u!4 &58702436 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6249861922419206451, guid: 2c4ee2fe0f71f92408c8d06b04b7e1e1, type: 3}
@@ -95728,6 +95734,8 @@ MonoBehaviour:
   plateVisual: {fileID: 104078993}
   pressDistance: 0.4
   pressSpeed: 5
+  pressSound: plate_press
+  releaseSound: plate_release
 --- !u!43 &104199226
 Mesh:
   m_ObjectHideFlags: 0
@@ -166007,6 +166015,8 @@ MonoBehaviour:
   pivotOffset: {x: 0, y: 0, z: 0}
   openAngle: 90
   rotationSpeed: 90
+  swingSound: door_swing
+  lockSound: door_lock
 --- !u!65 &141838688
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -166737,6 +166747,8 @@ MonoBehaviour:
   plateVisual: {fileID: 142532401}
   pressDistance: 0.4
   pressSpeed: 5
+  pressSound: plate_press
+  releaseSound: plate_release
 --- !u!4 &142532401 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6249861922419206451, guid: 2c4ee2fe0f71f92408c8d06b04b7e1e1, type: 3}
@@ -172986,10 +172998,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  surface: 0
   sound: container_drop
+  smallSound: drop_small
+  glassSound: impact_glass
+  metalSound: impact_metal
+  woodSound: impact_wood
+  smallScale: 0.6
   minImpactSpeed: 1.5
   fullVolumeSpeed: 6
+  cooldown: 0.12
   silentWhileHeld: 1
+  startupGrace: 2.5
+  stillSpeed: 0.1
+  stillTime: 0.3
 --- !u!1001 &160983217
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -175998,6 +176020,9 @@ MonoBehaviour:
   rotationSpeed: 90
   audioSource: {fileID: 0}
   doorOpenSound: {fileID: 0}
+  openSound: door_open
+  closeSound: door_close
+  lockSound: door_lock
 --- !u!1 &171304209
 GameObject:
   m_ObjectHideFlags: 0
@@ -176044,6 +176069,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PipeGuide
   freeAxis: 0
+  slideSound: pipe_slide_loop
+  minSlideSpeed: 0.15
+  fullSlideSpeed: 2
 --- !u!136 &171304212
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -189623,6 +189651,9 @@ MonoBehaviour:
   rotationSpeed: 90
   audioSource: {fileID: 0}
   doorOpenSound: {fileID: 0}
+  openSound: door_open
+  closeSound: door_close
+  lockSound: door_lock
 --- !u!43 &206361664
 Mesh:
   m_ObjectHideFlags: 0
@@ -212607,6 +212638,8 @@ MonoBehaviour:
   pivotOffset: {x: 0, y: 0, z: 0}
   openAngle: 90
   rotationSpeed: 90
+  swingSound: door_swing
+  lockSound: door_lock
 --- !u!65 &261508336
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -223969,10 +224002,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  surface: 0
   sound: container_drop
+  smallSound: drop_small
+  glassSound: impact_glass
+  metalSound: impact_metal
+  woodSound: impact_wood
+  smallScale: 0.6
   minImpactSpeed: 1.5
   fullVolumeSpeed: 6
+  cooldown: 0.12
   silentWhileHeld: 1
+  startupGrace: 2.5
+  stillSpeed: 0.1
+  stillTime: 0.3
 --- !u!1001 &294599865
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -225073,6 +225116,9 @@ MonoBehaviour:
   rotationSpeed: 90
   audioSource: {fileID: 0}
   doorOpenSound: {fileID: 0}
+  openSound: door_open
+  closeSound: door_close
+  lockSound: door_lock
 --- !u!4 &298770432 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3625116892686867954, guid: 9a2a248468a3ff5418bc2cde40621cb6, type: 3}
@@ -228257,10 +228303,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  surface: 0
   sound: container_drop
+  smallSound: drop_small
+  glassSound: impact_glass
+  metalSound: impact_metal
+  woodSound: impact_wood
+  smallScale: 0.6
   minImpactSpeed: 1.5
   fullVolumeSpeed: 6
+  cooldown: 0.12
   silentWhileHeld: 1
+  startupGrace: 2.5
+  stillSpeed: 0.1
+  stillTime: 0.3
 --- !u!114 &308048572
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -228811,7 +228867,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 099a87339963b2e44b231e54eb4a392d, type: 2}
+  - {fileID: 2100000, guid: 637ee6f226d73c7458377388e437c5d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -235698,6 +235754,9 @@ MonoBehaviour:
   snapPoint: {fileID: 186087302}
   snapDistance: 0.75
   snappedRotationEuler: {x: 0, y: 0, z: 0}
+  snapSound: socket_snap
+  alignSound: socket_ratchet
+  alignRange: 2.5
 --- !u!1 &318998946
 GameObject:
   m_ObjectHideFlags: 0
@@ -253829,6 +253888,9 @@ MonoBehaviour:
   snapPoint: {fileID: 369968598}
   snapDistance: 0.75
   snappedRotationEuler: {x: 0, y: 0, z: 0}
+  snapSound: socket_snap
+  alignSound: socket_ratchet
+  alignRange: 2.5
 --- !u!4 &369968598
 Transform:
   m_ObjectHideFlags: 0
@@ -256997,6 +257059,8 @@ MonoBehaviour:
   pivotOffset: {x: 0, y: 0, z: 0}
   openAngle: 90
   rotationSpeed: 90
+  swingSound: door_swing
+  lockSound: door_lock
 --- !u!4 &380581356 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3625116892686867954, guid: 9a2a248468a3ff5418bc2cde40621cb6, type: 3}
@@ -257933,6 +257997,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 291566110}
   playerTag: Player
+  resetSound: reset_rewind
 --- !u!43 &383245685
 Mesh:
   m_ObjectHideFlags: 0
@@ -261145,6 +261210,9 @@ MonoBehaviour:
   fullyPressedMass: 60
   pressedDistance: 0.4
   pressSpeed: 5
+  pressSound: plate_press
+  releaseSound: plate_release
+  wrongSound: plate_wrong
 --- !u!4 &391175208 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6249861922419206451, guid: 2c4ee2fe0f71f92408c8d06b04b7e1e1, type: 3}
@@ -268872,10 +268940,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  surface: 0
   sound: container_drop
+  smallSound: drop_small
+  glassSound: impact_glass
+  metalSound: impact_metal
+  woodSound: impact_wood
+  smallScale: 0.6
   minImpactSpeed: 1.5
   fullVolumeSpeed: 6
+  cooldown: 0.12
   silentWhileHeld: 1
+  startupGrace: 2.5
+  stillSpeed: 0.1
+  stillTime: 0.3
 --- !u!114 &409850905
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -346059,6 +346137,9 @@ MonoBehaviour:
   snapPoint: {fileID: 990071756}
   snapDistance: 0.75
   snappedRotationEuler: {x: 0, y: 0, z: 0}
+  snapSound: socket_snap
+  alignSound: socket_ratchet
+  alignRange: 2.5
 --- !u!1001 &464969723
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -351730,6 +351811,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PipeGuide
   freeAxis: 0
+  slideSound: pipe_slide_loop
+  minSlideSpeed: 0.15
+  fullSlideSpeed: 2
 --- !u!136 &476415453
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -352062,6 +352146,8 @@ MonoBehaviour:
   plateVisual: {fileID: 477316530}
   pressDistance: 0.2
   pressSpeed: 5
+  pressSound: plate_press
+  releaseSound: plate_release
 --- !u!1001 &477689362
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -394075,6 +394161,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PipeGuide
   freeAxis: 0
+  slideSound: pipe_slide_loop
+  minSlideSpeed: 0.15
+  fullSlideSpeed: 2
 --- !u!1 &543883395
 GameObject:
   m_ObjectHideFlags: 0
@@ -469217,6 +469306,9 @@ MonoBehaviour:
   rotationSpeed: 90
   audioSource: {fileID: 0}
   doorOpenSound: {fileID: 0}
+  openSound: door_open
+  closeSound: door_close
+  lockSound: door_lock
 --- !u!1 &595675894
 GameObject:
   m_ObjectHideFlags: 0
@@ -471116,6 +471208,9 @@ MonoBehaviour:
   rotationSpeed: 180
   audioSource: {fileID: 0}
   doorOpenSound: {fileID: 0}
+  openSound: door_open
+  closeSound: door_close
+  lockSound: door_lock
 --- !u!4 &601247929 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3625116892686867954, guid: 9a2a248468a3ff5418bc2cde40621cb6, type: 3}
@@ -703819,6 +703914,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PipeGuide
   freeAxis: 0
+  slideSound: pipe_slide_loop
+  minSlideSpeed: 0.15
+  fullSlideSpeed: 2
 --- !u!136 &796775440
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -713171,6 +713269,9 @@ MonoBehaviour:
   rotationSpeed: 90
   audioSource: {fileID: 0}
   doorOpenSound: {fileID: 0}
+  openSound: door_open
+  closeSound: door_close
+  lockSound: door_lock
 --- !u!1 &819477854
 GameObject:
   m_ObjectHideFlags: 0
@@ -749245,6 +749346,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e44ed6bcdc89cd4d8ef7baba06f8716, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CheckpointManager
+  gun: {fileID: 0}
+  glove: {fileID: 0}
 --- !u!4 &870223376
 Transform:
   m_ObjectHideFlags: 0
@@ -765223,6 +765326,9 @@ MonoBehaviour:
   rotationSpeed: 90
   audioSource: {fileID: 0}
   doorOpenSound: {fileID: 0}
+  openSound: door_open
+  closeSound: door_close
+  lockSound: door_lock
 --- !u!1 &915655854
 GameObject:
   m_ObjectHideFlags: 0
@@ -842919,10 +843025,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  surface: 0
   sound: container_drop
+  smallSound: drop_small
+  glassSound: impact_glass
+  metalSound: impact_metal
+  woodSound: impact_wood
+  smallScale: 0.6
   minImpactSpeed: 1.5
   fullVolumeSpeed: 6
+  cooldown: 0.12
   silentWhileHeld: 1
+  startupGrace: 2.5
+  stillSpeed: 0.1
+  stillTime: 0.3
 --- !u!1001 &975108889
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -872280,6 +872396,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PipeGuide
   freeAxis: 2
+  slideSound: pipe_slide_loop
+  minSlideSpeed: 0.15
+  fullSlideSpeed: 2
 --- !u!1001 &1010810558
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1073807,6 +1073926,9 @@ MonoBehaviour:
   fullyPressedMass: 45
   pressedDistance: 0.3
   pressSpeed: 5
+  pressSound: plate_press
+  releaseSound: plate_release
+  wrongSound: plate_wrong
 --- !u!4 &1137969453 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6249861922419206451, guid: 2c4ee2fe0f71f92408c8d06b04b7e1e1, type: 3}
@@ -1134572,6 +1134694,9 @@ MonoBehaviour:
   snapPoint: {fileID: 1150782585}
   snapDistance: 0.75
   snappedRotationEuler: {x: 0, y: 0, z: 0}
+  snapSound: socket_snap
+  alignSound: socket_ratchet
+  alignRange: 2.5
 --- !u!4 &1150782585
 Transform:
   m_ObjectHideFlags: 0
@@ -1183895,6 +1184020,9 @@ MonoBehaviour:
   snapPoint: {fileID: 1191418497}
   snapDistance: 0.75
   snappedRotationEuler: {x: 0, y: 0, z: 0}
+  snapSound: socket_snap
+  alignSound: socket_ratchet
+  alignRange: 2.5
 --- !u!4 &1191418497
 Transform:
   m_ObjectHideFlags: 0
@@ -1267182,6 +1267310,9 @@ MonoBehaviour:
   fullyPressedMass: 200
   pressedDistance: 0.4
   pressSpeed: 5
+  pressSound: plate_press
+  releaseSound: plate_release
+  wrongSound: plate_wrong
 --- !u!4 &1268896846 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6249861922419206451, guid: 2c4ee2fe0f71f92408c8d06b04b7e1e1, type: 3}
@@ -1349825,10 +1349956,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  surface: 0
   sound: container_drop
+  smallSound: drop_small
+  glassSound: impact_glass
+  metalSound: impact_metal
+  woodSound: impact_wood
+  smallScale: 0.6
   minImpactSpeed: 1.5
   fullVolumeSpeed: 6
+  cooldown: 0.12
   silentWhileHeld: 1
+  startupGrace: 2.5
+  stillSpeed: 0.1
+  stillTime: 0.3
 --- !u!1 &1296995143
 GameObject:
   m_ObjectHideFlags: 0
@@ -1437009,6 +1437150,9 @@ MonoBehaviour:
   fullyPressedMass: 45
   pressedDistance: 0.3
   pressSpeed: 5
+  pressSound: plate_press
+  releaseSound: plate_release
+  wrongSound: plate_wrong
 --- !u!1001 &1333020505
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1442163,6 +1442307,9 @@ MonoBehaviour:
   fullyPressedMass: 11
   pressedDistance: 0.35
   pressSpeed: 5
+  pressSound: plate_press
+  releaseSound: plate_release
+  wrongSound: plate_wrong
 --- !u!4 &1348385707 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6249861922419206451, guid: 2c4ee2fe0f71f92408c8d06b04b7e1e1, type: 3}
@@ -1444584,10 +1444731,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  surface: 0
   sound: container_drop
+  smallSound: drop_small
+  glassSound: impact_glass
+  metalSound: impact_metal
+  woodSound: impact_wood
+  smallScale: 0.6
   minImpactSpeed: 1.5
   fullVolumeSpeed: 6
+  cooldown: 0.12
   silentWhileHeld: 1
+  startupGrace: 2.5
+  stillSpeed: 0.1
+  stillTime: 0.3
 --- !u!1001 &1354865141
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1446858,10 +1447015,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  surface: 0
   sound: container_drop
+  smallSound: drop_small
+  glassSound: impact_glass
+  metalSound: impact_metal
+  woodSound: impact_wood
+  smallScale: 0.6
   minImpactSpeed: 1.5
   fullVolumeSpeed: 6
+  cooldown: 0.12
   silentWhileHeld: 1
+  startupGrace: 2.5
+  stillSpeed: 0.1
+  stillTime: 0.3
 --- !u!43 &1359477127
 Mesh:
   m_ObjectHideFlags: 0
@@ -1453804,10 +1453971,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  surface: 0
   sound: container_drop
+  smallSound: drop_small
+  glassSound: impact_glass
+  metalSound: impact_metal
+  woodSound: impact_wood
+  smallScale: 0.6
   minImpactSpeed: 1.5
   fullVolumeSpeed: 6
+  cooldown: 0.12
   silentWhileHeld: 1
+  startupGrace: 2.5
+  stillSpeed: 0.1
+  stillTime: 0.3
 --- !u!1 &1372117039
 GameObject:
   m_ObjectHideFlags: 0
@@ -1486131,6 +1486308,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PipeGuide
   freeAxis: 1
+  slideSound: pipe_slide_loop
+  minSlideSpeed: 0.15
+  fullSlideSpeed: 2
 --- !u!136 &1455559753
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1513011,10 +1513191,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  surface: 0
   sound: container_drop
+  smallSound: drop_small
+  glassSound: impact_glass
+  metalSound: impact_metal
+  woodSound: impact_wood
+  smallScale: 0.6
   minImpactSpeed: 1.5
   fullVolumeSpeed: 6
+  cooldown: 0.12
   silentWhileHeld: 1
+  startupGrace: 2.5
+  stillSpeed: 0.1
+  stillTime: 0.3
 --- !u!1 &1518631882
 GameObject:
   m_ObjectHideFlags: 0
@@ -1571201,6 +1571391,9 @@ MonoBehaviour:
   fullyPressedMass: 60
   pressedDistance: 0.1
   pressSpeed: 5
+  pressSound: plate_press
+  releaseSound: plate_release
+  wrongSound: plate_wrong
 --- !u!1 &1522919544
 GameObject:
   m_ObjectHideFlags: 0
@@ -1584006,6 +1584199,8 @@ MonoBehaviour:
   pivotOffset: {x: 0, y: 0, z: 0}
   openAngle: 90
   rotationSpeed: 90
+  swingSound: door_swing
+  lockSound: door_lock
 --- !u!1 &1557183230
 GameObject:
   m_ObjectHideFlags: 0
@@ -1607542,6 +1607737,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PipeGuide
   freeAxis: 1
+  slideSound: pipe_slide_loop
+  minSlideSpeed: 0.15
+  fullSlideSpeed: 2
 --- !u!136 &1576230445
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1694642,6 +1694840,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PipeGuide
   freeAxis: 1
+  slideSound: pipe_slide_loop
+  minSlideSpeed: 0.15
+  fullSlideSpeed: 2
 --- !u!136 &1621669718
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1786993,6 +1787194,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PipeGuide
   freeAxis: 0
+  slideSound: pipe_slide_loop
+  minSlideSpeed: 0.15
+  fullSlideSpeed: 2
 --- !u!136 &1671424234
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1812189,10 +1812393,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  surface: 0
   sound: container_drop
+  smallSound: drop_small
+  glassSound: impact_glass
+  metalSound: impact_metal
+  woodSound: impact_wood
+  smallScale: 0.6
   minImpactSpeed: 1.5
   fullVolumeSpeed: 6
+  cooldown: 0.12
   silentWhileHeld: 1
+  startupGrace: 2.5
+  stillSpeed: 0.1
+  stillTime: 0.3
 --- !u!114 &1699012983
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1817061,6 +1817275,9 @@ MonoBehaviour:
   snapPoint: {fileID: 1714660468}
   snapDistance: 0.75
   snappedRotationEuler: {x: 0, y: 0, z: 0}
+  snapSound: socket_snap
+  alignSound: socket_ratchet
+  alignRange: 2.5
 --- !u!1 &1715241181
 GameObject:
   m_ObjectHideFlags: 0
@@ -1821037,6 +1821254,9 @@ MonoBehaviour:
   snapPoint: {fileID: 1726635843}
   snapDistance: 1
   snappedRotationEuler: {x: 0, y: -90, z: 0}
+  snapSound: socket_snap
+  alignSound: socket_ratchet
+  alignRange: 2.5
 --- !u!43 &1727101685
 Mesh:
   m_ObjectHideFlags: 0
@@ -1822496,6 +1822716,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PipeGuide
   freeAxis: 2
+  slideSound: pipe_slide_loop
+  minSlideSpeed: 0.15
+  fullSlideSpeed: 2
 --- !u!136 &1730761267
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1832104,6 +1832327,9 @@ MonoBehaviour:
   snapPoint: {fileID: 505359780}
   snapDistance: 0.75
   snappedRotationEuler: {x: 0, y: 0, z: 0}
+  snapSound: socket_snap
+  alignSound: socket_ratchet
+  alignRange: 2.5
 --- !u!1001 &1752364654
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1995387,6 +1995613,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PipeGuide
   freeAxis: 2
+  slideSound: pipe_slide_loop
+  minSlideSpeed: 0.15
+  fullSlideSpeed: 2
 --- !u!136 &1869842076
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1999454,6 +1999683,9 @@ MonoBehaviour:
   fullyPressedMass: 45
   pressedDistance: 0.3
   pressSpeed: 5
+  pressSound: plate_press
+  releaseSound: plate_release
+  wrongSound: plate_wrong
 --- !u!43 &1882377104
 Mesh:
   m_ObjectHideFlags: 0
@@ -2019506,6 +2019738,8 @@ MonoBehaviour:
   pivotOffset: {x: 0, y: 0, z: 0}
   openAngle: 90
   rotationSpeed: 90
+  swingSound: door_swing
+  lockSound: door_lock
 --- !u!65 &1892011162
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2074528,6 +2074762,9 @@ MonoBehaviour:
   fullyPressedMass: 183
   pressedDistance: 0.4
   pressSpeed: 5
+  pressSound: plate_press
+  releaseSound: plate_release
+  wrongSound: plate_wrong
 --- !u!4 &1949392368 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6249861922419206451, guid: 2c4ee2fe0f71f92408c8d06b04b7e1e1, type: 3}
@@ -2074889,6 +2075126,9 @@ MonoBehaviour:
   fullyPressedMass: 183
   pressedDistance: 0.4
   pressSpeed: 5
+  pressSound: plate_press
+  releaseSound: plate_release
+  wrongSound: plate_wrong
 --- !u!4 &1951584441 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6249861922419206451, guid: 2c4ee2fe0f71f92408c8d06b04b7e1e1, type: 3}
@@ -2075861,10 +2076101,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  surface: 0
   sound: container_drop
+  smallSound: drop_small
+  glassSound: impact_glass
+  metalSound: impact_metal
+  woodSound: impact_wood
+  smallScale: 0.6
   minImpactSpeed: 1.5
   fullVolumeSpeed: 6
+  cooldown: 0.12
   silentWhileHeld: 1
+  startupGrace: 2.5
+  stillSpeed: 0.1
+  stillTime: 0.3
 --- !u!114 &1954493380
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2082125,6 +2082375,9 @@ MonoBehaviour:
   fullyPressedMass: 45
   pressedDistance: 0.3
   pressSpeed: 5
+  pressSound: plate_press
+  releaseSound: plate_release
+  wrongSound: plate_wrong
 --- !u!1 &1969007784
 GameObject:
   m_ObjectHideFlags: 0
@@ -2092253,10 +2092506,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  surface: 0
   sound: container_drop
+  smallSound: drop_small
+  glassSound: impact_glass
+  metalSound: impact_metal
+  woodSound: impact_wood
+  smallScale: 0.6
   minImpactSpeed: 1.5
   fullVolumeSpeed: 6
+  cooldown: 0.12
   silentWhileHeld: 1
+  startupGrace: 2.5
+  stillSpeed: 0.1
+  stillTime: 0.3
 --- !u!114 &1993268773
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2172852,10 +2173115,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  surface: 0
   sound: container_drop
+  smallSound: drop_small
+  glassSound: impact_glass
+  metalSound: impact_metal
+  woodSound: impact_wood
+  smallScale: 0.6
   minImpactSpeed: 1.5
   fullVolumeSpeed: 6
+  cooldown: 0.12
   silentWhileHeld: 1
+  startupGrace: 2.5
+  stillSpeed: 0.1
+  stillTime: 0.3
 --- !u!1 &2116286963
 GameObject:
   m_ObjectHideFlags: 0
