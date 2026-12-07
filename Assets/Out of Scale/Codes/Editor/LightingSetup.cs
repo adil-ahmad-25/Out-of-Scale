@@ -657,7 +657,7 @@ namespace OutOfScale
         // wide static mesh above the point: the distance up to the lowest one, or -1 if open sky.
         static List<Bounds> slabs;
 
-        static void CacheSlabs(Scene scene)
+        internal static void CacheSlabs(Scene scene)
         {
             slabs = scene.GetRootGameObjects()
                 .SelectMany(g => g.GetComponentsInChildren<MeshRenderer>(true))
@@ -686,7 +686,7 @@ namespace OutOfScale
             Physics.Raycast(p, Vector3.down, out RaycastHit hit, 10f, ~0, QueryTriggerInteraction.Ignore) ? hit.point.y : p.y - 10f;
 
         // Casts to the walls in the four directions and to the floor and ceiling; open sky or a huge space isn't a room
-        static bool TryMeasureRoom(Vector3 p, out Bounds room)
+        internal static bool TryMeasureRoom(Vector3 p, out Bounds room)
         {
             room = default;
             const float reach = 40f;
