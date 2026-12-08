@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using System.Text;
 using UnityEditor;
 using UnityEngine;
@@ -10,37 +9,11 @@ using UnityEngine.SceneManagement;
 namespace OutOfScale
 {
     // Lamp lights as spotlights shaped like the real fixture.
-    //   Undo Wall Spotlights   steps back over the last "Wall Lamps To Spotlights" run (only if it is the newest Undo step).
     //   Survey                 per lamp model: how many lights, where the light sits inside the model, distance to
     //                          floor / ceiling / wall, current type and values. Changes nothing.
     public static class LampSpotlights
     {
         const string ReportPath = "Temp/ClaudeCommands/LampSpotlights.report";
-
-        [MenuItem("Tools/Out of Scale/Lighting/Lamp Spotlights/Undo Wall Spotlights")]
-        static void UndoWallSpots() => UndoIf("Wall Lamps To Spotlights");
-
-        [MenuItem("Tools/Out of Scale/Lighting/Lamp Spotlights/Undo All Lamps To Spotlights")]
-        static void UndoAllSpots() => UndoIf("All Lamps To Spotlights");
-
-        static void UndoIf(string name)
-        {
-            string top = NewestUndo();
-            if (top == null) { Write("can't read the Undo history; use Ctrl+Z in Unity instead"); return; }
-            if (top != name) { Write($"newest Undo step is '{top}', not '{name}'; nothing undone"); return; }
-            Undo.PerformUndo();
-            Write($"undid '{top}'; newest Undo step is now '{NewestUndo()}'");
-        }
-
-        static string NewestUndo()
-        {
-            var m = typeof(Undo).GetMethod("GetRecords", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public,
-                                           null, new[] { typeof(List<string>), typeof(List<string>) }, null);
-            if (m == null) return null;
-            var undo = new List<string>(); var redo = new List<string>();
-            m.Invoke(null, new object[] { undo, redo });
-            return undo.Count == 0 ? "" : undo[undo.Count - 1];
-        }
 
         [MenuItem("Tools/Out of Scale/Lighting/Lamp Spotlights/Survey")]
         static void Survey()
@@ -385,9 +358,6 @@ namespace OutOfScale
             Undo.CollapseUndoOperations(group);
             Write($"widened {n} WallLight spotlights: cone 179°/100°, aimed out, 10° down. Not saved.");
         }
-
-        [MenuItem("Tools/Out of Scale/Lighting/Lamp Spotlights/Undo Wall Lights In Front Of Glass")]
-        static void UndoForward() => UndoIf("Wall Lights In Front Of Glass");
 
         //   Light Poses   for WallLight / WallLightHang: each light's position and aim in the lamp's own space, grouped,
         //   so a hand-adjusted lamp stands out. Changes nothing.

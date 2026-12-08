@@ -15,7 +15,7 @@ namespace OutOfScale
     //                              shadows; interactive lamps (see LightModes) are left as they are. ProBuilder level
     //                              geometry without lightmap UVs gets them, so walls take baked light instead of
     //                              probe light. Saves the scene; refuses to run on a scene with unsaved edits.
-    //                              Then run Lighting > Set Up And Bake Lighting.
+    //                              Then bake with Lighting > Bake Final Scene (Saves First).
     public static class LampBake
     {
         const string ReportPath = "Temp/ClaudeCommands/LampBake.report";
@@ -66,7 +66,7 @@ namespace OutOfScale
             Undo.CollapseUndoOperations(group);
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
-            sb.AppendLine($"{scene.name}: saved. Next: Tools > Out of Scale > Lighting > Set Up And Bake Lighting");
+            sb.AppendLine($"{scene.name}: saved. Next: Tools > Out of Scale > Lighting > Bake Final Scene (Saves First)");
             Write(sb.ToString());
         }
 
@@ -86,39 +86,6 @@ namespace OutOfScale
         const float BounceStrength = 0.6f;
         const int Bounces = 2;
         const float TexelsPerMetre = 14f;
-
-        [MenuItem("Tools/Out of Scale/Lighting/Rebake Lamps (Keep Materials)")]
-        static void RebakeMenu()
-        {
-            var sb = new StringBuilder();
-            Scene scene = SceneManager.GetActiveScene();
-            if (scene.isDirty) { Write($"{scene.name} has unsaved edits. Save it (Ctrl+S) and run this again."); return; }
-            // materials restored on disk: make sure Unity has the restored versions
-            foreach (string p in LookMaterials) AssetDatabase.ImportAsset(p, ImportAssetOptions.ForceUpdate);
-            foreach (string p in LookMaterials)
-            {
-                var m = AssetDatabase.LoadAssetAtPath<Material>(p);
-                if (m != null) sb.AppendLine($"  {m.name}: metallic {m.GetFloat("_Metallic"):0.##}, smoothness {m.GetFloat("_Smoothness"):0.##}");
-            }
-            LightingSetup.KeepLook = true;
-            try
-            {
-                var setup = new StringBuilder();
-                LightingSetup.SetUp(scene, setup);
-                sb.Append(setup);
-                var settings = Lightmapping.lightingSettings;
-                settings.indirectScale = BounceStrength;
-                settings.maxBounces = Bounces;
-                settings.lightmapResolution = TexelsPerMetre;
-                EditorUtility.SetDirty(settings);
-                AssetDatabase.SaveAssetIfDirty(settings);
-                sb.AppendLine($"bounce x{BounceStrength}, {Bounces} bounces, {TexelsPerMetre} texels/m");
-                EditorSceneManager.SaveScene(scene);
-                LightingSetup.StartBake(scene, sb);
-            }
-            finally { LightingSetup.KeepLook = false; }
-            Write(sb.ToString());
-        }
 
         static void Write(string text)
         {

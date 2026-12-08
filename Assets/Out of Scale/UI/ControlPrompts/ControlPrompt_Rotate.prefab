@@ -2763,7 +2763,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Rotate
+  m_text: Rotate and Tilt
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8e96cf568526de842b624a78cb60a20d, type: 2}
   m_sharedMaterial: {fileID: 1896682370347851668, guid: 8e96cf568526de842b624a78cb60a20d, type: 2}
@@ -3053,7 +3053,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5218274982768617990
 RectTransform:
   m_ObjectHideFlags: 0

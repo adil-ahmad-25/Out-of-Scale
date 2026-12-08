@@ -76,7 +76,7 @@ namespace OutOfScale
 
         // One global Volume whose profile blurs the whole frame (Gaussian depth of field with the focus range at zero).
         // TutCheckpoint raises its weight from 0 to 1 as the prompt fades in.
-        static Volume EnsureBlurVolume(Scene scene)
+        internal static Volume EnsureBlurVolume(Scene scene)
         {
             var profile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(BlurProfilePath);
             if (profile == null)

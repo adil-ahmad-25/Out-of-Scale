@@ -34,7 +34,7 @@
 - Keep Max Lightmap Size at 2048: 4096 runs the 8 GB laptop GPU out of memory.
 - Keep Realtime GI off: it adds a long precompute.
 - Fixed lamps are **Baked**, interactive lamps are **Realtime**.
-- Do not use "Rebake Lamps (Keep Materials)" or "Set Up And Bake Lighting": they change settings or lights.
+- "Rebake Lamps (Keep Materials)" and "Set Up And Bake Lighting" were removed (2026-12-07): they changed settings or lights.
 
 ## After a bake
-Run **Tools > Out of Scale > Lighting > Update Glass Reflections**. The glass room probes use their own 512 textures, which a normal bake does not refresh. It takes a few minutes and saves the scene.
+Run **Tools > Out of Scale > Lighting > Rebuild Room Reflections**. The room probes use their own textures, which a normal bake does not refresh. It takes a few minutes and saves the scene.

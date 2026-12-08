@@ -33,7 +33,7 @@ namespace OutOfScale
             ("Jump", "Jump", new[] { ("key:SPACE", "Jump") }),
             ("Resize", "Resize", new[] { ("mouse:left", "Grow"), ("mouse:right", "Shrink") }),
             ("Grab", "Grab", new[] { ("mouse:middle", "Tap to carry"), ("mouse:wheel", "Scroll for distance") }),
-            ("Rotate", "Rotate", new[] { ("mouse:middle", "Tap to carry"), ("key:Q+key:E", "Rotate"), ("key:R+key:F", "Tilt") }),
+            ("Rotate", "Rotate and Tilt", new[] { ("key:Q+key:E", "Rotate"), ("key:R+key:F", "Tilt") }),
         };
 
         [MenuItem("Tools/Out of Scale/Build Control Prompts")]

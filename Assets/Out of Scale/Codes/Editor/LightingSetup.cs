@@ -65,18 +65,6 @@ namespace OutOfScale
             Finish(report);
         }
 
-        [MenuItem("Tools/Out of Scale/Lighting/Set Up And Bake Lighting")]
-        static void SetUpAndBakeMenu()
-        {
-            var report = new StringBuilder();
-            Scene scene = SceneManager.GetActiveScene();
-            if (RefuseDirty(scene, report)) { Finish(report); return; }
-            SetUp(scene, report);
-            EditorSceneManager.SaveScene(scene);
-            StartBake(scene, report);
-            Finish(report);
-        }
-
         // Moodier, not murky: each run takes the level one step darker, then re-bakes.
         // Lamps keep their pools of light; what goes is the flat, even brightness from the sky ambient and
         // the shadowless fill sun shining through the ceilings. Bounce light is left alone: the walls are
@@ -350,7 +338,7 @@ namespace OutOfScale
             if (RefuseDirty(scene, report)) { Finish(report); return; }
 
             var probes = MeasureProbes();
-            if (probes.Count == 0) { report.AppendLine("No baked light probes; run Set Up And Bake Lighting first."); Finish(report); return; }
+            if (probes.Count == 0) { report.AppendLine("No baked light probes; bake the lighting first."); Finish(report); return; }
             var lums = probes.Select(p => p.lum).OrderBy(v => v).ToList();
             float median = lums[lums.Count / 2];
             report.AppendLine("Before: " + Percentiles(lums));
@@ -713,8 +701,8 @@ namespace OutOfScale
             new System.Text.RegularExpressions.Regex(@"floor|marble|mable|wood|wall|ceiling|plank|tile",
                 System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
-        // Set by Rebake Lamps: leave the artist's materials and the bounce/resolution settings as they are
-        internal static bool KeepLook;
+        // When true: leave the artist's materials and the bounce/resolution settings as they are
+        internal static bool KeepLook;   // nothing sets it since "Rebake Lamps" was removed
 
         static void FixSurfaceMaterials(Scene scene, StringBuilder report)
         {
