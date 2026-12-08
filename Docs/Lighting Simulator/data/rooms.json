@@ -1,0 +1,7 @@
+{
+  "rooms": [
+    {"name": "Fill · Room at Chandelier R48", "kind": "green", "ff": 2.30401, "intensity": 6.51038, "color": [1, 0.82, 0.58], "size": [12.58583, 14.11189, 5.48603], "lamps": 10, "objects": 1029, "views": [{"lampsImg": "data/0_0_lamps.png", "lampsMax": 378.1446, "fillImg": "data/0_0_fill.png", "fillMax": 1.33765}, {"lampsImg": "data/0_1_lamps.png", "lampsMax": 327.1862, "fillImg": "data/0_1_fill.png", "fillMax": 0.30177}], "w": 960, "h": 540},
+    {"name": "Fill · Room at WallLight R69", "kind": "metal", "ff": 1.24267, "intensity": 54.31838, "color": [1, 0.82, 0.58], "size": [11.91897, 14.232, 9.98606], "lamps": 5, "objects": 164, "views": [{"lampsImg": "data/1_0_lamps.png", "lampsMax": 0.00789, "fillImg": "data/1_0_fill.png", "fillMax": 0.088}, {"lampsImg": "data/1_1_lamps.png", "lampsMax": 0.30422, "fillImg": "data/1_1_fill.png", "fillMax": 0.32534}], "w": 960, "h": 540},
+    {"name": "Fill · Room at WallLight R13 (5)", "kind": "brick", "ff": 0.95404, "intensity": 15.72256, "color": [1, 0.82, 0.58], "size": [12.71, 7.765, 9.25081], "lamps": 14, "objects": 176, "views": [{"lampsImg": "data/2_0_lamps.png", "lampsMax": 111.437, "fillImg": "data/2_0_fill.png", "fillMax": 0.75602}, {"lampsImg": "data/2_1_lamps.png", "lampsMax": 163.3546, "fillImg": "data/2_1_fill.png", "fillMax": 0.64518}], "w": 960, "h": 540}
+  ]
+}

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Out of Scale · Room Lighting Simulator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#111214; --panel:#1b1c1f; --line:#2c2e33; --text:#e9e6df; --dim:#9a968d; --accent:#d9a55b; --green:#8fae7a; --metal:#9aa6b2; --brick:#c0765a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding:18px 24px 10px; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:18px; align-items:flex-end; justify-content:space-between; }
+  h1 { font-size:18px; margin:0 0 4px; font-weight:600; letter-spacing:.2px; }
+  header p { margin:0; color:var(--dim); max-width:760px; }
+  .globals { display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  .globals label { color:var(--dim); display:flex; gap:8px; align-items:center; }
+  main { padding:18px 24px 40px; display:grid; gap:22px; }
+  .room { background:var(--panel); border:1px solid var(--line); border-radius:10px; display:grid; grid-template-columns:minmax(0, 3fr) minmax(280px, 1fr); overflow:hidden; }
+  @media (max-width: 1000px) { .room { grid-template-columns: 1fr; } }
+  .view { position:relative; background:#000; }
+  .view canvas { display:block; width:100%; height:auto; }
+  .tag { position:absolute; left:12px; top:10px; padding:3px 9px; border-radius:20px; font-size:12px; font-weight:600; background:rgba(0,0,0,.55); }
+  .hold { position:absolute; right:12px; top:10px; padding:4px 10px; border-radius:6px; font-size:12px; background:rgba(0,0,0,.55); color:var(--text); border:1px solid #444; cursor:pointer; user-select:none; }
+  .controls { padding:16px 18px; display:flex; flex-direction:column; gap:14px; border-left:1px solid var(--line); }
+  .controls h2 { margin:0; font-size:15px; font-weight:600; }
+  .controls .sub { color:var(--dim); font-size:12px; margin-top:2px; }
+  .row { display:grid; grid-template-columns: 1fr auto; gap:6px 10px; align-items:center; }
+  .row label { color:var(--dim); font-size:12px; }
+  .row input[type=range] { grid-column: 1 / 3; width:100%; accent-color: var(--accent); }
+  .row input[type=number] { width:78px; background:#0e0f11; color:var(--text); border:1px solid var(--line); border-radius:5px; padding:3px 6px; font:inherit; text-align:right; }
+  .meter { height:8px; background:#0e0f11; border-radius:5px; position:relative; overflow:hidden; border:1px solid var(--line); }
+  .meter i { position:absolute; left:0; top:0; bottom:0; background:var(--accent); }
+  .meter b { position:absolute; top:-2px; bottom:-2px; width:2px; background:#fff; }
+  .stat { display:flex; justify-content:space-between; font-size:12px; color:var(--dim); }
+  .stat strong { color:var(--text); font-weight:600; }
+  .btns { display:flex; gap:8px; flex-wrap:wrap; }
+  button { background:#2a2c31; color:var(--text); border:1px solid #3a3d44; border-radius:6px; padding:6px 10px; font:inherit; font-size:12px; cursor:pointer; }
+  button:hover { border-color: var(--accent); }
+  input[type=color] { width:42px; height:26px; border:1px solid var(--line); background:none; padding:0; border-radius:5px; }
+  .out { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 18px; }
+  .out pre { margin:8px 0 0; white-space:pre-wrap; color:var(--text); font:12px/1.5 ui-monospace, Consolas, monospace; }
+  .note { color:var(--dim); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Room Lighting Simulator</h1>
+    <p>Real rooms from OutOfScale Final, baked in Unity twice (lamps, then the area light alone) and mixed here live.
+       Light adds up, so any area-light intensity or colour below is what a full bake would give for that room.</p>
+  </div>
+  <div class="globals">
+    <label><input type="checkbox" id="post" checked> Game post-processing</label>
+    <label>Exposure <input type="range" id="exp" min="-2" max="2" step="0.05" value="0" style="width:120px"> <span id="expv">0.0</span></label>
+  </div>
+</header>
+<main id="rooms"></main>
+<main style="padding-top:0">
+  <div class="out">
+    <strong>Settings to send back</strong> <span class="note">· copy this into the chat to apply it in Unity</span>
+    <pre id="summary"></pre>
+    <div class="btns" style="margin-top:8px"><button id="copy">Copy</button></div>
+  </div>
+  <p class="note">How it works: each picture = lamps-and-ambient bake × lamp level + area-light bake × brightness × colour, then the level's
+    post-processing (ACES tonemapping, post exposure +0.7, contrast 14, saturation −6, vignette) approximated in the browser.
+    Brightness = intensity × the room's form factor (light reaching the middle of the room 1 m above the floor).
+    "Picture brightness" is the median display brightness, the same score the calibration used. Lamp level is for testing only; the real lamps are not changed.
+    Area-light size, position and bounce, and material changes, need a new export.</p>
+</main>
+
+<script>
+const ROOMS = /*ROOMS*/[];
+const KIND = { green: { label: "Green room", col: "var(--green)" }, metal: { label: "Metal room", col: "var(--metal)" }, brick: { label: "Brick room", col: "var(--brick)" }, other: { label: "Room", col: "var(--dim)" } };
+const state = { post: true, exposure: 0 };
+
+function decodeImage(src, max, w, h) {
+  return new Promise(res => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0);
+      const d = g.getImageData(0, 0, w, h).data;
+      const eps = max / 4096, denom = Math.log2(1 + max / eps);
+      const out = new Float32Array(w * h * 3);
+      let seed = 12345; const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+      for (let i = 0, j = 0; i < d.length; i += 4) {
+        for (let k = 0; k < 3; k++) {
+          const code = d[i + k];
+          const cc = code === 0 ? 0 : Math.min(255, code + rnd() - 0.5);
+          out[j++] = eps * (Math.pow(2, cc / 255 * denom) - 1);
+        }
+      }
+      res(out);
+    };
+    img.src = src;
+  });
+}
+
+const lin2srgb = v => v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055;
+// Stephen Hill's fitted ACES (close to URP's ACES tonemapper)
+function aces(r, g, b) {
+  const a0 = 0.59719 * r + 0.35458 * g + 0.04823 * b, a1 = 0.07600 * r + 0.90834 * g + 0.01566 * b, a2 = 0.02840 * r + 0.13383 * g + 0.83777 * b;
+  const f = v => (v * (v + 0.0245786) - 0.000090537) / (v * (0.983729 * v + 0.4329510) + 0.238081);
+  const b0 = f(a0), b1 = f(a1), b2 = f(a2);
+  return [1.60475 * b0 - 0.53108 * b1 - 0.07367 * b2, -0.10208 * b0 + 1.10813 * b1 - 0.00605 * b2, -0.00327 * b0 - 0.07276 * b1 + 1.07602 * b2];
+}
+
+function score(room, s) {
+  // median display brightness of the raw combined picture (clamped, sRGB, Unity grayscale, clipped 0.9), every 3rd pixel
+  const A = room.A, B = room.B, k = s.brightness, L = s.lamps, c = s.color, vals = [];
+  for (let i = 0; i < A.length; i += 9) {
+    const r = Math.min(1, A[i] * L + B[i] * k * c[0]), g = Math.min(1, A[i + 1] * L + B[i + 1] * k * c[1]), b = Math.min(1, A[i + 2] * L + B[i + 2] * k * c[2]);
+    vals.push(Math.min(0.9, 0.299 * lin2srgb(r) + 0.587 * lin2srgb(g) + 0.114 * lin2srgb(b)));
+  }
+  vals.sort((x, y) => x - y);
+  return vals[vals.length >> 1];
+}
+
+function draw(room) {
+  const { w, h, A, B, s, ctx, img } = room;
+  const showCurrent = room.holding;
+  const k = showCurrent ? room.intensity * room.ff : s.brightness, L = showCurrent ? 1 : s.lamps, c = showCurrent ? room.color : s.color;
+  const exp = Math.pow(2, state.exposure + (state.post ? 0.7 : 0));
+  const d = img.data, post = state.post;
+  for (let y = 0, i = 0, p = 0; y < h; y++) {
+    const vy = (y / h - 0.5) * 2;
+    for (let x = 0; x < w; x++, i += 3, p += 4) {
+      let r = (A[i] * L + B[i] * k * c[0]) * exp, g = (A[i + 1] * L + B[i + 1] * k * c[1]) * exp, b = (A[i + 2] * L + B[i + 2] * k * c[2]) * exp;
+      if (post) {
+        // contrast 14 around mid grey (log space), saturation -6
+        const ct = 1.14;
+        r = 0.18 * Math.pow(Math.max(r, 0) / 0.18, ct); g = 0.18 * Math.pow(Math.max(g, 0) / 0.18, ct); b = 0.18 * Math.pow(Math.max(b, 0) / 0.18, ct);
+        const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        r = lum + (r - lum) * 0.94; g = lum + (g - lum) * 0.94; b = lum + (b - lum) * 0.94;
+        [r, g, b] = aces(r, g, b);
+        // vignette 0.34, smoothness 0.5
+        const vx = (x / w - 0.5) * 2 * (w / h) / 1.78;
+        const m = Math.pow(Math.max(0, 1 - (vx * vx + vy * vy) * 0.34 * 0.5), 1.5);
+        r = r * m + 0.01 * (1 - m); g = g * m + 0.015 * (1 - m); b = b * m + 0.04 * (1 - m);
+      }
+      d[p] = 255 * lin2srgb(Math.min(1, Math.max(0, r)));
+      d[p + 1] = 255 * lin2srgb(Math.min(1, Math.max(0, g)));
+      d[p + 2] = 255 * lin2srgb(Math.min(1, Math.max(0, b)));
+      d[p + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+const hex = c => "#" + c.map(v => Math.round(Math.min(1, Math.max(0, v)) * 255).toString(16).padStart(2, "0")).join("");
+const unhex = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255);
+
+function refRoom() { return ROOMS.find(r => r.kind === "green") || ROOMS[0]; }
+
+function updateStats() {
+  const ref = refRoom(), target = score(ref, ref.s);
+  for (const r of ROOMS) {
+    const sc = score(r, r.s);
+    r.el.score.textContent = sc.toFixed(3);
+    r.el.target.textContent = target.toFixed(3);
+    r.el.bar.style.width = Math.min(100, sc / 0.6 * 100) + "%";
+    r.el.mark.style.left = Math.min(100, target / 0.6 * 100) + "%";
+    r.el.diff.textContent = r === ref ? "reference" : (sc >= target ? "+" : "") + Math.round((sc / target - 1) * 100) + "% vs green";
+  }
+  document.getElementById("summary").textContent = ROOMS.map(r =>
+    `${r.name}: intensity ${(r.s.brightness / r.ff).toFixed(2)} (brightness ${r.s.brightness.toFixed(1)}), colour ${hex(r.s.color)}` +
+    (r.s.lamps !== 1 ? `, lamp level ${r.s.lamps.toFixed(2)}x (test only)` : "") +
+    `  [now ${r.intensity.toFixed(2)}]`).join("\n");
+}
+
+let pending = new Set(), raf = 0;
+function redraw(room) {
+  if (room) pending.add(room); else ROOMS.forEach(r => pending.add(r));
+  if (!raf) raf = requestAnimationFrame(() => { raf = 0; pending.forEach(draw); pending.clear(); updateStats(); });
+}
+
+function build(room) {
+  const k = KIND[room.kind] || KIND.other;
+  const sec = document.createElement("section"); sec.className = "room";
+  sec.innerHTML = `
+    <div class="view"><canvas width="${room.w}" height="${room.h}"></canvas>
+      <span class="tag" style="color:${k.col}">${k.label}</span>
+      <span class="hold" title="Hold to see the room as it is now">Hold: current</span><span class="hold flip" style="top:40px">Other corner</span></div>
+    <div class="controls">
+      <div><h2>${room.name.replace("Fill · ", "")}</h2>
+        <div class="sub">${room.size.map(v => v.toFixed(1)).join(" × ")} m · ${room.lamps} lamp lights · ${room.objects} objects · form factor ${room.ff.toFixed(3)}</div></div>
+      <div class="row"><label>Area light intensity (Unity)</label><input type="number" class="inum" step="0.1" min="0">
+        <input type="range" class="irange" min="0" max="160" step="0.1"></div>
+      <div class="row"><label>Brightness (intensity × form factor)</label><input type="number" class="bnum" step="0.5" min="0"></div>
+      <div class="row"><label>Area light colour</label><input type="color" class="col"></div>
+      <div class="row"><label>Lamp level (test only)</label><input type="number" class="lnum" step="0.05" min="0">
+        <input type="range" class="lrange" min="0" max="3" step="0.05"></div>
+      <div>
+        <div class="stat"><span>Picture brightness <strong class="score"></strong></span><span>green target <strong class="target"></strong></span></div>
+        <div class="meter" style="margin-top:5px"><i class="bar"></i><b class="mark"></b></div>
+        <div class="stat" style="margin-top:4px"><span class="diff"></span></div>
+      </div>
+      <div class="btns"><button class="match">Match green</button><button class="reset">Reset to current</button><button class="half">−25%</button><button class="more">+25%</button></div>
+    </div>`;
+  document.getElementById("rooms").appendChild(sec);
+  const q = s => sec.querySelector(s);
+  const canvas = q("canvas");
+  room.ctx = canvas.getContext("2d"); room.img = room.ctx.createImageData(room.w, room.h);
+  room.el = { inum: q(".inum"), irange: q(".irange"), bnum: q(".bnum"), col: q(".col"), lnum: q(".lnum"), lrange: q(".lrange"), score: q(".score"), target: q(".target"), bar: q(".bar"), mark: q(".mark"), diff: q(".diff") };
+  room.s = { brightness: room.intensity * room.ff, lamps: 1, color: room.color.slice() };
+
+  const sync = () => {
+    const I = room.s.brightness / room.ff;
+    room.el.inum.value = I.toFixed(2); room.el.irange.value = Math.min(160, I);
+    room.el.bnum.value = room.s.brightness.toFixed(1);
+    room.el.lnum.value = room.s.lamps.toFixed(2); room.el.lrange.value = room.s.lamps;
+    room.el.col.value = hex(room.s.color);
+    redraw(room);
+  };
+  room.sync = sync;
+  const setI = v => { room.s.brightness = Math.max(0, +v || 0) * room.ff; sync(); };
+  room.el.inum.addEventListener("input", e => setI(e.target.value));
+  room.el.irange.addEventListener("input", e => setI(e.target.value));
+  room.el.bnum.addEventListener("input", e => { room.s.brightness = Math.max(0, +e.target.value || 0); sync(); });
+  room.el.lnum.addEventListener("input", e => { room.s.lamps = Math.max(0, +e.target.value || 0); sync(); });
+  room.el.lrange.addEventListener("input", e => { room.s.lamps = +e.target.value; sync(); });
+  room.el.col.addEventListener("input", e => { room.s.color = unhex(e.target.value); sync(); });
+  q(".reset").onclick = () => { room.s = { brightness: room.intensity * room.ff, lamps: 1, color: room.color.slice() }; sync(); };
+  q(".half").onclick = () => { room.s.brightness *= 0.75; sync(); };
+  q(".more").onclick = () => { room.s.brightness *= 1.25; sync(); };
+  q(".match").onclick = () => {
+    const ref = refRoom(); if (ref === room) return;
+    const target = score(ref, ref.s); let lo = 0, hi = 400;
+    if (score(room, { ...room.s, brightness: hi }) < target) { room.s.brightness = hi; sync(); return; }
+    for (let it = 0; it < 26; it++) { const mid = (lo + hi) / 2; if (score(room, { ...room.s, brightness: mid }) < target) lo = mid; else hi = mid; }
+    room.s.brightness = hi; sync(); ROOMS.forEach(r => r !== room && redraw(r));
+  };
+  q(".flip").onclick = () => { room.view = 1 - room.view; room.A = room.V[room.view].A; room.B = room.V[room.view].B; redraw(room); };
+  const hold = q(".hold");
+  const on = () => { room.holding = true; redraw(room); }, off = () => { room.holding = false; redraw(room); };
+  hold.addEventListener("pointerdown", on); hold.addEventListener("pointerup", off); hold.addEventListener("pointerleave", off);
+  sync();
+}
+
+(async () => {
+  for (const r of ROOMS) {
+    r.V = await Promise.all(r.views.map(async v => { const [A, B] = await Promise.all([decodeImage(v.lampsImg, v.lampsMax, r.w, r.h), decodeImage(v.fillImg, v.fillMax, r.w, r.h)]); return { A, B }; }));
+    r.view = 0; r.A = r.V[0].A; r.B = r.V[0].B;
+    build(r);
+  }
+  // reference changes affect every room's target
+  document.getElementById("post").addEventListener("change", e => { state.post = e.target.checked; redraw(); });
+  document.getElementById("exp").addEventListener("input", e => { state.exposure = +e.target.value; document.getElementById("expv").textContent = state.exposure.toFixed(2); redraw(); });
+  document.getElementById("copy").onclick = () => navigator.clipboard.writeText(document.getElementById("summary").textContent);
+  updateStats();
+})();
+</script>
+</body>
+</html>
