@@ -47,6 +47,9 @@ namespace OutOfScale
         [Header("Glove Feedback")]
         public Transform gloveVisual;
 
+        [Header("Auto Drop")]
+        public float autoDropDistanceBuffer = 2f;
+
 
         private float currentHoldDistance;
 
@@ -207,6 +210,17 @@ namespace OutOfScale
             if (heldObject == null)
                 return;
 
+            // Auto-drop if object gets too far away
+            float distanceFromPlayer = Vector3.Distance(
+                playerCamera.transform.position,
+                heldObject.worldCenterOfMass
+            );
+
+            if (distanceFromPlayer > maxHoldDistance + autoDropDistanceBuffer)
+            {
+                ReleaseObject();
+                return;
+            }
 
             // Prevent moving object if player is standing on it
             if (player != null &&
