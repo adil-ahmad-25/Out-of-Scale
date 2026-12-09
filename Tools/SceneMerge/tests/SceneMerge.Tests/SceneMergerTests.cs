@@ -980,26 +980,6 @@ namespace SceneMerge.Tests
         }
 
         [Fact]
-<<<<<<< HEAD
-        public void AWallCopyIsTheWholePrefabEvenIfThePieceItCameFromHadPartsRemoved()
-        {
-            // The other scene's piece drops an end post it shares with its neighbour and moves a child: a wall on its own needs both as the prefab has them.
-            string childMod = "    - target: {fileID: 99, guid: ggg, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: 5\n      objectReference: {fileID: 0}\n";
-            string kit = S.Instance(101, 0, "kit", S.At(0, 0, 0) + S.Mod("m_Name", "WallHigher") + childMod)
-                .Replace("    m_RemovedComponents: []\n", "    m_RemovedComponents:\n    - {fileID: 55, guid: ggg, type: 3}\n    m_RemovedGameObjects:\n    - {fileID: 66, guid: ggg, type: 3}\n");
-            MergeResult r = SceneMerger.Merge(BaseWithWalls(), S.Scene(kit, S.Roots(101)), Swap(20));
-            SceneDocument copy = NewKitCopy(S.Merged(r));
-
-            Assert.Contains("m_RemovedGameObjects: []", copy.Text);
-            Assert.Contains("m_RemovedComponents: []", copy.Text);
-            Assert.DoesNotContain("fileID: 66", copy.Text);
-            Assert.DoesNotContain("fileID: 99", copy.Text);
-            Assert.Contains("propertyPath: m_Name\n      value: WallHigher (1)\n", copy.Text);
-        }
-
-        [Fact]
-=======
->>>>>>> ForEnvDes
         public void ASwapRemovesARootWallAndAddsARootCopyOfTheKit()
         {
             SceneFile b = BaseWithWalls();

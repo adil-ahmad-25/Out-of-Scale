@@ -2,43 +2,25 @@ using UnityEngine;
 
 public class ResizableLightIntensity : MonoBehaviour
 {
+    [SerializeField] private Transform targetObject;
     [SerializeField] private Light targetLight;
 
-    [Header("Scale")]
+    [Header("Scale Range")]
     [SerializeField] private float minScale = 0.5f;
-    [SerializeField] private float maxScale = 2f;
+    [SerializeField] private float maxScale = 2.5f;
 
-    [Header("Intensity")]
-    [SerializeField] private float minIntensity = 35f;
-    [SerializeField] private float maxIntensity = 75f;
-
-    [Header("Range")]
-    [SerializeField] private float minRange = 5f;
-    [SerializeField] private float maxRange = 20f;
+    [Header("Light Intensity Range")]
+    [SerializeField] private float minIntensity = 0.5f;
+    [SerializeField] private float maxIntensity = 6f;
 
     private void Update()
     {
-        if (targetLight == null)
+        if (targetObject == null || targetLight == null)
             return;
 
-        float currentScale = transform.localScale.x;
+        float scale = targetObject.localScale.x;
+        float t = Mathf.InverseLerp(minScale, maxScale, scale);
 
-        float t = Mathf.InverseLerp(
-            minScale,
-            maxScale,
-            currentScale
-        );
-
-        targetLight.intensity = Mathf.Lerp(
-            minIntensity,
-            maxIntensity,
-            t
-        );
-
-        targetLight.range = Mathf.Lerp(
-            minRange,
-            maxRange,
-            t
-        );
+        targetLight.intensity = Mathf.Lerp(minIntensity, maxIntensity, t);
     }
 }

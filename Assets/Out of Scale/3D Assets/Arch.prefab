@@ -19,7 +19,6 @@ GameObject:
   - component: {fileID: 3260482141142336764}
   - component: {fileID: 5172424848752557889}
   - component: {fileID: 7840484888137493308}
-  - component: {fileID: 3178299502091722608}
   m_Layer: 0
   m_Name: Arch
   m_TagString: Untagged
@@ -4546,22 +4545,6 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
---- !u!114 &3178299502091722608
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 35476869456310613}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
-  sound: container_drop
-  minImpactSpeed: 1.5
-  fullVolumeSpeed: 6
-  silentWhileHeld: 1
 --- !u!1 &5454186357008004636
 GameObject:
   m_ObjectHideFlags: 0

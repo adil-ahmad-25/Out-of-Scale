@@ -40,7 +40,7 @@ namespace OutOfScale
 
         private void Start()
         {
-            player = FindAnyObjectByType<FPSController>();
+            player = FindFirstObjectByType<FPSController>();
 
             originalScale = transform.localScale;
 

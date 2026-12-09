@@ -1,7 +1,6 @@
 using OutOfScale;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using System.Collections;
 
 public class CheckpointManager : MonoBehaviour
 {
@@ -9,21 +8,13 @@ public class CheckpointManager : MonoBehaviour
 
     private Vector3 lastCheckpointPosition;
     private Quaternion lastCheckpointRotation;
-    private bool checkpointSaved;
-
-    private bool hasGun;
-    private bool hasGlove;
-
-    [SerializeField] private GameObject gun;
-    [SerializeField] private GameObject glove;
+    private bool checkpointSaved = false;
 
     private void Awake()
     {
         if (Instance == null)
         {
             Instance = this;
-            // The scene keeps GameManager filed under "--- Systems ---"; DontDestroyOnLoad only works on root objects
-            if (transform.parent != null) transform.SetParent(null);
             DontDestroyOnLoad(gameObject);
 
             SceneManager.sceneLoaded += OnSceneLoaded;
@@ -34,16 +25,7 @@ public class CheckpointManager : MonoBehaviour
         }
     }
 
-    public void SetCheckpoint(Vector3 position, Quaternion rotation)
-    {
-        lastCheckpointPosition = position;
-        lastCheckpointRotation = rotation;
-        checkpointSaved = true;
-
-        Debug.Log("Checkpoint Saved: " + position);
-    }
-
-    public void ReloadFromCheckpoint()
+    private void Start()
     {
         if (!checkpointSaved)
         {
@@ -52,82 +34,55 @@ public class CheckpointManager : MonoBehaviour
             if (player != null)
             {
                 lastCheckpointPosition = player.transform.position;
-                lastCheckpointRotation = player.transform.rotation;
             }
         }
+    }
 
+    public void SetCheckpoint(Vector3 position, Quaternion rotation)
+    {
+        lastCheckpointPosition = position;
+        lastCheckpointRotation = rotation;
+        checkpointSaved = true;
+
+        Debug.Log("CHECKPOINT SAVED: " + lastCheckpointPosition);
+    }
+
+    public void ReloadFromCheckpoint()
+    {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (checkpointSaved)
-        {
-            StartCoroutine(RestorePlayer());
-        }
+        Invoke(nameof(MovePlayerToCheckpoint), 0.1f);
     }
 
-    private IEnumerator RestorePlayer()
+    private void MovePlayerToCheckpoint()
     {
-        if (!checkpointSaved)
-            yield break;
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
 
-        GameObject player = null;
-
-        float timeout = 5f;
-
-        while (player == null && timeout > 0)
+        if (player != null)
         {
-            player = GameObject.FindGameObjectWithTag("Player");
-            timeout -= Time.deltaTime;
-            yield return null;
+            player.transform.position = lastCheckpointPosition;
+
+            Rigidbody rb = player.GetComponent<Rigidbody>();
+
+            if (rb != null)
+            {
+                rb.linearVelocity = Vector3.zero;
+                rb.angularVelocity = Vector3.zero;
+            }
+
+            FPSController controller =
+                player.GetComponent<FPSController>();
+
+            if (controller != null)
+            {
+                controller.SetLookRotation(lastCheckpointRotation);
+            }
+
+            Debug.Log("MOVED PLAYER TO " + lastCheckpointPosition);
         }
-
-        if (player == null)
-        {
-            Debug.LogError("Player not found after scene load!");
-            yield break;
-        }
-
-        CharacterController cc = player.GetComponent<CharacterController>();
-        if (cc != null)
-            cc.enabled = false;
-
-        Rigidbody rb = player.GetComponent<Rigidbody>();
-        if (rb != null)
-        {
-            rb.isKinematic = true;
-            rb.position = lastCheckpointPosition;
-            rb.rotation = lastCheckpointRotation;
-            rb.linearVelocity = Vector3.zero;
-            rb.angularVelocity = Vector3.zero;
-            rb.isKinematic = false;
-        }
-        else
-        {
-            player.transform.SetPositionAndRotation(
-                lastCheckpointPosition,
-                lastCheckpointRotation
-            );
-        }
-
-        if (cc != null)
-            cc.enabled = true;
-
-        if (gun != null)
-            gun.SetActive(hasGun);
-
-        if (glove != null)
-            glove.SetActive(hasGlove);
-
-        FPSController controller = player.GetComponent<FPSController>();
-        if (controller != null)
-            controller.SetLookRotation(lastCheckpointRotation);
-
-        // Clockwork rewind as the player comes back at the checkpoint
-        OutOfScale.AudioManager.PlayUI("respawn");
-
-        Debug.Log("Player restored to checkpoint");
     }
 
     private void OnDestroy()

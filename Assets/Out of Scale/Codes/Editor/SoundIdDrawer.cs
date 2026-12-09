@@ -3,59 +3,26 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace OutOfScale
 {
-    // Draws a [SoundId] string as a dropdown of every sound in the library of the AudioManager in the open scene.
-    // An id that isn't in the library is kept and shown as "(missing)".
-    // With no AudioManager in the scene it logs a warning to the console and falls back to a text box.
+    // Draws a [SoundId] string as a dropdown of every sound in the AudioManager prefab's library.
+    // An id that isn't in the library is kept and shown as "(missing)"; with no prefab yet it falls back to a text box.
     [CustomPropertyDrawer(typeof(SoundIdAttribute))]
     public class SoundIdDrawer : PropertyDrawer
     {
         const string None = "(none)";
-        const double RefreshSeconds = 1.0;
-
-        static AudioManager cached;
-        static double nextSearch;
-        static bool warned;
-
-        // The AudioManager in any open scene. Searched at most once a second since this runs on every repaint.
-        static AudioManager FindSceneManager()
-        {
-            if (cached != null || EditorApplication.timeSinceStartup < nextSearch) return cached;
-            nextSearch = EditorApplication.timeSinceStartup + RefreshSeconds;
-
-            cached = null;
-            for (int i = 0; i < SceneManager.sceneCount && cached == null; i++)
-            {
-                var scene = SceneManager.GetSceneAt(i);
-                if (!scene.isLoaded) continue;
-                foreach (var root in scene.GetRootGameObjects())
-                {
-                    cached = root.GetComponentInChildren<AudioManager>(true);
-                    if (cached != null) break;
-                }
-            }
-            return cached;
-        }
 
         public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
         {
-            var library = property.propertyType == SerializedPropertyType.String ? FindSceneManager() : null;
+            var library = property.propertyType == SerializedPropertyType.String
+                ? Resources.Load<AudioManager>("AudioManager")
+                : null;
             if (library == null)
             {
-                if (property.propertyType == SerializedPropertyType.String && !warned)
-                {
-                    warned = true;
-                    Debug.LogWarning("[SoundId] No AudioManager in the open scene, so the sound list can't be shown. " +
-                        "Add an AudioManager object to the scene (Tools/Out of Scale/Audio/Create Or Update Audio Manager).",
-                        property.serializedObject.targetObject);
-                }
                 EditorGUI.PropertyField(position, property, label);
                 return;
             }
-            warned = false;
 
             List<string> ids = library.SoundIds
                 .Distinct(StringComparer.OrdinalIgnoreCase)

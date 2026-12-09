@@ -71,7 +71,7 @@ namespace OutOfScale
 
         void Start()
         {
-            player = FindAnyObjectByType<FPSController>();
+            player = FindFirstObjectByType<FPSController>();
 
             SetHandClosed(false);
 

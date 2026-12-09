@@ -1,7 +1,0 @@
-qwantani_moonrise_puresky_4k.hdr
-  Poly Haven, "Qwantani Moonrise (Pure Sky)" by Greg Zaal and Jarod Guest. CC0.
-  https://polyhaven.com/a/qwantani_moonrise_puresky
-
-MoonColor_LROC_2k.tif
-  NASA Scientific Visualization Studio, CGI Moon Kit (LRO LROC colour map, lroc_color_poles_2k.tif). Public domain.
-  https://svs.gsfc.nasa.gov/4720

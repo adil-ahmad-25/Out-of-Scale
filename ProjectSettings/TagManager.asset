@@ -7,10 +7,7 @@ TagManager:
   - Clone
   - MetalObject
   - Water
-  - PipeObject
   - magnet
-  - Box
-  - Gear
   layers:
   - Default
   - TransparentFX
@@ -25,6 +22,8 @@ TagManager:
   - Fan
   - SizableStand
   - GlassNoScale
+  - New
+  - Lamp
   - 
   - 
   - 
@@ -42,8 +41,6 @@ TagManager:
   - 
   - 
   - 
-  - 
-  - SkyWorld
   m_SortingLayers:
   - name: Default
     uniqueID: 0
