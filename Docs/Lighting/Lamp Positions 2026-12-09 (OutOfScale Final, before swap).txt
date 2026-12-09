@@ -1,0 +1,972 @@
+Scene: Assets/Out of Scale/OutOfScale Final.unity  dirty=True
+
+LAMPS: 225
+- == LIGHTING ==/Lamps/FLOOR 1 · below 6 m/Lamps/Chandeliers & Pendants/Chandelier  src=Chandelier.fbx  bulb=(-17.74, 4.19, -9.30)
+    light Bulb Light 1 pos=(-18.29, 4.41, -9.30) I=26 R=18 shadows=Soft
+    light Bulb Light 2 pos=(-18.13, 4.23, -8.91) I=26 R=18 shadows=Soft
+    light Bulb Light 3 pos=(-17.74, 4.41, -8.75) I=26 R=18 shadows=Soft
+    light Bulb Light 4 pos=(-17.35, 4.23, -8.91) I=26 R=18 shadows=Soft
+    light Bulb Light 5 pos=(-17.19, 4.41, -9.30) I=26 R=18 shadows=Soft
+    light Bulb Light 6 pos=(-17.35, 4.23, -9.69) I=26 R=18 shadows=Soft
+    light Bulb Light 7 pos=(-17.74, 4.41, -9.85) I=26 R=18 shadows=Soft
+    light Bulb Light 8 pos=(-18.13, 4.23, -9.69) I=26 R=18 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 1 · below 6 m/Lamps/Hanging Wall Lamps/WallLightHang (14)  src=WallLightHang.fbx  bulb=(-23.93, 3.15, -8.95)
+    light Lamp Light pos=(-23.85, 3.44, -8.95) I=27.7 R=10 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 1 · below 6 m/Lamps/Table & Standing Lamps/BegLamp R41  src=BegLamp.fbx  bulb=(-15.31, 2.05, -12.06)
+    light Lamp Light pos=(-15.31, 2.05, -12.06) I=2.1 R=2.7 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 1 · below 6 m/Lamps/Table & Standing Lamps/StandLmap  src=StandLmap.fbx  bulb=(-19.35, 1.64, -12.33)
+    light Lamp Light pos=(-19.35, 1.64, -12.33) I=7.6 R=4.7 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Chandeliers & Pendants/Chandelier R20  src=Chandelier.fbx  bulb=(-41.50, 11.64, 7.72)
+    light Bulb Light 1 pos=(-42.05, 11.86, 7.72) I=15.4 R=13.8 shadows=Soft
+    light Bulb Light 2 pos=(-41.89, 11.68, 8.11) I=15.4 R=13.8 shadows=Soft
+    light Bulb Light 3 pos=(-41.50, 11.86, 8.27) I=15.4 R=13.8 shadows=Soft
+    light Bulb Light 4 pos=(-41.11, 11.68, 8.11) I=15.4 R=13.8 shadows=Soft
+    light Bulb Light 5 pos=(-40.95, 11.86, 7.72) I=15.4 R=13.8 shadows=Soft
+    light Bulb Light 6 pos=(-41.11, 11.68, 7.33) I=15.4 R=13.8 shadows=Soft
+    light Bulb Light 7 pos=(-41.50, 11.86, 7.17) I=15.4 R=13.8 shadows=Soft
+    light Bulb Light 8 pos=(-41.89, 11.68, 7.33) I=15.4 R=13.8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Chandeliers & Pendants/Pendant R29  src=Chandelier.fbx  bulb=(-29.00, 11.60, -9.00)
+    light Bulb Light 1 pos=(-29.55, 11.82, -9.00) I=39 R=21.6 shadows=Soft
+    light Bulb Light 2 pos=(-29.39, 11.65, -8.61) I=39 R=21.6 shadows=Soft
+    light Bulb Light 3 pos=(-29.00, 11.82, -8.45) I=39 R=21.6 shadows=Soft
+    light Bulb Light 4 pos=(-28.61, 11.65, -8.61) I=39 R=21.6 shadows=Soft
+    light Bulb Light 5 pos=(-28.45, 11.82, -9.00) I=39 R=21.6 shadows=Soft
+    light Bulb Light 6 pos=(-28.61, 11.65, -9.39) I=39 R=21.6 shadows=Soft
+    light Bulb Light 7 pos=(-29.00, 11.82, -9.55) I=39 R=21.6 shadows=Soft
+    light Bulb Light 8 pos=(-29.39, 11.65, -9.39) I=39 R=21.6 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Hanging Wall Lamps/WallLightHang (2)  src=WallLightHang.fbx  bulb=(-42.76, 11.35, -2.87)
+    light Lamp Light pos=(-42.83, 11.64, -2.87) I=73 R=14.4 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Hanging Wall Lamps/WallLightHang (3)  src=WallLightHang.fbx  bulb=(-42.75, 11.35, -8.55)
+    light Lamp Light pos=(-42.82, 11.64, -8.55) I=61.1 R=13.2 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Hanging Wall Lamps/WallLightHang (12)  src=WallLightHang.fbx  bulb=(-37.07, 10.61, -8.17)
+    light Lamp Light pos=(-37.14, 10.89, -8.17) I=48.8 R=11.8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Hanging Wall Lamps/WallLightHang (13)  src=WallLightHang.fbx  bulb=(-37.07, 10.61, -11.87)
+    light Lamp Light pos=(-37.14, 10.89, -11.87) I=63.2 R=13.4 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Hanging Wall Lamps/WallLightHang (22)  src=WallLightHang.fbx  bulb=(-38.77, 10.69, 0.04)
+    light Lamp Light pos=(-38.77, 10.98, 0.11) I=54.8 R=12.5 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Hanging Wall Lamps/WallLightHang (23)  src=WallLightHang.fbx  bulb=(-38.77, 10.69, 1.33)
+    light Lamp Light pos=(-38.77, 10.98, 1.26) I=63.7 R=13.5 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Hanging Wall Lamps/WallLightHang (24)  src=WallLightHang.fbx  bulb=(-46.13, 10.69, 2.96)
+    light Lamp Light pos=(-46.20, 10.98, 2.96) I=37.6 R=10.4 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Hanging Wall Lamps/WallLightHang (25)  src=WallLightHang.fbx  bulb=(-38.77, 10.69, 14.29)
+    light Lamp Light pos=(-38.77, 10.98, 14.37) I=52.7 R=12.3 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Hanging Wall Lamps/WallLightHang (26)  src=WallLightHang.fbx  bulb=(-43.03, 10.69, 14.29)
+    light Lamp Light pos=(-43.03, 10.98, 14.37) I=40.9 R=10.8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier  src=Chandelier.fbx  bulb=(18.81, 19.27, 18.79)
+    light Bulb Light 1 pos=(18.27, 19.49, 18.79) I=10.5 R=12.2 shadows=Soft
+    light Bulb Light 2 pos=(18.43, 19.31, 19.17) I=10.5 R=12.2 shadows=Soft
+    light Bulb Light 3 pos=(18.81, 19.49, 19.33) I=10.5 R=12.2 shadows=Soft
+    light Bulb Light 4 pos=(19.20, 19.31, 19.17) I=10.5 R=12.2 shadows=Soft
+    light Bulb Light 5 pos=(19.36, 19.49, 18.79) I=10.5 R=12.2 shadows=Soft
+    light Bulb Light 6 pos=(19.20, 19.31, 18.40) I=10.5 R=12.2 shadows=Soft
+    light Bulb Light 7 pos=(18.81, 19.49, 18.24) I=10.5 R=12.2 shadows=Soft
+    light Bulb Light 8 pos=(18.43, 19.31, 18.40) I=10.5 R=12.2 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier (1)  src=Chandelier.fbx  bulb=(-19.36, 19.27, 39.19)
+    light Bulb Light 1 pos=(-19.91, 19.49, 39.19) I=42.1 R=21.6 shadows=Soft
+    light Bulb Light 2 pos=(-19.75, 19.31, 39.58) I=42.1 R=21.6 shadows=Soft
+    light Bulb Light 3 pos=(-19.36, 19.49, 39.74) I=42.1 R=21.6 shadows=Soft
+    light Bulb Light 4 pos=(-18.97, 19.31, 39.58) I=42.1 R=21.6 shadows=Soft
+    light Bulb Light 5 pos=(-18.81, 19.49, 39.19) I=42.1 R=21.6 shadows=Soft
+    light Bulb Light 6 pos=(-18.97, 19.31, 38.80) I=42.1 R=21.6 shadows=Soft
+    light Bulb Light 7 pos=(-19.36, 19.49, 38.64) I=42.1 R=21.6 shadows=Soft
+    light Bulb Light 8 pos=(-19.75, 19.31, 38.80) I=42.1 R=21.6 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R15  src=Chandelier.fbx  bulb=(-39.98, 15.46, 36.26)
+    light Bulb Light 1 pos=(-39.98, 15.68, 36.81) I=13.6 R=12.3 shadows=Soft
+    light Bulb Light 2 pos=(-39.60, 15.50, 36.65) I=13.6 R=12.3 shadows=Soft
+    light Bulb Light 3 pos=(-39.43, 15.68, 36.26) I=13.6 R=12.3 shadows=Soft
+    light Bulb Light 4 pos=(-39.60, 15.50, 35.87) I=13.6 R=12.3 shadows=Soft
+    light Bulb Light 5 pos=(-39.98, 15.68, 35.71) I=13.6 R=12.3 shadows=Soft
+    light Bulb Light 6 pos=(-40.37, 15.50, 35.87) I=13.6 R=12.3 shadows=Soft
+    light Bulb Light 7 pos=(-40.53, 15.68, 36.26) I=13.6 R=12.3 shadows=Soft
+    light Bulb Light 8 pos=(-40.37, 15.50, 36.65) I=13.6 R=12.3 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R48  src=Chandelier.fbx  bulb=(-6.57, 19.27, 35.34)
+    light Bulb Light 1 pos=(-6.57, 19.49, 35.88) I=28.8 R=18 shadows=Soft
+    light Bulb Light 2 pos=(-6.18, 19.31, 35.72) I=28.8 R=18 shadows=Soft
+    light Bulb Light 3 pos=(-6.02, 19.49, 35.34) I=28.8 R=18 shadows=Soft
+    light Bulb Light 4 pos=(-6.18, 19.31, 34.95) I=28.8 R=18 shadows=Soft
+    light Bulb Light 5 pos=(-6.57, 19.49, 34.79) I=28.8 R=18 shadows=Soft
+    light Bulb Light 6 pos=(-6.96, 19.31, 34.95) I=28.8 R=18 shadows=Soft
+    light Bulb Light 7 pos=(-7.12, 19.49, 35.34) I=28.8 R=18 shadows=Soft
+    light Bulb Light 8 pos=(-6.96, 19.31, 35.72) I=28.8 R=18 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R52  src=Chandelier.fbx  bulb=(5.50, 19.27, -9.50)
+    light Bulb Light 1 pos=(5.50, 19.49, -8.95) I=14.8 R=13.8 shadows=Soft
+    light Bulb Light 2 pos=(5.89, 19.31, -9.11) I=14.8 R=13.8 shadows=Soft
+    light Bulb Light 3 pos=(6.05, 19.49, -9.50) I=14.8 R=13.8 shadows=Soft
+    light Bulb Light 4 pos=(5.89, 19.31, -9.89) I=14.8 R=13.8 shadows=Soft
+    light Bulb Light 5 pos=(5.50, 19.49, -10.05) I=14.8 R=13.8 shadows=Soft
+    light Bulb Light 6 pos=(5.11, 19.31, -9.89) I=14.8 R=13.8 shadows=Soft
+    light Bulb Light 7 pos=(4.95, 19.49, -9.50) I=14.8 R=13.8 shadows=Soft
+    light Bulb Light 8 pos=(5.11, 19.31, -9.11) I=14.8 R=13.8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R53  src=Chandelier.fbx  bulb=(5.50, 19.27, 35.25)
+    light Bulb Light 1 pos=(5.50, 19.49, 35.80) I=7.6 R=18 shadows=Soft
+    light Bulb Light 2 pos=(5.89, 19.31, 35.64) I=7.6 R=18 shadows=Soft
+    light Bulb Light 3 pos=(6.05, 19.49, 35.25) I=7.6 R=18 shadows=Soft
+    light Bulb Light 4 pos=(5.89, 19.31, 34.86) I=7.6 R=18 shadows=Soft
+    light Bulb Light 5 pos=(5.50, 19.49, 34.70) I=7.6 R=18 shadows=Soft
+    light Bulb Light 6 pos=(5.11, 19.31, 34.86) I=7.6 R=18 shadows=Soft
+    light Bulb Light 7 pos=(4.95, 19.49, 35.25) I=7.6 R=18 shadows=Soft
+    light Bulb Light 8 pos=(5.11, 19.31, 35.64) I=7.6 R=18 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R59  src=Chandelier.fbx  bulb=(18.50, 19.27, 3.50)
+    light Bulb Light 1 pos=(18.50, 19.49, 4.05) I=14.1 R=13.5 shadows=Soft
+    light Bulb Light 2 pos=(18.89, 19.31, 3.89) I=14.1 R=13.5 shadows=Soft
+    light Bulb Light 3 pos=(19.05, 19.49, 3.50) I=14.1 R=13.5 shadows=Soft
+    light Bulb Light 4 pos=(18.89, 19.31, 3.11) I=14.1 R=13.5 shadows=Soft
+    light Bulb Light 5 pos=(18.50, 19.49, 2.95) I=14.1 R=13.5 shadows=Soft
+    light Bulb Light 6 pos=(18.11, 19.31, 3.11) I=14.1 R=13.5 shadows=Soft
+    light Bulb Light 7 pos=(17.95, 19.49, 3.50) I=14.1 R=13.5 shadows=Soft
+    light Bulb Light 8 pos=(18.11, 19.31, 3.89) I=14.1 R=13.5 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Pendant R10  src=Chandelier.fbx  bulb=(-41.00, 15.47, 22.00)
+    light Bulb Light 1 pos=(-41.55, 15.69, 22.00) I=39 R=21.6 shadows=Soft
+    light Bulb Light 2 pos=(-41.39, 15.51, 22.39) I=39 R=21.6 shadows=Soft
+    light Bulb Light 3 pos=(-41.00, 15.69, 22.55) I=39 R=21.6 shadows=Soft
+    light Bulb Light 4 pos=(-40.61, 15.51, 22.39) I=39 R=21.6 shadows=Soft
+    light Bulb Light 5 pos=(-40.45, 15.69, 22.00) I=39 R=21.6 shadows=Soft
+    light Bulb Light 6 pos=(-40.61, 15.51, 21.61) I=39 R=21.6 shadows=Soft
+    light Bulb Light 7 pos=(-41.00, 15.69, 21.45) I=39 R=21.6 shadows=Soft
+    light Bulb Light 8 pos=(-41.39, 15.51, 21.61) I=39 R=21.6 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Wall Lamps/WallLight R47  src=WallLight.fbx  bulb=(-13.23, 19.02, -7.52)
+    light Lamp Light pos=(-13.24, 19.14, -7.52) I=64.9 R=13.6 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Wall Lamps/WallLight R47  src=WallLight.fbx  bulb=(-13.22, 19.02, -13.52)
+    light Lamp Light pos=(-13.24, 19.14, -13.52) I=84 R=15.7 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Wall Lamps/WallLight R47  src=WallLight.fbx  bulb=(-10.52, 19.02, -3.74)
+    light Lamp Light pos=(-10.52, 19.14, -3.73) I=80.1 R=15.1 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Wall Lamps/WallLight R47  src=WallLight.fbx  bulb=(-2.52, 19.02, -3.75)
+    light Lamp Light pos=(-2.52, 19.14, -3.74) I=101.9 R=17.2 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Wall Lamps/WallLight R59  src=WallLight.fbx  bulb=(12.65, 18.22, 0.48)
+    light Lamp Light pos=(12.64, 18.34, 0.48) I=68.4 R=14 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Wall Lamps/WallLight R61  src=WallLight.fbx  bulb=(22.48, 18.22, 28.87)
+    light Lamp Light pos=(22.48, 18.34, 28.88) I=73.2 R=14.5 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang  src=WallLightHang.fbx  bulb=(-44.30, 14.31, 29.60)
+    light Lamp Light pos=(-44.30, 14.60, 29.52) I=66.3 R=13.8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang  src=WallLightHang.fbx  bulb=(-12.66, 18.34, 35.53)
+    light Lamp Light pos=(-12.73, 18.63, 35.53) I=52.2 R=12.2 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang  src=WallLightHang.fbx  bulb=(24.61, 18.24, 14.75)
+    light Lamp Light pos=(24.68, 18.53, 14.73) I=24.6 R=8.4 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (1)  src=WallLightHang.fbx  bulb=(-37.27, 14.31, 29.60)
+    light Lamp Light pos=(-37.27, 14.60, 29.52) I=70.5 R=14.2 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (1)  src=WallLightHang.fbx  bulb=(-1.11, 18.34, 37.07)
+    light Lamp Light pos=(-1.04, 18.63, 37.07) I=42.2 R=11 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (1)  src=WallLightHang.fbx  bulb=(24.65, 18.24, 23.90)
+    light Lamp Light pos=(24.73, 18.53, 23.88) I=20.4 R=8.1 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (2)  src=WallLightHang.fbx  bulb=(-6.56, 18.22, 42.66)
+    light Lamp Light pos=(-6.56, 18.51, 42.73) I=49.1 R=11.8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (3)  src=WallLightHang.fbx  bulb=(5.82, 18.58, 29.65)
+    light Lamp Light pos=(5.82, 18.87, 29.57) I=3.4 R=3.1 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (3)  src=WallLightHang.fbx  bulb=(17.42, 18.64, 40.55)
+    light Lamp Light pos=(17.50, 18.93, 40.55) I=33.5 R=9.8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (4)  src=WallLightHang.fbx  bulb=(6.03, 18.58, 42.61)
+    light Lamp Light pos=(6.03, 18.87, 42.69) I=5.5 R=4 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (4)  src=WallLightHang.fbx  bulb=(17.43, 18.64, 34.95)
+    light Lamp Light pos=(17.50, 18.93, 34.95) I=24.7 R=8.4 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (5)  src=WallLightHang.fbx  bulb=(-26.26, 14.75, 37.39)
+    light Lamp Light pos=(-26.19, 15.04, 37.39) I=81.5 R=15.3 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (6)  src=WallLightHang.fbx  bulb=(-24.96, 14.35, 37.32)
+    light Lamp Light pos=(-25.03, 14.64, 37.32) I=44.1 R=11.2 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (7)  src=WallLightHang.fbx  bulb=(-13.98, 18.22, 37.23)
+    light Lamp Light pos=(-13.90, 18.51, 37.23) I=30.1 R=9.3 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (8)  src=WallLightHang.fbx  bulb=(11.73, 18.58, 34.28)
+    light Lamp Light pos=(11.81, 18.87, 34.28) I=3.1 R=3 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (9)  src=WallLightHang.fbx  bulb=(0.16, 18.58, 37.11)
+    light Lamp Light pos=(0.09, 18.87, 37.11) I=24.4 R=10 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (10)  src=WallLightHang.fbx  bulb=(-42.81, 14.31, 28.31)
+    light Lamp Light pos=(-42.81, 14.60, 28.39) I=49.6 R=12.4 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (11)  src=WallLightHang.fbx  bulb=(-38.78, 14.31, 28.31)
+    light Lamp Light pos=(-38.78, 14.60, 28.39) I=47.5 R=12.1 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (15)  src=WallLightHang.fbx  bulb=(-34.74, 14.31, 37.29)
+    light Lamp Light pos=(-34.66, 14.60, 37.29) I=33.4 R=9.8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (16)  src=WallLightHang.fbx  bulb=(-13.98, 18.22, 40.98)
+    light Lamp Light pos=(-13.90, 18.51, 40.98) I=42 R=12.4 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (17)  src=WallLightHang.fbx  bulb=(24.31, 18.24, -2.73)
+    light Lamp Light pos=(24.31, 18.53, -2.81) I=35.2 R=10.1 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (18)  src=WallLightHang.fbx  bulb=(21.56, 18.24, -8.45)
+    light Lamp Light pos=(21.56, 18.53, -8.53) I=50.6 R=12 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (19)  src=WallLightHang.fbx  bulb=(16.81, 18.24, -8.47)
+    light Lamp Light pos=(16.81, 18.53, -8.54) I=36 R=10.2 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (20)  src=WallLightHang.fbx  bulb=(16.81, 18.24, -4.24)
+    light Lamp Light pos=(16.81, 18.53, -4.17) I=36.9 R=10.3 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (21)  src=WallLightHang.fbx  bulb=(11.78, 18.24, -13.42)
+    light Lamp Light pos=(11.86, 18.53, -13.42) I=36 R=10.1 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (27)  src=WallLightHang.fbx  bulb=(-26.26, 14.75, 41.02)
+    light Lamp Light pos=(-26.19, 15.04, 41.02) I=49.6 R=11.9 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (28)  src=WallLightHang.fbx  bulb=(11.73, 18.58, 42.22)
+    light Lamp Light pos=(11.81, 18.87, 42.22) I=25.4 R=8.5 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (29)  src=WallLightHang.fbx  bulb=(11.73, 18.58, 38.57)
+    light Lamp Light pos=(11.81, 18.87, 38.57) I=27.1 R=8.8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (30)  src=WallLightHang.fbx  bulb=(17.09, 18.64, 29.65)
+    light Lamp Light pos=(17.09, 18.93, 29.58) I=24.7 R=8.4 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (31)  src=WallLightHang.fbx  bulb=(13.51, 18.64, 29.65)
+    light Lamp Light pos=(13.51, 18.93, 29.58) I=23.3 R=8.2 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (32)  src=WallLightHang.fbx  bulb=(24.18, 18.50, 11.43)
+    light Lamp Light pos=(24.18, 18.79, 11.35) I=25.2 R=8.6 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (33)  src=WallLightHang.fbx  bulb=(20.77, 18.50, 11.43)
+    light Lamp Light pos=(20.77, 18.79, 11.35) I=26.6 R=8.7 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (34)  src=WallLightHang.fbx  bulb=(24.62, 18.24, 0.91)
+    light Lamp Light pos=(24.70, 18.53, 0.91) I=34.9 R=10 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (35)  src=WallLightHang.fbx  bulb=(24.62, 18.24, 6.21)
+    light Lamp Light pos=(24.70, 18.53, 6.21) I=46.4 R=11.5 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (36)  src=WallLightHang.fbx  bulb=(0.11, 18.24, -13.16)
+    light Lamp Light pos=(0.04, 18.53, -13.16) I=54.1 R=12.4 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (37)  src=WallLightHang.fbx  bulb=(0.11, 18.24, -16.74)
+    light Lamp Light pos=(0.04, 18.53, -16.74) I=56.3 R=12.7 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (38)  src=WallLightHang.fbx  bulb=(-1.17, 18.24, -13.16)
+    light Lamp Light pos=(-1.10, 18.53, -13.16) I=39.8 R=10.7 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (39)  src=WallLightHang.fbx  bulb=(-1.17, 18.24, -16.74)
+    light Lamp Light pos=(-1.10, 18.53, -16.74) I=49 R=11.8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Table & Standing Lamps/BegLamp  src=BegLamp.fbx  bulb=(-12.35, 17.39, 32.44)
+    light Lamp Light pos=(-12.35, 17.39, 32.44) I=9.9 R=5.3 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Chandeliers & Pendants/Pendant R47  src=Chandelier.fbx  bulb=(-7.00, 25.28, -11.00)
+    light Bulb Light 1 pos=(-7.55, 25.50, -11.00) I=40.7 R=21.6 shadows=Soft
+    light Bulb Light 2 pos=(-7.39, 25.32, -10.61) I=40.7 R=21.6 shadows=Soft
+    light Bulb Light 3 pos=(-7.00, 25.50, -10.45) I=40.7 R=21.6 shadows=Soft
+    light Bulb Light 4 pos=(-6.61, 25.32, -10.61) I=40.7 R=21.6 shadows=Soft
+    light Bulb Light 5 pos=(-6.45, 25.50, -11.00) I=40.7 R=21.6 shadows=Soft
+    light Bulb Light 6 pos=(-6.61, 25.32, -11.39) I=40.7 R=21.6 shadows=Soft
+    light Bulb Light 7 pos=(-7.00, 25.50, -11.55) I=40.7 R=21.6 shadows=Soft
+    light Bulb Light 8 pos=(-7.39, 25.32, -11.39) I=40.7 R=21.6 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/Door Cue R18  src=WallLight.fbx  bulb=(-38.25, 25.54, -3.98)
+    light Lamp Light pos=(-38.25, 25.66, -3.97) I=139 R=19.9 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/Door Cue R18 (1)  src=WallLight.fbx  bulb=(-38.07, 25.71, 10.76)
+    light Lamp Light pos=(-38.07, 25.83, 10.75) I=193.8 R=23.5 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/Door Cue R18 (2)  src=WallLight.fbx  bulb=(-42.89, 24.17, 17.22)
+    light Lamp Light pos=(-42.89, 24.29, 17.23) I=54.3 R=13 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/Door Cue R18 (3)  src=WallLight.fbx  bulb=(-38.25, 25.54, -3.35)
+    light Lamp Light pos=(-38.24, 25.66, -3.37) I=164 R=21.6 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/Door Cue R18 (4)  src=WallLight.fbx  bulb=(-46.96, 24.17, 17.22)
+    light Lamp Light pos=(-46.96, 24.29, 17.23) I=73.4 R=14.5 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/Door Cue R18 (5)  src=WallLight.fbx  bulb=(-38.07, 25.71, 10.18)
+    light Lamp Light pos=(-38.07, 25.83, 10.20) I=100.1 R=17.4 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/WallLight (fill)  src=WallLight.fbx  bulb=(-32.52, 24.21, -12.67)
+    light Lamp Light pos=(-32.52, 24.33, -12.66) I=44.9 R=11.3 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/WallLight (fill)  src=WallLight.fbx  bulb=(-46.07, 25.85, -0.87)
+    light Lamp Light pos=(-46.09, 25.97, -0.87) I=125.6 R=19 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/WallLight (fill) (1)  src=WallLight.fbx  bulb=(-46.06, 25.85, 3.61)
+    light Lamp Light pos=(-46.07, 25.97, 3.61) I=104.1 R=17.2 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/WallLight (fill) (2)  src=WallLight.fbx  bulb=(-45.97, 25.85, 8.22)
+    light Lamp Light pos=(-45.99, 25.97, 8.22) I=99.9 R=16.9 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/WallLight R18  src=WallLight.fbx  bulb=(-35.75, 24.21, 0.02)
+    light Lamp Light pos=(-35.74, 24.33, 0.02) I=46.9 R=11.6 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/WallLight R18  src=WallLight.fbx  bulb=(-35.64, 24.21, 6.84)
+    light Lamp Light pos=(-35.62, 24.33, 6.84) I=63.7 R=13.5 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/WallLight R23  src=WallLight.fbx  bulb=(-40.74, 24.21, -7.52)
+    light Lamp Light pos=(-40.76, 24.33, -7.52) I=43.6 R=11.2 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/WallLight R23  src=WallLight.fbx  bulb=(-36.08, 24.21, -17.55)
+    light Lamp Light pos=(-36.08, 24.33, -17.57) I=87.8 R=15.8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/WallLight R23  src=WallLight.fbx  bulb=(-35.78, 24.21, -6.79)
+    light Lamp Light pos=(-35.76, 24.33, -6.79) I=30.7 R=9.4 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/WallLight R23 (1)  src=WallLight.fbx  bulb=(-30.06, 25.56, -15.21)
+    light Lamp Light pos=(-30.05, 25.68, -15.21) I=59.9 R=14.4 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/WallLight R23 (1)  src=WallLight.fbx  bulb=(-35.78, 24.21, -10.84)
+    light Lamp Light pos=(-35.76, 24.33, -10.84) I=48.9 R=11.9 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Hanging Wall Lamps/WallLightHang (19)  src=WallLightHang.fbx  bulb=(-17.91, 24.12, -12.88)
+    light Lamp Light pos=(-17.99, 24.41, -12.88) I=41.5 R=10.9 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Hanging Wall Lamps/WallLightHang (20)  src=WallLightHang.fbx  bulb=(-21.33, 24.57, -4.19)
+    light Lamp Light pos=(-21.33, 24.86, -4.11) I=49.8 R=12 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Hanging Wall Lamps/WallLightHang (21)  src=WallLightHang.fbx  bulb=(-26.65, 24.57, -4.19)
+    light Lamp Light pos=(-26.65, 24.86, -4.11) I=53.5 R=12.4 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Hanging Wall Lamps/WallLightHang (22)  src=WallLightHang.fbx  bulb=(-29.13, 24.57, -13.31)
+    light Lamp Light pos=(-29.20, 24.86, -13.31) I=49.5 R=12 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Hanging Wall Lamps/WallLightHang (23)  src=WallLightHang.fbx  bulb=(-25.04, 24.57, -17.11)
+    light Lamp Light pos=(-25.04, 24.86, -17.19) I=65.6 R=13.7 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Hanging Wall Lamps/WallLightHang (24)  src=WallLightHang.fbx  bulb=(-22.64, 24.57, -17.11)
+    light Lamp Light pos=(-22.64, 24.86, -17.19) I=73.2 R=14.5 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Hanging Wall Lamps/WallLightHang (25)  src=WallLightHang.fbx  bulb=(-23.18, 24.57, -9.88)
+    light Lamp Light pos=(-23.25, 24.86, -9.88) I=47.1 R=11.6 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/Door Cue R18 (4)  src=WallLight.fbx  bulb=(-42.23, 29.56, 35.95)
+    light Lamp Light pos=(-42.23, 29.68, 35.96) I=118.5 R=18.4 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/Door Cue R33  src=WallLight.fbx  bulb=(-18.43, 29.68, 41.54)
+    light Lamp Light pos=(-18.41, 29.80, 41.54) I=191.5 R=23.4 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/Door Cue R33 (2)  src=WallLight.fbx  bulb=(-27.53, 30.22, 53.85)
+    light Lamp Light pos=(-27.53, 30.35, 53.85) I=49.1 R=11.8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/Door Cue R33 (3)  src=WallLight.fbx  bulb=(-32.27, 29.68, 46.77)
+    light Lamp Light pos=(-32.29, 29.80, 46.77) I=212.5 R=24.6 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/Door Cue R33 (4)  src=WallLight.fbx  bulb=(-32.27, 28.99, 51.34)
+    light Lamp Light pos=(-32.29, 29.11, 51.34) I=124.1 R=18.8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/Door Cue R33 (7)  src=WallLight.fbx  bulb=(-23.90, 30.22, 53.85)
+    light Lamp Light pos=(-23.90, 30.35, 53.85) I=29.7 R=9.2 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/Door Cue R33 (8)  src=WallLight.fbx  bulb=(-20.70, 30.22, 53.85)
+    light Lamp Light pos=(-20.70, 30.35, 53.85) I=81 R=15.2 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/Door Cue R33 (9)  src=WallLight.fbx  bulb=(-20.00, 30.22, 46.95)
+    light Lamp Light pos=(-20.00, 30.35, 46.94) I=129.6 R=19.4 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/Door Cue R50  src=WallLight.fbx  bulb=(4.36, 33.97, 41.53)
+    light Lamp Light pos=(4.38, 34.09, 41.53) I=9.9 R=5.3 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/Door Cue R50 (1)  src=WallLight.fbx  bulb=(-1.73, 33.24, 39.13)
+    light Lamp Light pos=(-1.72, 33.36, 39.12) I=17.9 R=7.1 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/Door Cue R50 (2)  src=WallLight.fbx  bulb=(-5.84, 33.24, 39.13)
+    light Lamp Light pos=(-5.84, 33.36, 39.12) I=13.7 R=6.3 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/Door Cue R50 (3)  src=WallLight.fbx  bulb=(4.36, 33.24, 47.62)
+    light Lamp Light pos=(4.37, 33.36, 47.62) I=17.9 R=7.1 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/Door Cue R50 (4)  src=WallLight.fbx  bulb=(4.36, 33.24, 51.72)
+    light Lamp Light pos=(4.37, 33.36, 51.72) I=17.9 R=7.1 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/Upper Door Cue R45  src=WallLight.fbx  bulb=(-7.65, 33.92, 48.07)
+    light Lamp Light pos=(-7.64, 34.04, 48.07) I=47.8 R=14.7 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight (fill)  src=WallLight.fbx  bulb=(-35.94, 28.24, 44.33)
+    light Lamp Light pos=(-35.94, 28.36, 44.31) I=52.2 R=12.2 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight (fill)  src=WallLight.fbx  bulb=(8.55, 33.34, 53.14)
+    light Lamp Light pos=(8.55, 33.46, 53.16) I=79.6 R=15.2 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight (fill)  src=WallLight.fbx  bulb=(18.93, 35.60, 53.15)
+    light Lamp Light pos=(18.93, 35.71, 53.17) I=12.6 R=6.1 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight (fill)  src=WallLight.fbx  bulb=(-9.70, 29.03, 50.68)
+    light Lamp Light pos=(-9.70, 29.15, 50.69) I=35.6 R=10.3 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight (fill) (1)  src=WallLight.fbx  bulb=(-32.85, 29.60, 46.63)
+    light Lamp Light pos=(-32.83, 29.72, 46.63) I=119.4 R=18.5 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight (fill) (3)  src=WallLight.fbx  bulb=(-15.47, 29.03, 50.68)
+    light Lamp Light pos=(-15.47, 29.15, 50.69) I=37.6 R=10.8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R13 (1)  src=WallLight.fbx  bulb=(-9.69, 36.42, -10.91)
+    light Lamp Light pos=(-9.69, 36.54, -10.90) I=26.1 R=8.6 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R13 (2)  src=WallLight.fbx  bulb=(-6.61, 36.42, -10.91)
+    light Lamp Light pos=(-6.61, 36.54, -10.90) I=24.8 R=8.6 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R13 (3)  src=WallLight.fbx  bulb=(-7.91, 36.42, -18.43)
+    light Lamp Light pos=(-7.90, 36.54, -18.44) I=27.4 R=8.8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R13 (5)  src=WallLight.fbx  bulb=(6.38, 35.97, -10.87)
+    light Lamp Light pos=(6.38, 36.09, -10.86) I=2.2 R=2.6 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R17  src=WallLight.fbx  bulb=(-44.64, 28.24, 45.31)
+    light Lamp Light pos=(-44.66, 28.36, 45.31) I=82.7 R=15.4 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R17  src=WallLight.fbx  bulb=(-44.64, 28.24, 39.83)
+    light Lamp Light pos=(-44.66, 28.36, 39.83) I=93.6 R=16.4 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R17  src=WallLight.fbx  bulb=(-38.70, 28.24, 49.19)
+    light Lamp Light pos=(-38.70, 28.36, 49.21) I=54 R=12.4 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R45  src=WallLight.fbx  bulb=(-15.91, 29.03, 39.14)
+    light Lamp Light pos=(-15.91, 29.15, 39.12) I=78.7 R=15 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R45  src=WallLight.fbx  bulb=(-9.13, 29.03, 39.14)
+    light Lamp Light pos=(-9.13, 29.15, 39.13) I=106.8 R=17.7 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R45  src=WallLight.fbx  bulb=(-17.79, 29.63, 41.67)
+    light Lamp Light pos=(-17.81, 29.75, 41.66) I=167.9 R=21.9 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R56  src=WallLight.fbx  bulb=(8.52, 33.34, 39.14)
+    light Lamp Light pos=(8.52, 33.46, 39.12) I=56.3 R=12.8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R56  src=WallLight.fbx  bulb=(12.74, 33.34, 39.14)
+    light Lamp Light pos=(12.74, 33.46, 39.12) I=83.3 R=15.6 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R56  src=WallLight.fbx  bulb=(4.99, 33.89, 41.50)
+    light Lamp Light pos=(4.97, 34.01, 41.50) I=84.9 R=15.6 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R57  src=WallLight.fbx  bulb=(4.85, 33.34, 44.86)
+    light Lamp Light pos=(4.84, 33.46, 44.86) I=69.4 R=14.2 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R57 (1)  src=WallLight.fbx  bulb=(4.86, 33.34, 48.99)
+    light Lamp Light pos=(4.84, 33.46, 48.99) I=74.7 R=14.6 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R69  src=WallLight.fbx  bulb=(20.73, 35.68, 48.03)
+    light Lamp Light pos=(20.74, 35.80, 48.03) I=85 R=15.9 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Chandelier R51  src=Chandelier.fbx  bulb=(-1.05, 41.97, -15.19)
+    light Bulb Light 1 pos=(-1.05, 42.19, -14.64) I=11.9 R=12.2 shadows=Soft
+    light Bulb Light 2 pos=(-0.67, 42.01, -14.80) I=11.9 R=12.2 shadows=Soft
+    light Bulb Light 3 pos=(-0.50, 42.19, -15.19) I=11.9 R=12.2 shadows=Soft
+    light Bulb Light 4 pos=(-0.67, 42.01, -15.58) I=11.9 R=12.2 shadows=Soft
+    light Bulb Light 5 pos=(-1.05, 42.19, -15.74) I=11.9 R=12.2 shadows=Soft
+    light Bulb Light 6 pos=(-1.44, 42.01, -15.58) I=11.9 R=12.2 shadows=Soft
+    light Bulb Light 7 pos=(-1.60, 42.19, -15.19) I=11.9 R=12.2 shadows=Soft
+    light Bulb Light 8 pos=(-1.44, 42.01, -14.80) I=11.9 R=12.2 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Chandelier R66  src=Chandelier.fbx  bulb=(19.50, 38.17, 18.25)
+    light Bulb Light 1 pos=(19.50, 38.39, 18.80) I=11.5 R=12 shadows=Soft
+    light Bulb Light 2 pos=(19.89, 38.21, 18.64) I=11.5 R=12 shadows=Soft
+    light Bulb Light 3 pos=(20.05, 38.39, 18.25) I=11.5 R=12 shadows=Soft
+    light Bulb Light 4 pos=(19.89, 38.21, 17.86) I=11.5 R=12 shadows=Soft
+    light Bulb Light 5 pos=(19.50, 38.39, 17.70) I=11.5 R=12 shadows=Soft
+    light Bulb Light 6 pos=(19.11, 38.21, 17.86) I=11.5 R=12 shadows=Soft
+    light Bulb Light 7 pos=(18.95, 38.39, 18.25) I=11.5 R=12 shadows=Soft
+    light Bulb Light 8 pos=(19.11, 38.21, 18.64) I=11.5 R=12 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Dropped Chandelier R65  src=Chandelier.fbx  bulb=(20.00, 40.51, 4.00)
+    light Bulb Light 1 pos=(19.45, 40.73, 4.00) I=9.5 R=11.3 shadows=Soft
+    light Bulb Light 2 pos=(19.61, 40.55, 4.39) I=9.5 R=11.3 shadows=Soft
+    light Bulb Light 3 pos=(20.00, 40.73, 4.55) I=9.5 R=11.3 shadows=Soft
+    light Bulb Light 4 pos=(20.39, 40.55, 4.39) I=9.5 R=11.3 shadows=Soft
+    light Bulb Light 5 pos=(20.55, 40.73, 4.00) I=9.5 R=11.3 shadows=Soft
+    light Bulb Light 6 pos=(20.39, 40.55, 3.61) I=9.5 R=11.3 shadows=Soft
+    light Bulb Light 7 pos=(20.00, 40.73, 3.45) I=9.5 R=11.3 shadows=Soft
+    light Bulb Light 8 pos=(19.61, 40.55, 3.61) I=9.5 R=11.3 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Pendant R54  src=Chandelier.fbx  bulb=(8.50, 41.99, -14.69)
+    light Bulb Light 1 pos=(7.95, 42.22, -14.69) I=10.2 R=11.3 shadows=Soft
+    light Bulb Light 2 pos=(8.11, 42.04, -14.30) I=10.2 R=11.3 shadows=Soft
+    light Bulb Light 3 pos=(8.50, 42.22, -14.14) I=10.2 R=11.3 shadows=Soft
+    light Bulb Light 4 pos=(8.89, 42.04, -14.30) I=10.2 R=11.3 shadows=Soft
+    light Bulb Light 5 pos=(9.05, 42.22, -14.69) I=10.2 R=11.3 shadows=Soft
+    light Bulb Light 6 pos=(8.89, 42.04, -15.08) I=10.2 R=11.3 shadows=Soft
+    light Bulb Light 7 pos=(8.50, 42.22, -15.24) I=10.2 R=11.3 shadows=Soft
+    light Bulb Light 8 pos=(8.11, 42.04, -15.08) I=10.2 R=11.3 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Wall Lamps/Door Cue R68  src=WallLight.fbx  bulb=(18.66, 38.53, 28.57)
+    light Lamp Light pos=(18.66, 38.65, 28.55) I=92 R=16.3 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Wall Lamps/Door Cue R68 (1)  src=WallLight.fbx  bulb=(18.66, 38.53, 38.57)
+    light Lamp Light pos=(18.66, 38.65, 38.59) I=105.6 R=17.4 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Wall Lamps/WallLight (fill)  src=WallLight.fbx  bulb=(18.84, 38.46, 39.14)
+    light Lamp Light pos=(18.84, 38.58, 39.12) I=117.3 R=18.3 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Wall Lamps/WallLight R13 (4)  src=WallLight.fbx  bulb=(3.52, 37.03, -18.43)
+    light Lamp Light pos=(3.52, 37.15, -18.44) I=28.2 R=9 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Wall Lamps/WallLight R68  src=WallLight.fbx  bulb=(16.25, 37.66, 31.17)
+    light Lamp Light pos=(16.23, 37.77, 31.17) I=41.2 R=10.8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Wall Lamps/WallLight R68 (1)  src=WallLight.fbx  bulb=(16.25, 37.66, 35.35)
+    light Lamp Light pos=(16.23, 37.77, 35.35) I=43.4 R=11.1 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Wall Lamps/WallLight R70  src=WallLight.fbx  bulb=(25.97, 37.98, 28.61)
+    light Lamp Light pos=(25.97, 38.10, 28.59) I=106.3 R=17.5 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Wall Lamps/WallLight R70 (1)  src=WallLight.fbx  bulb=(31.49, 37.98, 29.84)
+    light Lamp Light pos=(31.50, 38.10, 29.84) I=14.3 R=6.4 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Wall Lamps/WallLight R70 (2)  src=WallLight.fbx  bulb=(27.51, 37.98, 38.59)
+    light Lamp Light pos=(27.51, 38.10, 38.60) I=113.7 R=18 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Wall Lamps/WallLight R70 (3)  src=WallLight.fbx  bulb=(21.91, 37.98, 38.59)
+    light Lamp Light pos=(21.91, 38.10, 38.60) I=94.5 R=16.6 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (23)  src=WallLightHang.fbx  bulb=(16.63, 37.48, 13.35)
+    light Lamp Light pos=(16.56, 37.76, 13.35) I=27.5 R=8.9 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (24)  src=WallLightHang.fbx  bulb=(16.63, 37.48, 19.12)
+    light Lamp Light pos=(16.56, 37.76, 19.12) I=29.7 R=9.2 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (25)  src=WallLightHang.fbx  bulb=(16.63, 37.48, 25.60)
+    light Lamp Light pos=(16.56, 37.76, 25.60) I=17.2 R=7.5 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (26)  src=WallLightHang.fbx  bulb=(21.01, 37.48, 9.98)
+    light Lamp Light pos=(21.01, 37.76, 9.91) I=24 R=8.3 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (27)  src=WallLightHang.fbx  bulb=(21.01, 37.48, 8.66)
+    light Lamp Light pos=(21.01, 37.76, 8.74) I=21.6 R=8.2 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (28)  src=WallLightHang.fbx  bulb=(16.63, 37.48, 6.75)
+    light Lamp Light pos=(16.56, 37.76, 6.75) I=27.8 R=8.9 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (29)  src=WallLightHang.fbx  bulb=(16.63, 37.48, 1.55)
+    light Lamp Light pos=(16.56, 37.76, 1.55) I=27.2 R=8.8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (30)  src=WallLightHang.fbx  bulb=(22.16, 37.48, -3.81)
+    light Lamp Light pos=(22.16, 37.76, -3.89) I=27.2 R=8.8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (31)  src=WallLightHang.fbx  bulb=(26.51, 37.48, -3.81)
+    light Lamp Light pos=(26.51, 37.76, -3.89) I=25.7 R=8.6 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (32)  src=WallLightHang.fbx  bulb=(22.28, 37.48, -7.91)
+    light Lamp Light pos=(22.20, 37.76, -7.91) I=22.5 R=8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (33)  src=WallLightHang.fbx  bulb=(26.62, 37.48, -7.91)
+    light Lamp Light pos=(26.69, 37.76, -7.91) I=22.5 R=8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (34)  src=WallLightHang.fbx  bulb=(21.52, 37.48, -16.71)
+    light Lamp Light pos=(21.52, 37.76, -16.79) I=25.6 R=8.5 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (35)  src=WallLightHang.fbx  bulb=(26.28, 37.48, -16.71)
+    light Lamp Light pos=(26.28, 37.76, -16.79) I=28.8 R=9.1 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (36)  src=WallLightHang.fbx  bulb=(17.92, 37.48, -16.71)
+    light Lamp Light pos=(17.92, 37.76, -16.79) I=20.1 R=8.1 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (37)  src=WallLightHang.fbx  bulb=(19.03, 37.48, -12.41)
+    light Lamp Light pos=(19.03, 37.76, -12.34) I=13.8 R=7.2 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (38)  src=WallLightHang.fbx  bulb=(13.45, 37.48, -18.01)
+    light Lamp Light pos=(13.45, 37.76, -18.09) I=22.9 R=8.1 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (39)  src=WallLightHang.fbx  bulb=(9.21, 37.48, -18.01)
+    light Lamp Light pos=(9.21, 37.76, -18.09) I=14 R=7.7 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (40)  src=WallLightHang.fbx  bulb=(13.45, 37.48, -11.30)
+    light Lamp Light pos=(13.45, 37.76, -11.22) I=16 R=7.6 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (41)  src=WallLightHang.fbx  bulb=(9.21, 37.48, -11.30)
+    light Lamp Light pos=(9.21, 37.76, -11.22) I=20.7 R=8.2 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (42)  src=WallLightHang.fbx  bulb=(-15.19, 41.45, -12.03)
+    light Lamp Light pos=(-15.26, 41.74, -12.03) I=43.1 R=11.1 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (43)  src=WallLightHang.fbx  bulb=(-15.19, 41.45, -17.25)
+    light Lamp Light pos=(-15.26, 41.74, -17.25) I=35.3 R=10 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (44)  src=WallLightHang.fbx  bulb=(-16.57, 41.45, -17.25)
+    light Lamp Light pos=(-16.50, 41.74, -17.25) I=22.5 R=8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (45)  src=WallLightHang.fbx  bulb=(-16.54, 41.45, -12.03)
+    light Lamp Light pos=(-16.46, 41.74, -12.03) I=15 R=7.4 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (46)  src=WallLightHang.fbx  bulb=(-19.42, 41.45, -8.93)
+    light Lamp Light pos=(-19.42, 41.74, -8.86) I=21.6 R=8.2 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (47)  src=WallLightHang.fbx  bulb=(-23.74, 41.45, -8.93)
+    light Lamp Light pos=(-23.74, 41.74, -8.86) I=23.8 R=8.3 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (48)  src=WallLightHang.fbx  bulb=(-19.42, 41.45, -20.24)
+    light Lamp Light pos=(-19.42, 41.74, -20.32) I=24.1 R=8.3 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (49)  src=WallLightHang.fbx  bulb=(-25.20, 41.45, -20.24)
+    light Lamp Light pos=(-25.20, 41.74, -20.32) I=23.5 R=8.2 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (50)  src=WallLightHang.fbx  bulb=(-27.56, 41.45, -8.93)
+    light Lamp Light pos=(-27.63, 41.74, -8.93) I=26.3 R=8.7 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (51)  src=WallLightHang.fbx  bulb=(-27.56, 41.45, -13.06)
+    light Lamp Light pos=(-27.63, 41.74, -13.06) I=27.1 R=8.8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (52)  src=WallLightHang.fbx  bulb=(-27.56, 41.45, -17.43)
+    light Lamp Light pos=(-27.63, 41.74, -17.43) I=25 R=8.5 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (54)  src=WallLightHang.fbx  bulb=(-28.84, 41.45, -13.06)
+    light Lamp Light pos=(-28.77, 41.74, -13.06) I=26.7 R=8.7 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (55)  src=WallLightHang.fbx  bulb=(-28.84, 41.45, -8.99)
+    light Lamp Light pos=(-28.77, 41.74, -8.99) I=26.9 R=8.8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (56)  src=WallLightHang.fbx  bulb=(-34.33, 41.45, -8.83)
+    light Lamp Light pos=(-34.33, 41.74, -8.76) I=21.7 R=8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (57)  src=WallLightHang.fbx  bulb=(-34.33, 41.45, -13.27)
+    light Lamp Light pos=(-34.33, 41.74, -13.34) I=21.7 R=8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (58)  src=WallLightHang.fbx  bulb=(-41.46, 41.45, -7.22)
+    light Lamp Light pos=(-41.54, 41.74, -7.22) I=22.7 R=8.1 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (59)  src=WallLightHang.fbx  bulb=(-41.46, 41.45, -13.08)
+    light Lamp Light pos=(-41.54, 41.74, -13.08) I=28 R=8.9 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (60)  src=WallLightHang.fbx  bulb=(-41.25, 41.45, -3.39)
+    light Lamp Light pos=(-41.25, 41.74, -3.31) I=26.5 R=8.7 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (61)  src=WallLightHang.fbx  bulb=(-37.40, 41.45, -3.39)
+    light Lamp Light pos=(-37.40, 41.74, -3.31) I=25.3 R=8.5 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (62)  src=WallLightHang.fbx  bulb=(-37.15, 41.45, -6.91)
+    light Lamp Light pos=(-37.07, 41.74, -6.91) I=22.3 R=8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (65)  src=WallLightHang.fbx  bulb=(-41.25, 41.45, -2.10)
+    light Lamp Light pos=(-41.25, 41.74, -2.18) I=34.7 R=10 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (66)  src=WallLightHang.fbx  bulb=(-37.40, 41.45, -2.10)
+    light Lamp Light pos=(-37.40, 41.74, -2.18) I=35.3 R=10.1 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Interactive Lamps/Lmap (2)  src=Lmap.prefab  bulb=(-44.40, 43.76, 11.58)
+    light Point Light pos=(-44.44, 43.85, 11.60) I=6 R=4 shadows=None
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Interactive Lamps/WallLightHang  src=WallLightHang.fbx  bulb=(-35.79, 43.94, 61.02)
+    light Lamp Light pos=(-35.73, 44.19, 61.02) I=12 R=3 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Interactive Lamps/WallLightHang (1)  src=WallLightHang.fbx  bulb=(-29.93, 47.07, 71.61)
+    light Lamp Light pos=(-29.84, 47.40, 71.61) I=12 R=3 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Chandeliers & Pendants/Pendant R56 (1)  src=Chandelier.fbx  bulb=(-39.45, 47.47, 2.13)
+    light Bulb Light 1 pos=(-39.99, 47.69, 2.13) I=20.3 R=11.3 shadows=Soft
+    light Bulb Light 2 pos=(-39.83, 47.51, 2.52) I=20.3 R=11.3 shadows=Soft
+    light Bulb Light 3 pos=(-39.45, 47.69, 2.68) I=20.3 R=11.3 shadows=Soft
+    light Bulb Light 4 pos=(-39.06, 47.51, 2.52) I=20.3 R=11.3 shadows=Soft
+    light Bulb Light 5 pos=(-38.90, 47.69, 2.13) I=20.3 R=11.3 shadows=Soft
+    light Bulb Light 6 pos=(-39.06, 47.51, 1.75) I=20.3 R=11.3 shadows=Soft
+    light Bulb Light 7 pos=(-39.45, 47.69, 1.59) I=20.3 R=11.3 shadows=Soft
+    light Bulb Light 8 pos=(-39.83, 47.51, 1.75) I=20.3 R=11.3 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Wall Lamps/WallLight R0  src=WallLight.fbx  bulb=(-57.28, 46.43, 33.48)
+    light Lamp Light pos=(-57.30, 46.55, 33.48) I=9 R=2.4 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Wall Lamps/WallLight R0  src=WallLight.fbx  bulb=(-55.48, 46.43, 30.70)
+    light Lamp Light pos=(-55.48, 46.55, 30.69) I=9 R=2.4 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (26)  src=WallLightHang.fbx  bulb=(-7.39, 50.30, 62.63)
+    light Lamp Light pos=(-7.39, 50.59, 62.56) I=48 R=11.7 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (27)  src=WallLightHang.fbx  bulb=(-0.30, 50.30, 62.63)
+    light Lamp Light pos=(-0.30, 50.59, 62.56) I=48 R=11.7 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (28)  src=WallLightHang.fbx  bulb=(6.99, 50.30, 62.63)
+    light Lamp Light pos=(6.99, 50.59, 62.56) I=48 R=11.7 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (29)  src=WallLightHang.fbx  bulb=(14.13, 50.30, 62.63)
+    light Lamp Light pos=(14.13, 50.59, 62.56) I=48 R=11.7 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (30)  src=WallLightHang.fbx  bulb=(-7.39, 50.30, 80.46)
+    light Lamp Light pos=(-7.39, 50.59, 80.53) I=48 R=11.7 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (31)  src=WallLightHang.fbx  bulb=(-0.30, 50.30, 80.46)
+    light Lamp Light pos=(-0.30, 50.59, 80.53) I=48 R=11.7 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (32)  src=WallLightHang.fbx  bulb=(6.99, 50.30, 80.46)
+    light Lamp Light pos=(6.99, 50.59, 80.53) I=48 R=11.7 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (33)  src=WallLightHang.fbx  bulb=(14.13, 50.30, 80.46)
+    light Lamp Light pos=(14.13, 50.59, 80.53) I=48 R=11.7 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (53)  src=WallLightHang.fbx  bulb=(-28.48, 47.10, 58.58)
+    light Lamp Light pos=(-28.55, 47.39, 58.58) I=14.4 R=7.2 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (63)  src=WallLightHang.fbx  bulb=(-37.24, 46.96, 7.64)
+    light Lamp Light pos=(-37.24, 47.25, 7.72) I=19.8 R=8.4 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (64)  src=WallLightHang.fbx  bulb=(-41.27, 46.96, 7.64)
+    light Lamp Light pos=(-41.27, 47.25, 7.72) I=18.5 R=8.3 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (67)  src=WallLightHang.fbx  bulb=(-28.48, 47.10, 62.44)
+    light Lamp Light pos=(-28.55, 47.39, 62.44) I=14.4 R=7.2 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (68)  src=WallLightHang.fbx  bulb=(-25.46, 47.10, 58.48)
+    light Lamp Light pos=(-25.46, 47.39, 58.41) I=18 R=8.1 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (69)  src=WallLightHang.fbx  bulb=(-25.14, 47.10, 62.69)
+    light Lamp Light pos=(-25.14, 47.39, 62.76) I=19.2 R=8.1 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (70)  src=WallLightHang.fbx  bulb=(-21.12, 47.10, 58.48)
+    light Lamp Light pos=(-21.12, 47.39, 58.41) I=25.1 R=8.5 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (71)  src=WallLightHang.fbx  bulb=(-18.83, 47.10, 60.51)
+    light Lamp Light pos=(-18.75, 47.39, 60.51) I=23.7 R=8.2 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (72)  src=WallLightHang.fbx  bulb=(-18.83, 47.10, 64.01)
+    light Lamp Light pos=(-18.75, 47.39, 64.01) I=21.6 R=8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (73)  src=WallLightHang.fbx  bulb=(-18.83, 47.10, 67.35)
+    light Lamp Light pos=(-18.75, 47.39, 67.35) I=23.6 R=8.2 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (74)  src=WallLightHang.fbx  bulb=(-22.93, 47.10, 66.63)
+    light Lamp Light pos=(-23.00, 47.39, 66.63) I=22.9 R=8.1 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (75)  src=WallLightHang.fbx  bulb=(-22.93, 47.10, 72.31)
+    light Lamp Light pos=(-23.00, 47.39, 72.31) I=24 R=8.3 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (76)  src=WallLightHang.fbx  bulb=(-16.90, 47.10, 69.48)
+    light Lamp Light pos=(-16.90, 47.39, 69.40) I=21.8 R=8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (78)  src=WallLightHang.fbx  bulb=(-18.84, 47.10, 73.69)
+    light Lamp Light pos=(-18.84, 47.39, 73.76) I=23.6 R=8.2 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (79)  src=WallLightHang.fbx  bulb=(-13.26, 47.10, 73.48)
+    light Lamp Light pos=(-13.19, 47.39, 73.48) I=23 R=8.1 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (80)  src=WallLightHang.fbx  bulb=(-13.26, 47.10, 69.64)
+    light Lamp Light pos=(-13.19, 47.39, 69.64) I=22.5 R=8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (81)  src=WallLightHang.fbx  bulb=(23.24, 48.37, 68.87)
+    light Lamp Light pos=(23.31, 48.66, 68.87) I=22.5 R=8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (82)  src=WallLightHang.fbx  bulb=(23.24, 48.37, 74.21)
+    light Lamp Light pos=(23.31, 48.66, 74.21) I=22.5 R=8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (83)  src=WallLightHang.fbx  bulb=(21.03, 48.37, 65.06)
+    light Lamp Light pos=(21.03, 48.66, 64.99) I=22.5 R=8 shadows=Soft
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (84)  src=WallLightHang.fbx  bulb=(21.03, 48.37, 78.01)
+    light Lamp Light pos=(21.03, 48.66, 78.09) I=22.5 R=8 shadows=Soft
+- Lmap (2)  src=Lmap.prefab  bulb=(-44.40, 43.76, 11.58)
+    light Point Light pos=(-44.44, 43.85, 11.60) I=35 R=5 shadows=None
+- Lmap (3)  src=Lmap.prefab  bulb=(-42.99, 46.10, 39.63)
+    light Point Light pos=(-43.03, 46.19, 39.65) I=35 R=5 shadows=None
+- Lmap (4)  src=Lmap.prefab  bulb=(-36.36, 43.76, 64.96)
+    light Point Light pos=(-36.40, 43.85, 64.98) I=35 R=5 shadows=None
+- Lmap (5)  src=Lmap.prefab  bulb=(-35.25, 43.76, 71.87)
+    light Point Light pos=(-35.29, 43.85, 71.89) I=35 R=5 shadows=None
+- WallLightHang  src=WallLightHang.fbx  bulb=(-35.79, 43.94, 61.02)
+- WallLightHang (1)  src=WallLightHang.fbx  bulb=(-29.93, 47.07, 71.61)
+- Chandelier  src=Chandelier.prefab  bulb=(-19.94, 0.86, -9.26)
+
+LIGHTS: 399
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room Probe 13 Rectangle pos=(-40.74, 12.74, 7.80) I=6.7 R=7.5 shadows=Soft tier=2 mode=Baked loose, nearest Chandelier R20 0.08 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room Probe 14 Rectangle pos=(-43.96, 26.37, 3.50) I=20 R=7.5 shadows=Soft tier=2 mode=Baked loose, nearest WallLight (fill) (1) 2.01 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room Probe 15 Rectangle pos=(-43.96, 26.37, 8.05) I=17.5 R=7.2 shadows=Soft tier=2 mode=Baked loose, nearest WallLight (fill) (2) 1.92 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room Probe 19 Rectangle pos=(-40.77, 16.54, 21.94) I=11.3 R=11.3 shadows=Soft tier=2 mode=Baked loose, nearest Pendant R10 0.00 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room Probe 21 Rectangle pos=(-40.52, 16.57, 35.49) I=6.7 R=7.5 shadows=Soft tier=2 mode=Baked loose, nearest Chandelier R15 0.09 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room Probe 22 Rectangle pos=(-40.61, 12.74, -6.74) I=10.1 R=7.5 shadows=Soft tier=2 mode=Baked loose, nearest WallLightHang (3) 2.47 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room Probe 24 Rectangle pos=(-42.16, 30.40, 40.35) I=12.2 R=7.5 shadows=Soft tier=2 mode=Baked loose, nearest WallLight R17 2.89 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room Probe 25 Rectangle pos=(-35.48, 26.37, -10.87) I=8.9 R=7.5 shadows=Soft tier=2 mode=Baked loose, nearest WallLight R23 (1) 1.62 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room Probe 26 Rectangle pos=(-35.21, 42.95, -11.01) I=9.6 R=7.3 shadows=Soft tier=2 mode=Baked loose, nearest WallLightHang (56) 2.13 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room Probe 28 Rectangle pos=(-38.55, 26.37, 3.39) I=9.4 R=7.5 shadows=Soft tier=2 mode=Baked loose, nearest WallLight R18 4.46 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room Probe 29 Rectangle pos=(-39.31, 48.56, 2.83) I=18.2 R=10.2 shadows=Soft tier=2 mode=Baked loose, nearest Pendant R56 (1) 0.01 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room Probe 38 Rectangle pos=(-46.71, 20.70, -12.97) I=9.7 R=20.6 shadows=Soft tier=2 mode=Baked loose, nearest WallLight R23 8.47 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room Probe 40 Rectangle pos=(-42.27, 30.40, 13.07) I=20 R=11.5 shadows=Soft tier=2 mode=Baked loose, nearest Door Cue R18 (1) 6.17 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room Probe 41 Rectangle pos=(-38.83, 30.40, 46.84) I=10.5 R=7.5 shadows=Soft tier=2 mode=Baked loose, nearest WallLight R17 2.77 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room Probe 42 Rectangle pos=(-28.33, 12.73, -8.89) I=20 R=7.6 shadows=Soft tier=2 mode=Baked loose, nearest Pendant R29 0.00 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room Probe 46 Rectangle pos=(-29.90, 16.53, 39.20) I=12 R=7.5 shadows=Soft tier=2 mode=Baked loose, nearest WallLightHang (5) 3.84 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room Probe 47 Rectangle pos=(-25.33, 30.40, 44.91) I=6.8 R=7.5 shadows=Soft tier=2 mode=Baked loose, nearest Door Cue R33 (9) 5.35 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room Probe 48 Rectangle pos=(-25.65, 30.40, 52.58) I=17.3 R=6 shadows=Soft tier=2 mode=Baked loose, nearest Door Cue R33 (7) 1.73 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room at Chandelier Rectangle pos=(-17.42, 5.32, -7.24) I=9.8 R=7.5 shadows=Soft tier=2 mode=Baked loose, nearest Chandelier 1.38 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room at BegLamp R41 Rectangle pos=(-17.42, 5.32, -13.29) I=9.8 R=7.5 shadows=Soft tier=2 mode=Baked loose, nearest BegLamp R41 3.27 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room at Chandelier Rectangle pos=(18.85, 20.38, 19.23) I=14.6 R=11.4 shadows=Soft tier=2 mode=Baked loose, nearest Chandelier 0.00 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room at Chandelier (1) Rectangle pos=(-19.46, 20.38, 39.44) I=12 R=11.3 shadows=Soft tier=2 mode=Baked loose, nearest Chandelier (1) 0.00 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room at Chandelier R48 Rectangle pos=(-6.91, 20.38, 36.13) I=6.5 R=7.5 shadows=Soft tier=2 mode=Baked loose, nearest Chandelier R48 0.11 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room at Chandelier R52 Rectangle pos=(6.97, 20.38, -11.86) I=7.3 R=7.5 shadows=Soft tier=2 mode=Baked loose, nearest Chandelier R52 1.85 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room at Chandelier R53 Rectangle pos=(5.95, 20.38, 36.13) I=6.5 R=7.5 shadows=Soft tier=2 mode=Baked loose, nearest Chandelier R53 0.19 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room at Chandelier R59 Rectangle pos=(18.88, 20.38, 3.67) I=6.5 R=7.5 shadows=Soft tier=2 mode=Baked loose, nearest Chandelier R59 0.00 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room at WallLight R47 Rectangle pos=(-6.98, 26.36, -10.66) I=28.3 R=13.5 shadows=Soft tier=2 mode=Baked loose, nearest Pendant R47 0.00 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room at WallLightHang (3) Rectangle pos=(15.24, 20.38, 36.16) I=10 R=7.5 shadows=Soft tier=2 mode=Baked loose, nearest WallLightHang (4) 2.34 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room at WallLightHang (18) Rectangle pos=(18.84, 20.38, -6.27) I=10.3 R=7.5 shadows=Soft tier=2 mode=Baked loose, nearest WallLightHang (20) 2.83 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room at WallLightHang (21) Rectangle pos=(-26.79, 28.75, -10.64) I=15.1 R=9.6 shadows=Soft tier=2 mode=Baked loose, nearest WallLightHang (25) 4.62 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room at Door Cue R50 (3) Rectangle pos=(-2.74, 34.70, 47.67) I=8.3 R=6 shadows=Soft tier=2 mode=Baked loose, nearest Upper Door Cue R45 4.81 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room at Upper Door Cue R45 Rectangle pos=(-12.75, 34.70, 44.74) I=14.3 R=11.8 shadows=Soft tier=2 mode=Baked loose, nearest Upper Door Cue R45 5.79 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room at WallLight R13 (5) Rectangle pos=(8.63, 43.08, -14.65) I=15.7 R=9.7 shadows=Soft tier=2 mode=Baked loose, nearest Pendant R54 0.00 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room at WallLight R69 Rectangle pos=(10.70, 39.20, 46.10) I=12.1 R=9.3 shadows=Soft tier=2 mode=Baked loose, nearest WallLight R57 7.88 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room at Chandelier R66 Rectangle pos=(19.83, 39.26, 18.53) I=7.7 R=7.4 shadows=Soft tier=2 mode=Baked loose, nearest Chandelier R66 0.00 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room at Dropped Chandelier R65 Rectangle pos=(20.31, 41.60, 4.08) I=12.8 R=9.8 shadows=Soft tier=2 mode=Baked loose, nearest Dropped Chandelier R65 0.00 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room at Door Cue R68 Rectangle pos=(23.95, 39.32, 35.29) I=8.4 R=7.5 shadows=Soft tier=2 mode=Baked loose, nearest WallLight R70 (3) 3.76 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room at WallLightHang (32) Rectangle pos=(24.43, 39.25, -8.31) I=12.6 R=7.4 shadows=Soft tier=2 mode=Baked loose, nearest WallLightHang (32) 2.13 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room at WallLightHang (36) Rectangle pos=(21.16, 39.25, -14.54) I=10.4 R=7.4 shadows=Soft tier=2 mode=Baked loose, nearest WallLightHang (34) 2.14 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room at WallLightHang (46) Rectangle pos=(-22.03, 42.97, -14.55) I=6.7 R=7.3 shadows=Soft tier=2 mode=Baked loose, nearest WallLightHang (51) 5.44 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room at WallLightHang (68) Rectangle pos=(-23.59, 48.56, 60.59) I=10.8 R=7.4 shadows=Soft tier=2 mode=Baked loose, nearest WallLightHang (69) 2.33 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room at WallLightHang (74) Rectangle pos=(-20.91, 48.56, 66.09) I=14.5 R=7.4 shadows=Soft tier=2 mode=Baked loose, nearest WallLightHang (74) 1.89 m
+- == LIGHTING ==/Lighting/[Lighting]/Reflection Probes/Room Fill Lights/Fill · Room at WallLightHang (76) Rectangle pos=(-18.22, 48.56, 71.59) I=10.8 R=7.4 shadows=Soft tier=2 mode=Baked loose, nearest WallLightHang (78) 1.99 m
+- == LIGHTING ==/Lighting/Moonlight Through Windows/Moonlight Directional pos=(0.00, 0.00, 0.00) I=0.4 R=10 shadows=Soft tier=2 mode=Realtime loose, nearest BegLamp R41 18.81 m
+- == LIGHTING ==/Lighting/Moonlight Through Windows/Moonbeam (Half Circle desk) Spot pos=(-17.05, 7.24, -29.63) I=1700 R=39 shadows=Soft tier=2 mode=Realtime loose, nearest BegLamp R41 17.74 m
+- == LIGHTING ==/Sky Town Glow/Island 01/Town Glow Point pos=(-157.90, 30.38, 431.53) I=588.9 R=58.9 shadows=None tier=2 mode=Realtime loose, nearest Lmap (5) 379.87 m
+- == LIGHTING ==/Sky Town Glow/Island 02/Town Glow Point pos=(-137.45, 17.98, 502.35) I=605.5 R=60.5 shadows=None tier=2 mode=Realtime loose, nearest WallLightHang (30) 442.08 m
+- == LIGHTING ==/Sky Town Glow/Island 03/Town Glow Point pos=(-454.71, 82.32, 19.26) I=526.3 R=52.6 shadows=None tier=2 mode=Realtime loose, nearest WallLight R0 399.11 m
+- == LIGHTING ==/Sky Town Glow/Island 04/Town Glow Point pos=(-186.95, 36.04, 432.53) I=580.3 R=58 shadows=None tier=2 mode=Realtime loose, nearest Lmap (5) 390.98 m
+- == LIGHTING ==/Sky Town Glow/Island 05/Town Glow Point pos=(352.81, -8.36, -335.67) I=749.5 R=74.9 shadows=None tier=2 mode=Realtime loose, nearest WallLightHang (35) 458.19 m
+- == LIGHTING ==/Sky Town Glow/Island 06/Town Glow Point pos=(148.55, -29.49, -350.13) I=557.9 R=55.8 shadows=None tier=2 mode=Realtime loose, nearest WallLightHang (35) 360.80 m
+- == LIGHTING ==/Sky Town Glow/Island 07/Town Glow Point pos=(-65.94, 42.78, -435.99) I=739.5 R=74 shadows=None tier=2 mode=Realtime loose, nearest WallLightHang (49) 417.19 m
+- == LIGHTING ==/Sky Town Glow/Island 08/Town Glow Point pos=(-255.89, -10.32, -500.21) I=673.5 R=67.3 shadows=None tier=2 mode=Realtime loose, nearest WallLight R23 531.25 m
+- == LIGHTING ==/Sky Town Glow/Island 09/Town Glow Point pos=(-668.29, 51.68, -229.88) I=902.4 R=90.2 shadows=None tier=2 mode=Realtime loose, nearest WallLightHang (59) 662.75 m
+- == LIGHTING ==/Sky Town Glow/Island 10/Town Glow Point pos=(-735.61, 117.04, 151.61) I=851.4 R=85.1 shadows=None tier=2 mode=Realtime loose, nearest WallLight R0 691.94 m
+- == LIGHTING ==/Sky Town Glow/Island 11/Town Glow Point pos=(-715.22, 6.12, 323.29) I=883 R=88.3 shadows=None tier=2 mode=Realtime loose, nearest WallLight R0 719.84 m
+- == LIGHTING ==/Sky Town Glow/Island 12/Town Glow Point pos=(-329.18, 61.58, 517.36) I=775.8 R=77.6 shadows=None tier=2 mode=Realtime loose, nearest Lmap (5) 533.62 m
+- == LIGHTING ==/Moonlight (sky world only) Directional pos=(0.00, 0.00, 0.00) I=0.8 R=10 shadows=None tier=2 mode=Realtime loose, nearest BegLamp R41 18.81 m
+- == LIGHTING ==/Lamps/FLOOR 1 · below 6 m/Lamps/Chandeliers & Pendants/Chandelier/Bulb Light 1 Spot pos=(-18.29, 4.41, -9.30) I=26 R=18 shadows=Soft tier=2 mode=Baked in lamp Chandelier
+- == LIGHTING ==/Lamps/FLOOR 1 · below 6 m/Lamps/Chandeliers & Pendants/Chandelier/Bulb Light 2 Spot pos=(-18.13, 4.23, -8.91) I=26 R=18 shadows=Soft tier=2 mode=Baked in lamp Chandelier
+- == LIGHTING ==/Lamps/FLOOR 1 · below 6 m/Lamps/Chandeliers & Pendants/Chandelier/Bulb Light 3 Spot pos=(-17.74, 4.41, -8.75) I=26 R=18 shadows=Soft tier=2 mode=Baked in lamp Chandelier
+- == LIGHTING ==/Lamps/FLOOR 1 · below 6 m/Lamps/Chandeliers & Pendants/Chandelier/Bulb Light 4 Spot pos=(-17.35, 4.23, -8.91) I=26 R=18 shadows=Soft tier=2 mode=Baked in lamp Chandelier
+- == LIGHTING ==/Lamps/FLOOR 1 · below 6 m/Lamps/Chandeliers & Pendants/Chandelier/Bulb Light 5 Spot pos=(-17.19, 4.41, -9.30) I=26 R=18 shadows=Soft tier=2 mode=Baked in lamp Chandelier
+- == LIGHTING ==/Lamps/FLOOR 1 · below 6 m/Lamps/Chandeliers & Pendants/Chandelier/Bulb Light 6 Spot pos=(-17.35, 4.23, -9.69) I=26 R=18 shadows=Soft tier=2 mode=Baked in lamp Chandelier
+- == LIGHTING ==/Lamps/FLOOR 1 · below 6 m/Lamps/Chandeliers & Pendants/Chandelier/Bulb Light 7 Spot pos=(-17.74, 4.41, -9.85) I=26 R=18 shadows=Soft tier=2 mode=Baked in lamp Chandelier
+- == LIGHTING ==/Lamps/FLOOR 1 · below 6 m/Lamps/Chandeliers & Pendants/Chandelier/Bulb Light 8 Spot pos=(-18.13, 4.23, -9.69) I=26 R=18 shadows=Soft tier=2 mode=Baked in lamp Chandelier
+- == LIGHTING ==/Lamps/FLOOR 1 · below 6 m/Lamps/Hanging Wall Lamps/WallLightHang (14)/Lamp Light Spot pos=(-23.85, 3.44, -8.95) I=27.7 R=10 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (14)
+- == LIGHTING ==/Lamps/FLOOR 1 · below 6 m/Lamps/Table & Standing Lamps/BegLamp R41/Lamp Light Spot pos=(-15.31, 2.05, -12.06) I=2.1 R=2.7 shadows=Soft tier=2 mode=Baked in lamp BegLamp R41
+- == LIGHTING ==/Lamps/FLOOR 1 · below 6 m/Lamps/Table & Standing Lamps/StandLmap/Lamp Light Spot pos=(-19.35, 1.64, -12.33) I=7.6 R=4.7 shadows=Soft tier=2 mode=Baked in lamp StandLmap
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Chandeliers & Pendants/Chandelier R20/Bulb Light 1 Spot pos=(-42.05, 11.86, 7.72) I=15.4 R=13.8 shadows=Soft tier=2 mode=Baked in lamp Chandelier R20
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Chandeliers & Pendants/Chandelier R20/Bulb Light 2 Spot pos=(-41.89, 11.68, 8.11) I=15.4 R=13.8 shadows=Soft tier=2 mode=Baked in lamp Chandelier R20
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Chandeliers & Pendants/Chandelier R20/Bulb Light 3 Spot pos=(-41.50, 11.86, 8.27) I=15.4 R=13.8 shadows=Soft tier=2 mode=Baked in lamp Chandelier R20
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Chandeliers & Pendants/Chandelier R20/Bulb Light 4 Spot pos=(-41.11, 11.68, 8.11) I=15.4 R=13.8 shadows=Soft tier=2 mode=Baked in lamp Chandelier R20
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Chandeliers & Pendants/Chandelier R20/Bulb Light 5 Spot pos=(-40.95, 11.86, 7.72) I=15.4 R=13.8 shadows=Soft tier=2 mode=Baked in lamp Chandelier R20
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Chandeliers & Pendants/Chandelier R20/Bulb Light 6 Spot pos=(-41.11, 11.68, 7.33) I=15.4 R=13.8 shadows=Soft tier=2 mode=Baked in lamp Chandelier R20
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Chandeliers & Pendants/Chandelier R20/Bulb Light 7 Spot pos=(-41.50, 11.86, 7.17) I=15.4 R=13.8 shadows=Soft tier=2 mode=Baked in lamp Chandelier R20
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Chandeliers & Pendants/Chandelier R20/Bulb Light 8 Spot pos=(-41.89, 11.68, 7.33) I=15.4 R=13.8 shadows=Soft tier=2 mode=Baked in lamp Chandelier R20
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Chandeliers & Pendants/Pendant R29/Bulb Light 1 Spot pos=(-29.55, 11.82, -9.00) I=39 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Pendant R29
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Chandeliers & Pendants/Pendant R29/Bulb Light 2 Spot pos=(-29.39, 11.65, -8.61) I=39 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Pendant R29
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Chandeliers & Pendants/Pendant R29/Bulb Light 3 Spot pos=(-29.00, 11.82, -8.45) I=39 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Pendant R29
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Chandeliers & Pendants/Pendant R29/Bulb Light 4 Spot pos=(-28.61, 11.65, -8.61) I=39 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Pendant R29
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Chandeliers & Pendants/Pendant R29/Bulb Light 5 Spot pos=(-28.45, 11.82, -9.00) I=39 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Pendant R29
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Chandeliers & Pendants/Pendant R29/Bulb Light 6 Spot pos=(-28.61, 11.65, -9.39) I=39 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Pendant R29
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Chandeliers & Pendants/Pendant R29/Bulb Light 7 Spot pos=(-29.00, 11.82, -9.55) I=39 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Pendant R29
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Chandeliers & Pendants/Pendant R29/Bulb Light 8 Spot pos=(-29.39, 11.65, -9.39) I=39 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Pendant R29
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Hanging Wall Lamps/WallLightHang (2)/Lamp Light Spot pos=(-42.83, 11.64, -2.87) I=73 R=14.4 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (2)
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Hanging Wall Lamps/WallLightHang (3)/Lamp Light Spot pos=(-42.82, 11.64, -8.55) I=61.1 R=13.2 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (3)
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Hanging Wall Lamps/WallLightHang (12)/Lamp Light Spot pos=(-37.14, 10.89, -8.17) I=48.8 R=11.8 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (12)
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Hanging Wall Lamps/WallLightHang (13)/Lamp Light Spot pos=(-37.14, 10.89, -11.87) I=63.2 R=13.4 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (13)
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Hanging Wall Lamps/WallLightHang (22)/Lamp Light Spot pos=(-38.77, 10.98, 0.11) I=54.8 R=12.5 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (22)
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Hanging Wall Lamps/WallLightHang (23)/Lamp Light Spot pos=(-38.77, 10.98, 1.26) I=63.7 R=13.5 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (23)
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Hanging Wall Lamps/WallLightHang (24)/Lamp Light Spot pos=(-46.20, 10.98, 2.96) I=37.6 R=10.4 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (24)
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Hanging Wall Lamps/WallLightHang (25)/Lamp Light Spot pos=(-38.77, 10.98, 14.37) I=52.7 R=12.3 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (25)
+- == LIGHTING ==/Lamps/FLOOR 2 · 6-13 m/Lamps/Hanging Wall Lamps/WallLightHang (26)/Lamp Light Spot pos=(-43.03, 10.98, 14.37) I=40.9 R=10.8 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (26)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier/Bulb Light 1 Spot pos=(18.27, 19.49, 18.79) I=10.5 R=12.2 shadows=Soft tier=2 mode=Baked in lamp Chandelier
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier/Bulb Light 2 Spot pos=(18.43, 19.31, 19.17) I=10.5 R=12.2 shadows=Soft tier=2 mode=Baked in lamp Chandelier
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier/Bulb Light 3 Spot pos=(18.81, 19.49, 19.33) I=10.5 R=12.2 shadows=Soft tier=2 mode=Baked in lamp Chandelier
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier/Bulb Light 4 Spot pos=(19.20, 19.31, 19.17) I=10.5 R=12.2 shadows=Soft tier=2 mode=Baked in lamp Chandelier
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier/Bulb Light 5 Spot pos=(19.36, 19.49, 18.79) I=10.5 R=12.2 shadows=Soft tier=2 mode=Baked in lamp Chandelier
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier/Bulb Light 6 Spot pos=(19.20, 19.31, 18.40) I=10.5 R=12.2 shadows=Soft tier=2 mode=Baked in lamp Chandelier
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier/Bulb Light 7 Spot pos=(18.81, 19.49, 18.24) I=10.5 R=12.2 shadows=Soft tier=2 mode=Baked in lamp Chandelier
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier/Bulb Light 8 Spot pos=(18.43, 19.31, 18.40) I=10.5 R=12.2 shadows=Soft tier=2 mode=Baked in lamp Chandelier
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier (1)/Bulb Light 1 Spot pos=(-19.91, 19.49, 39.19) I=42.1 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Chandelier (1)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier (1)/Bulb Light 2 Spot pos=(-19.75, 19.31, 39.58) I=42.1 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Chandelier (1)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier (1)/Bulb Light 3 Spot pos=(-19.36, 19.49, 39.74) I=42.1 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Chandelier (1)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier (1)/Bulb Light 4 Spot pos=(-18.97, 19.31, 39.58) I=42.1 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Chandelier (1)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier (1)/Bulb Light 5 Spot pos=(-18.81, 19.49, 39.19) I=42.1 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Chandelier (1)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier (1)/Bulb Light 6 Spot pos=(-18.97, 19.31, 38.80) I=42.1 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Chandelier (1)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier (1)/Bulb Light 7 Spot pos=(-19.36, 19.49, 38.64) I=42.1 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Chandelier (1)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier (1)/Bulb Light 8 Spot pos=(-19.75, 19.31, 38.80) I=42.1 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Chandelier (1)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R15/Bulb Light 1 Spot pos=(-39.98, 15.68, 36.81) I=13.6 R=12.3 shadows=Soft tier=2 mode=Baked in lamp Chandelier R15
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R15/Bulb Light 2 Spot pos=(-39.60, 15.50, 36.65) I=13.6 R=12.3 shadows=Soft tier=2 mode=Baked in lamp Chandelier R15
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R15/Bulb Light 3 Spot pos=(-39.43, 15.68, 36.26) I=13.6 R=12.3 shadows=Soft tier=2 mode=Baked in lamp Chandelier R15
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R15/Bulb Light 4 Spot pos=(-39.60, 15.50, 35.87) I=13.6 R=12.3 shadows=Soft tier=2 mode=Baked in lamp Chandelier R15
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R15/Bulb Light 5 Spot pos=(-39.98, 15.68, 35.71) I=13.6 R=12.3 shadows=Soft tier=2 mode=Baked in lamp Chandelier R15
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R15/Bulb Light 6 Spot pos=(-40.37, 15.50, 35.87) I=13.6 R=12.3 shadows=Soft tier=2 mode=Baked in lamp Chandelier R15
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R15/Bulb Light 7 Spot pos=(-40.53, 15.68, 36.26) I=13.6 R=12.3 shadows=Soft tier=2 mode=Baked in lamp Chandelier R15
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R15/Bulb Light 8 Spot pos=(-40.37, 15.50, 36.65) I=13.6 R=12.3 shadows=Soft tier=2 mode=Baked in lamp Chandelier R15
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R48/Bulb Light 1 Spot pos=(-6.57, 19.49, 35.88) I=28.8 R=18 shadows=Soft tier=2 mode=Baked in lamp Chandelier R48
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R48/Bulb Light 2 Spot pos=(-6.18, 19.31, 35.72) I=28.8 R=18 shadows=Soft tier=2 mode=Baked in lamp Chandelier R48
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R48/Bulb Light 3 Spot pos=(-6.02, 19.49, 35.34) I=28.8 R=18 shadows=Soft tier=2 mode=Baked in lamp Chandelier R48
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R48/Bulb Light 4 Spot pos=(-6.18, 19.31, 34.95) I=28.8 R=18 shadows=Soft tier=2 mode=Baked in lamp Chandelier R48
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R48/Bulb Light 5 Spot pos=(-6.57, 19.49, 34.79) I=28.8 R=18 shadows=Soft tier=2 mode=Baked in lamp Chandelier R48
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R48/Bulb Light 6 Spot pos=(-6.96, 19.31, 34.95) I=28.8 R=18 shadows=Soft tier=2 mode=Baked in lamp Chandelier R48
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R48/Bulb Light 7 Spot pos=(-7.12, 19.49, 35.34) I=28.8 R=18 shadows=Soft tier=2 mode=Baked in lamp Chandelier R48
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R48/Bulb Light 8 Spot pos=(-6.96, 19.31, 35.72) I=28.8 R=18 shadows=Soft tier=2 mode=Baked in lamp Chandelier R48
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R52/Bulb Light 1 Spot pos=(5.50, 19.49, -8.95) I=14.8 R=13.8 shadows=Soft tier=2 mode=Baked in lamp Chandelier R52
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R52/Bulb Light 2 Spot pos=(5.89, 19.31, -9.11) I=14.8 R=13.8 shadows=Soft tier=2 mode=Baked in lamp Chandelier R52
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R52/Bulb Light 3 Spot pos=(6.05, 19.49, -9.50) I=14.8 R=13.8 shadows=Soft tier=2 mode=Baked in lamp Chandelier R52
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R52/Bulb Light 4 Spot pos=(5.89, 19.31, -9.89) I=14.8 R=13.8 shadows=Soft tier=2 mode=Baked in lamp Chandelier R52
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R52/Bulb Light 5 Spot pos=(5.50, 19.49, -10.05) I=14.8 R=13.8 shadows=Soft tier=2 mode=Baked in lamp Chandelier R52
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R52/Bulb Light 6 Spot pos=(5.11, 19.31, -9.89) I=14.8 R=13.8 shadows=Soft tier=2 mode=Baked in lamp Chandelier R52
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R52/Bulb Light 7 Spot pos=(4.95, 19.49, -9.50) I=14.8 R=13.8 shadows=Soft tier=2 mode=Baked in lamp Chandelier R52
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R52/Bulb Light 8 Spot pos=(5.11, 19.31, -9.11) I=14.8 R=13.8 shadows=Soft tier=2 mode=Baked in lamp Chandelier R52
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R53/Bulb Light 1 Spot pos=(5.50, 19.49, 35.80) I=7.6 R=18 shadows=Soft tier=2 mode=Baked in lamp Chandelier R53
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R53/Bulb Light 2 Spot pos=(5.89, 19.31, 35.64) I=7.6 R=18 shadows=Soft tier=2 mode=Baked in lamp Chandelier R53
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R53/Bulb Light 3 Spot pos=(6.05, 19.49, 35.25) I=7.6 R=18 shadows=Soft tier=2 mode=Baked in lamp Chandelier R53
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R53/Bulb Light 4 Spot pos=(5.89, 19.31, 34.86) I=7.6 R=18 shadows=Soft tier=2 mode=Baked in lamp Chandelier R53
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R53/Bulb Light 5 Spot pos=(5.50, 19.49, 34.70) I=7.6 R=18 shadows=Soft tier=2 mode=Baked in lamp Chandelier R53
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R53/Bulb Light 6 Spot pos=(5.11, 19.31, 34.86) I=7.6 R=18 shadows=Soft tier=2 mode=Baked in lamp Chandelier R53
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R53/Bulb Light 7 Spot pos=(4.95, 19.49, 35.25) I=7.6 R=18 shadows=Soft tier=2 mode=Baked in lamp Chandelier R53
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R53/Bulb Light 8 Spot pos=(5.11, 19.31, 35.64) I=7.6 R=18 shadows=Soft tier=2 mode=Baked in lamp Chandelier R53
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R59/Bulb Light 1 Spot pos=(18.50, 19.49, 4.05) I=14.1 R=13.5 shadows=Soft tier=2 mode=Baked in lamp Chandelier R59
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R59/Bulb Light 2 Spot pos=(18.89, 19.31, 3.89) I=14.1 R=13.5 shadows=Soft tier=2 mode=Baked in lamp Chandelier R59
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R59/Bulb Light 3 Spot pos=(19.05, 19.49, 3.50) I=14.1 R=13.5 shadows=Soft tier=2 mode=Baked in lamp Chandelier R59
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R59/Bulb Light 4 Spot pos=(18.89, 19.31, 3.11) I=14.1 R=13.5 shadows=Soft tier=2 mode=Baked in lamp Chandelier R59
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R59/Bulb Light 5 Spot pos=(18.50, 19.49, 2.95) I=14.1 R=13.5 shadows=Soft tier=2 mode=Baked in lamp Chandelier R59
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R59/Bulb Light 6 Spot pos=(18.11, 19.31, 3.11) I=14.1 R=13.5 shadows=Soft tier=2 mode=Baked in lamp Chandelier R59
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R59/Bulb Light 7 Spot pos=(17.95, 19.49, 3.50) I=14.1 R=13.5 shadows=Soft tier=2 mode=Baked in lamp Chandelier R59
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Chandelier R59/Bulb Light 8 Spot pos=(18.11, 19.31, 3.89) I=14.1 R=13.5 shadows=Soft tier=2 mode=Baked in lamp Chandelier R59
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Pendant R10/Bulb Light 1 Spot pos=(-41.55, 15.69, 22.00) I=39 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Pendant R10
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Pendant R10/Bulb Light 2 Spot pos=(-41.39, 15.51, 22.39) I=39 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Pendant R10
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Pendant R10/Bulb Light 3 Spot pos=(-41.00, 15.69, 22.55) I=39 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Pendant R10
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Pendant R10/Bulb Light 4 Spot pos=(-40.61, 15.51, 22.39) I=39 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Pendant R10
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Pendant R10/Bulb Light 5 Spot pos=(-40.45, 15.69, 22.00) I=39 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Pendant R10
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Pendant R10/Bulb Light 6 Spot pos=(-40.61, 15.51, 21.61) I=39 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Pendant R10
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Pendant R10/Bulb Light 7 Spot pos=(-41.00, 15.69, 21.45) I=39 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Pendant R10
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Chandeliers & Pendants/Pendant R10/Bulb Light 8 Spot pos=(-41.39, 15.51, 21.61) I=39 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Pendant R10
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Wall Lamps/WallLight R47/Lamp Light Spot pos=(-13.24, 19.14, -7.52) I=64.9 R=13.6 shadows=Soft tier=2 mode=Baked in lamp WallLight R47
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Wall Lamps/WallLight R47/Lamp Light Spot pos=(-13.24, 19.14, -13.52) I=84 R=15.7 shadows=Soft tier=2 mode=Baked in lamp WallLight R47
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Wall Lamps/WallLight R47/Lamp Light Spot pos=(-10.52, 19.14, -3.73) I=80.1 R=15.1 shadows=Soft tier=2 mode=Baked in lamp WallLight R47
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Wall Lamps/WallLight R47/Lamp Light Spot pos=(-2.52, 19.14, -3.74) I=101.9 R=17.2 shadows=Soft tier=2 mode=Baked in lamp WallLight R47
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Wall Lamps/WallLight R59/Lamp Light Spot pos=(12.64, 18.34, 0.48) I=68.4 R=14 shadows=Soft tier=2 mode=Baked in lamp WallLight R59
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Wall Lamps/WallLight R61/Lamp Light Spot pos=(22.48, 18.34, 28.88) I=73.2 R=14.5 shadows=Soft tier=2 mode=Baked in lamp WallLight R61
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang/Lamp Light Spot pos=(-44.30, 14.60, 29.52) I=66.3 R=13.8 shadows=Soft tier=2 mode=Baked in lamp WallLightHang
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang/Lamp Light Spot pos=(-12.73, 18.63, 35.53) I=52.2 R=12.2 shadows=Soft tier=2 mode=Baked in lamp WallLightHang
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang/Lamp Light Spot pos=(24.68, 18.53, 14.73) I=24.6 R=8.4 shadows=Soft tier=2 mode=Baked in lamp WallLightHang
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (1)/Lamp Light Spot pos=(-37.27, 14.60, 29.52) I=70.5 R=14.2 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (1)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (1)/Lamp Light Spot pos=(-1.04, 18.63, 37.07) I=42.2 R=11 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (1)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (1)/Lamp Light Spot pos=(24.73, 18.53, 23.88) I=20.4 R=8.1 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (1)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (2)/Lamp Light Spot pos=(-6.56, 18.51, 42.73) I=49.1 R=11.8 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (2)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (3)/Lamp Light Spot pos=(5.82, 18.87, 29.57) I=3.4 R=3.1 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (3)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (3)/Lamp Light Spot pos=(17.50, 18.93, 40.55) I=33.5 R=9.8 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (3)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (4)/Lamp Light Spot pos=(6.03, 18.87, 42.69) I=5.5 R=4 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (4)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (4)/Lamp Light Spot pos=(17.50, 18.93, 34.95) I=24.7 R=8.4 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (4)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (5)/Lamp Light Spot pos=(-26.19, 15.04, 37.39) I=81.5 R=15.3 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (5)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (6)/Lamp Light Spot pos=(-25.03, 14.64, 37.32) I=44.1 R=11.2 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (6)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (7)/Lamp Light Spot pos=(-13.90, 18.51, 37.23) I=30.1 R=9.3 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (7)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (8)/Lamp Light Spot pos=(11.81, 18.87, 34.28) I=3.1 R=3 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (8)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (9)/Lamp Light Spot pos=(0.09, 18.87, 37.11) I=24.4 R=10 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (9)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (10)/Lamp Light Spot pos=(-42.81, 14.60, 28.39) I=49.6 R=12.4 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (10)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (11)/Lamp Light Spot pos=(-38.78, 14.60, 28.39) I=47.5 R=12.1 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (11)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (15)/Lamp Light Spot pos=(-34.66, 14.60, 37.29) I=33.4 R=9.8 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (15)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (16)/Lamp Light Spot pos=(-13.90, 18.51, 40.98) I=42 R=12.4 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (16)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (17)/Lamp Light Spot pos=(24.31, 18.53, -2.81) I=35.2 R=10.1 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (17)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (18)/Lamp Light Spot pos=(21.56, 18.53, -8.53) I=50.6 R=12 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (18)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (19)/Lamp Light Spot pos=(16.81, 18.53, -8.54) I=36 R=10.2 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (19)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (20)/Lamp Light Spot pos=(16.81, 18.53, -4.17) I=36.9 R=10.3 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (20)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (21)/Lamp Light Spot pos=(11.86, 18.53, -13.42) I=36 R=10.1 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (21)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (27)/Lamp Light Spot pos=(-26.19, 15.04, 41.02) I=49.6 R=11.9 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (27)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (28)/Lamp Light Spot pos=(11.81, 18.87, 42.22) I=25.4 R=8.5 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (28)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (29)/Lamp Light Spot pos=(11.81, 18.87, 38.57) I=27.1 R=8.8 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (29)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (30)/Lamp Light Spot pos=(17.09, 18.93, 29.58) I=24.7 R=8.4 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (30)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (31)/Lamp Light Spot pos=(13.51, 18.93, 29.58) I=23.3 R=8.2 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (31)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (32)/Lamp Light Spot pos=(24.18, 18.79, 11.35) I=25.2 R=8.6 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (32)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (33)/Lamp Light Spot pos=(20.77, 18.79, 11.35) I=26.6 R=8.7 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (33)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (34)/Lamp Light Spot pos=(24.70, 18.53, 0.91) I=34.9 R=10 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (34)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (35)/Lamp Light Spot pos=(24.70, 18.53, 6.21) I=46.4 R=11.5 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (35)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (36)/Lamp Light Spot pos=(0.04, 18.53, -13.16) I=54.1 R=12.4 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (36)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (37)/Lamp Light Spot pos=(0.04, 18.53, -16.74) I=56.3 R=12.7 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (37)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (38)/Lamp Light Spot pos=(-1.10, 18.53, -13.16) I=39.8 R=10.7 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (38)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Hanging Wall Lamps/WallLightHang (39)/Lamp Light Spot pos=(-1.10, 18.53, -16.74) I=49 R=11.8 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (39)
+- == LIGHTING ==/Lamps/FLOOR 3 · 13-20 m/Lamps/Table & Standing Lamps/BegLamp/Lamp Light Spot pos=(-12.35, 17.39, 32.44) I=9.9 R=5.3 shadows=Soft tier=2 mode=Baked in lamp BegLamp
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Chandeliers & Pendants/Pendant R47/Bulb Light 1 Spot pos=(-7.55, 25.50, -11.00) I=40.7 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Pendant R47
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Chandeliers & Pendants/Pendant R47/Bulb Light 2 Spot pos=(-7.39, 25.32, -10.61) I=40.7 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Pendant R47
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Chandeliers & Pendants/Pendant R47/Bulb Light 3 Spot pos=(-7.00, 25.50, -10.45) I=40.7 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Pendant R47
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Chandeliers & Pendants/Pendant R47/Bulb Light 4 Spot pos=(-6.61, 25.32, -10.61) I=40.7 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Pendant R47
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Chandeliers & Pendants/Pendant R47/Bulb Light 5 Spot pos=(-6.45, 25.50, -11.00) I=40.7 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Pendant R47
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Chandeliers & Pendants/Pendant R47/Bulb Light 6 Spot pos=(-6.61, 25.32, -11.39) I=40.7 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Pendant R47
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Chandeliers & Pendants/Pendant R47/Bulb Light 7 Spot pos=(-7.00, 25.50, -11.55) I=40.7 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Pendant R47
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Chandeliers & Pendants/Pendant R47/Bulb Light 8 Spot pos=(-7.39, 25.32, -11.39) I=40.7 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Pendant R47
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/Door Cue R18/Lamp Light Spot pos=(-38.25, 25.66, -3.97) I=139 R=19.9 shadows=Soft tier=2 mode=Baked in lamp Door Cue R18
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/Door Cue R18 (1)/Lamp Light Spot pos=(-38.07, 25.83, 10.75) I=193.8 R=23.5 shadows=Soft tier=2 mode=Baked in lamp Door Cue R18 (1)
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/Door Cue R18 (2)/Lamp Light Spot pos=(-42.89, 24.29, 17.23) I=54.3 R=13 shadows=Soft tier=2 mode=Baked in lamp Door Cue R18 (2)
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/Door Cue R18 (3)/Lamp Light Spot pos=(-38.24, 25.66, -3.37) I=164 R=21.6 shadows=Soft tier=2 mode=Baked in lamp Door Cue R18 (3)
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/Door Cue R18 (4)/Lamp Light Spot pos=(-46.96, 24.29, 17.23) I=73.4 R=14.5 shadows=Soft tier=2 mode=Baked in lamp Door Cue R18 (4)
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/Door Cue R18 (5)/Lamp Light Spot pos=(-38.07, 25.83, 10.20) I=100.1 R=17.4 shadows=Soft tier=2 mode=Baked in lamp Door Cue R18 (5)
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/WallLight (fill)/Lamp Light Spot pos=(-32.52, 24.33, -12.66) I=44.9 R=11.3 shadows=Soft tier=2 mode=Baked in lamp WallLight (fill)
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/WallLight (fill)/Lamp Light Spot pos=(-46.09, 25.97, -0.87) I=125.6 R=19 shadows=Soft tier=2 mode=Baked in lamp WallLight (fill)
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/WallLight (fill) (1)/Lamp Light Spot pos=(-46.07, 25.97, 3.61) I=104.1 R=17.2 shadows=Soft tier=2 mode=Baked in lamp WallLight (fill) (1)
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/WallLight (fill) (2)/Lamp Light Spot pos=(-45.99, 25.97, 8.22) I=99.9 R=16.9 shadows=Soft tier=2 mode=Baked in lamp WallLight (fill) (2)
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/WallLight R18/Lamp Light Spot pos=(-35.74, 24.33, 0.02) I=46.9 R=11.6 shadows=Soft tier=2 mode=Baked in lamp WallLight R18
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/WallLight R18/Lamp Light Spot pos=(-35.62, 24.33, 6.84) I=63.7 R=13.5 shadows=Soft tier=2 mode=Baked in lamp WallLight R18
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/WallLight R23/Lamp Light Spot pos=(-40.76, 24.33, -7.52) I=43.6 R=11.2 shadows=Soft tier=2 mode=Baked in lamp WallLight R23
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/WallLight R23/Lamp Light Spot pos=(-36.08, 24.33, -17.57) I=87.8 R=15.8 shadows=Soft tier=2 mode=Baked in lamp WallLight R23
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/WallLight R23/Lamp Light Spot pos=(-35.76, 24.33, -6.79) I=30.7 R=9.4 shadows=Soft tier=2 mode=Baked in lamp WallLight R23
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/WallLight R23 (1)/Lamp Light Spot pos=(-30.05, 25.68, -15.21) I=59.9 R=14.4 shadows=Soft tier=2 mode=Baked in lamp WallLight R23 (1)
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Wall Lamps/WallLight R23 (1)/Lamp Light Spot pos=(-35.76, 24.33, -10.84) I=48.9 R=11.9 shadows=Soft tier=2 mode=Baked in lamp WallLight R23 (1)
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Hanging Wall Lamps/WallLightHang (19)/Lamp Light Spot pos=(-17.99, 24.41, -12.88) I=41.5 R=10.9 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (19)
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Hanging Wall Lamps/WallLightHang (20)/Lamp Light Spot pos=(-21.33, 24.86, -4.11) I=49.8 R=12 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (20)
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Hanging Wall Lamps/WallLightHang (21)/Lamp Light Spot pos=(-26.65, 24.86, -4.11) I=53.5 R=12.4 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (21)
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Hanging Wall Lamps/WallLightHang (22)/Lamp Light Spot pos=(-29.20, 24.86, -13.31) I=49.5 R=12 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (22)
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Hanging Wall Lamps/WallLightHang (23)/Lamp Light Spot pos=(-25.04, 24.86, -17.19) I=65.6 R=13.7 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (23)
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Hanging Wall Lamps/WallLightHang (24)/Lamp Light Spot pos=(-22.64, 24.86, -17.19) I=73.2 R=14.5 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (24)
+- == LIGHTING ==/Lamps/FLOOR 4 · 20-28 m/Lamps/Hanging Wall Lamps/WallLightHang (25)/Lamp Light Spot pos=(-23.25, 24.86, -9.88) I=47.1 R=11.6 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (25)
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/Door Cue R18 (4)/Lamp Light Spot pos=(-42.23, 29.68, 35.96) I=118.5 R=18.4 shadows=Soft tier=2 mode=Baked in lamp Door Cue R18 (4)
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/Door Cue R33/Lamp Light Spot pos=(-18.41, 29.80, 41.54) I=191.5 R=23.4 shadows=Soft tier=2 mode=Baked in lamp Door Cue R33
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/Door Cue R33 (2)/Lamp Light Spot pos=(-27.53, 30.35, 53.85) I=49.1 R=11.8 shadows=Soft tier=2 mode=Baked in lamp Door Cue R33 (2)
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/Door Cue R33 (3)/Lamp Light Spot pos=(-32.29, 29.80, 46.77) I=212.5 R=24.6 shadows=Soft tier=2 mode=Baked in lamp Door Cue R33 (3)
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/Door Cue R33 (4)/Lamp Light Spot pos=(-32.29, 29.11, 51.34) I=124.1 R=18.8 shadows=Soft tier=2 mode=Baked in lamp Door Cue R33 (4)
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/Door Cue R33 (7)/Lamp Light Spot pos=(-23.90, 30.35, 53.85) I=29.7 R=9.2 shadows=Soft tier=2 mode=Baked in lamp Door Cue R33 (7)
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/Door Cue R33 (8)/Lamp Light Spot pos=(-20.70, 30.35, 53.85) I=81 R=15.2 shadows=Soft tier=2 mode=Baked in lamp Door Cue R33 (8)
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/Door Cue R33 (9)/Lamp Light Spot pos=(-20.00, 30.35, 46.94) I=129.6 R=19.4 shadows=Soft tier=2 mode=Baked in lamp Door Cue R33 (9)
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/Door Cue R50/Lamp Light Spot pos=(4.38, 34.09, 41.53) I=9.9 R=5.3 shadows=Soft tier=2 mode=Baked in lamp Door Cue R50
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/Door Cue R50 (1)/Lamp Light Spot pos=(-1.72, 33.36, 39.12) I=17.9 R=7.1 shadows=Soft tier=2 mode=Baked in lamp Door Cue R50 (1)
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/Door Cue R50 (2)/Lamp Light Spot pos=(-5.84, 33.36, 39.12) I=13.7 R=6.3 shadows=Soft tier=2 mode=Baked in lamp Door Cue R50 (2)
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/Door Cue R50 (3)/Lamp Light Spot pos=(4.37, 33.36, 47.62) I=17.9 R=7.1 shadows=Soft tier=2 mode=Baked in lamp Door Cue R50 (3)
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/Door Cue R50 (4)/Lamp Light Spot pos=(4.37, 33.36, 51.72) I=17.9 R=7.1 shadows=Soft tier=2 mode=Baked in lamp Door Cue R50 (4)
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/Upper Door Cue R45/Lamp Light Spot pos=(-7.64, 34.04, 48.07) I=47.8 R=14.7 shadows=Soft tier=2 mode=Baked in lamp Upper Door Cue R45
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight (fill)/Lamp Light Spot pos=(-35.94, 28.36, 44.31) I=52.2 R=12.2 shadows=Soft tier=2 mode=Baked in lamp WallLight (fill)
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight (fill)/Lamp Light Spot pos=(8.55, 33.46, 53.16) I=79.6 R=15.2 shadows=Soft tier=2 mode=Baked in lamp WallLight (fill)
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight (fill)/Lamp Light Spot pos=(18.93, 35.71, 53.17) I=12.6 R=6.1 shadows=Soft tier=2 mode=Baked in lamp WallLight (fill)
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight (fill)/Lamp Light Spot pos=(-9.70, 29.15, 50.69) I=35.6 R=10.3 shadows=Soft tier=2 mode=Baked in lamp WallLight (fill)
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight (fill) (1)/Lamp Light Spot pos=(-32.83, 29.72, 46.63) I=119.4 R=18.5 shadows=Soft tier=2 mode=Baked in lamp WallLight (fill) (1)
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight (fill) (3)/Lamp Light Spot pos=(-15.47, 29.15, 50.69) I=37.6 R=10.8 shadows=Soft tier=2 mode=Baked in lamp WallLight (fill) (3)
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R13 (1)/Lamp Light Spot pos=(-9.69, 36.54, -10.90) I=26.1 R=8.6 shadows=Soft tier=2 mode=Baked in lamp WallLight R13 (1)
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R13 (2)/Lamp Light Spot pos=(-6.61, 36.54, -10.90) I=24.8 R=8.6 shadows=Soft tier=2 mode=Baked in lamp WallLight R13 (2)
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R13 (3)/Lamp Light Spot pos=(-7.90, 36.54, -18.44) I=27.4 R=8.8 shadows=Soft tier=2 mode=Baked in lamp WallLight R13 (3)
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R13 (5)/Lamp Light Spot pos=(6.38, 36.09, -10.86) I=2.2 R=2.6 shadows=Soft tier=2 mode=Baked in lamp WallLight R13 (5)
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R17/Lamp Light Spot pos=(-44.66, 28.36, 45.31) I=82.7 R=15.4 shadows=Soft tier=2 mode=Baked in lamp WallLight R17
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R17/Lamp Light Spot pos=(-44.66, 28.36, 39.83) I=93.6 R=16.4 shadows=Soft tier=2 mode=Baked in lamp WallLight R17
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R17/Lamp Light Spot pos=(-38.70, 28.36, 49.21) I=54 R=12.4 shadows=Soft tier=2 mode=Baked in lamp WallLight R17
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R45/Lamp Light Spot pos=(-15.91, 29.15, 39.12) I=78.7 R=15 shadows=Soft tier=2 mode=Baked in lamp WallLight R45
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R45/Lamp Light Spot pos=(-9.13, 29.15, 39.13) I=106.8 R=17.7 shadows=Soft tier=2 mode=Baked in lamp WallLight R45
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R45/Lamp Light Spot pos=(-17.81, 29.75, 41.66) I=167.9 R=21.9 shadows=Soft tier=2 mode=Baked in lamp WallLight R45
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R56/Lamp Light Spot pos=(8.52, 33.46, 39.12) I=56.3 R=12.8 shadows=Soft tier=2 mode=Baked in lamp WallLight R56
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R56/Lamp Light Spot pos=(12.74, 33.46, 39.12) I=83.3 R=15.6 shadows=Soft tier=2 mode=Baked in lamp WallLight R56
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R56/Lamp Light Spot pos=(4.97, 34.01, 41.50) I=84.9 R=15.6 shadows=Soft tier=2 mode=Baked in lamp WallLight R56
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R57/Lamp Light Spot pos=(4.84, 33.46, 44.86) I=69.4 R=14.2 shadows=Soft tier=2 mode=Baked in lamp WallLight R57
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R57 (1)/Lamp Light Spot pos=(4.84, 33.46, 48.99) I=74.7 R=14.6 shadows=Soft tier=2 mode=Baked in lamp WallLight R57 (1)
+- == LIGHTING ==/Lamps/FLOOR 5 · 28-37 m/Lamps/Wall Lamps/WallLight R69/Lamp Light Spot pos=(20.74, 35.80, 48.03) I=85 R=15.9 shadows=Soft tier=2 mode=Baked in lamp WallLight R69
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Chandelier R51/Bulb Light 1 Spot pos=(-1.05, 42.19, -14.64) I=11.9 R=12.2 shadows=Soft tier=2 mode=Baked in lamp Chandelier R51
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Chandelier R51/Bulb Light 2 Spot pos=(-0.67, 42.01, -14.80) I=11.9 R=12.2 shadows=Soft tier=2 mode=Baked in lamp Chandelier R51
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Chandelier R51/Bulb Light 3 Spot pos=(-0.50, 42.19, -15.19) I=11.9 R=12.2 shadows=Soft tier=2 mode=Baked in lamp Chandelier R51
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Chandelier R51/Bulb Light 4 Spot pos=(-0.67, 42.01, -15.58) I=11.9 R=12.2 shadows=Soft tier=2 mode=Baked in lamp Chandelier R51
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Chandelier R51/Bulb Light 5 Spot pos=(-1.05, 42.19, -15.74) I=11.9 R=12.2 shadows=Soft tier=2 mode=Baked in lamp Chandelier R51
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Chandelier R51/Bulb Light 6 Spot pos=(-1.44, 42.01, -15.58) I=11.9 R=12.2 shadows=Soft tier=2 mode=Baked in lamp Chandelier R51
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Chandelier R51/Bulb Light 7 Spot pos=(-1.60, 42.19, -15.19) I=11.9 R=12.2 shadows=Soft tier=2 mode=Baked in lamp Chandelier R51
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Chandelier R51/Bulb Light 8 Spot pos=(-1.44, 42.01, -14.80) I=11.9 R=12.2 shadows=Soft tier=2 mode=Baked in lamp Chandelier R51
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Chandelier R66/Bulb Light 1 Spot pos=(19.50, 38.39, 18.80) I=11.5 R=12 shadows=Soft tier=2 mode=Baked in lamp Chandelier R66
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Chandelier R66/Bulb Light 2 Spot pos=(19.89, 38.21, 18.64) I=11.5 R=12 shadows=Soft tier=2 mode=Baked in lamp Chandelier R66
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Chandelier R66/Bulb Light 3 Spot pos=(20.05, 38.39, 18.25) I=11.5 R=12 shadows=Soft tier=2 mode=Baked in lamp Chandelier R66
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Chandelier R66/Bulb Light 4 Spot pos=(19.89, 38.21, 17.86) I=11.5 R=12 shadows=Soft tier=2 mode=Baked in lamp Chandelier R66
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Chandelier R66/Bulb Light 5 Spot pos=(19.50, 38.39, 17.70) I=11.5 R=12 shadows=Soft tier=2 mode=Baked in lamp Chandelier R66
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Chandelier R66/Bulb Light 6 Spot pos=(19.11, 38.21, 17.86) I=11.5 R=12 shadows=Soft tier=2 mode=Baked in lamp Chandelier R66
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Chandelier R66/Bulb Light 7 Spot pos=(18.95, 38.39, 18.25) I=11.5 R=12 shadows=Soft tier=2 mode=Baked in lamp Chandelier R66
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Chandelier R66/Bulb Light 8 Spot pos=(19.11, 38.21, 18.64) I=11.5 R=12 shadows=Soft tier=2 mode=Baked in lamp Chandelier R66
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Dropped Chandelier R65/Bulb Light 1 Spot pos=(19.45, 40.73, 4.00) I=9.5 R=11.3 shadows=Soft tier=2 mode=Baked in lamp Dropped Chandelier R65
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Dropped Chandelier R65/Bulb Light 2 Spot pos=(19.61, 40.55, 4.39) I=9.5 R=11.3 shadows=Soft tier=2 mode=Baked in lamp Dropped Chandelier R65
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Dropped Chandelier R65/Bulb Light 3 Spot pos=(20.00, 40.73, 4.55) I=9.5 R=11.3 shadows=Soft tier=2 mode=Baked in lamp Dropped Chandelier R65
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Dropped Chandelier R65/Bulb Light 4 Spot pos=(20.39, 40.55, 4.39) I=9.5 R=11.3 shadows=Soft tier=2 mode=Baked in lamp Dropped Chandelier R65
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Dropped Chandelier R65/Bulb Light 5 Spot pos=(20.55, 40.73, 4.00) I=9.5 R=11.3 shadows=Soft tier=2 mode=Baked in lamp Dropped Chandelier R65
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Dropped Chandelier R65/Bulb Light 6 Spot pos=(20.39, 40.55, 3.61) I=9.5 R=11.3 shadows=Soft tier=2 mode=Baked in lamp Dropped Chandelier R65
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Dropped Chandelier R65/Bulb Light 7 Spot pos=(20.00, 40.73, 3.45) I=9.5 R=11.3 shadows=Soft tier=2 mode=Baked in lamp Dropped Chandelier R65
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Dropped Chandelier R65/Bulb Light 8 Spot pos=(19.61, 40.55, 3.61) I=9.5 R=11.3 shadows=Soft tier=2 mode=Baked in lamp Dropped Chandelier R65
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Pendant R54/Bulb Light 1 Spot pos=(7.95, 42.22, -14.69) I=10.2 R=11.3 shadows=Soft tier=2 mode=Baked in lamp Pendant R54
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Pendant R54/Bulb Light 2 Spot pos=(8.11, 42.04, -14.30) I=10.2 R=11.3 shadows=Soft tier=2 mode=Baked in lamp Pendant R54
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Pendant R54/Bulb Light 3 Spot pos=(8.50, 42.22, -14.14) I=10.2 R=11.3 shadows=Soft tier=2 mode=Baked in lamp Pendant R54
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Pendant R54/Bulb Light 4 Spot pos=(8.89, 42.04, -14.30) I=10.2 R=11.3 shadows=Soft tier=2 mode=Baked in lamp Pendant R54
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Pendant R54/Bulb Light 5 Spot pos=(9.05, 42.22, -14.69) I=10.2 R=11.3 shadows=Soft tier=2 mode=Baked in lamp Pendant R54
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Pendant R54/Bulb Light 6 Spot pos=(8.89, 42.04, -15.08) I=10.2 R=11.3 shadows=Soft tier=2 mode=Baked in lamp Pendant R54
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Pendant R54/Bulb Light 7 Spot pos=(8.50, 42.22, -15.24) I=10.2 R=11.3 shadows=Soft tier=2 mode=Baked in lamp Pendant R54
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Chandeliers & Pendants/Pendant R54/Bulb Light 8 Spot pos=(8.11, 42.04, -15.08) I=10.2 R=11.3 shadows=Soft tier=2 mode=Baked in lamp Pendant R54
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Wall Lamps/Door Cue R68/Lamp Light Spot pos=(18.66, 38.65, 28.55) I=92 R=16.3 shadows=Soft tier=2 mode=Baked in lamp Door Cue R68
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Wall Lamps/Door Cue R68 (1)/Lamp Light Spot pos=(18.66, 38.65, 38.59) I=105.6 R=17.4 shadows=Soft tier=2 mode=Baked in lamp Door Cue R68 (1)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Wall Lamps/WallLight (fill)/Lamp Light Spot pos=(18.84, 38.58, 39.12) I=117.3 R=18.3 shadows=Soft tier=2 mode=Baked in lamp WallLight (fill)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Wall Lamps/WallLight R13 (4)/Lamp Light Spot pos=(3.52, 37.15, -18.44) I=28.2 R=9 shadows=Soft tier=2 mode=Baked in lamp WallLight R13 (4)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Wall Lamps/WallLight R68/Lamp Light Spot pos=(16.23, 37.77, 31.17) I=41.2 R=10.8 shadows=Soft tier=2 mode=Baked in lamp WallLight R68
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Wall Lamps/WallLight R68 (1)/Lamp Light Spot pos=(16.23, 37.77, 35.35) I=43.4 R=11.1 shadows=Soft tier=2 mode=Baked in lamp WallLight R68 (1)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Wall Lamps/WallLight R70/Lamp Light Spot pos=(25.97, 38.10, 28.59) I=106.3 R=17.5 shadows=Soft tier=2 mode=Baked in lamp WallLight R70
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Wall Lamps/WallLight R70 (1)/Lamp Light Spot pos=(31.50, 38.10, 29.84) I=14.3 R=6.4 shadows=Soft tier=2 mode=Baked in lamp WallLight R70 (1)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Wall Lamps/WallLight R70 (2)/Lamp Light Spot pos=(27.51, 38.10, 38.60) I=113.7 R=18 shadows=Soft tier=2 mode=Baked in lamp WallLight R70 (2)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Wall Lamps/WallLight R70 (3)/Lamp Light Spot pos=(21.91, 38.10, 38.60) I=94.5 R=16.6 shadows=Soft tier=2 mode=Baked in lamp WallLight R70 (3)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (23)/Lamp Light Spot pos=(16.56, 37.76, 13.35) I=27.5 R=8.9 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (23)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (24)/Lamp Light Spot pos=(16.56, 37.76, 19.12) I=29.7 R=9.2 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (24)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (25)/Lamp Light Spot pos=(16.56, 37.76, 25.60) I=17.2 R=7.5 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (25)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (26)/Lamp Light Spot pos=(21.01, 37.76, 9.91) I=24 R=8.3 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (26)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (27)/Lamp Light Spot pos=(21.01, 37.76, 8.74) I=21.6 R=8.2 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (27)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (28)/Lamp Light Spot pos=(16.56, 37.76, 6.75) I=27.8 R=8.9 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (28)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (29)/Lamp Light Spot pos=(16.56, 37.76, 1.55) I=27.2 R=8.8 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (29)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (30)/Lamp Light Spot pos=(22.16, 37.76, -3.89) I=27.2 R=8.8 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (30)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (31)/Lamp Light Spot pos=(26.51, 37.76, -3.89) I=25.7 R=8.6 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (31)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (32)/Lamp Light Spot pos=(22.20, 37.76, -7.91) I=22.5 R=8 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (32)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (33)/Lamp Light Spot pos=(26.69, 37.76, -7.91) I=22.5 R=8 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (33)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (34)/Lamp Light Spot pos=(21.52, 37.76, -16.79) I=25.6 R=8.5 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (34)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (35)/Lamp Light Spot pos=(26.28, 37.76, -16.79) I=28.8 R=9.1 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (35)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (36)/Lamp Light Spot pos=(17.92, 37.76, -16.79) I=20.1 R=8.1 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (36)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (37)/Lamp Light Spot pos=(19.03, 37.76, -12.34) I=13.8 R=7.2 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (37)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (38)/Lamp Light Spot pos=(13.45, 37.76, -18.09) I=22.9 R=8.1 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (38)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (39)/Lamp Light Spot pos=(9.21, 37.76, -18.09) I=14 R=7.7 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (39)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (40)/Lamp Light Spot pos=(13.45, 37.76, -11.22) I=16 R=7.6 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (40)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (41)/Lamp Light Spot pos=(9.21, 37.76, -11.22) I=20.7 R=8.2 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (41)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (42)/Lamp Light Spot pos=(-15.26, 41.74, -12.03) I=43.1 R=11.1 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (42)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (43)/Lamp Light Spot pos=(-15.26, 41.74, -17.25) I=35.3 R=10 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (43)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (44)/Lamp Light Spot pos=(-16.50, 41.74, -17.25) I=22.5 R=8 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (44)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (45)/Lamp Light Spot pos=(-16.46, 41.74, -12.03) I=15 R=7.4 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (45)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (46)/Lamp Light Spot pos=(-19.42, 41.74, -8.86) I=21.6 R=8.2 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (46)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (47)/Lamp Light Spot pos=(-23.74, 41.74, -8.86) I=23.8 R=8.3 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (47)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (48)/Lamp Light Spot pos=(-19.42, 41.74, -20.32) I=24.1 R=8.3 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (48)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (49)/Lamp Light Spot pos=(-25.20, 41.74, -20.32) I=23.5 R=8.2 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (49)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (50)/Lamp Light Spot pos=(-27.63, 41.74, -8.93) I=26.3 R=8.7 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (50)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (51)/Lamp Light Spot pos=(-27.63, 41.74, -13.06) I=27.1 R=8.8 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (51)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (52)/Lamp Light Spot pos=(-27.63, 41.74, -17.43) I=25 R=8.5 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (52)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (54)/Lamp Light Spot pos=(-28.77, 41.74, -13.06) I=26.7 R=8.7 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (54)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (55)/Lamp Light Spot pos=(-28.77, 41.74, -8.99) I=26.9 R=8.8 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (55)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (56)/Lamp Light Spot pos=(-34.33, 41.74, -8.76) I=21.7 R=8 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (56)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (57)/Lamp Light Spot pos=(-34.33, 41.74, -13.34) I=21.7 R=8 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (57)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (58)/Lamp Light Spot pos=(-41.54, 41.74, -7.22) I=22.7 R=8.1 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (58)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (59)/Lamp Light Spot pos=(-41.54, 41.74, -13.08) I=28 R=8.9 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (59)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (60)/Lamp Light Spot pos=(-41.25, 41.74, -3.31) I=26.5 R=8.7 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (60)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (61)/Lamp Light Spot pos=(-37.40, 41.74, -3.31) I=25.3 R=8.5 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (61)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (62)/Lamp Light Spot pos=(-37.07, 41.74, -6.91) I=22.3 R=8 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (62)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (65)/Lamp Light Spot pos=(-41.25, 41.74, -2.18) I=34.7 R=10 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (65)
+- == LIGHTING ==/Lamps/FLOOR 6 · 37-43 m/Lamps/Hanging Wall Lamps/WallLightHang (66)/Lamp Light Spot pos=(-37.40, 41.74, -2.18) I=35.3 R=10.1 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (66)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Interactive Lamps/Lmap (2)/Point Light Point pos=(-44.44, 43.85, 11.60) I=6 R=4 shadows=None tier=2 mode=Realtime in lamp Lmap (2)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Interactive Lamps/WallLightHang/Lamp Light Spot pos=(-35.73, 44.19, 61.02) I=12 R=3 shadows=Soft tier=2 mode=Realtime in lamp WallLightHang
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Interactive Lamps/WallLightHang (1)/Lamp Light Spot pos=(-29.84, 47.40, 71.61) I=12 R=3 shadows=Soft tier=2 mode=Realtime in lamp WallLightHang (1)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Chandeliers & Pendants/Pendant R56 (1)/Bulb Light 1 Spot pos=(-39.99, 47.69, 2.13) I=20.3 R=11.3 shadows=Soft tier=2 mode=Baked in lamp Pendant R56 (1)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Chandeliers & Pendants/Pendant R56 (1)/Bulb Light 2 Spot pos=(-39.83, 47.51, 2.52) I=20.3 R=11.3 shadows=Soft tier=2 mode=Baked in lamp Pendant R56 (1)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Chandeliers & Pendants/Pendant R56 (1)/Bulb Light 3 Spot pos=(-39.45, 47.69, 2.68) I=20.3 R=11.3 shadows=Soft tier=2 mode=Baked in lamp Pendant R56 (1)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Chandeliers & Pendants/Pendant R56 (1)/Bulb Light 4 Spot pos=(-39.06, 47.51, 2.52) I=20.3 R=11.3 shadows=Soft tier=2 mode=Baked in lamp Pendant R56 (1)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Chandeliers & Pendants/Pendant R56 (1)/Bulb Light 5 Spot pos=(-38.90, 47.69, 2.13) I=20.3 R=11.3 shadows=Soft tier=2 mode=Baked in lamp Pendant R56 (1)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Chandeliers & Pendants/Pendant R56 (1)/Bulb Light 6 Spot pos=(-39.06, 47.51, 1.75) I=20.3 R=11.3 shadows=Soft tier=2 mode=Baked in lamp Pendant R56 (1)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Chandeliers & Pendants/Pendant R56 (1)/Bulb Light 7 Spot pos=(-39.45, 47.69, 1.59) I=20.3 R=11.3 shadows=Soft tier=2 mode=Baked in lamp Pendant R56 (1)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Chandeliers & Pendants/Pendant R56 (1)/Bulb Light 8 Spot pos=(-39.83, 47.51, 1.75) I=20.3 R=11.3 shadows=Soft tier=2 mode=Baked in lamp Pendant R56 (1)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Wall Lamps/WallLight R0/Lamp Light Spot pos=(-57.30, 46.55, 33.48) I=9 R=2.4 shadows=Soft tier=2 mode=Baked in lamp WallLight R0
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Wall Lamps/WallLight R0/Lamp Light Spot pos=(-55.48, 46.55, 30.69) I=9 R=2.4 shadows=Soft tier=2 mode=Baked in lamp WallLight R0
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (26)/Lamp Light Spot pos=(-7.39, 50.59, 62.56) I=48 R=11.7 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (26)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (27)/Lamp Light Spot pos=(-0.30, 50.59, 62.56) I=48 R=11.7 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (27)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (28)/Lamp Light Spot pos=(6.99, 50.59, 62.56) I=48 R=11.7 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (28)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (29)/Lamp Light Spot pos=(14.13, 50.59, 62.56) I=48 R=11.7 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (29)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (30)/Lamp Light Spot pos=(-7.39, 50.59, 80.53) I=48 R=11.7 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (30)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (31)/Lamp Light Spot pos=(-0.30, 50.59, 80.53) I=48 R=11.7 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (31)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (32)/Lamp Light Spot pos=(6.99, 50.59, 80.53) I=48 R=11.7 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (32)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (33)/Lamp Light Spot pos=(14.13, 50.59, 80.53) I=48 R=11.7 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (33)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (53)/Lamp Light Spot pos=(-28.55, 47.39, 58.58) I=14.4 R=7.2 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (53)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (63)/Lamp Light Spot pos=(-37.24, 47.25, 7.72) I=19.8 R=8.4 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (63)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (64)/Lamp Light Spot pos=(-41.27, 47.25, 7.72) I=18.5 R=8.3 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (64)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (67)/Lamp Light Spot pos=(-28.55, 47.39, 62.44) I=14.4 R=7.2 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (67)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (68)/Lamp Light Spot pos=(-25.46, 47.39, 58.41) I=18 R=8.1 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (68)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (69)/Lamp Light Spot pos=(-25.14, 47.39, 62.76) I=19.2 R=8.1 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (69)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (70)/Lamp Light Spot pos=(-21.12, 47.39, 58.41) I=25.1 R=8.5 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (70)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (71)/Lamp Light Spot pos=(-18.75, 47.39, 60.51) I=23.7 R=8.2 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (71)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (72)/Lamp Light Spot pos=(-18.75, 47.39, 64.01) I=21.6 R=8 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (72)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (73)/Lamp Light Spot pos=(-18.75, 47.39, 67.35) I=23.6 R=8.2 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (73)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (74)/Lamp Light Spot pos=(-23.00, 47.39, 66.63) I=22.9 R=8.1 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (74)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (75)/Lamp Light Spot pos=(-23.00, 47.39, 72.31) I=24 R=8.3 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (75)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (76)/Lamp Light Spot pos=(-16.90, 47.39, 69.40) I=21.8 R=8 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (76)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (78)/Lamp Light Spot pos=(-18.84, 47.39, 73.76) I=23.6 R=8.2 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (78)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (79)/Lamp Light Spot pos=(-13.19, 47.39, 73.48) I=23 R=8.1 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (79)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (80)/Lamp Light Spot pos=(-13.19, 47.39, 69.64) I=22.5 R=8 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (80)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (81)/Lamp Light Spot pos=(23.31, 48.66, 68.87) I=22.5 R=8 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (81)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (82)/Lamp Light Spot pos=(23.31, 48.66, 74.21) I=22.5 R=8 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (82)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (83)/Lamp Light Spot pos=(21.03, 48.66, 64.99) I=22.5 R=8 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (83)
+- == LIGHTING ==/Lamps/FLOOR 7 · 43 m and up/Lamps/Hanging Wall Lamps/WallLightHang (84)/Lamp Light Spot pos=(21.03, 48.66, 78.09) I=22.5 R=8 shadows=Soft tier=2 mode=Baked in lamp WallLightHang (84)
+- Lmap (2)/Point Light Point pos=(-44.44, 43.85, 11.60) I=35 R=5 shadows=None tier=2 mode=Realtime in lamp Lmap (2)
+- Lmap (3)/Point Light Point pos=(-43.03, 46.19, 39.65) I=35 R=5 shadows=None tier=2 mode=Realtime in lamp Lmap (3)
+- Lmap (4)/Point Light Point pos=(-36.40, 43.85, 64.98) I=35 R=5 shadows=None tier=2 mode=Realtime in lamp Lmap (4)
+- Lmap (5)/Point Light Point pos=(-35.29, 43.85, 71.89) I=35 R=5 shadows=None tier=2 mode=Realtime in lamp Lmap (5)
+
+Renderer: ForwardPlus  Sun: Moonlight
