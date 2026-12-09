@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using System.Collections;
 
@@ -9,15 +10,11 @@ namespace OutOfScale
         [Header("References")]
         public Camera playerCamera;
         public Transform shootPoint;
-        public LineRenderer laserLine;
+        public ParticleSystem laserParticles;
+        public Transform particleTarget;
 
         [Header("Settings")]
         public float range = 100f;
-
-        [Header("Sound (empty = default clip from Audio/Resources/Sfx)")]
-        public AudioClip startSound;
-        [Tooltip("Starts when startSound finishes and loops until the player lets go.")]
-        public AudioClip zoomLoop;
 
         [Header("Laser Materials")]
         public Material greenLaserMaterial;
@@ -35,16 +32,40 @@ namespace OutOfScale
         private bool isPlayingNoFeedback;
         private float noFeedbackTimer;
         private Vector3 gunStartRotation;
+        private float lastBlockedFeedbackTime;
+        private ParticleSystemRenderer laserRenderer;
+
+        [Header("Resize Block Check")]
+        public Transform playerTransform;
+        public float playerObjectCheckDistance = 3f;
+        public LayerMask resizeBlockLayers;
+
+        [System.Serializable]
+        public class GunMaterialTarget
+        {
+            public Renderer renderer;
+
+            public Material baseMaterial;
+            public Material targetMaterial;
+            public Material resizingMaterial;
+            public Material limitReachedMaterial;
+        }
+
+        [Header("Gun Material Feedback")]
+        public GunMaterialTarget[] materialTargets;
+
+        [Tooltip("Off = the glow swaps straight to each state's material (Adil's original). On = it eases between states (GlowFader, saved in GlowMats/Saved Teal Glow (Thanh)).")]
+        public bool smoothGlow = false;
+        [Tooltip("Smooth Glow only: how fast the glow eases to the next state. About 95% of the way in 3 / this many seconds.")]
+        public float glowFadeSpeed = 6f;
+
+        private readonly Dictionary<Renderer, GlowFader> glowFaders = new Dictionary<Renderer, GlowFader>();
+
 
         // Fired when the beam starts, stops or switches: 0 idle, 1 growing, 2 shrinking
         public event System.Action<int> BeamChanged;
-        // Set by PlayerAudio, which plays the gun's sounds through the AudioManager instead
-        public bool SilenceOwnSound { get; set; }
-
-        private SfxPlayer sfx;
         // 0 idle, 1 growing, 2 shrinking
         private int beamMode;
-        private float loopAt;
 
         private ResizableObject currentTarget;
 
@@ -55,16 +76,19 @@ namespace OutOfScale
         private bool shakeRunning;
         private float lastLimitFeedbackTime;
 
+        // Read by ObjectControlPrompt
+        public ResizableObject CurrentTarget => currentTarget;
+
         void Start()
         {
-            if (laserLine != null)
+            ObjectControlPrompt.Create(this);
+
+            if (laserParticles != null)
             {
-                laserLine.enabled = false;
+                laserRenderer = laserParticles.GetComponent<ParticleSystemRenderer>();
+                laserParticles.Stop();
             }
 
-            sfx = gameObject.AddComponent<SfxPlayer>();
-            if (startSound == null) startSound = SfxPlayer.Load("sizegun_shoot_start");
-            if (zoomLoop == null) zoomLoop = SfxPlayer.Load("sizegun_shoot_zoom_loop");
 
             if (gunVisual != null)
             {
@@ -87,16 +111,28 @@ namespace OutOfScale
                 if (!HasValidTarget())
                 {
                     TriggerNoFeedback();
+                    AudioManager.Play("gun_dry_fire");
                 }
             }
 
             if (currentTarget != null)
             {
+                bool playerAboveObject = IsPlayerAboveObject();
+
                 if (Mouse.current.leftButton.isPressed)
                 {
-                    currentTarget.Grow();
+                    if (playerAboveObject)
+                    {
+                        SetLaserMaterial(redLaserMaterial);
 
-                    HandleScaleLimitFeedback();
+                        TriggerResizeBlockedFeedback();
+                    }
+                    else
+                    {
+                        SetLaserMaterial(greenLaserMaterial);
+                        currentTarget.Grow();
+                        HandleScaleLimitFeedback();
+                    }
 
                     UpdateLaser();
                     usingLaser = true;
@@ -104,9 +140,19 @@ namespace OutOfScale
                 }
                 else if (Mouse.current.rightButton.isPressed)
                 {
-                    currentTarget.Shrink();
+                    if (playerAboveObject)
+                    {
+                        SetLaserMaterial(redLaserMaterial);
 
-                    HandleScaleLimitFeedback();
+                        TriggerResizeBlockedFeedback();
+                    }
+                    else
+                    {
+                        SetLaserMaterial(greenLaserMaterial);
+                        currentTarget.Shrink();
+                        HandleScaleLimitFeedback();
+                    }
+
 
                     UpdateLaser();
                     usingLaser = true;
@@ -114,41 +160,32 @@ namespace OutOfScale
                 }
             }
 
-            if (laserLine != null)
+            if (laserParticles != null)
             {
-                laserLine.enabled = usingLaser;
+                if (usingLaser)
+                {
+                    if (!laserParticles.isPlaying)
+                        laserParticles.Play();
+                }
+                else
+                {
+                    if (laserParticles.isPlaying)
+                        laserParticles.Stop();
+                }
             }
 
             UpdateSound(mode);
             UpdateNoFeedback();
+            UpdateGunMaterials();
         }
 
-        // Start sound when the beam comes on, then the zoom loop (pitched up or down) until it goes off
+        // Tells listeners (PlayerAudio) when the beam starts, stops or switches
         void UpdateSound(int mode)
         {
-            if (mode != 0 && mode == beamMode && !SilenceOwnSound && Time.time >= loopAt)
-                sfx.Loop(zoomLoop, mode == 1 ? 1.15f : 0.8f);
             if (mode == beamMode)
                 return;
-            bool wasOn = beamMode != 0;
             beamMode = mode;
             BeamChanged?.Invoke(mode);
-
-            if (SilenceOwnSound)
-            {
-                sfx.Stop();
-                return;
-            }
-            if (mode == 0)
-            {
-                sfx.Stop();
-                return;
-            }
-            if (!wasOn)
-            {
-                sfx.Play(startSound);
-                loopAt = Time.time + (startSound != null ? startSound.length : 0f);
-            }
         }
 
         void DetectTarget()
@@ -166,6 +203,15 @@ namespace OutOfScale
                 ResizableObject resizable =
                     hit.collider.GetComponent<ResizableObject>();
 
+                MoveableObject moveable =
+                    hit.collider.GetComponentInParent<MoveableObject>();
+
+                if (moveable != null && moveable.isBeingHeld)
+                {
+                    RemoveHighlight();
+                    return;
+                }
+
                 if (resizable != null)
                 {
                     if (currentTarget != resizable)
@@ -173,6 +219,8 @@ namespace OutOfScale
                         RemoveHighlight();
 
                         currentTarget = resizable;
+                        // The library entry has a cooldown, so sweeping across objects doesn't rattle
+                        AudioManager.Play("gun_lock_on");
 
                         currentOutline =
                             currentTarget.GetComponent<OutlineTarget>();
@@ -192,11 +240,23 @@ namespace OutOfScale
 
         void UpdateLaser()
         {
-            if (laserLine == null || shootPoint == null)
+            if (laserParticles == null || shootPoint == null)
                 return;
 
-            laserLine.SetPosition(0, shootPoint.position);
-            laserLine.SetPosition(1, currentHitPoint);
+            laserParticles.transform.position = shootPoint.position;
+
+            Vector3 direction = currentHitPoint - shootPoint.position;
+
+            if (direction.sqrMagnitude > 0.001f)
+            {
+                laserParticles.transform.rotation =
+                    Quaternion.LookRotation(direction);
+            }
+
+            if (particleTarget != null)
+            {
+                particleTarget.position = currentHitPoint;
+            }
         }
 
         void RemoveHighlight()
@@ -214,28 +274,20 @@ namespace OutOfScale
         {
             if (!currentTarget.ScaleLimitReached)
             {
-                if (laserLine != null &&
-                    greenLaserMaterial != null)
-                {
-                    laserLine.material =
-                        greenLaserMaterial;
-                }
+                SetLaserMaterial(greenLaserMaterial);
 
                 return;
             }
 
-            if (laserLine != null &&
-                redLaserMaterial != null)
-            {
-                laserLine.material =
-                    redLaserMaterial;
-            }
+            SetLaserMaterial(redLaserMaterial);
 
             if (Time.time - lastLimitFeedbackTime < 0.15f)
                 return;
 
             lastLimitFeedbackTime = Time.time;
 
+            // The strain sound has its own 0.3 s cooldown in the AudioManager library
+            AudioManager.Play("gun_size_limit");
             currentTarget.Pulse();
 
             if (currentOutline != null)
@@ -337,12 +389,159 @@ namespace OutOfScale
 
             if (Physics.Raycast(ray, out RaycastHit hit, 1000f, raycastMask))
             {
-                return hit.collider.GetComponent<ResizableObject>() != null
-                       && hit.distance <= range;
+                ResizableObject resizable =
+                    hit.collider.GetComponent<ResizableObject>();
+
+                MoveableObject moveable =
+                    hit.collider.GetComponentInParent<MoveableObject>();
+
+                if (moveable != null && moveable.isBeingHeld)
+                    return false;
+
+                return resizable != null &&
+                       hit.distance <= range;
             }
 
             return false;
         }
+        private bool IsPlayerAboveObject()
+        {
+            if (playerTransform == null || currentTarget == null)
+                return false;
 
+            if (Physics.Raycast(
+                playerTransform.position,
+                Vector3.down,
+                out RaycastHit hit,
+                playerObjectCheckDistance,
+                resizeBlockLayers,
+                QueryTriggerInteraction.Ignore))
+            {
+                ResizableObject objectBelow =
+                    hit.collider.GetComponentInParent<ResizableObject>();
+
+                return objectBelow == currentTarget;
+            }
+
+            return false;
+        }
+        private void TriggerResizeBlockedFeedback()
+        {
+            if (Time.time - lastBlockedFeedbackTime < 0.15f)
+                return;
+
+            lastBlockedFeedbackTime = Time.time;
+
+            TriggerNoFeedback();
+            // Only on the click itself, not every 0.15 s while the button is held
+            if (Mouse.current.leftButton.wasPressedThisFrame || Mouse.current.rightButton.wasPressedThisFrame)
+                AudioManager.Play("gun_dry_fire");
+        }
+
+        private void UpdateGunMaterials()
+        {
+            bool isResizing =
+                currentTarget != null &&
+                (Mouse.current.leftButton.isPressed ||
+                Mouse.current.rightButton.isPressed);
+
+            bool blocked =
+                currentTarget != null &&
+                IsPlayerAboveObject();
+
+            if (isResizing)
+            {
+                if (blocked || currentTarget.ScaleLimitReached)
+                {
+                    SetLimitReachedMaterials();
+                }
+                else
+                {
+                    SetResizingMaterials();
+                }
+
+                return;
+            }
+
+            if (currentTarget != null)
+            {
+                SetTargetMaterials();
+            }
+            else
+            {
+                SetBaseMaterials();
+            }
+        }
+
+        private void SetMaterial(Material material, Renderer renderer)
+        {
+            if (renderer == null || material == null)
+                return;
+
+            if (!smoothGlow)
+            {
+                if (renderer.sharedMaterial == material)
+                    return;
+
+                renderer.material = material;
+                return;
+            }
+
+            if (!glowFaders.TryGetValue(renderer, out GlowFader fader))
+            {
+                fader = new GlowFader(renderer);
+                glowFaders[renderer] = fader;
+            }
+
+            fader.MoveTowards(material, glowFadeSpeed, Time.deltaTime);
+        }
+
+        private void OnDestroy()
+        {
+            foreach (var fader in glowFaders.Values)
+                fader.Dispose();
+
+            glowFaders.Clear();
+        }
+
+        private void SetBaseMaterials()
+        {
+            foreach (var target in materialTargets)
+            {
+                SetMaterial(target.baseMaterial, target.renderer);
+            }
+        }
+
+        private void SetTargetMaterials()
+        {
+            foreach (var target in materialTargets)
+            {
+                SetMaterial(target.targetMaterial, target.renderer);
+            }
+        }
+
+        private void SetResizingMaterials()
+        {
+            foreach (var target in materialTargets)
+            {
+                SetMaterial(target.resizingMaterial, target.renderer);
+            }
+        }
+
+        private void SetLimitReachedMaterials()
+        {
+            foreach (var target in materialTargets)
+            {
+                SetMaterial(target.limitReachedMaterial, target.renderer);
+            }
+        }
+
+        private void SetLaserMaterial(Material material)
+        {
+            if (laserRenderer == null || material == null)
+                return;
+
+            laserRenderer.trailMaterial = material;
+        }
     }
 }

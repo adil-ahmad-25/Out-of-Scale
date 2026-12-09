@@ -1,8 +1,6 @@
 using UnityEngine;
+using System.Collections.Generic;
 using UnityEngine.InputSystem;
-
-
-
 
 namespace OutOfScale
 {
@@ -39,15 +37,18 @@ namespace OutOfScale
         public Transform glovePoint;
         public LineRenderer energyBeam;
 
-
-        [Header("Sound (empty = default clip from Audio/Resources/Sfx)")]
-        public AudioClip pickupSound;
-        public AudioClip dropSound;
-        public AudioClip rotateLoop;
+        [Header("Beam Wave")]
+        public int beamSegments = 20;
+        public float waveAmplitude = 0.08f;
+        public float waveFrequency = 4f;
+        public float waveSpeed = 5f;
 
 
         [Header("Glove Feedback")]
         public Transform gloveVisual;
+
+        [Header("Auto Drop")]
+        public float autoDropDistanceBuffer = 2f;
 
 
         private float currentHoldDistance;
@@ -70,6 +71,27 @@ namespace OutOfScale
         public float noRotationSpeed = 12f;
         public float noRotationDuration = 0.4f;
 
+        [System.Serializable]
+        public class GloveMaterialTarget
+        {
+            public Renderer renderer;
+
+            public Material baseMaterial;
+            public Material targetMaterial;
+            public Material holdingMaterial;
+            public Material blockedMaterial;
+        }
+
+        [Header("Glove Material Feedback")]
+        public GloveMaterialTarget[] materialTargets;
+
+        [Tooltip("Off = the glow swaps straight to each state's material (Adil's original). On = it eases between states (GlowFader, saved in GlowMats/Saved Teal Glow (Thanh)).")]
+        public bool smoothGlow = false;
+        [Tooltip("Smooth Glow only: how fast the glow eases to the next state. About 95% of the way in 3 / this many seconds.")]
+        public float glowFadeSpeed = 6f;
+
+        private readonly Dictionary<Renderer, GlowFader> glowFaders = new Dictionary<Renderer, GlowFader>();
+
 
         private bool isPlayingNoFeedback;
         private float noFeedbackTimer;
@@ -79,12 +101,9 @@ namespace OutOfScale
         public event System.Action Dropped;
         // True while a rotate key is held on a held object
         public event System.Action<bool> RotatingChanged;
-        // Set by PlayerAudio, which plays the glove's sounds through the AudioManager instead
-        public bool SilenceOwnSound { get; set; }
         public bool IsHolding => heldObject != null;
 
 
-        private SfxPlayer sfx;
         private bool rotating;
 
 
@@ -100,11 +119,7 @@ namespace OutOfScale
 
 
         private FPSController player;
-
-
-        private Quaternion heldRotation;
-        private Vector3 heldStartForward;
-
+        private Quaternion rotationOffset;
 
         private Quaternion targetRotation;
         private Quaternion overshootRotation;
@@ -112,14 +127,9 @@ namespace OutOfScale
         private float rotationAnimTime;
         private Quaternion startRotation;
 
-
-
-
-
-
         void Start()
         {
-            player = FindFirstObjectByType<FPSController>();
+            player = FindAnyObjectByType<FPSController>();
 
 
             SetHandClosed(false);
@@ -128,20 +138,11 @@ namespace OutOfScale
             currentHoldDistance = defaultHoldDistance;
 
 
-            sfx = gameObject.AddComponent<SfxPlayer>();
-            if (pickupSound == null) pickupSound = SfxPlayer.Load("glove_pickup");
-            if (dropSound == null) dropSound = SfxPlayer.Load("glove_drop");
-            if (rotateLoop == null) rotateLoop = SfxPlayer.Load("glove_rotate_loop");
-
-
             if (gloveVisual != null)
             {
                 gloveStartLocalPos = gloveVisual.localPosition;
             }
         }
-
-
-
 
         void Update()
         {
@@ -156,15 +157,9 @@ namespace OutOfScale
                     ReleaseObject();
             }
 
-
-
-
             if (heldObject != null)
             {
                 float scroll = Mouse.current.scroll.ReadValue().y;
-
-
-
 
                 currentHoldDistance += scroll * scrollDistanceSpeed;
                 currentHoldDistance = Mathf.Clamp(
@@ -173,46 +168,30 @@ namespace OutOfScale
                     maxHoldDistance
                     );
 
-
-
-
                 if (Keyboard.current.qKey.wasPressedThisFrame)
                 {
-                    QueueRotation(Vector3.up, rotationIncrement);
+                    QueueCameraRelativeRotation(playerCamera.transform.up, 45f);
                 }
-
 
                 if (Keyboard.current.eKey.wasPressedThisFrame)
                 {
-                    QueueRotation(Vector3.up, -rotationIncrement);
+                    QueueCameraRelativeRotation(playerCamera.transform.up, -45f);
                 }
-
 
                 if (Keyboard.current.rKey.wasPressedThisFrame)
                 {
-                    QueueRotation(
-                        playerCamera.transform.right,
-                        rotationIncrement
-                    );
+                    QueueCameraRelativeRotation(playerCamera.transform.right, 45f);
                 }
-
 
                 if (Keyboard.current.fKey.wasPressedThisFrame)
                 {
-                    QueueRotation(
-                        playerCamera.transform.right,
-                        -rotationIncrement
-                    );
+                    QueueCameraRelativeRotation(playerCamera.transform.right, -45f);
                 }
 
 
                 UpdateRotationAnimation();
 
-
-                heldObject.MoveRotation(heldRotation);
-
-
-                // Servo whirr while any rotate key is held
+                // Fires RotatingChanged while any rotate key is held; PlayerAudio plays the servo whirr
                 var kb = Keyboard.current;
                 SetRotating(kb.qKey.isPressed || kb.eKey.isPressed || kb.rKey.isPressed || kb.fKey.isPressed);
             }
@@ -220,6 +199,7 @@ namespace OutOfScale
 
             UpdateGloveFeedback();
             UpdateBeamPulse();
+            UpdateGloveMaterials();
         }
 
 
@@ -230,6 +210,17 @@ namespace OutOfScale
             if (heldObject == null)
                 return;
 
+            // Auto-drop if object gets too far away
+            float distanceFromPlayer = Vector3.Distance(
+                playerCamera.transform.position,
+                heldObject.worldCenterOfMass
+            );
+
+            if (distanceFromPlayer > maxHoldDistance + autoDropDistanceBuffer)
+            {
+                ReleaseObject();
+                return;
+            }
 
             // Prevent moving object if player is standing on it
             if (player != null &&
@@ -241,9 +232,28 @@ namespace OutOfScale
             }
 
 
+            Collider heldCol = GetSizeCollider();
+
+            float extraDistance = 0f;
+
+            if (heldCol != null)
+            {
+                Bounds b = heldCol.bounds;
+
+                float radius =
+                    Mathf.Max(
+                        b.extents.x,
+                        b.extents.y,
+                        b.extents.z
+                    );
+
+                extraDistance = radius;
+            }
+
             Vector3 targetPosition =
                 playerCamera.transform.position +
-                playerCamera.transform.forward * currentHoldDistance;
+                playerCamera.transform.forward *
+                (currentHoldDistance + extraDistance);
 
 
             if (PipeGuide.CurrentGuide != null)
@@ -262,19 +272,11 @@ namespace OutOfScale
             heldObject.linearVelocity =
                 direction * followSpeed;
 
+            heldObject.MoveRotation(rotationOffset);
 
             if (energyBeam != null)
             {
-                energyBeam.SetPosition(
-                    0,
-                    glovePoint.position
-                );
-
-
-                energyBeam.SetPosition(
-                    1,
-                    heldObject.worldCenterOfMass
-                );
+                UpdateZigZagBeam();
             }
         }
 
@@ -284,7 +286,6 @@ namespace OutOfScale
         void GrabObject()
         {
             SetHandClosed(true);
-
 
             if (heldObject != null)
                 return;
@@ -358,6 +359,16 @@ namespace OutOfScale
 
                 heldObject = rb;
 
+                CapsuleCollider playerCol =
+                    player.GetComponent<CapsuleCollider>();
+
+                if (playerCol != null)
+                {
+                    foreach (Collider c in heldObject.GetComponentsInChildren<Collider>())
+                    {
+                        Physics.IgnoreCollision(playerCol, c, true);
+                    }
+                }
 
                 EnablePhysicsOnInteract activator =
                     rb.GetComponent<EnablePhysicsOnInteract>();
@@ -373,13 +384,20 @@ namespace OutOfScale
                 euler.y = Mathf.Round(euler.y / 90f) * 90f;
                 euler.z = Mathf.Round(euler.z / 90f) * 90f;
 
+                // Snap to nearest world 90°
+                Quaternion snappedRotation = Quaternion.Euler(
+                    Mathf.Round(euler.x / 90f) * 90f,
+                    Mathf.Round(euler.y / 90f) * 90f,
+                    Mathf.Round(euler.z / 90f) * 90f
+                );
 
-                heldObject.rotation = Quaternion.Euler(euler);
+                heldObject.rotation = snappedRotation;
 
+                rotationOffset = snappedRotation;
 
-                heldRotation = heldObject.rotation;
-                targetRotation = heldRotation;
-
+                startRotation = rotationOffset;
+                targetRotation = rotationOffset;
+                overshootRotation = rotationOffset;
 
                 currentHoldDistance = Mathf.Clamp(
                     hit.distance,
@@ -426,7 +444,6 @@ namespace OutOfScale
                 heldObject.angularVelocity = Vector3.zero;
 
 
-                if (!SilenceOwnSound) sfx.Play(pickupSound);
                 PickedUp?.Invoke();
             }
             else
@@ -437,25 +454,29 @@ namespace OutOfScale
             }
         }
 
-
-
-
         void ReleaseObject()
         {
             SetHandClosed(false);
 
+            if (heldObject != null)
+            {
+                CapsuleCollider playerCol =
+                    player.GetComponent<CapsuleCollider>();
+
+                if (playerCol != null)
+                {
+                    foreach (Collider c in heldObject.GetComponentsInChildren<Collider>())
+                    {
+                        Physics.IgnoreCollision(playerCol, c, false);
+                    }
+                }
+            }
 
             if (heldObject == null)
                 return;
 
-
-
-
             heldObject.useGravity = true;
             heldObject.constraints = originalConstraints;
-
-
-
 
             if (heldMoveable != null)
             {
@@ -481,7 +502,6 @@ namespace OutOfScale
 
 
             SetRotating(false);
-            if (!SilenceOwnSound) sfx.Play(dropSound);
             Dropped?.Invoke();
 
 
@@ -490,9 +510,6 @@ namespace OutOfScale
                 energyBeam.widthMultiplier = 1f;
             }
         }
-
-
-
 
         public void ForceRelease()
         {
@@ -503,11 +520,6 @@ namespace OutOfScale
         // Servo whirr while any rotate key is held
         void SetRotating(bool on)
         {
-            if (!SilenceOwnSound)
-            {
-                if (on) sfx.Loop(rotateLoop);
-                else sfx.Stop();
-            }
             if (on == rotating)
                 return;
             rotating = on;
@@ -629,6 +641,10 @@ namespace OutOfScale
 
         private void SetHandClosed(bool closed)
         {
+            bool wasClosed = closedHandModel != null && closedHandModel.activeSelf;
+            if (smoothGlow && closed != wasClosed)
+                CarryGlowAcross(closed ? openHandModel : closedHandModel, closed ? closedHandModel : openHandModel);
+
             if (openHandModel != null)
                 openHandModel.SetActive(!closed);
 
@@ -648,28 +664,25 @@ namespace OutOfScale
             noFeedbackTimer = noRotationDuration;
         }
 
-
         private void QueueRotation(Vector3 axis, float angle)
         {
-            startRotation = heldRotation;
             if (isRotationAnimating)
                 return;
 
+            startRotation = rotationOffset;
 
-            Quaternion targetStep =
+            Quaternion step =
                 Quaternion.AngleAxis(angle, axis);
 
-
-            targetRotation = targetStep * heldRotation;
-            targetRotation = SnapRotationTo45(targetRotation);
-
+            targetRotation =
+                rotationOffset * step;
 
             overshootRotation =
+                rotationOffset *
                 Quaternion.AngleAxis(
                     angle + Mathf.Sign(angle) * rotationOvershoot,
                     axis
-                ) * heldRotation;
-
+                );
 
             rotationAnimTime = 0f;
             isRotationAnimating = true;
@@ -681,59 +694,284 @@ namespace OutOfScale
             if (!isRotationAnimating)
                 return;
 
-
             rotationAnimTime += Time.deltaTime;
 
-
-            float overshootPhase = rotationDuration * 0.6f;
-
+            float overshootPhase =
+                rotationDuration * 0.6f;
 
             if (rotationAnimTime < overshootPhase)
             {
-                float t = rotationAnimTime / overshootPhase;
+                float t =
+                    rotationAnimTime / overshootPhase;
 
-
-                heldRotation = Quaternion.Slerp(
-                    startRotation,
-                    overshootRotation,
-                    t
-                );
+                rotationOffset =
+                    Quaternion.Slerp(
+                        startRotation,
+                        overshootRotation,
+                        t
+                    );
             }
             else if (rotationAnimTime < rotationDuration)
             {
-                float t = (rotationAnimTime - overshootPhase) /
-                          (rotationDuration - overshootPhase);
+                float t =
+                    (rotationAnimTime - overshootPhase) /
+                    (rotationDuration - overshootPhase);
 
-
-                heldRotation = Quaternion.Slerp(
-                    overshootRotation,
-                    targetRotation,
-                    t
-                );
+                rotationOffset =
+                    Quaternion.Slerp(
+                        overshootRotation,
+                        targetRotation,
+                        t
+                    );
             }
             else
             {
-                heldRotation = SnapRotationTo45(targetRotation);
-                targetRotation = heldRotation;
+                rotationOffset = SnapTo45Degrees(targetRotation);
+                targetRotation = rotationOffset;
+
                 isRotationAnimating = false;
             }
 
-
-            heldObject.MoveRotation(heldRotation);
         }
 
+        private void QueueCameraRelativeRotation(Vector3 cameraAxis, float angle)
+        {
+            if (isRotationAnimating)
+                return;
 
-        private Quaternion SnapRotationTo45(Quaternion rotation)
+            startRotation = rotationOffset;
+
+            Vector3 right = rotationOffset * Vector3.right;
+            Vector3 up = rotationOffset * Vector3.up;
+            Vector3 forward = rotationOffset * Vector3.forward;
+
+            float dotRight = Mathf.Abs(Vector3.Dot(cameraAxis, right));
+            float dotUp = Mathf.Abs(Vector3.Dot(cameraAxis, up));
+            float dotForward = Mathf.Abs(Vector3.Dot(cameraAxis, forward));
+
+            Vector3 chosenAxis;
+
+            if (dotRight > dotUp && dotRight > dotForward)
+            {
+                chosenAxis = right * Mathf.Sign(Vector3.Dot(cameraAxis, right));
+            }
+            else if (dotUp > dotForward)
+            {
+                chosenAxis = up * Mathf.Sign(Vector3.Dot(cameraAxis, up));
+            }
+            else
+            {
+                chosenAxis = forward * Mathf.Sign(Vector3.Dot(cameraAxis, forward));
+            }
+
+            Quaternion step =
+                Quaternion.AngleAxis(angle, chosenAxis);
+
+            targetRotation =
+                SnapTo45Degrees(step * rotationOffset);
+
+            overshootRotation =
+                Quaternion.AngleAxis(
+                    angle + Mathf.Sign(angle) * rotationOvershoot,
+                    chosenAxis
+                ) * rotationOffset;
+
+            rotationAnimTime = 0f;
+            isRotationAnimating = true;
+        }
+
+        private Quaternion SnapTo45Degrees(Quaternion rotation)
         {
             Vector3 euler = rotation.eulerAngles;
-
 
             euler.x = Mathf.Round(euler.x / 45f) * 45f;
             euler.y = Mathf.Round(euler.y / 45f) * 45f;
             euler.z = Mathf.Round(euler.z / 45f) * 45f;
 
-
             return Quaternion.Euler(euler);
+        }
+
+        private void UpdateGloveMaterials()
+        {
+            if (heldObject != null)
+            {
+                SetHoldingMaterials();
+                return;
+            }
+
+            Ray ray = playerCamera.ViewportPointToRay(
+                new Vector3(0.5f, 0.5f, 0f));
+
+            int raycastMask =
+                ~LayerMask.GetMask(
+                    "ObjectBarrier",
+                    "Glass",
+                    "GlassNoScale");
+
+            if (Physics.Raycast(ray, out RaycastHit hit, 1000f, raycastMask))
+            {
+                MoveableObject moveable =
+                    hit.collider.GetComponentInParent<MoveableObject>();
+
+                if (moveable != null)
+                {
+                    bool canGrab =
+                        hit.distance <= grabDistance &&
+                        moveable.canBeMoved &&
+                        !(player != null &&
+                          player.objectUnderPlayer == moveable) &&
+                        moveable.GetComponent<Rigidbody>() != null;
+
+                    if (canGrab)
+                    {
+                        SetTargetMaterials();
+                    }
+                    else
+                    {
+                        SetBlockedMaterials();
+                    }
+
+                    return;
+                }
+            }
+
+            SetBaseMaterials();
+        }
+
+        // The open hand and the fist each have their own glowing parts. When one replaces the other, start the new
+        // hand's parts from the old hand's current glow (matched by name), so the glow carries on instead of
+        // dropping to the resting look and fading up again.
+        private void CarryGlowAcross(GameObject from, GameObject to)
+        {
+            if (from == null || to == null || materialTargets == null)
+                return;
+
+            foreach (var t in materialTargets)
+            {
+                if (t == null || t.renderer == null || !t.renderer.transform.IsChildOf(to.transform))
+                    continue;
+
+                Renderer source = null;
+                foreach (var o in materialTargets)
+                    if (o != null && o.renderer != null && o.renderer.name == t.renderer.name &&
+                        o.renderer.transform.IsChildOf(from.transform))
+                    { source = o.renderer; break; }
+                if (source == null)
+                    continue;
+
+                if (!glowFaders.TryGetValue(t.renderer, out GlowFader fader))
+                {
+                    fader = new GlowFader(t.renderer);
+                    glowFaders[t.renderer] = fader;
+                }
+                fader.StartFrom(source);
+            }
+        }
+
+        private void SetMaterial(Material material, Renderer renderer)
+        {
+            if (renderer == null || material == null)
+                return;
+
+            if (!smoothGlow)
+            {
+                if (renderer.sharedMaterial == material)
+                    return;
+
+                renderer.material = material;
+                return;
+            }
+
+            if (!glowFaders.TryGetValue(renderer, out GlowFader fader))
+            {
+                fader = new GlowFader(renderer);
+                glowFaders[renderer] = fader;
+            }
+
+            fader.MoveTowards(material, glowFadeSpeed, Time.deltaTime);
+        }
+
+        private void OnDestroy()
+        {
+            foreach (var fader in glowFaders.Values)
+                fader.Dispose();
+
+            glowFaders.Clear();
+        }
+
+        private void SetBaseMaterials()
+        {
+            foreach (var target in materialTargets)
+            {
+                SetMaterial(
+                    target.baseMaterial,
+                    target.renderer);
+            }
+        }
+
+        private void SetTargetMaterials()
+        {
+            foreach (var target in materialTargets)
+            {
+                SetMaterial(
+                    target.targetMaterial,
+                    target.renderer);
+            }
+        }
+
+        private void SetHoldingMaterials()
+        {
+            foreach (var target in materialTargets)
+            {
+                SetMaterial(
+                    target.holdingMaterial,
+                    target.renderer);
+            }
+        }
+
+        private void SetBlockedMaterials()
+        {
+            foreach (var target in materialTargets)
+            {
+                SetMaterial(
+                    target.blockedMaterial,
+                    target.renderer);
+            }
+        }
+
+        private void UpdateZigZagBeam()
+        {
+            Vector3 start = glovePoint.position;
+            Vector3 end = heldObject.worldCenterOfMass;
+
+            energyBeam.positionCount = beamSegments + 1;
+
+            Vector3 direction = (end - start).normalized;
+
+            Vector3 side = Vector3.Cross(direction, Vector3.up);
+
+            if (side.sqrMagnitude < 0.01f)
+                side = Vector3.Cross(direction, Vector3.right);
+
+            side.Normalize();
+
+            for (int i = 0; i <= beamSegments; i++)
+            {
+                float t = (float)i / beamSegments;
+
+                Vector3 point = Vector3.Lerp(start, end, t);
+
+                // Keep ends attached
+                if (i > 0 && i < beamSegments)
+                {
+                    float offset =
+                        Random.Range(-waveAmplitude, waveAmplitude);
+
+                    point += side * offset;
+                }
+
+                energyBeam.SetPosition(i, point);
+            }
         }
     }
 }

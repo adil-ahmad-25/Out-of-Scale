@@ -1,35 +1,12 @@
-using UnityEngine;
-
 namespace OutOfScale
 {
-    // Menu hover and click sounds. One source shared by every scene; it keeps playing while the game
-    // is paused (the pause menu pauses all other audio) and follows the SFX slider.
+    // Menu hover, click and death sounds. They are the ui_hover, ui_click and death entries of the AudioManager
+    // library, so replacing a clip there changes them. They keep playing while the game is paused (the pause
+    // menu pauses all other audio) and follow the SFX slider. Volume comes from the library entry.
     public static class UIAudio
     {
-        private static AudioSource source;
-        private static AudioClip hover;
-        private static AudioClip click;
-        private static AudioClip death;
-
-        public static void Hover() => Play(ref hover, "ui_hover", 0.35f);
-        public static void Click() => Play(ref click, "ui_click", 0.7f);
-        public static void Death() => Play(ref death, "death", 0.9f);
-
-        static void Play(ref AudioClip clip, string name, float volume)
-        {
-            if (!Application.isPlaying) return;
-            if (clip == null) clip = SfxPlayer.Load(name);
-            if (source == null)
-            {
-                var go = new GameObject("UI Audio");
-                Object.DontDestroyOnLoad(go);
-                source = go.AddComponent<AudioSource>();
-                source.playOnAwake = false;
-                source.spatialBlend = 0f;
-                source.ignoreListenerPause = true;
-                go.AddComponent<AudioChannel>();
-            }
-            if (clip != null) source.PlayOneShot(clip, volume);
-        }
+        public static void Hover() => AudioManager.PlayUI("ui_hover");
+        public static void Click() => AudioManager.PlayUI("ui_click");
+        public static void Death() => AudioManager.PlayUI("death");
     }
 }

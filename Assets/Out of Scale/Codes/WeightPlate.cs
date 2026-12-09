@@ -49,7 +49,24 @@ namespace OutOfScale
         [Tooltip("How quickly the plate moves.")]
         public float pressSpeed = 5f;
 
+        [Header("Audio")]
+        public AudioSource audioSource;
+        public AudioClip doorOpenSound;
+
+        [Header("Sound ids (AudioManager library)")]
+        [SoundId] public string pressSound = "plate_press";
+        [SoundId] public string releaseSound = "plate_release";
+        [SoundId] public string swingSound = "door_swing";
+        [Tooltip("Plays when the door has finished opening.")]
+        [SoundId] public string lockSound = "door_lock";
+
+        // Objects landing as the level loads shouldn't click the plate
+        private const float QuietAfterLoad = 1.5f;
+
         private Vector3 plateStartLocalPos;
+        private bool pressed;
+        private bool locked;
+        private float pressPitch = 1f;
 
         private readonly HashSet<Rigidbody> bodies = new HashSet<Rigidbody>();
 
@@ -88,6 +105,23 @@ namespace OutOfScale
 
             CurrentMass = mass;
 
+            bool nowPressed = bodies.Count > 0;
+            if (nowPressed != pressed)
+            {
+                pressed = nowPressed;
+                if (pressed)
+                {
+                    Rigidbody heaviest = null;
+                    foreach (Rigidbody body in bodies)
+                        if (heaviest == null || body.mass > heaviest.mass)
+                            heaviest = body;
+                    pressPitch = SoundSize.Pitch(heaviest);
+                }
+                string id = pressed ? pressSound : releaseSound;
+                if (Time.timeSinceLevelLoad >= QuietAfterLoad && !string.IsNullOrEmpty(id))
+                    AudioManager.PlayAt(id, transform.position, 1f, pressPitch);
+            }
+
             if (plateVisual != null)
             {
                 float pressPercent = Mathf.Clamp01(mass / maximumMass);
@@ -110,7 +144,12 @@ namespace OutOfScale
             {
                 open = true;
                 Hud.Show("Perfect weight! The door is open.");
+
+                PlayOpenSound();
+                if (!string.IsNullOrEmpty(swingSound))
+                    AudioManager.PlayAt(swingSound, door != null ? door.position : transform.position);
             }
+
 
             if (door != null)
             {
@@ -134,6 +173,13 @@ namespace OutOfScale
 
                     currentAngle = newAngle;
                 }
+
+                if (open && !locked && Mathf.Abs(currentAngle - openAngle) < 0.01f)
+                {
+                    locked = true;
+                    if (!string.IsNullOrEmpty(lockSound))
+                        AudioManager.PlayAt(lockSound, door.position);
+                }
             }
         }
 
@@ -156,5 +202,16 @@ namespace OutOfScale
                 Gizmos.DrawSphere(pivot, 0.1f);
             }
         }
+
+        private void PlayOpenSound()
+        {
+            if (audioSource != null &&
+                doorOpenSound != null &&
+                !audioSource.isPlaying)
+            {
+                audioSource.PlayOneShot(doorOpenSound);
+            }
+        }
+
     }
 }

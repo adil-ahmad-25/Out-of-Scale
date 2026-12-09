@@ -68,7 +68,22 @@ MonoBehaviour:
       - rid: 923166765021921513
       - rid: 923166765021921514
     m_RuntimeSettings:
-      m_List: []
+      m_List:
+      - rid: 923166765021921484
+      - rid: 923166765021921489
+      - rid: 923166765021921490
+      - rid: 923166765021921491
+      - rid: 923166765021921492
+      - rid: 923166765021921493
+      - rid: 923166765021921494
+      - rid: 923166765021921495
+      - rid: 923166765021921496
+      - rid: 923166765021921499
+      - rid: 923166765021921502
+      - rid: 923166765021921504
+      - rid: 923166765021921506
+      - rid: 923166765021921510
+      - rid: 923166765021921512
   m_AssetVersion: 10
   m_ObsoleteDefaultVolumeProfile: {fileID: 0}
   m_RenderingLayerNames:
@@ -265,7 +280,7 @@ MonoBehaviour:
       type: {class: URPReflectionProbeSettings, ns: UnityEngine.Rendering, asm: Unity.RenderPipelines.Universal.Runtime}
       data:
         version: 1
-        useReflectionProbeRotation: 1
+        useReflectionProbeRotation: 0
     - rid: 923166765021921495
       type: {class: ScreenSpaceAmbientOcclusionPersistentResources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.Runtime}
       data:

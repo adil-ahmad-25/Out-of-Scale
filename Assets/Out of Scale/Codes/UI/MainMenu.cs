@@ -6,7 +6,7 @@ namespace OutOfScale
     // Title screen: slow camera-style drift over the background, buttons slide in. The title stays still.
     public class MainMenu : MenuPages
     {
-        public string gameScene = "OutOfScale_Test";
+        public string gameScene = "OutOfScale_posh";
         public RectTransform background;
         public RectTransform title;
         public CanvasGroup titleGroup;
@@ -34,6 +34,10 @@ namespace OutOfScale
             titleGroup.DOFade(page == home ? 1f : 0f, 0.3f).SetUpdate(true);
         }
 
-        public void Play() => LoadScene(gameScene);
+        public void Play()
+        {
+            AudioManager.PlayUI("ui_start");
+            LoadScene(gameScene);
+        }
     }
 }

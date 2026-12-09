@@ -2,10 +2,12 @@ using UnityEngine;
 
 public class SpikeTrap : MonoBehaviour
 {
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider other)
     {
-        if (collision.gameObject.CompareTag("Player"))
+        if (other.CompareTag("Player"))
         {
+            if (!OutOfScale.PauseMenu.IsDead)
+                OutOfScale.AudioManager.PlayAt("spike_stab", other.transform.position);
             OutOfScale.PauseMenu.Die();
         }
     }

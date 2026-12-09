@@ -16,6 +16,17 @@ namespace OutOfScale
         public Vector3 sensorOffset = new Vector3(0f, 1f, 0f);
         public Vector3 sensorSize = new Vector3(1f, 1f, 1f);
 
+        [Header("Animation")]
+        public Transform buttonVisual;
+
+        public float startPressedMass = 10f;
+        public float fullyPressedMass = 60f;
+
+        public float pressedDistance = 0.1f;
+        public float pressSpeed = 5f;
+
+        private Vector3 startLocalPosition;
+
         public string requiredTag = "";
 
         private readonly HashSet<Rigidbody> bodies = new HashSet<Rigidbody>();
@@ -31,12 +42,20 @@ namespace OutOfScale
                 targetRigidbody.isKinematic = true;
                 targetRigidbody.useGravity = false;
             }
+
+            if (buttonVisual != null)
+            {
+                startLocalPosition = buttonVisual.localPosition;
+            }
         }
 
         private void FixedUpdate()
         {
             if (activated)
+            {
+                AnimateButton(CurrentMass);
                 return;
+            }
 
             Vector3 center = transform.TransformPoint(sensorOffset);
             Vector3 halfExtents = sensorSize * 0.5f;
@@ -63,6 +82,8 @@ namespace OutOfScale
 
             CurrentMass = mass;
 
+            AnimateButton(mass);
+
             bool inRange = mass >= minimumMass &&
                            mass <= maximumMass;
 
@@ -76,6 +97,26 @@ namespace OutOfScale
                     targetRigidbody.useGravity = true;
                 }
             }
+        }
+
+        private void AnimateButton(float totalMass)
+        {
+            if (buttonVisual == null)
+                return;
+
+            float pressAmount = Mathf.InverseLerp(
+                startPressedMass,
+                fullyPressedMass,
+                totalMass);
+
+            Vector3 targetPosition =
+                startLocalPosition +
+                Vector3.down * (pressedDistance * pressAmount);
+
+            buttonVisual.localPosition = Vector3.Lerp(
+                buttonVisual.localPosition,
+                targetPosition,
+                pressSpeed * Time.fixedDeltaTime);
         }
 
         private void OnDrawGizmosSelected()

@@ -19,6 +19,14 @@ namespace OutOfScale
         [Header("Snap Rotation")]
         public Vector3 snappedRotationEuler;
 
+        [Header("Sound id (AudioManager library)")]
+        [SoundId] public string snapSound = "socket_snap";
+        [Tooltip("Ratchet as the object comes close to its socket, before it snaps in. Empty = none.")]
+        [SoundId] public string alignSound = "socket_ratchet";
+        [Tooltip("The ratchet plays inside Snap Distance x this.")]
+        [Min(1f)] public float alignRange = 2.5f;
+        private bool alignPlayed;
+
         public bool IsSolved { get; private set; }
 
         private void Update()
@@ -31,6 +39,15 @@ namespace OutOfScale
                 requiredObject.transform.position,
                 snapPoint.position);
 
+
+            // Ratchet once per approach; re-arms when the object is taken well away again
+            if (!alignPlayed && distance <= snapDistance * alignRange && !string.IsNullOrEmpty(alignSound))
+            {
+                alignPlayed = true;
+                AudioManager.PlayAt(alignSound, snapPoint.position);
+            }
+            else if (alignPlayed && distance > snapDistance * alignRange * 1.3f)
+                alignPlayed = false;
 
             if (distance > snapDistance)
                 return;
@@ -66,8 +83,9 @@ namespace OutOfScale
         private void SnapObject()
         {
             IsSolved = true;
+            float snapPitch = 1f;
 
-            UltraGlove glove = FindFirstObjectByType<UltraGlove>();
+            UltraGlove glove = FindAnyObjectByType<UltraGlove>();
 
             if (glove != null &&
                 glove.IsHolding &&
@@ -88,7 +106,6 @@ namespace OutOfScale
             {
                 rb.linearVelocity = Vector3.zero;
                 rb.angularVelocity = Vector3.zero;
-                rb.constraints = RigidbodyConstraints.FreezeAll;
                 rb.isKinematic = true;
             }
 
@@ -107,9 +124,14 @@ namespace OutOfScale
 
             if (resizeable != null)
             {
+                // Read the size before the component is switched off
+                snapPitch = SoundSize.Pitch(resizeable);
                 resizeable.enabled = false;
                 resizeable.allowScaling = false;
             }
+
+            if (!string.IsNullOrEmpty(snapSound))
+                AudioManager.PlayAt(snapSound, snapPoint.position, 1f, snapPitch);
 
             Outline outline = requiredObject.GetComponent<Outline>();
 
@@ -118,6 +140,7 @@ namespace OutOfScale
                 Color c = outline.OutlineColor;
                 c.a = 0f;
                 outline.OutlineColor = c;
+                outline.enabled = false;
             }
 
             foreach (OutlineTarget outlineTarget in requiredObject.GetComponentsInChildren<OutlineTarget>(true))
@@ -130,6 +153,26 @@ namespace OutOfScale
             if (boxCollider != null)
             {
                 boxCollider.enabled = false;
+            }
+
+            AutoRotate autoRotate = requiredObject.GetComponent<AutoRotate>();
+
+            if(autoRotate != null)
+            {
+                autoRotate.enabled = true;
+            }
+
+            LightHideObject lightHideObject = requiredObject.GetComponent<LightHideObject>();
+
+            if(lightHideObject != null)
+            {
+                lightHideObject.enabled = false;
+            }
+
+            LightRevealObject lightRevealObject = requiredObject.GetComponent<LightRevealObject>();
+            if (lightRevealObject != null)
+            {
+                lightRevealObject .enabled = false;
             }
         }
     }
