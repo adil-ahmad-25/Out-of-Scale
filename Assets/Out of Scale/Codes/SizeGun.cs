@@ -10,7 +10,8 @@ namespace OutOfScale
         [Header("References")]
         public Camera playerCamera;
         public Transform shootPoint;
-        public LineRenderer laserLine;
+        public ParticleSystem laserParticles;
+        public Transform particleTarget;
 
         [Header("Settings")]
         public float range = 100f;
@@ -32,6 +33,7 @@ namespace OutOfScale
         private float noFeedbackTimer;
         private Vector3 gunStartRotation;
         private float lastBlockedFeedbackTime;
+        private ParticleSystemRenderer laserRenderer;
 
         [Header("Resize Block Check")]
         public Transform playerTransform;
@@ -81,10 +83,12 @@ namespace OutOfScale
         {
             ObjectControlPrompt.Create(this);
 
-            if (laserLine != null)
+            if (laserParticles != null)
             {
-                laserLine.enabled = false;
+                laserRenderer = laserParticles.GetComponent<ParticleSystemRenderer>();
+                laserParticles.Stop();
             }
+
 
             if (gunVisual != null)
             {
@@ -119,15 +123,13 @@ namespace OutOfScale
                 {
                     if (playerAboveObject)
                     {
-                        if (laserLine != null && redLaserMaterial != null)
-                        {
-                            laserLine.material = redLaserMaterial;
-                        }
+                        SetLaserMaterial(redLaserMaterial);
 
                         TriggerResizeBlockedFeedback();
                     }
                     else
                     {
+                        SetLaserMaterial(greenLaserMaterial);
                         currentTarget.Grow();
                         HandleScaleLimitFeedback();
                     }
@@ -140,18 +142,17 @@ namespace OutOfScale
                 {
                     if (playerAboveObject)
                     {
-                        if (laserLine != null && redLaserMaterial != null)
-                        {
-                            laserLine.material = redLaserMaterial;
-                        }
+                        SetLaserMaterial(redLaserMaterial);
 
                         TriggerResizeBlockedFeedback();
                     }
                     else
                     {
+                        SetLaserMaterial(greenLaserMaterial);
                         currentTarget.Shrink();
                         HandleScaleLimitFeedback();
                     }
+
 
                     UpdateLaser();
                     usingLaser = true;
@@ -159,9 +160,18 @@ namespace OutOfScale
                 }
             }
 
-            if (laserLine != null)
+            if (laserParticles != null)
             {
-                laserLine.enabled = usingLaser;
+                if (usingLaser)
+                {
+                    if (!laserParticles.isPlaying)
+                        laserParticles.Play();
+                }
+                else
+                {
+                    if (laserParticles.isPlaying)
+                        laserParticles.Stop();
+                }
             }
 
             UpdateSound(mode);
@@ -230,11 +240,23 @@ namespace OutOfScale
 
         void UpdateLaser()
         {
-            if (laserLine == null || shootPoint == null)
+            if (laserParticles == null || shootPoint == null)
                 return;
 
-            laserLine.SetPosition(0, shootPoint.position);
-            laserLine.SetPosition(1, currentHitPoint);
+            laserParticles.transform.position = shootPoint.position;
+
+            Vector3 direction = currentHitPoint - shootPoint.position;
+
+            if (direction.sqrMagnitude > 0.001f)
+            {
+                laserParticles.transform.rotation =
+                    Quaternion.LookRotation(direction);
+            }
+
+            if (particleTarget != null)
+            {
+                particleTarget.position = currentHitPoint;
+            }
         }
 
         void RemoveHighlight()
@@ -252,22 +274,12 @@ namespace OutOfScale
         {
             if (!currentTarget.ScaleLimitReached)
             {
-                if (laserLine != null &&
-                    greenLaserMaterial != null)
-                {
-                    laserLine.material =
-                        greenLaserMaterial;
-                }
+                SetLaserMaterial(greenLaserMaterial);
 
                 return;
             }
 
-            if (laserLine != null &&
-                redLaserMaterial != null)
-            {
-                laserLine.material =
-                    redLaserMaterial;
-            }
+            SetLaserMaterial(redLaserMaterial);
 
             if (Time.time - lastLimitFeedbackTime < 0.15f)
                 return;
@@ -522,6 +534,14 @@ namespace OutOfScale
             {
                 SetMaterial(target.limitReachedMaterial, target.renderer);
             }
+        }
+
+        private void SetLaserMaterial(Material material)
+        {
+            if (laserRenderer == null || material == null)
+                return;
+
+            laserRenderer.trailMaterial = material;
         }
     }
 }

@@ -37,9 +37,18 @@ namespace OutOfScale
         public Transform glovePoint;
         public LineRenderer energyBeam;
 
+        [Header("Beam Wave")]
+        public int beamSegments = 20;
+        public float waveAmplitude = 0.08f;
+        public float waveFrequency = 4f;
+        public float waveSpeed = 5f;
+
 
         [Header("Glove Feedback")]
         public Transform gloveVisual;
+
+        [Header("Auto Drop")]
+        public float autoDropDistanceBuffer = 2f;
 
 
         private float currentHoldDistance;
@@ -201,6 +210,17 @@ namespace OutOfScale
             if (heldObject == null)
                 return;
 
+            // Auto-drop if object gets too far away
+            float distanceFromPlayer = Vector3.Distance(
+                playerCamera.transform.position,
+                heldObject.worldCenterOfMass
+            );
+
+            if (distanceFromPlayer > maxHoldDistance + autoDropDistanceBuffer)
+            {
+                ReleaseObject();
+                return;
+            }
 
             // Prevent moving object if player is standing on it
             if (player != null &&
@@ -256,16 +276,7 @@ namespace OutOfScale
 
             if (energyBeam != null)
             {
-                energyBeam.SetPosition(
-                    0,
-                    glovePoint.position
-                );
-
-
-                energyBeam.SetPosition(
-                    1,
-                    heldObject.worldCenterOfMass
-                );
+                UpdateZigZagBeam();
             }
         }
 
@@ -925,6 +936,41 @@ namespace OutOfScale
                 SetMaterial(
                     target.blockedMaterial,
                     target.renderer);
+            }
+        }
+
+        private void UpdateZigZagBeam()
+        {
+            Vector3 start = glovePoint.position;
+            Vector3 end = heldObject.worldCenterOfMass;
+
+            energyBeam.positionCount = beamSegments + 1;
+
+            Vector3 direction = (end - start).normalized;
+
+            Vector3 side = Vector3.Cross(direction, Vector3.up);
+
+            if (side.sqrMagnitude < 0.01f)
+                side = Vector3.Cross(direction, Vector3.right);
+
+            side.Normalize();
+
+            for (int i = 0; i <= beamSegments; i++)
+            {
+                float t = (float)i / beamSegments;
+
+                Vector3 point = Vector3.Lerp(start, end, t);
+
+                // Keep ends attached
+                if (i > 0 && i < beamSegments)
+                {
+                    float offset =
+                        Random.Range(-waveAmplitude, waveAmplitude);
+
+                    point += side * offset;
+                }
+
+                energyBeam.SetPosition(i, point);
             }
         }
     }
