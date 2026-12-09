@@ -26,8 +26,6 @@ namespace OutOfScale
 
             rb.isKinematic = false;
             rb.useGravity = true;
-
-            AudioManager.PlayAt("prop_wake", transform.position);
         }
     }
 }

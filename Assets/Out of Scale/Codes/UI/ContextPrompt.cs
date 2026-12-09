@@ -7,9 +7,6 @@ namespace OutOfScale
     //   aiming at something resizable   LMB Grow   RMB Shrink
     //   aiming at something movable     Hold MMB Grab
     //   carrying                        Q/E Spin   R/F Tilt   Scroll Distance   Release MMB Drop
-    //   at the gun / glove podium       E Pick up the Size Gun   /   E Put back the Ultra Glove
-    // The aiming and carrying lines are only a fallback: once the hover panel over the object (ObjectControlPrompt)
-    // exists, only the podium line shows here.
     // Fades out when there's nothing to do and while paused. Lives on GameUI next to the hint box;
     // it builds its own label, copying the hint box's font.
     [RequireComponent(typeof(RectTransform))]
@@ -65,25 +62,12 @@ namespace OutOfScale
             group.alpha = Mathf.MoveTowards(group.alpha, target, fadeSpeed * Time.unscaledDeltaTime);
         }
 
-        ObjectControlPrompt hoverPrompt;
-
         string Prompt()
         {
             if (cam == null) cam = Camera.main;
             if (gun == null) gun = FindAnyObjectByType<SizeGun>();
             if (glove == null) glove = FindAnyObjectByType<UltraGlove>();
             if (cam == null) return "";
-
-            // standing at a gun / glove podium: pick up or put back
-            string podium = TriggerPressEEnabler.CurrentPrompt(cam.transform.position);
-            if (podium != null)
-                return Key("E") + " " + podium;
-
-            // Aiming at / holding objects is covered by the hover panel over the object (ObjectControlPrompt, made
-            // by the size gun). Once that exists this line stays quiet for objects, so there is one prompt, not two.
-            if (hoverPrompt == null) hoverPrompt = FindAnyObjectByType<ObjectControlPrompt>();
-            if (hoverPrompt != null)
-                return "";
 
             if (glove != null && glove.IsHolding)
                 return Join(Key("Q/E") + " Spin", Key("R/F") + " Tilt", "Release " + Key("MMB") + " to drop");

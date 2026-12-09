@@ -87,7 +87,6 @@ namespace OutOfScale
             IsPaused = true;
             Time.timeScale = 0f;
             AudioListener.pause = true;
-            AudioManager.SetPaused(true);
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
 
@@ -98,7 +97,6 @@ namespace OutOfScale
                 dim.DOFade(0.7f, 0.5f).SetUpdate(true);
             }
             Open(complete);
-            AudioManager.PlayUI("level_complete");
         }
 
         public void NextLevel() => LoadScene(string.IsNullOrEmpty(nextScene) ? SceneManager.GetActiveScene().name : nextScene);
@@ -110,7 +108,6 @@ namespace OutOfScale
             IsPaused = true;
             Time.timeScale = 0f;
             AudioListener.pause = true;
-            AudioManager.SetPaused(true);
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
             UIAudio.Death();
@@ -153,7 +150,6 @@ namespace OutOfScale
             IsPaused = true;
             Time.timeScale = 0f;
             AudioListener.pause = true;
-            AudioManager.SetPaused(true);
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
 
@@ -164,7 +160,6 @@ namespace OutOfScale
                 dim.DOFade(0.6f, 0.25f).SetUpdate(true);
             }
             Open(home);
-            AudioManager.PlayUI("ui_pause_open");
         }
 
         public void Resume()
@@ -172,12 +167,10 @@ namespace OutOfScale
             IsPaused = false;
             Time.timeScale = 1f;
             AudioListener.pause = false;
-            AudioManager.SetPaused(false);
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
 
             CloseAll();
-            AudioManager.PlayUI("ui_pause_close");
             if (dim != null)
             {
                 dim.DOKill();
@@ -190,7 +183,6 @@ namespace OutOfScale
 
         void OnDestroy()
         {
-            if (IsPaused) AudioManager.SetPaused(false);
             IsPaused = false;
             IsDead = false;
             if (instance == this) instance = null;

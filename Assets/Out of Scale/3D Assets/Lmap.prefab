@@ -18,7 +18,6 @@ GameObject:
   - component: {fileID: 6317980531468420650}
   - component: {fileID: 6243316645168678217}
   - component: {fileID: 4596793251831625182}
-  - component: {fileID: 5174949002470663093}
   m_Layer: 0
   m_Name: Lmap
   m_TagString: Untagged
@@ -229,27 +228,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4350435c4ff6ba4bb401f2542700e57, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResizableLightIntensity
+  targetObject: {fileID: 910181716978473759}
   targetLight: {fileID: 1656889120083161914}
+  minScale: 0.5
+  maxScale: 2.5
   minIntensity: 35
   maxIntensity: 400
-  minRange: 5
-  maxRange: 20
---- !u!114 &5174949002470663093
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6028095849042585856}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
-  sound: container_drop
-  minImpactSpeed: 1.5
-  fullVolumeSpeed: 6
-  silentWhileHeld: 1
 --- !u!1 &7078188989781847073
 GameObject:
   m_ObjectHideFlags: 0

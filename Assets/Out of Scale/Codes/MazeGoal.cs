@@ -16,13 +16,7 @@ namespace OutOfScale
         [Tooltip("Rotation speed in degrees per second.")]
         public float rotationSpeed = 90f;
 
-        [Header("Sound ids (AudioManager library)")]
-        [SoundId] public string swingSound = "door_swing";
-        [Tooltip("Plays when the door has finished opening.")]
-        [SoundId] public string lockSound = "door_lock";
-
         private bool open;
-        private bool locked;
         private float currentAngle;
 
         private void OnTriggerEnter(Collider other)
@@ -34,8 +28,6 @@ namespace OutOfScale
             {
                 open = true;
                 Hud.Show("Ball reached the goal! Door opened.");
-                if (!string.IsNullOrEmpty(swingSound))
-                    AudioManager.PlayAt(swingSound, door != null ? door.position : transform.position);
             }
         }
 
@@ -63,13 +55,6 @@ namespace OutOfScale
                     deltaAngle);
 
                 currentAngle = newAngle;
-            }
-
-            if (open && !locked && Mathf.Abs(currentAngle - openAngle) < 0.01f)
-            {
-                locked = true;
-                if (!string.IsNullOrEmpty(lockSound))
-                    AudioManager.PlayAt(lockSound, door.position);
             }
         }
 

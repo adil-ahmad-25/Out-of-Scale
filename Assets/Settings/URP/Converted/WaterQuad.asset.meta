@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Settings/URP/Converted/WaterQuad.asset.meta
 guid: 49d476cee59381040a58dd16eed3d0df
+========
+guid: ed2292d4189f4a245b896412a7abbd99
+>>>>>>>> Thanh_Proto_Out-of-Scale:Assets/Settings/URP/OutOfScale_URP_Renderer.asset.meta
 NativeFormatImporter:
   externalObjects: {}
   mainObjectFileID: 4300000
