@@ -31,9 +31,14 @@ namespace OutOfScale
         [MenuItem("Tools/Out of Scale/Lighting/Lightmap Consistency/Wall Bake Fix (Apply)")]
         static void Apply() => Run(true);
 
-        static void Run(bool apply)
+        // Walls only: no lamp changes, and the scene is saved only if it had no unsaved edits before
+        [MenuItem("Tools/Out of Scale/Lighting/Lightmap Consistency/Wall Bake Fix (Apply, Walls Only)")]
+        static void ApplyWallsOnly() => Run(true, true);
+
+        static void Run(bool apply, bool wallsOnly = false)
         {
             var scene = EditorSceneManager.GetActiveScene();
+            bool wasDirty = scene.isDirty;
             var sb = new StringBuilder($"MODE: {(apply ? "APPLY" : "DRY RUN")}\nScene {scene.path} dirty={scene.isDirty}\n");
             if (EditorApplication.isPlayingOrWillChangePlaymode) { Write(sb.Append("failed: in Play mode\n")); return; }
 
@@ -84,6 +89,7 @@ namespace OutOfScale
             int slices = lampLights.Sum(d => d.GetComponent<Light>().type == LightType.Point ? 6 : 1);
             sb.AppendLine($"shadow-casting non-baked lights: {lampLights.Count} ({slices} shadow maps when all on); tiers now: {string.Join(", ", lampLights.GroupBy(d => d.additionalLightsShadowResolutionTier).Select(g => $"{TierName(g.Key)} {g.Count()}"))} -> all Low (256 px: {slices} fit in a 4096 atlas = {(slices <= 256 ? "yes" : "NO")})");
 
+            if (!apply) sb.AppendLine("pieces: " + string.Join("; ", picks.Select(r => PathOf(r.transform))));
             if (!apply) { Write(sb.Append("done\n")); return; }
 
             string stamp = System.DateTime.Now.ToString("yyyyMMdd-HHmmss");
@@ -146,7 +152,7 @@ namespace OutOfScale
             sb.AppendLine($"marked Contribute GI + lightmaps: {marked}; left out (still no lightmap UVs): {stillNoUv}");
 
             int tierSet = 0;
-            foreach (var d in lampLights)
+            if (!wallsOnly) foreach (var d in lampLights)
             {
                 var so = new SerializedObject(d);
                 var p = so.FindProperty("m_AdditionalLightsShadowResolutionTier");
@@ -158,7 +164,7 @@ namespace OutOfScale
             sb.AppendLine($"lights set to Low shadow tier: {tierSet} of {lampLights.Count}");
 
             EditorSceneManager.MarkSceneDirty(scene);
-            bool saved = EditorSceneManager.SaveScene(scene);
+            bool saved = !(wallsOnly && wasDirty) && EditorSceneManager.SaveScene(scene);
             sb.AppendLine($"scene {(saved ? "SAVED" : "NOT saved")}; NOT baked");
             Write(sb.Append("done\n"));
         }

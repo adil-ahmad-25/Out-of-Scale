@@ -18,6 +18,12 @@ namespace OutOfScale
         public static int Aspect { get; private set; }
         public static bool Fullscreen { get; private set; } = true;
 
+        // Frame rate cap. "Off" leaves the project's own setting (one frame per screen refresh).
+        public static readonly string[] FpsNames = { "30 FPS", "60 FPS", "Off" };
+        static readonly int[] FpsValues = { 30, 60, -1 };
+        public static int FpsCap { get; private set; } = FpsNames.Length - 1;
+        static int projectVSync;
+
         public static event Action Changed;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -29,6 +35,28 @@ namespace OutOfScale
             Aspect = Mathf.Clamp(PlayerPrefs.GetInt("display.aspect", 0), 0, AspectNames.Length - 1);
             Fullscreen = PlayerPrefs.GetInt("display.fullscreen", 1) == 1;
             AudioListener.volume = Master;
+
+            projectVSync = QualitySettings.vSyncCount;
+            // the editor would otherwise save a vSync change made while playing into the project settings
+            if (Application.isEditor) Application.quitting += () => QualitySettings.vSyncCount = projectVSync;
+            FpsCap = Mathf.Clamp(PlayerPrefs.GetInt("display.fpscap", FpsCap), 0, FpsNames.Length - 1);
+            ApplyFpsCap();
+        }
+
+        public static void SetFpsCap(int index)
+        {
+            FpsCap = Mathf.Clamp(index, 0, FpsNames.Length - 1);
+            PlayerPrefs.SetInt("display.fpscap", FpsCap);
+            PlayerPrefs.Save();
+            ApplyFpsCap();
+        }
+
+        static void ApplyFpsCap()
+        {
+            int fps = FpsValues[FpsCap];
+            // Unity ignores targetFrameRate while vSync is on, so a cap has to switch vSync off
+            QualitySettings.vSyncCount = fps > 0 ? 0 : projectVSync;
+            Application.targetFrameRate = fps;
         }
 
         public static void SetMaster(float v) { Master = v; AudioListener.volume = v; Save("vol.master", v); }

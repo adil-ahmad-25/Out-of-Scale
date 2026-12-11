@@ -77,7 +77,7 @@ namespace OutOfScale
                 yield return new Def { id = "glove_rotate_loop_" + s, clips = new[] { $"Glove/glove_rotate_loop_{s}.wav" }, volume = 0.35f, loop = true, min = 1, max = 20 };
             }
             yield return new Def { id = "gun_lock_on", clips = new[] { "SizeGun/gun_lock_on.wav" }, volume = 0.5f, cooldown = 0.2f, min = 1, max = 20 };
-            yield return new Def { id = "gun_size_limit", clips = new[] { "SizeGun/gun_size_limit.wav" }, volume = 0.6f, cooldown = 0.3f, min = 1, max = 20 };
+            yield return new Def { id = "gun_size_limit", clips = new[] { "SizeGun/gun_size_limit_stuck_tick.wav" }, volume = 0.6f, cooldown = 0.6f, min = 1, max = 20 };
             yield return new Def { id = "gun_dry_fire", clips = new[] { "SizeGun/gun_dry_fire.wav" }, volume = 0.5f, cooldown = 0.2f, min = 1, max = 20 };
             yield return new Def { id = "glove_carry_hum", clips = new[] { "Glove/glove_carry_hum.wav" }, volume = 0.25f, loop = true, min = 1, max = 15 };
 

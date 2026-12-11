@@ -44,7 +44,7 @@ namespace OutOfScale
         [Header("Shadows")]
         public ShadowTier playerRoomShadows = ShadowTier.High;
         public ShadowTier secondRoomShadows = ShadowTier.Low;
-        public ShadowTier otherRoomShadows = ShadowTier.Low;   // other lit rooms (unlit rooms are always Off)
+        public ShadowTier otherRoomShadows = ShadowTier.Off;   // other lit rooms keep their light without live shadows (unlit rooms are always Off)
         [Tooltip("Lights authored without shadows never get shadows.")]
         public bool keepAuthoredNoShadows = true;
         [Tooltip("Shadow type for lights authored without shadows, when Keep Authored No Shadows is off.")]
@@ -74,6 +74,7 @@ namespace OutOfScale
         UniversalAdditionalLightData[] lightData;
         float[] authIntensity;
         LightShadows[] authShadows;
+        float[] authStrength;
         LightShadowResolution[] authResolution;
         int[] authTier;
         int[] lightStart, lightCount;
@@ -94,6 +95,7 @@ namespace OutOfScale
         bool warnedNoPlayer;
         int currentRoom = -1;
         float outsideSince = -1f;         // when the player left every room box, -1 = inside one
+        float[] shadowFade;               // per room, 0 = shadows gone, 1 = full; fades like the lamps do
         float[] tierDownSince;            // when a room's shadow tier first wanted to drop, -1 = not dropping
         float tickTimer;
         bool snapNext, tickNow, userSet;
@@ -251,6 +253,7 @@ namespace OutOfScale
                 Tick();
             }
             if (fadeCount > 0) StepFades(dt);
+            StepShadowFades(dt);
         }
 
         // ---------- Setup ----------
@@ -313,6 +316,7 @@ namespace OutOfScale
             state = new byte[roomCount];
             appliedTier = new int[roomCount];
             tierDownSince = new float[roomCount];
+            shadowFade = new float[roomCount];
             fadeList = new int[roomCount];
             inFadeList = new bool[roomCount];
         }
@@ -363,6 +367,7 @@ namespace OutOfScale
             lightData = new UniversalAdditionalLightData[count];
             authIntensity = new float[count];
             authShadows = new LightShadows[count];
+            authStrength = new float[count];
             authResolution = new LightShadowResolution[count];
             authTier = new int[count];
             for (int i = 0; i < count; i++)
@@ -370,6 +375,7 @@ namespace OutOfScale
                 Light l = lights[i];
                 authIntensity[i] = l.intensity;
                 authShadows[i] = l.shadows;
+                authStrength[i] = l.shadowStrength;
                 authResolution[i] = l.shadowResolution;
                 if (!l.TryGetComponent(out lightData[i]) && Application.isPlaying)
                     lightData[i] = l.gameObject.AddComponent<UniversalAdditionalLightData>();
@@ -424,6 +430,7 @@ namespace OutOfScale
                 outSince[r] = -1f;
                 appliedTier[r] = -1;
                 tierDownSince[r] = -1f;
+                shadowFade[r] = 1f;
                 rankOf[r] = -1;
                 order[r] = r;
                 inFadeList[r] = false;
@@ -763,8 +770,14 @@ namespace OutOfScale
         void SetTier(int r, ShadowTier t)
         {
             if (appliedTier[r] == (int)t) return;
+            int was = appliedTier[r];
             appliedTier[r] = (int)t;
             overlayDirty = true;
+
+            // Shadows fade in and out over the same time as the lamps. Not when snapping, and not in a room that's dark anyway.
+            bool instant = snapNext || was < 0 || fadeTime <= 0f || state[r] == StateOff;
+            if (t == ShadowTier.Off && !instant) return;   // StepShadowFades fades them away, then switches them off
+            if (instant) shadowFade[r] = t == ShadowTier.Off ? 0f : 1f;
 
             int end = lightStart[r] + lightCount[r];
             for (int i = lightStart[r]; i < end; i++)
@@ -778,6 +791,7 @@ namespace OutOfScale
                     continue;
                 }
                 l.shadows = authoredNone ? shadowType : authShadows[i];
+                l.shadowStrength = authStrength[i] * shadowFade[r];
 
                 // URP reads the per-light tier from UniversalAdditionalLightData; Light.shadowResolution only
                 // matters when that tier is Custom, but is kept in step for clarity in the inspector.
@@ -788,6 +802,29 @@ namespace OutOfScale
 
                 var data = lightData[i];
                 if (data != null && Application.isPlaying) data.additionalLightsShadowResolutionTier = urpTier;
+            }
+        }
+
+        void StepShadowFades(float dt)
+        {
+            float step = fadeTime > 0f ? dt / fadeTime : 1f;
+            for (int r = 0; r < roomCount; r++)
+            {
+                if (appliedTier[r] < 0) continue;
+                float target = appliedTier[r] == (int)ShadowTier.Off ? 0f : 1f;
+                if (shadowFade[r] == target) continue;
+                shadowFade[r] = Mathf.MoveTowards(shadowFade[r], target, step);
+                bool gone = shadowFade[r] <= 0f;
+                if (gone) overlayDirty = true;
+
+                int end = lightStart[r] + lightCount[r];
+                for (int i = lightStart[r]; i < end; i++)
+                {
+                    Light l = lights[i];
+                    if (l == null || l.shadows == LightShadows.None) continue;
+                    l.shadowStrength = authStrength[i] * shadowFade[r];
+                    if (gone) l.shadows = LightShadows.None;
+                }
             }
         }
 
@@ -813,6 +850,7 @@ namespace OutOfScale
                     l.enabled = true;
                     l.intensity = authIntensity[i];
                     l.shadows = authShadows[i];
+                    l.shadowStrength = authStrength[i];
                     l.shadowResolution = authResolution[i];
                     var data = lightData[i];
                     if (data != null && Application.isPlaying) data.additionalLightsShadowResolutionTier = authTier[i];

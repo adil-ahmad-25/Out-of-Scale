@@ -66,12 +66,19 @@ namespace OutOfScale
         }
 
         ObjectControlPrompt hoverPrompt;
+        float nextSearch;
 
         string Prompt()
         {
             if (cam == null) cam = Camera.main;
-            if (gun == null) gun = FindAnyObjectByType<SizeGun>();
-            if (glove == null) glove = FindAnyObjectByType<UltraGlove>();
+            // Searching the scene is slow (2 ms a frame in the full level), so missing things are looked for twice a second
+            if (Time.unscaledTime >= nextSearch)
+            {
+                nextSearch = Time.unscaledTime + 0.5f;
+                if (gun == null) gun = FindAnyObjectByType<SizeGun>();
+                if (glove == null) glove = FindAnyObjectByType<UltraGlove>();
+                if (hoverPrompt == null) hoverPrompt = FindAnyObjectByType<ObjectControlPrompt>();
+            }
             if (cam == null) return "";
 
             // standing at a gun / glove podium: pick up or put back
@@ -81,7 +88,6 @@ namespace OutOfScale
 
             // Aiming at / holding objects is covered by the hover panel over the object (ObjectControlPrompt, made
             // by the size gun). Once that exists this line stays quiet for objects, so there is one prompt, not two.
-            if (hoverPrompt == null) hoverPrompt = FindAnyObjectByType<ObjectControlPrompt>();
             if (hoverPrompt != null)
                 return "";
 

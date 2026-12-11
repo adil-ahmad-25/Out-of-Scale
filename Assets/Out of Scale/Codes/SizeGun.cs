@@ -286,7 +286,7 @@ namespace OutOfScale
 
             lastLimitFeedbackTime = Time.time;
 
-            // The strain sound has its own 0.3 s cooldown in the AudioManager library
+            // The strain sound has its own 0.6 s cooldown in the AudioManager library
             AudioManager.Play("gun_size_limit");
             currentTarget.Pulse();
 

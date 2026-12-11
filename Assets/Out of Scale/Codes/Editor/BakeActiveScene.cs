@@ -33,6 +33,25 @@ namespace OutOfScale
             Write(before + (ok ? $"bake of {s.name} started {System.DateTime.Now:HH:mm:ss}\n" : "bake did NOT start\n"));
         }
 
+        // Bakes OutOfScale Final 1, only when it is the one open scene. Never opens, closes or cancels anything.
+        [MenuItem("Tools/Out of Scale/Lighting/Bake Final 1")]
+        static void BakeFinal1()
+        {
+            string before = Describe();
+            var s = SceneManager.GetActiveScene();
+            if (EditorApplication.isPlayingOrWillChangePlaymode || Lightmapping.isRunning || SceneManager.sceneCount != 1 ||
+                s.path != "Assets/Out of Scale/OutOfScale Final 1.unity")
+            {
+                Write(before + "bake did NOT start: Final 1 must be the only open scene, not playing and not already baking\n");
+                return;
+            }
+            EditorSceneManager.SaveScene(s);
+            Lightmapping.bakeCompleted -= Done;
+            Lightmapping.bakeCompleted += Done;
+            bool ok = Lightmapping.BakeAsync();
+            Write(before + (ok ? $"bake of {s.name} started {System.DateTime.Now:HH:mm:ss}\n" : "bake did NOT start\n"));
+        }
+
         static void Done()
         {
             Lightmapping.bakeCompleted -= Done;

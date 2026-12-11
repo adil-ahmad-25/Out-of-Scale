@@ -865,13 +865,13 @@ MonoBehaviour:
   - id: gun_size_limit
     category: 0
     clips:
-    - {fileID: 8300000, guid: 5d5d80c325f397348b38ed23dcebf429, type: 3}
+    - {fileID: 8300000, guid: 04d40f2d10f64904a9cb1379d2ccc354, type: 3}
     volume: 0.6
     volumeVariation: 0
     pitch: {x: 1, y: 1}
     channel: 0
     loop: 0
-    cooldown: 0.3
+    cooldown: 0.6
     ignorePause: 0
     minDistance: 1
     maxDistance: 20
