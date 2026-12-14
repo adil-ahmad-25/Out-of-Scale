@@ -136,7 +136,7 @@ namespace OutOfScale
             }
 
             UnityEngine.Rect obj = default;
-            bool visible = target != null && !PauseMenu.IsPaused && ObjectRect(target, out obj);
+            bool visible = target != null && !PauseMenu.IsPaused && !PauseMenu.InCutscene && ObjectRect(target, out obj);
             fade.alpha = Mathf.MoveTowards(fade.alpha, visible ? 1f : 0f, fadeSpeed * Time.unscaledDeltaTime);
             if (!visible) { lastTarget = null; return; }
 

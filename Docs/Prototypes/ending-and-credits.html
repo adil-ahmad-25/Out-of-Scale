@@ -40,11 +40,13 @@ h1{font:700 clamp(28px,4vw,44px)/1.05 Cinzel,Georgia,serif;margin:0 0 6px;color:
 #titleBlock .t{font:700 7.2cqw/1 Cinzel,Georgia,serif;color:#f1dfae;margin:0}
 #titleBlock .r{height:.2cqw;width:18cqw;margin:1.6cqw auto 0;background:linear-gradient(90deg,transparent,var(--brass),transparent)}
 #credBody{margin-top:22cqw;padding-bottom:6cqw;font:500 2cqw/1.5 "Cormorant Garamond",Georgia,serif;color:#e8e1cf}
-#credBody h3{font:700 1.5cqw/1.2 Cinzel,Georgia,serif;color:var(--brass);margin:5cqw 0 1.4cqw}
-#credBody .row{display:grid;grid-template-columns:1fr 1fr;gap:2cqw}
-#credBody .row span:first-child{text-align:right;color:#b9b2a0}
-#credBody .row span:last-child{text-align:left}
+#credBody h3{font:700 2cqw/1.2 Cinzel,Georgia,serif;color:var(--brass);margin:7cqw 0 2.4cqw}
+#credBody .row{margin:0 0 2.6cqw}
+#credBody .row span{display:block}
+#credBody .row span:first-child{font:700 1.75cqw/1.25 Cinzel,Georgia,serif;color:var(--brass);text-transform:uppercase}
+#credBody .row span:last-child{font:500 2.05cqw/1.3 "Cormorant Garamond",Georgia,serif;color:#f2ede0}
 #credBody p{margin:.4cqw 0}
+#credBody p+.row{margin-top:6cqw}
 #credBody .big{font-size:3cqw;margin-top:10cqw;color:#f1dfae}
 #escHint{position:absolute;right:2.2cqw;bottom:2cqw;font:600 1.2cqw Inter,sans-serif;color:#fffb;opacity:0;transition:opacity .6s}
 #escHint b,.k{display:inline-block;border:.12cqw solid currentColor;border-radius:.3cqw;padding:0 .5cqw;margin-right:.5cqw;font-weight:600}
@@ -210,7 +212,7 @@ textarea{width:100%;min-height:260px;font:14px/1.5 ui-monospace,Consolas,monospa
 </div>
 <div class="panel edit">
  <h2>Credits text</h2>
- <p><span class="k">## Heading</span> starts a section, <span class="k">Role | Name</span> makes a row, any other line is centred. Names here are placeholders.</p>
+ <p><span class="k">##Role | Name</span> puts the role in brass with the name under it; each plain line straight after it adds another name. A blank line ends the block, and a line on its own is centred.</p>
  <textarea id="credText" spellcheck="false" aria-label="Credits text"></textarea>
  <div class="ctrls"><button class="b" id="bReset">Reset to default</button></div>
 </div>
@@ -245,54 +247,47 @@ door += `<rect x="${GAP0}" y="300" width="${GAP1-GAP0}" height="10" fill="url(#b
 $('barsFixed').innerHTML = fixed; $('door').innerHTML = door;
 
 /* ---------- credits ---------- */
-const DEFAULT = `A game by
-The Out of Scale team
+const DEFAULT = `##A game by
+Team 4
 
-## Design
-Game design | Add name
-Level design | Add name
-Puzzle design | Add name
-
-## Programming
-Gameplay programming | Add name
-Tools and editor scripts | Add name
-
-## Art
-Environment art | Add name
-Lighting | Add name
-User interface | Add name
-
-## Audio
-Sound design | Add name
-Music | Add name
-
-## Production
-Producer | Add name
-
-## Third-party assets
-DOTween | Demigiant
-TextMesh Pro | Unity Technologies
-Quick Outline | Chris Nolet
-Visual effects | Vefects
-Gridbox Prototype Materials | Ciathyza
-Sound effects | Soundsnap
-
-## Made with
-Unity · Universal Render Pipeline
+##Producer | Thanh Dang
+##Game Design | Adil Ahmad
+Ben Brown
+##Level Design | Adil Ahmad
+Ben Brown
+##Puzzle Design | Adil Ahmad
+Ben Brown
+##Gameplay Programming | Adil Ahmad
+##Environment Design | Poompipat Intaracherd (Tong)
+##3D Art | Poompipat Intaracherd (Tong)
+##Lighting | Thanh Dang
+##User interface | Thanh Dang
+##Music | Soundsnap.com
+##UI Animation | DOTween by Demigiant
+##Outlines | Quick Outline by Chris Nolet
+##Sound effects | Soundsnap.com
+##Made with | Unity
 
 Thank you for playing`;
-const KEY = 'oos-credits-text';
+const KEY = 'oos-credits-text-v3';
 let stored = null; try { stored = localStorage.getItem(KEY); } catch (e) {}
 const ta = $('credText'); ta.value = stored || DEFAULT;
 const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function renderCredits() {
- const lines = ta.value.split('\n'); let html = '';
- lines.forEach((l, i) => {
-  const s = l.trim(); if (!s) return;
-  if (s.startsWith('#')) html += `<h3>${esc(s.replace(/^#+\s*/, ''))}</h3>`;
-  else if (s.includes('|')) { const [a, b] = s.split('|'); html += `<div class="row"><span>${esc(a.trim())}</span><span>${esc((b||'').trim())}</span></div>`; }
-  else html += `<p class="${i === lines.length - 1 || /thank you/i.test(s) ? 'big' : ''}">${esc(s)}</p>`;
+ // "##Role | Name" (or "Role | Name") opens a block; plain lines right after it add more names; a blank line closes it
+ let html = '', blk = null;
+ const close = () => { if (blk) html += `<div class="row"><span>${esc(blk.role)}</span>${blk.names.map(n => `<span>${esc(n)}</span>`).join('')}</div>`; blk = null; };
+ ta.value.split('\n').forEach(l => {
+  const s = l.trim();
+  if (!s) { close(); return; }
+  if (s.startsWith('#') || s.includes('|')) {
+   close();
+   const [a, b = ''] = s.replace(/^#+\s*/, '').split('|');
+   blk = { role: a.trim(), names: b.split(',').map(n => n.trim()).filter(Boolean) };
+  } else if (blk) blk.names.push(s);
+  else html += `<p class="${/thank you/i.test(s) ? 'big' : ''}">${esc(s)}</p>`;
  });
+ close();
  $('credBody').innerHTML = html;
 }
 renderCredits();

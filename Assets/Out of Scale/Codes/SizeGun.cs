@@ -98,7 +98,7 @@ namespace OutOfScale
 
         void Update()
         {
-            if (PauseMenu.IsPaused) return;
+            if (PauseMenu.IsPaused || PauseMenu.InCutscene) return;
 
             DetectTarget();
 
@@ -186,6 +186,15 @@ namespace OutOfScale
                 return;
             beamMode = mode;
             BeamChanged?.Invoke(mode);
+        }
+
+        // Called by EndingDirector when controls lock: stops the beam, its sound and the target outline
+        public void StopBeam()
+        {
+            if (laserParticles != null && laserParticles.isPlaying)
+                laserParticles.Stop();
+            UpdateSound(0);
+            RemoveHighlight();
         }
 
         void DetectTarget()

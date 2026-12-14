@@ -55,7 +55,7 @@ namespace OutOfScale
 
         void Update()
         {
-            string text = PauseMenu.IsPaused ? "" : Prompt();
+            string text = PauseMenu.IsPaused || PauseMenu.InCutscene ? "" : Prompt();
             if (text.Length > 0 && text != current)
             {
                 current = text;

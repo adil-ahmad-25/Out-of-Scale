@@ -22,7 +22,7 @@ namespace OutOfScale
 
         void OnGUI()
         {
-            if (PauseMenu.IsPaused) return;
+            if (PauseMenu.IsPaused || PauseMenu.InCutscene) return;
 
             if (hintStyle == null)
             {

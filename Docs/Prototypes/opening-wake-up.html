@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening wake-up prototype</title>
+<meta name="claude:search" content="An animated prototype of a game's opening: the player character wakes up with their head on a curved wooden desk, eyes flutter open from a blur, they lift their head, glance at a pendulum clock, stand up, and a WASD movement tutorial appears. Steps can be replayed, slowed or jumped to, and the WASD keys move the view once control returns.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sancreek&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#10131d;--panel:#181d2b;--line:#2a3147;--ink:#e9e4d6;--dim:#a39f94;--brass:#d2a64e;--lamp:#ffcf7a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:400 clamp(30px,4vw,46px)/1.05 Sancreek,Georgia,serif;margin:0 0 6px;color:#f1c58a}
+.sub{color:var(--dim);margin:0 0 20px;max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+@media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;aspect-ratio:16/9;width:100%;background:#000;overflow:hidden;border-radius:6px;container-type:inline-size;box-shadow:0 20px 60px #0008;outline:none}
+.stage:focus-visible{box-shadow:0 0 0 3px var(--lamp)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ov{position:absolute;inset:0;pointer-events:none}
+#cross{position:absolute;left:50%;top:50%;width:.6cqw;height:.6cqw;margin:-.3cqw;border-radius:50%;background:#fff;box-shadow:0 0 0 .15cqw #0006;opacity:0}
+#skip{position:absolute;right:2cqw;bottom:2cqw;display:flex;align-items:center;gap:.8cqw;font:600 1.15cqw Inter,sans-serif;color:#fffb}
+#skip svg{position:static;width:2.4cqw;height:2.4cqw}
+.k{display:inline-block;border:.12cqw solid currentColor;border-radius:.3cqw;padding:0 .5cqw;font-weight:600}
+/* Tutorial pop-up: sizes scale with the view but never drop below readable pixel sizes */
+/* same spot as the game's control-prompt pop-ups: centred, 105 of 1080 reference units above the middle */
+#tut{--u:max(1cqw,5px);position:absolute;left:50%;top:calc(50% - 100% * 105 / 1080);transform:translate(-50%,-50%);opacity:0;width:max-content;max-width:92%;background:linear-gradient(#141826f2,#0c0f18f2);border:max(.18cqw,1px) solid #d2a64eaa;border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.6) calc(var(--u)*3.2) calc(var(--u)*1.8);text-align:center;box-shadow:0 calc(var(--u)*1.2) calc(var(--u)*4) #000c,inset 0 0 0 max(.3cqw,2px) #00000055}
+#tut::before{content:"";position:absolute;inset:calc(var(--u)*.5);border:1px solid #d2a64e40;border-radius:calc(var(--u)*.8);pointer-events:none}
+#tut h2{font:400 max(2.6cqw,15px)/1.1 Sancreek,Georgia,serif;color:#f1c58a;margin:0 0 calc(var(--u)*1.3);white-space:nowrap}
+.keys{display:grid;grid-template-columns:repeat(3,max(4.6cqw,26px));grid-template-rows:repeat(2,max(4.6cqw,26px));gap:max(.6cqw,4px);justify-content:center}
+.key{display:grid;place-items:center;border:max(.18cqw,1.5px) solid #e9e4d699;border-bottom-width:max(.45cqw,3px);border-radius:max(.6cqw,4px);font:600 max(1.9cqw,12px) Inter,sans-serif;color:#e9e4d6;background:#ffffff10;transition:background .2s,color .2s,border-color .2s,transform .12s}
+.key.on{background:var(--brass);border-color:#8a6526;color:#16130b}
+.key.down{transform:translateY(max(.25cqw,2px));border-bottom-width:max(.2cqw,1.5px)}
+#kW{grid-area:1/2}#kA{grid-area:2/1}#kS{grid-area:2/2}#kD{grid-area:2/3}
+#tut p{font:500 max(1.3cqw,11px) Inter,sans-serif;color:#cfc8b8;margin:calc(var(--u)*1.3) 0 0;white-space:nowrap}
+#tut.done h2::after{content:"";display:inline-block;width:.45em;height:.8em;border:solid var(--brass);border-width:0 .14em .14em 0;transform:rotate(45deg);margin-left:.5em;vertical-align:.05em}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+button.b{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:#222941;color:var(--ink);cursor:pointer}
+button.b.p{background:var(--brass);border-color:var(--brass);color:#16130b}
+button.b:focus-visible,select:focus-visible,.steps button:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
+select{font:16px Inter,sans-serif;min-height:44px;background:#222941;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:0 10px}
+.prog{height:6px;background:#222941;border-radius:3px;margin-top:14px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--brass)}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin-top:6px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+.panel h2{font:400 20px/1.2 Sancreek,Georgia,serif;margin:0 0 12px;color:#f1c58a}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{border-left:3px solid var(--line);padding:0 0 0 12px}
+.steps button{all:unset;display:block;cursor:pointer;padding:7px 0;width:100%}
+.steps .n{display:block;font-weight:600;font-size:15px}
+.steps .s{display:block;font-size:13px;color:var(--dim);line-height:1.45}
+.steps .tm{font-size:13px;color:var(--dim);float:right}
+.steps li.done{border-color:#6d5a30}
+.steps li.now{border-color:var(--lamp)}
+.steps li.now .n{color:var(--lamp)}
+.note{font-size:13px;color:var(--dim);margin:10px 0 0}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+<h1>Opening: waking at the desk</h1>
+<p class="sub">What plays after Play on the main menu: asleep on the desk, eyes flutter open, head lifts, a glance at the clock, standing up, then the movement tutorial. Click the view and use W A S D once control returns; hold Space to skip.</p>
+<div class="grid">
+<div>
+<div class="stage" id="stage" tabindex="0" aria-label="Game view. Click, then use W A S D to move and hold Space to skip.">
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+ <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d887f"/><stop offset="1" stop-color="#97a196"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0a46a"/><stop offset="1" stop-color="#b8743f"/></linearGradient>
+ <linearGradient id="woodDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4f2a"/><stop offset="1" stop-color="#5b3018"/></linearGradient>
+ <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0a070"/><stop offset=".5" stop-color="#c0602e"/><stop offset="1" stop-color="#7a3416"/></linearGradient>
+ <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6526"/><stop offset=".5" stop-color="#e2b75e"/><stop offset="1" stop-color="#8a6526"/></linearGradient>
+ <radialGradient id="lampGlow"><stop offset="0" stop-color="#fff1b8" stop-opacity=".9"/><stop offset=".4" stop-color="#ffd27a" stop-opacity=".35"/><stop offset="1" stop-color="#ffb24a" stop-opacity="0"/></radialGradient>
+ <radialGradient id="carpet" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7a221c"/><stop offset="1" stop-color="#4c1310"/></radialGradient>
+ <radialGradient id="vig" cx=".5" cy=".5" r=".72"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="1"/></radialGradient>
+ <pattern id="check" width="200" height="200" patternUnits="userSpaceOnUse"><rect width="200" height="200" fill="#2a2a30"/><rect width="100" height="100" fill="#5d5f66"/><rect x="100" y="100" width="100" height="100" fill="#5d5f66"/></pattern>
+ <filter id="blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+
+<g id="cam">
+ <g id="room">
+  <rect x="-1400" y="-1200" width="4400" height="1800" fill="url(#wall)"/>
+  <rect x="-1400" y="470" width="4400" height="40" fill="url(#woodDark)"/>
+  <rect x="-1400" y="510" width="4400" height="110" fill="#6e3f2a"/>
+  <rect x="-1400" y="600" width="4400" height="1600" fill="url(#check)"/>
+  <ellipse cx="800" cy="900" rx="1100" ry="330" fill="url(#carpet)"/>
+  <circle cx="1060" cy="930" r="190" fill="none" stroke="#e09a4c" stroke-width="70" stroke-dasharray="58 42"/>
+  <circle cx="1060" cy="930" r="120" fill="none" stroke="#e09a4c" stroke-width="40"/>
+  <!-- pillars -->
+  <rect x="-260" y="-1200" width="90" height="1700" fill="#5a2f20"/><rect x="1700" y="-1200" width="90" height="1700" fill="#5a2f20"/>
+  <!-- filing drawers -->
+  <g><rect x="980" y="300" width="190" height="290" fill="url(#woodDark)"/><g fill="#c88a55" stroke="#5b3018" stroke-width="4"><rect x="992" y="312" width="166" height="80"/><rect x="992" y="402" width="166" height="80"/><rect x="992" y="492" width="166" height="80"/></g><g fill="#3a2414"><rect x="1050" y="345" width="50" height="10" rx="4"/><rect x="1050" y="435" width="50" height="10" rx="4"/><rect x="1050" y="525" width="50" height="10" rx="4"/></g></g>
+  <!-- copper boiler and pipe -->
+  <rect x="1262" y="-1200" width="22" height="1660" fill="url(#copper)"/>
+  <rect x="1255" y="140" width="36" height="16" fill="url(#brass)"/>
+  <ellipse cx="1270" cy="520" rx="82" ry="92" fill="url(#copper)"/>
+  <circle cx="1305" cy="540" r="22" fill="#1d2433" stroke="url(#brass)" stroke-width="8"/>
+  <path d="M1345 515q60 10 40 70" fill="none" stroke="url(#copper)" stroke-width="16"/>
+  <!-- pendulum clock -->
+  <g id="clock">
+   <rect x="1420" y="80" width="230" height="620" rx="16" fill="url(#woodDark)"/>
+   <path d="M1420 110q115-90 230 0" fill="#6b3a1e"/>
+   <circle cx="1535" cy="250" r="92" fill="#efe6cf" stroke="url(#brass)" stroke-width="16"/>
+   <g id="ticks" stroke="#2b2b2b" stroke-width="5"></g>
+   <line id="clockMin" x1="1535" y1="250" x2="1535" y2="180" stroke="#222" stroke-width="6" stroke-linecap="round"/>
+   <line x1="1535" y1="250" x2="1585" y2="250" stroke="#222" stroke-width="8" stroke-linecap="round"/>
+   <rect x="1470" y="380" width="130" height="270" rx="10" fill="#2b1608"/>
+   <g id="pend"><line x1="1535" y1="380" x2="1535" y2="580" stroke="url(#brass)" stroke-width="6"/><circle cx="1535" cy="590" r="30" fill="url(#brass)"/></g>
+  </g>
+  <!-- desk: a C wrapping round the chair, seen from the chair -->
+  <path d="M-260 900Q-200 520 800 500Q1800 520 1860 900L1500 900Q1450 680 800 675Q150 680 100 900Z" fill="url(#wood)"/>
+  <path d="M-260 900Q-200 520 800 500Q1800 520 1860 900" fill="none" stroke="#f0c08e" stroke-width="6"/>
+  <path d="M-245 860Q-180 560 800 548Q1780 560 1845 860" fill="none" stroke="#c9844d" stroke-width="3" opacity=".6"/>
+  <!-- lamp -->
+  <circle cx="330" cy="420" r="300" fill="url(#lampGlow)"/>
+  <ellipse cx="330" cy="640" rx="80" ry="22" fill="#d8b46a"/>
+  <path d="M318 640Q322 520 330 470Q338 520 342 640Z" fill="#e6c57a"/>
+  <path d="M190 470Q200 300 330 280Q460 300 470 470Q330 500 190 470Z" fill="#f8ecb0" stroke="#b89a48" stroke-width="5"/>
+  <path d="M230 470Q250 340 330 300M430 470Q410 340 330 300M330 280V490M205 410Q330 430 455 410M220 350Q330 365 440 350" fill="none" stroke="#b89a48" stroke-width="4"/>
+  <path d="M325 280l5-40 5 40" fill="#d8b46a"/>
+  <!-- papers, pocket watch, flasks -->
+  <g transform="rotate(-9 700 610)"><rect x="600" y="575" width="190" height="70" fill="#efe4cc"/><g stroke="#9a8f7a" stroke-width="3"><line x1="615" y1="592" x2="770" y2="592"/><line x1="615" y1="607" x2="760" y2="607"/><line x1="615" y1="622" x2="740" y2="622"/></g></g>
+  <ellipse cx="905" cy="640" rx="58" ry="40" fill="#2a2a22" stroke="url(#brass)" stroke-width="9"/>
+  <ellipse cx="905" cy="640" rx="40" ry="26" fill="#d9cfa5"/>
+  <line x1="905" y1="640" x2="905" y2="622" stroke="#222" stroke-width="3"/><line x1="905" y1="640" x2="925" y2="644" stroke="#222" stroke-width="3"/>
+  <path d="M960 632q40-10 60 16q20 30 70 20" fill="none" stroke="url(#brass)" stroke-width="5" stroke-dasharray="7 5"/>
+  <g><path d="M1170 600l-20 50h70l-20-50v-50h-30z" fill="#c779c9" opacity=".75"/><rect x="1162" y="532" width="46" height="18" fill="#7a3416"/><path d="M1240 610a30 30 0 1 0 40 0v-50h-40z" fill="#d36b8a" opacity=".7"/></g>
+  <!-- desk front edge (closest to us when seated) -->
+  <path d="M100 900Q150 680 800 675Q1450 680 1500 900" fill="none" stroke="#7a4524" stroke-width="16"/>
+ </g>
+ <use id="roomBlur" href="#room" filter="url(#blur)"/>
+</g>
+
+<rect id="dim" x="0" y="0" width="1600" height="900" fill="#05060a" opacity=".55"/>
+<rect id="vigR" x="0" y="0" width="1600" height="900" fill="url(#vig)" opacity=".8"/>
+<path id="lidTop" d="" fill="#000"/>
+<path id="lidBot" d="" fill="#000"/>
+</svg>
+
+<div class="ov"><div id="cross"></div>
+ <div id="skip"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="none" stroke="#ffffff33" stroke-width="4"/><circle id="skipRing" cx="18" cy="18" r="14" fill="none" stroke="#d2a64e" stroke-width="4" stroke-dasharray="88" stroke-dashoffset="88" transform="rotate(-90 18 18)"/></svg><span><span class="k">Space</span> Hold to skip</span></div>
+ <div id="tut"><h2>Move around</h2>
+  <div class="keys"><span class="key" id="kW">W</span><span class="key" id="kA">A</span><span class="key" id="kS">S</span><span class="key" id="kD">D</span></div>
+  <p>Walk with W A S D</p></div>
+</div>
+</div>
+
+<div class="ctrls">
+ <button class="b p" id="bPlay">Play opening</button>
+ <button class="b" id="bPause">Pause</button>
+ <label for="speed" style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--dim)">Speed <select id="speed"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select></label>
+</div>
+<div class="prog"><i id="progI"></i></div>
+<div class="meta"><span id="modeTxt">Cutscene: controls locked</span><span id="timeTxt">t = 0.0 s</span></div>
+</div>
+
+<div class="panel">
+ <h2>Opening steps</h2>
+ <ol class="steps" id="steps"></ol>
+ <p class="note">Room drawn from the desk area in the level; props and positions are approximate.</p>
+</div>
+</div>
+</div></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = x => x < 0 ? 0 : x > 1 ? 1 : x;
+const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+
+$('ticks').innerHTML = Array.from({length: 12}, (_, i) => `<line x1="1535" y1="170" x2="1535" y2="184" transform="rotate(${i * 30} 1535 250)"/>`).join('');
+
+/* keyframes: t, eye openness (0 shut, 1 open) */
+const EYES = [[0,0],[1.5,0],[1.85,.24],[2.1,.2],[2.4,0],[2.9,0],[3.3,.52],[3.6,.46],[3.78,0],[4.2,0],[5.0,1]];
+/* camera: t, focus x, focus y, zoom, roll (deg), ease into this key:
+   s = ease in and out, o = fast start then slow settle, b = slight overshoot then settle (head turns) */
+const CAM = [
+ [0,    905, 650, 2.3, 76,  's'],
+ [5.8,  905, 650, 2.3, 76,  's'],
+ [6.25, 898, 628, 2.24, 67, 's'],   // first stir
+ [6.6,  905, 642, 2.28, 71, 's'],   // sinks back, still heavy
+ [7.4,  850, 552, 1.56, 15, 'o'],   // pushes up off the desk
+ [7.95, 800, 520, 1.3, -2.2,'b'],   // head comes level, overshoots the roll
+ [8.35, 800, 522, 1.3, 0,   's'],
+ [8.95, 1295,405, 1.32,-1.6,'b'],   // glance at the clock
+ [9.8,  1312,396, 1.32,-0.8,'s'],
+ [10.45,800, 505, 1.28, 0.4,'b'],   // back to the desk
+ [10.95,800, 568, 1.37, 0.9,'s'],   // leans forward, hands on the desk
+ [11.65,792, 452, 1.0, -1.6,'o'],   // pushes up to standing
+ [12.0, 800, 470, 1.0, 0,   's']
+];
+/* blinks once the eyes are open (start times; control time adds more) */
+const BLINKS = [6.95, 10.05, 13.6];
+const STEPS = [
+ {t:0, n:'Black, controls locked', s:'The scene loads from Play. A clock ticks; the player cannot move, look or pause.'},
+ {t:1.5, n:'Eyes flutter', s:'Lids part a little twice and close again; everything is blurred and dim.'},
+ {t:4.2, n:'Eyes open', s:'Lids open fully; focus sharpens over 1.6 s.'},
+ {t:5.8, n:'Head lifts off the desk', s:'A first stir, sinks back, then pushes up; the head comes level with a small overshoot. A slow, groggy sway and breathing stay with the camera.'},
+ {t:8.35, n:'Glance at the clock', s:'A quick head turn to the pendulum clock that overshoots slightly and settles, a blink, then back to the desk.'},
+ {t:10.45, n:'Gets up', s:'Leans forward onto the desk first, then pushes up to standing with a little wobble.'},
+ {t:12.0, n:'Control returns', s:'The player takes over from the camera’s last angle. Walking speeds up and slows down smoothly, with a head bob and a lean when strafing.'},
+ {t:12.6, n:'Tutorial: W A S D', s:'Each key lights up when pressed; the panel closes once all four are used.'}
+];
+const END = 12.0, TUT = 12.6;
+$('steps').innerHTML = STEPS.map((st, i) => `<li id="st${i}"><button data-i="${i}"><span class="tm">${st.t.toFixed(1)} s</span><span class="n">${st.n}</span><span class="s">${st.s}</span></button></li>`).join('');
+
+const EASE = {
+ s: smooth,
+ o: x => { x = clamp(x); const u = 1 - x; return 1 - u * u * u * (1 + 0.6 * x); },     // quick start, long settle
+ b: x => { x = Math.pow(clamp(x), 1.35); const u = x - 1; return 1 + 2.3 * u * u * u + 1.3 * u * u; } // ~5% overshoot
+};
+function sample(keys, t) {
+ const n = keys[0].length - (typeof keys[0][keys[0].length - 1] === 'string' ? 2 : 1);
+ const vals = k => k.slice(1, 1 + n);
+ if (t <= keys[0][0]) return vals(keys[0]);
+ for (let i = 1; i < keys.length; i++) {
+  const a = keys[i - 1], b = keys[i];
+  if (t <= b[0]) {
+   const u = (EASE[b[n + 1]] || smooth)((t - a[0]) / (b[0] - a[0]));
+   return vals(a).map((v, j) => v + (b[j + 1] - v) * u);
+  }
+ }
+ return vals(keys[keys.length - 1]);
+}
+// a soft sum of sines: smooth, non-repeating-looking drift
+const drift = (t, s) => Math.sin(t * 1.31 + s) * .55 + Math.sin(t * 2.67 + s * 2.1) * .3 + Math.sin(t * 4.1 + s * 3.7) * .15;
+function blinkClose(t) {
+ let c = 0;
+ const times = BLINKS.slice();
+ for (let b = 17.5; b < t + 1; b += 4.3 + Math.sin(b) * 1.2) times.push(b);   // keep blinking during play
+ for (const b of times) {
+  const d = t - b; if (d < 0 || d > 0.26) continue;
+  c = Math.max(c, d < 0.08 ? d / 0.08 : 1 - (d - 0.08) / 0.18);                // fast close, slower open
+ }
+ return smooth(c);
+}
+function lids(o) {
+ // o: 0 shut, 1 open. Lids meet at the middle with a curved edge.
+ const gap = o * 560, curve = 40 + o * 110;
+ const yt = 450 - gap, yb = 450 + gap;
+ $('lidTop').setAttribute('d', `M-50 -50H1650V${yt}Q800 ${yt + curve * 1.4} -50 ${yt}Z`);
+ $('lidBot').setAttribute('d', `M-50 950H1650V${yb}Q800 ${yb - curve} -50 ${yb}Z`);
+}
+
+let T = 0, playing = true, speed = 1, last = 0, clockT = 0;
+let walkX = 0, walkZ = 0, bobT = 0, skipHeld = 0, vx = 0, vz = 0, lean = 0;
+const keys = {w:false, a:false, s:false, d:false}, used = {w:false, a:false, s:false, d:false};
+let tutDone = false, tutHide = 0;
+
+function restart(t = 0) {
+ T = t; playing = true; $('bPause').textContent = 'Pause';
+ walkX = walkZ = vx = vz = lean = bobT = 0; tutDone = false; tutHide = 0;
+ for (const k in used) used[k] = false;
+ ['W','A','S','D'].forEach(k => $('k' + k).classList.remove('on'));
+ $('tut').classList.remove('done');
+}
+
+function frame(ts) {
+ const dt = last ? Math.min(0.1, (ts - last) / 1000) : 0; last = ts;
+ clockT += dt;
+ $('pend').setAttribute('transform', `rotate(${Math.sin(clockT * 2.6) * 8} 1535 380)`);
+ $('clockMin').setAttribute('transform', `rotate(${(clockT * 6) % 360} 1535 250)`);
+
+ if (playing) T += dt * speed;
+ // hold Space to skip
+ if (keys.space && T < END) { skipHeld += dt; if (skipHeld >= 1) { T = END; skipHeld = 0; } } else skipHeld = 0;
+ $('skipRing').setAttribute('stroke-dashoffset', (88 * (1 - clamp(skipHeld))).toFixed(1));
+ $('skip').style.opacity = T < END ? 1 : 0;
+
+ // eyes, blur, dim
+ const [eye] = sample(EYES, T);
+ lids(reduced ? (T >= 4.2 ? 1 : 0) : Math.min(eye, 1 - blinkClose(T)));
+ $('roomBlur').style.display = T < 5.9 ? '' : 'none';
+ $('roomBlur').setAttribute('opacity', (1 - smooth((T - 4.2) / 1.6)).toFixed(3));
+ $('dim').setAttribute('opacity', (0.55 * (1 - smooth((T - 4.2) / 2.5))).toFixed(3));
+ $('vigR').setAttribute('opacity', (0.8 - 0.5 * smooth((T - 4.5) / 3)).toFixed(3));
+
+ // camera
+ let [fx, fy, z, r] = sample(CAM, reduced ? (T < 5.8 ? 0 : T < 12 ? 12 : T) : T);
+ const control = T >= END;
+ if (!reduced) {
+  // breathing: always, a slow rise and fall
+  const br = Math.sin(clockT * Math.PI * 2 * 0.24);
+  fy += br * (T < 5.8 ? 2 : 3); z *= 1 + br * 0.003;
+  // groggy head sway: strongest just after waking, calming down to a light idle sway
+  if (T >= 5.8) {
+   const grog = 0.35 + 0.65 * Math.exp(-Math.max(0, T - 6.5) / 3.5);
+   fx += drift(clockT * 0.6, 1) * 9 * grog;
+   fy += drift(clockT * 0.5, 4) * 6 * grog;
+   r  += drift(clockT * 0.45, 7) * 1.1 * grog;
+  }
+ }
+ if (control) {
+  // walking: speed builds up and dies down instead of starting and stopping instantly
+  const mx = (keys.d ? 1 : 0) - (keys.a ? 1 : 0), mz = (keys.w ? 1 : 0) - (keys.s ? 1 : 0);
+  const k = (tgt, v) => Math.min(1, dt * (Math.abs(tgt) > Math.abs(v) ? 5 : 7));
+  vx += (mx - vx) * k(mx, vx); vz += (mz - vz) * k(mz, vz);
+  walkX = Math.max(-500, Math.min(500, walkX + vx * dt * 260));
+  walkZ = Math.max(-0.12, Math.min(0.35, walkZ + vz * dt * 0.18));
+  const spd = Math.min(1, Math.hypot(vx, vz));
+  bobT += dt * 8.2 * spd;                               // step rhythm follows speed
+  lean += (vx * 1.8 - lean) * Math.min(1, dt * 4);      // lean into a strafe
+  fx += walkX; z += walkZ;
+  if (!reduced) {
+   fy += (Math.abs(Math.sin(bobT)) * -10 + 5) * spd;    // dip on every footstep
+   fx += Math.sin(bobT) * 5 * spd;                      // side-to-side weight shift
+   r  += Math.sin(bobT) * 0.7 * spd + lean;
+  }
+ }
+ $('cam').setAttribute('transform', `translate(800 450) rotate(${r.toFixed(2)}) scale(${z.toFixed(3)}) translate(${-fx.toFixed(1)} ${-fy.toFixed(1)})`);
+ $('cross').style.opacity = clamp((T - END) / 0.4);
+
+ // tutorial
+ const tut = $('tut');
+ const show = T >= TUT && !(tutDone && T > tutHide);
+ tut.style.opacity = show ? clamp((T - TUT) / 0.35) : (tutDone ? Math.max(0, 1 - (T - tutHide) / 0.35) : 0);
+ tut.style.transform = `translate(-50%, calc(-50% + ${show ? (1 - clamp((T - TUT) / 0.35)) * 1.1 : 0}cqw))`;
+
+ // steps + progress
+ let cur = 0; STEPS.forEach((s, i) => { if (T >= s.t) cur = i; });
+ STEPS.forEach((s, i) => { const li = $('st' + i); li.classList.toggle('now', i === cur); li.classList.toggle('done', i < cur); });
+ $('progI').style.width = (clamp(T / TUT) * 100).toFixed(1) + '%';
+ $('timeTxt').textContent = `t = ${T.toFixed(1)} s`;
+ $('modeTxt').textContent = control ? 'Player has control: click the view, then W A S D' : 'Cutscene: controls locked';
+ requestAnimationFrame(frame);
+}
+
+/* input on the stage */
+const stage = $('stage');
+const map = {KeyW:'w', KeyA:'a', KeyS:'s', KeyD:'d', Space:'space'};
+stage.addEventListener('keydown', e => {
+ const k = map[e.code]; if (!k) return;
+ e.preventDefault(); keys[k] = true;
+ if (k === 'space' || T < END) return;
+ const K = k.toUpperCase(); $('k' + K).classList.add('down');
+ if (T >= TUT && !used[k]) {
+  used[k] = true; $('k' + K).classList.add('on');
+  if (!tutDone && used.w && used.a && used.s && used.d) { tutDone = true; tutHide = T + 0.8; $('tut').classList.add('done'); }
+ }
+});
+stage.addEventListener('keyup', e => { const k = map[e.code]; if (!k) return; keys[k] = false; if (k !== 'space') $('k' + k.toUpperCase()).classList.remove('down'); });
+stage.addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+stage.addEventListener('pointerdown', () => stage.focus());
+
+$('steps').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { restart(STEPS[+b.dataset.i].t); stage.focus(); } });
+$('bPlay').addEventListener('click', () => { restart(0); stage.focus(); });
+$('bPause').addEventListener('click', () => { playing = !playing; $('bPause').textContent = playing ? 'Pause' : 'Resume'; });
+$('speed').addEventListener('change', e => speed = +e.target.value);
+
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

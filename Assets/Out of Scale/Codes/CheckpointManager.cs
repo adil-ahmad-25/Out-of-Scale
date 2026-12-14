@@ -34,6 +34,9 @@ public class CheckpointManager : MonoBehaviour
         }
     }
 
+    // Read by OpeningDirector: a saved checkpoint means the game is being resumed, so the opening is skipped
+    public bool HasCheckpoint => checkpointSaved;
+
     public void SetCheckpoint(Vector3 position, Quaternion rotation)
     {
         lastCheckpointPosition = position;

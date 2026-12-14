@@ -1,5 +1,6 @@
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace OutOfScale
 {
@@ -10,6 +11,9 @@ namespace OutOfScale
         public RectTransform background;
         public RectTransform title;
         public CanvasGroup titleGroup;
+        [Tooltip("The Credits page. Opening it starts its roll; leaving it stops and rewinds the roll.")]
+        public UIPanel credits;
+        public CreditsRoll creditsRoll;
 
         protected override void Start()
         {
@@ -26,9 +30,26 @@ namespace OutOfScale
             DOVirtual.DelayedCall(0.7f, () => Open(home));
         }
 
-        // Title steps aside while a bigger page (Settings, Controls) is open
+        // Esc steps back from Settings / Controls / Credits to the home page
+        void Update()
+        {
+            if (Keyboard.current == null || current == null || current == home)
+                return;
+            if (Keyboard.current.escapeKey.wasPressedThisFrame)
+                Back();
+        }
+
+        public void OpenCredits() => Open(credits);
+
+        // Title steps aside while a bigger page (Settings, Controls, Credits) is open
         protected override void OnPageChanged(UIPanel page)
         {
+            if (creditsRoll != null)
+            {
+                if (page != null && page == credits) creditsRoll.Play();
+                else creditsRoll.ResetRoll();
+            }
+
             if (titleGroup == null) return;
             titleGroup.DOKill();
             titleGroup.DOFade(page == home ? 1f : 0f, 0.3f).SetUpdate(true);

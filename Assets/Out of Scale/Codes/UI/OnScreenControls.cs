@@ -32,9 +32,11 @@ namespace OutOfScale
 
         void Update()
         {
-            if (PauseMenu.IsPaused != wasPaused)
+            // Tucks away during the ending cutscene too
+            bool blocked = PauseMenu.IsPaused || PauseMenu.InCutscene;
+            if (blocked != wasPaused)
             {
-                wasPaused = PauseMenu.IsPaused;
+                wasPaused = blocked;
                 Slide(shown && !wasPaused, 0f);
             }
             if (!wasPaused && Keyboard.current != null && Keyboard.current.hKey.wasPressedThisFrame)

@@ -1,0 +1,22 @@
+##A game by
+Team 4
+
+##Producer | Thanh Dang
+##Game Design | Adil Ahmad
+Ben Brown
+##Level Design | Adil Ahmad
+Ben Brown
+##Puzzle Design | Adil Ahmad
+Ben Brown
+##Gameplay Programming | Adil Ahmad
+##Environment Design | Poompipat Intaracherd (Tong)
+##3D Art | Poompipat Intaracherd (Tong)
+##Lighting | Thanh Dang
+##User interface | Thanh Dang
+##Music | Soundsnap.com
+##UI Animation | DOTween by Demigiant
+##Outlines | Quick Outline by Chris Nolet
+##Sound effects | Soundsnap.com
+##Made with | Unity
+
+Thank you for playing

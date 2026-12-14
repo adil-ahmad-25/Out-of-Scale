@@ -21,6 +21,24 @@ namespace OutOfScale
         public static bool PromptOpen { get; private set; }
         private static int promptClosedFrame = -1;
 
+        // The ending cutscene (EndingDirector) locks the player. Gameplay scripts treat it like a pause for input
+        // and HUD, but time keeps running and Esc does not open the pause menu.
+        public static bool InCutscene { get; private set; }
+
+        public static void BeginCutscene() => InCutscene = true;
+        public static void EndCutscene() => InCutscene = false;
+
+        // Statics survive scene loads (and Enter Play Mode without domain reload), so clear the flag on every load
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetCutscene()
+        {
+            InCutscene = false;
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+            SceneManager.sceneLoaded += OnSceneLoaded;
+        }
+
+        static void OnSceneLoaded(Scene scene, LoadSceneMode mode) => InCutscene = false;
+
         public static void HoldForPrompt()
         {
             PromptOpen = true;
@@ -127,7 +145,7 @@ namespace OutOfScale
 
         void Update()
         {
-            if (Keyboard.current == null)
+            if (Keyboard.current == null || InCutscene)
                 return;
 
             if (IsDead)
