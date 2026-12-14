@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ending and credits prototype</title>
+<meta name="claude:search" content="An animated prototype of a game's ending cutscene: the player steps into a brass birdcage lift, turns to face a clock hall, rises as the screen fades to black, then the title and rolling credits appear. A second view shows a main menu with a Credits page using the same roll. Steps can be replayed, slowed down or jumped to, and the credits text can be edited.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#10131d;--panel:#181d2b;--line:#2a3147;--ink:#e9e4d6;--dim:#a39f94;--brass:#d2a64e;--lamp:#ffcf7a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(28px,4vw,44px)/1.05 Cinzel,Georgia,serif;margin:0 0 6px;color:var(--ink)}
+.sub{color:var(--dim);margin:0 0 20px;max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+@media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+/* stage */
+.stage{position:relative;aspect-ratio:16/9;width:100%;background:#000;overflow:hidden;border-radius:6px;container-type:inline-size;box-shadow:0 20px 60px #0008}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ov{position:absolute;inset:0}
+#hud{pointer-events:none}
+#cross{position:absolute;left:50%;top:50%;width:.6cqw;height:.6cqw;margin:-.3cqw;border-radius:50%;background:#fff;box-shadow:0 0 0 .15cqw #0006}
+#prompt{position:absolute;left:50%;top:57%;transform:translateX(-50%);font:600 1.3cqw Inter,sans-serif;color:#fff;background:#0007;padding:.4cqw 1cqw;border-radius:.4cqw;white-space:nowrap}
+#prompt b{display:inline-block;border:.12cqw solid #fff;border-radius:.3cqw;padding:0 .5cqw;margin-right:.6cqw}
+#tools{position:absolute;right:2cqw;bottom:2cqw;font:600 1.1cqw Inter,sans-serif;color:#fffc;text-align:right}
+#toast{position:absolute;left:50%;top:8%;transform:translateX(-50%);font:500 1.2cqw Inter,sans-serif;background:#000b;color:#fff;padding:.6cqw 1.2cqw;border-radius:.4cqw;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+
+/* credits */
+#credits{overflow:hidden;opacity:0;pointer-events:none}
+#credits.on{opacity:1;pointer-events:auto}
+#credBg{position:absolute;inset:0;background:#000}
+#roll{position:absolute;left:0;right:0;top:0;text-align:center;will-change:transform}
+#titleBlock{padding:0 4cqw}
+#titleBlock .t{font:700 7.2cqw/1 Cinzel,Georgia,serif;color:#f1dfae;margin:0}
+#titleBlock .r{height:.2cqw;width:18cqw;margin:1.6cqw auto 0;background:linear-gradient(90deg,transparent,var(--brass),transparent)}
+#credBody{margin-top:22cqw;padding-bottom:6cqw;font:500 2cqw/1.5 "Cormorant Garamond",Georgia,serif;color:#e8e1cf}
+#credBody h3{font:700 1.5cqw/1.2 Cinzel,Georgia,serif;color:var(--brass);margin:5cqw 0 1.4cqw}
+#credBody .row{display:grid;grid-template-columns:1fr 1fr;gap:2cqw}
+#credBody .row span:first-child{text-align:right;color:#b9b2a0}
+#credBody .row span:last-child{text-align:left}
+#credBody p{margin:.4cqw 0}
+#credBody .big{font-size:3cqw;margin-top:10cqw;color:#f1dfae}
+#escHint{position:absolute;right:2.2cqw;bottom:2cqw;font:600 1.2cqw Inter,sans-serif;color:#fffb;opacity:0;transition:opacity .6s}
+#escHint b,.k{display:inline-block;border:.12cqw solid currentColor;border-radius:.3cqw;padding:0 .5cqw;margin-right:.5cqw;font-weight:600}
+#backBtn{position:absolute;left:2.2cqw;bottom:2cqw;font:600 1.2cqw Inter,sans-serif;background:none;color:#fffb;border:.12cqw solid #fff6;border-radius:.4cqw;padding:.5cqw 1.2cqw;cursor:pointer;display:none}
+#backBtn:hover,#backBtn:focus-visible{color:#fff;border-color:var(--brass);outline:none}
+
+/* menu */
+#menu{display:none;background:linear-gradient(90deg,#0b0e18ee 0%,#0b0e18b0 38%,#0b0e1800 70%)}
+#menu.on{display:block}
+#menu .t{position:absolute;left:6cqw;top:12cqw;font:700 6.4cqw/1 Cinzel,Georgia,serif;color:#f1dfae;margin:0;text-shadow:0 .4cqw 2cqw #000a}
+#menu nav{position:absolute;left:6cqw;top:24cqw;display:flex;flex-direction:column;gap:.6cqw}
+#menu nav button{font:600 2.1cqw/1.2 Cinzel,Georgia,serif;color:#e9e4d6;background:none;border:0;text-align:left;padding:.5cqw 0;cursor:pointer;transition:color .15s,transform .15s}
+#menu nav button:hover,#menu nav button:focus-visible{color:var(--lamp);transform:translateX(.8cqw);outline:none}
+#menu nav button.new::after{content:"new";font:600 1cqw Inter,sans-serif;color:#10131d;background:var(--lamp);border-radius:.3cqw;padding:.1cqw .5cqw;margin-left:1cqw;vertical-align:middle}
+#curtain{background:#000;opacity:0;transition:opacity .5s;pointer-events:none}
+
+/* panel */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+.panel h2{font:700 18px/1.2 Cinzel,Georgia,serif;margin:0 0 12px}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button.b{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:#222941;color:var(--ink);cursor:pointer}
+button.b.p{background:var(--brass);border-color:var(--brass);color:#16130b}
+button.b:focus-visible,select:focus-visible,textarea:focus-visible,.steps button:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
+select{font:16px Inter,sans-serif;min-height:44px;background:#222941;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:0 10px}
+.prog{height:6px;background:#222941;border-radius:3px;margin-top:14px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--brass)}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin-top:6px}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{border-left:3px solid var(--line);padding:0 0 0 12px}
+.steps button{all:unset;display:block;cursor:pointer;padding:7px 0;width:100%}
+.steps .n{display:block;font-weight:600;font-size:15px}
+.steps .s{display:block;font-size:13px;color:var(--dim);line-height:1.45}
+.steps .tm{font-size:13px;color:var(--dim);float:right}
+.steps li.done{border-color:#6d5a30}
+.steps li.now{border-color:var(--lamp)}
+.steps li.now .n{color:var(--lamp)}
+.edit{margin-top:20px}
+.edit h2{font:700 18px/1.2 Cinzel,Georgia,serif;margin:0 0 4px}
+.edit p{color:var(--dim);font-size:14px;margin:0 0 10px}
+textarea{width:100%;min-height:260px;font:14px/1.5 ui-monospace,Consolas,monospace;background:#0f1320;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:12px;resize:vertical}
+.note{font-size:13px;color:var(--dim);margin-top:8px}
+@media (prefers-reduced-motion:reduce){#menu nav button{transition:none}}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+<h1>Ending and credits</h1>
+<p class="sub">The last-level ending in the cage lift, the title and credits roll, and the new Credits page on the main menu. Timings match the brief; use the steps on the right to jump around.</p>
+
+<div class="grid">
+<div>
+<div class="stage" id="stage">
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-label="First-person view from inside the cage lift">
+<defs>
+ <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3558"/><stop offset="1" stop-color="#46598c"/></linearGradient>
+ <linearGradient id="brassG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6e4f1c"/><stop offset=".45" stop-color="#e2b75e"/><stop offset="1" stop-color="#7a5a22"/></linearGradient>
+ <linearGradient id="goldV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6526"/><stop offset=".5" stop-color="#d6a94f"/><stop offset="1" stop-color="#8a6526"/></linearGradient>
+ <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1330"/><stop offset="1" stop-color="#2b3d72"/></linearGradient>
+ <linearGradient id="corrG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151a2c"/><stop offset="1" stop-color="#3a2a1c"/></linearGradient>
+ <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3420"/><stop offset="1" stop-color="#140e09"/></linearGradient>
+ <radialGradient id="glow"><stop offset="0" stop-color="#ffd690" stop-opacity=".85"/><stop offset=".35" stop-color="#ffb24a" stop-opacity=".3"/><stop offset="1" stop-color="#ff9a2a" stop-opacity="0"/></radialGradient>
+ <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="1"/></radialGradient>
+ <pattern id="brick" width="120" height="48" patternUnits="userSpaceOnUse"><rect width="120" height="48" fill="#3a1f1c"/><g fill="#6a3229"><rect x="2" y="2" width="56" height="20" rx="2"/><rect x="62" y="2" width="56" height="20" rx="2"/><rect x="-28" y="26" width="56" height="20" rx="2"/><rect x="32" y="26" width="56" height="20" rx="2"/><rect x="92" y="26" width="56" height="20" rx="2"/></g></pattern>
+ <pattern id="check" width="160" height="160" patternUnits="userSpaceOnUse"><rect width="160" height="160" fill="#2a1d14"/><rect width="80" height="80" fill="#4b3322"/><rect x="80" y="80" width="80" height="80" fill="#4b3322"/></pattern>
+ <clipPath id="archClip"><path d="M250 760V340Q250 190 800 190Q1350 190 1350 340V760Z"/></clipPath>
+ <clipPath id="archClip2"><path d="M2140 760V420Q2140 300 2400 300Q2660 300 2660 420V760Z"/></clipPath>
+</defs>
+
+<g id="world">
+ <rect x="-300" y="-1100" width="3800" height="1900" fill="url(#wallG)"/>
+ <!-- panel A: back of the cage, brick alcove -->
+ <g>
+  <rect x="250" y="190" width="1100" height="570" fill="url(#brick)" clip-path="url(#archClip)"/>
+  <path d="M230 770V340Q230 170 800 170Q1370 170 1370 340V770" fill="none" stroke="url(#goldV)" stroke-width="28"/>
+  <circle cx="560" cy="380" r="150" fill="url(#glow)"/><circle cx="1040" cy="380" r="150" fill="url(#glow)"/>
+  <rect x="552" y="370" width="16" height="34" rx="4" fill="#ffe2a8"/><rect x="1032" y="370" width="16" height="34" rx="4" fill="#ffe2a8"/>
+  <rect x="80" y="-1100" width="30" height="1870" fill="url(#goldV)"/><rect x="1490" y="-1100" width="30" height="1870" fill="url(#goldV)"/>
+ </g>
+ <!-- panel B: the clock hall -->
+ <g>
+  <rect x="1660" y="-1100" width="60" height="1870" fill="url(#goldV)"/><rect x="3080" y="-1100" width="60" height="1870" fill="url(#goldV)"/>
+  <g id="windows"></g>
+  <path d="M2140 760V420Q2140 300 2400 300Q2660 300 2660 420V760Z" fill="url(#corrG)"/>
+  <rect x="2140" y="300" width="520" height="460" fill="url(#brick)" opacity=".35" clip-path="url(#archClip2)"/>
+  <path d="M2120 770V420Q2120 280 2400 280Q2680 280 2680 420V770" fill="none" stroke="url(#goldV)" stroke-width="24"/>
+  <circle cx="2060" cy="360" r="140" fill="url(#glow)"/><circle cx="2740" cy="360" r="140" fill="url(#glow)"/>
+  <rect x="2052" y="350" width="16" height="34" rx="4" fill="#ffe2a8"/><rect x="2732" y="350" width="16" height="34" rx="4" fill="#ffe2a8"/>
+  <rect x="1600" y="690" width="1600" height="14" fill="url(#goldV)" opacity=".8"/>
+  <!-- big clock -->
+  <g transform="translate(2400 -330)">
+   <circle r="470" fill="#1d2440"/>
+   <circle r="440" fill="#111629" stroke="url(#brassG)" stroke-width="36"/>
+   <g id="gears"></g>
+   <g id="numerals" font-family="Cinzel,Georgia,serif" font-weight="700" font-size="74" fill="#ecdcab" text-anchor="middle"></g>
+   <line id="hHour" x1="0" y1="20" x2="0" y2="-210" stroke="#e2b75e" stroke-width="18" stroke-linecap="round"/>
+   <line id="hMin" x1="0" y1="30" x2="0" y2="-320" stroke="#e2b75e" stroke-width="10" stroke-linecap="round"/>
+   <circle r="26" fill="#e2b75e"/>
+  </g>
+  <!-- small clock -->
+  <g transform="translate(1920 -10)">
+   <circle r="128" fill="#efe6cf" stroke="url(#brassG)" stroke-width="22"/>
+   <g id="smallTicks" stroke="#2b2b2b" stroke-width="5"></g>
+   <line x1="0" y1="10" x2="0" y2="-90" stroke="#222" stroke-width="5" stroke-linecap="round"/>
+   <circle r="8" fill="#222"/>
+  </g>
+ </g>
+ <rect x="-300" y="760" width="3800" height="700" fill="url(#check)"/>
+ <rect x="-300" y="760" width="3800" height="700" fill="url(#floorG)" opacity=".55"/>
+</g>
+
+<g id="cage">
+ <ellipse cx="800" cy="930" rx="780" ry="110" fill="#3b2a14"/>
+ <ellipse cx="800" cy="915" rx="700" ry="80" fill="none" stroke="url(#brassG)" stroke-width="14"/>
+ <g id="bars"><g id="barsFixed"></g><g id="door"></g></g>
+ <rect x="0" y="34" width="1600" height="22" fill="url(#brassG)"/>
+ <rect x="0" y="826" width="1600" height="18" fill="url(#brassG)"/>
+ <path d="M0 34Q800 -60 1600 34" fill="none" stroke="url(#brassG)" stroke-width="10"/>
+</g>
+
+<rect id="vigR" x="0" y="0" width="1600" height="900" fill="url(#vig)" opacity=".35"/>
+<rect id="blackR" x="0" y="0" width="1600" height="900" fill="#000" opacity="0"/>
+</svg>
+
+<div class="ov" id="hud"><div id="cross"></div><div id="prompt"><b>E</b>Interact</div><div id="tools">Size gun · Glove</div></div>
+
+<div class="ov" id="menu">
+ <p class="t">Out of Scale</p>
+ <nav aria-label="Main menu">
+  <button id="mPlay">Play</button>
+  <button id="mSettings">Settings</button>
+  <button id="mControls">Controls</button>
+  <button id="mCredits" class="new">Credits</button>
+  <button id="mQuit">Quit</button>
+ </nav>
+</div>
+
+<div class="ov" id="credits">
+ <div id="credBg"></div>
+ <div id="roll"><div id="titleBlock"><p class="t">Out of Scale</p><div class="r"></div></div><div id="credBody"></div></div>
+ <div id="escHint"><b>Esc</b>Return to menu</div>
+ <button id="backBtn">Back</button>
+</div>
+
+<div class="ov" id="curtain"></div>
+<div id="toast"></div>
+</div>
+
+<div class="ctrls">
+ <button class="b p" id="bPlay">Play ending</button>
+ <button class="b" id="bPause">Pause</button>
+ <button class="b" id="bMenu">Main menu</button>
+ <label for="speed" style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--dim)">Speed <select id="speed"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select></label>
+</div>
+<div class="prog"><i id="progI"></i></div>
+<div class="meta"><span id="modeTxt">Ending</span><span id="timeTxt">t = 0.0 s</span></div>
+</div>
+
+<div>
+<div class="panel">
+ <h2>Ending steps</h2>
+ <ol class="steps" id="steps"></ol>
+ <p class="note">Press Esc on the stage during the cutscene to see that pause is blocked; it works once the title is up.</p>
+</div>
+<div class="panel edit">
+ <h2>Credits text</h2>
+ <p><span class="k">## Heading</span> starts a section, <span class="k">Role | Name</span> makes a row, any other line is centred. Names here are placeholders.</p>
+ <textarea id="credText" spellcheck="false" aria-label="Credits text"></textarea>
+ <div class="ctrls"><button class="b" id="bReset">Reset to default</button></div>
+</div>
+</div>
+</div>
+</div></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = x => x < 0 ? 0 : x > 1 ? 1 : x;
+const ease = x => reduced ? (x >= 0.5 ? 1 : 0) : (x < .5 ? 4*x*x*x : 1 - ((-2*x+2)**3)/2);
+const NS = 'http://www.w3.org/2000/svg';
+
+/* ---------- build the scene ---------- */
+const roman = ['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
+$('numerals').innerHTML = roman.map((r,i)=>{const a=i*Math.PI/6, x=Math.sin(a)*360, y=-Math.cos(a)*360+26; return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}">${r}</text>`;}).join('');
+$('gears').innerHTML = [[-90,-60,150,'#6b5426'],[120,90,105,'#5a4520'],[30,170,70,'#7a6230']].map(([x,y,r,c],i)=>
+ `<g transform="translate(${x} ${y})"><g class="gear" data-s="${i%2?-1:1}"><circle r="${r}" fill="none" stroke="${c}" stroke-width="${r*0.28}" stroke-dasharray="${(r*0.3).toFixed(1)} ${(r*0.22).toFixed(1)}"/><circle r="${r*0.62}" fill="none" stroke="${c}" stroke-width="10"/><circle r="${r*0.18}" fill="${c}"/></g></g>`).join('');
+$('smallTicks').innerHTML = Array.from({length:12},(_, i)=>`<line x1="0" y1="-98" x2="0" y2="-80" transform="rotate(${i*30})"/>`).join('');
+$('windows').innerHTML = [1760,2860].map((x,i)=>`<g><rect x="${x}" y="110" width="200" height="520" rx="100" fill="url(#skyG)"/>${i?'<circle cx="'+(x+120)+'" cy="230" r="34" fill="#f4ecd2"/>':''}<circle cx="${x+50}" cy="300" r="3" fill="#fff"/><circle cx="${x+150}" cy="420" r="2" fill="#fff"/><circle cx="${x+80}" cy="180" r="2" fill="#fff"/><path d="M${x} 630V210Q${x} 110 ${x+100} 110Q${x+200} 110 ${x+200} 210V630Z M${x+100} 110V630 M${x} 360H${x+200}" fill="none" stroke="url(#goldV)" stroke-width="14"/></g>`).join('');
+
+// cage bars in "cage space": 0..800 faces the brick wall, 4000 faces the door
+const GAP0 = 3790, GAP1 = 4210, SP = 70;
+let fixed = '', door = '';
+for (let x = -420; x <= 5400; x += SP) {
+ const bar = `<rect x="${x}" y="40" width="10" height="800" fill="url(#brassG)"/>`;
+ if (x > GAP0 && x < GAP1) door += bar; else fixed += bar;
+}
+door += `<rect x="${GAP0}" y="300" width="${GAP1-GAP0}" height="10" fill="url(#brassG)"/><rect x="${GAP0}" y="560" width="${GAP1-GAP0}" height="10" fill="url(#brassG)"/>`;
+$('barsFixed').innerHTML = fixed; $('door').innerHTML = door;
+
+/* ---------- credits ---------- */
+const DEFAULT = `A game by
+The Out of Scale team
+
+## Design
+Game design | Add name
+Level design | Add name
+Puzzle design | Add name
+
+## Programming
+Gameplay programming | Add name
+Tools and editor scripts | Add name
+
+## Art
+Environment art | Add name
+Lighting | Add name
+User interface | Add name
+
+## Audio
+Sound design | Add name
+Music | Add name
+
+## Production
+Producer | Add name
+
+## Third-party assets
+DOTween | Demigiant
+TextMesh Pro | Unity Technologies
+Quick Outline | Chris Nolet
+Visual effects | Vefects
+Gridbox Prototype Materials | Ciathyza
+Sound effects | Soundsnap
+
+## Made with
+Unity · Universal Render Pipeline
+
+Thank you for playing`;
+const KEY = 'oos-credits-text';
+let stored = null; try { stored = localStorage.getItem(KEY); } catch (e) {}
+const ta = $('credText'); ta.value = stored || DEFAULT;
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderCredits() {
+ const lines = ta.value.split('\n'); let html = '';
+ lines.forEach((l, i) => {
+  const s = l.trim(); if (!s) return;
+  if (s.startsWith('#')) html += `<h3>${esc(s.replace(/^#+\s*/, ''))}</h3>`;
+  else if (s.includes('|')) { const [a, b] = s.split('|'); html += `<div class="row"><span>${esc(a.trim())}</span><span>${esc((b||'').trim())}</span></div>`; }
+  else html += `<p class="${i === lines.length - 1 || /thank you/i.test(s) ? 'big' : ''}">${esc(s)}</p>`;
+ });
+ $('credBody').innerHTML = html;
+}
+renderCredits();
+ta.addEventListener('input', () => { renderCredits(); try { localStorage.setItem(KEY, ta.value); } catch (e) {} });
+$('bReset').addEventListener('click', () => { ta.value = DEFAULT; renderCredits(); try { localStorage.removeItem(KEY); } catch (e) {} });
+
+/* ---------- steps ---------- */
+const STEPS = [
+ {t:-1.2, n:'Player steps into the cage', s:'LiftController trigger fires; EndingSequence starts on the same trigger.'},
+ {t:0, n:'Controls lock', s:'Move, look, jump, gun and glove stop; held object drops; crosshair and prompts hide; Esc can’t pause.'},
+ {t:0.2, n:'Turn to face the hall', s:'1.7 s ease towards EndingLookTarget; camera pitch levels out.'},
+ {t:0.6, n:'Cage door swings shut', s:'Existing LiftController door rotation.'},
+ {t:2.4, n:'Lift rises', s:'Player rides with the lift; the clock comes into view.'},
+ {t:5.0, n:'Screen darkens', s:'Vignette closes in; music and ambience fade out.'},
+ {t:6.0, n:'Fade to black', s:'3 s full-screen fade.'},
+ {t:10.0, n:'Title', s:'“Out of Scale” fades in on black.'},
+ {t:13.0, n:'Credits roll', s:'Esc returns to the main menu, as does the end of the roll.'}
+];
+$('steps').innerHTML = STEPS.map((st, i) => `<li id="st${i}"><button data-i="${i}"><span class="tm">${st.t < 0 ? 'start' : st.t.toFixed(1) + ' s'}</span><span class="n">${st.n}</span><span class="s">${st.s}</span></button></li>`).join('');
+$('steps').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; startEnding(STEPS[+b.dataset.i].t); });
+
+/* ---------- state ---------- */
+const T0 = -1.2, TITLE = 10, ROLL = 13;
+let mode = 'ending', T = T0, CT = 0, playing = true, speed = 1, last = 0, busy = false, clockT = 0;
+const stage = $('stage'), roll = $('roll');
+
+function toast(msg) { const el = $('toast'); el.textContent = msg; el.style.opacity = 1; clearTimeout(toast.h); toast.h = setTimeout(() => el.style.opacity = 0, 1400); }
+function curtain(fn) {
+ if (busy) return; busy = true;
+ $('curtain').style.opacity = 1;
+ setTimeout(() => { fn(); $('curtain').style.opacity = 0; busy = false; }, 520);
+}
+function setWorld(tx, ty, s) {
+ $('world').setAttribute('transform', `translate(800 450) scale(${s}) translate(-800 -450) translate(${tx} ${ty})`);
+}
+function startEnding(t = T0) { mode = 'ending'; T = t; playing = true; $('bPause').textContent = 'Pause'; show(); }
+function toMenu() { mode = 'menu'; show(); }
+function menuCredits() { mode = 'mcredits'; CT = 0; show(); }
+function show() {
+ $('menu').classList.toggle('on', mode === 'menu');
+ $('cage').style.display = mode === 'ending' ? '' : 'none';
+ $('hud').style.display = mode === 'ending' ? '' : 'none';
+ $('backBtn').style.display = mode === 'mcredits' ? 'block' : 'none';
+ $('modeTxt').textContent = mode === 'ending' ? 'Ending' : mode === 'menu' ? 'Main menu' : 'Main menu › Credits';
+ if (mode === 'menu') setTimeout(() => $('mCredits').focus({preventScroll:true}), 0);
+}
+
+/* roll helpers: y so that the title sits in the middle of the stage */
+function titleY() { const H = stage.clientHeight, tb = $('titleBlock'); return H / 2 - (tb.offsetTop + tb.offsetHeight / 2); }
+function rollSpeed() { return stage.clientHeight * 0.075; }
+
+function frame(ts) {
+ const dt = last ? Math.min(0.1, (ts - last) / 1000) : 0; last = ts;
+ clockT += dt;
+ // clock and gears always tick
+ document.querySelectorAll('.gear').forEach(g => g.setAttribute('transform', `rotate(${(clockT * 12 * g.dataset.s) % 360})`));
+ $('hMin').setAttribute('transform', `rotate(${(clockT * 6) % 360})`);
+ $('hHour').setAttribute('transform', `rotate(${(130 + clockT * 0.5) % 360})`);
+
+ const H = stage.clientHeight;
+ if (mode === 'ending') {
+  if (playing) T += dt * speed;
+  const walk = ease(clamp((T - T0) / 1.2));
+  const turn = ease(clamp((T - 0.2) / 1.7));
+  const doorP = ease(clamp((T - 0.6) / 1.6));
+  const rise = ease(clamp((T - 2.4) / 5.6));
+  const bob = T < 0 ? Math.sin((T - T0) * 9) * 6 : 0;
+  setWorld(-turn * 1600, rise * 820 + bob, 0.9 + 0.1 * walk);
+  $('bars').setAttribute('transform', `translate(${-turn * 3200} ${bob})`);
+  $('door').setAttribute('transform', `translate(${GAP0} 0) scale(${Math.max(0.001, doorP)} 1) translate(${-GAP0} 0)`);
+  $('vigR').setAttribute('opacity', (0.35 + 0.65 * clamp((T - 5) / 1.5)).toFixed(3));
+  $('blackR').setAttribute('opacity', clamp((T - 6) / 3).toFixed(3));
+  $('hud').style.opacity = 1 - clamp(T / 0.4);
+  const cr = $('credits');
+  if (T >= TITLE) {
+   cr.classList.add('on'); $('credBg').style.opacity = 0;
+   $('titleBlock').style.opacity = clamp((T - TITLE) / 1.2);
+   $('escHint').style.opacity = 1;
+   const y = titleY() - Math.max(0, T - ROLL) * rollSpeed();
+   roll.style.transform = `translateY(${y}px)`;
+   if (y + roll.offsetHeight < 0 && playing) { playing = false; curtain(toMenu); }
+  } else { cr.classList.remove('on'); $('escHint').style.opacity = 0; }
+  // steps + progress
+  let cur = 0; STEPS.forEach((s, i) => { if (T >= s.t) cur = i; });
+  STEPS.forEach((s, i) => { const li = $('st' + i); li.classList.toggle('now', i === cur); li.classList.toggle('done', i < cur); });
+  const rollEnd = ROLL + (roll.offsetHeight + H / 2) / rollSpeed();
+  $('progI').style.width = (clamp((T - T0) / (rollEnd - T0)) * 100).toFixed(1) + '%';
+  $('timeTxt').textContent = `t = ${Math.max(0, T).toFixed(1)} s`;
+ } else {
+  // menu backdrop: the clock hall, slow drift like MenuCameraDrift
+  const d = reduced ? 0 : clockT;
+  setWorld(-1600 + Math.sin(d * 0.15) * 40, 470 + Math.sin(d * 0.11) * 25, 1);
+  $('vigR').setAttribute('opacity', '0.45'); $('blackR').setAttribute('opacity', '0');
+  STEPS.forEach((s, i) => $('st' + i).classList.remove('now', 'done'));
+  $('progI').style.width = '0%'; $('timeTxt').textContent = '';
+  const cr = $('credits');
+  if (mode === 'mcredits') {
+   CT += dt * speed;
+   cr.classList.add('on'); $('credBg').style.opacity = 0.88;
+   $('titleBlock').style.opacity = clamp(CT / 0.6);
+   $('escHint').style.opacity = 1;
+   const y = titleY() - Math.max(0, CT - 1.5) * rollSpeed();
+   roll.style.transform = `translateY(${y}px)`;
+   if (y + roll.offsetHeight < 0) CT = 0; // loops until Back / Esc
+  } else { cr.classList.remove('on'); $('escHint').style.opacity = 0; }
+ }
+ requestAnimationFrame(frame);
+}
+
+/* ---------- input ---------- */
+document.addEventListener('keydown', e => {
+ if (e.key !== 'Escape' || e.target === ta) return;
+ if (mode === 'ending') {
+  if (T < TITLE) toast('Pause is blocked during the ending');
+  else curtain(toMenu);
+ } else if (mode === 'mcredits') curtain(toMenu);
+});
+$('mCredits').addEventListener('click', menuCredits);
+$('backBtn').addEventListener('click', () => curtain(toMenu));
+$('mPlay').addEventListener('click', () => curtain(() => startEnding()));
+['mSettings', 'mControls', 'mQuit'].forEach(id => $(id).addEventListener('click', () => toast('Not part of this prototype')));
+$('bPlay').addEventListener('click', () => startEnding());
+$('bMenu').addEventListener('click', () => curtain(toMenu));
+$('bPause').addEventListener('click', () => { if (mode !== 'ending') return; playing = !playing; $('bPause').textContent = playing ? 'Pause' : 'Resume'; });
+$('speed').addEventListener('change', e => speed = +e.target.value);
+
+show();
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
