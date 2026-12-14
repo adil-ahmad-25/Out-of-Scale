@@ -24,7 +24,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 1
   m_IsActive: 1
 --- !u!4 &910181716978473759
 Transform:
@@ -160,6 +160,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faf5679b7813ebc4983af56f344c0943, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ResizableObject
+  allowScaling: 1
   minScale: 0.5
   maxScale: 5
   scaleSpeed: 2
@@ -230,6 +231,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResizableLightIntensity
   targetLight: {fileID: 1656889120083161914}
+  minScale: 0.5
+  maxScale: 2
   minIntensity: 35
   maxIntensity: 400
   minRange: 5
@@ -246,10 +249,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  surface: 0
   sound: container_drop
+  smallSound: drop_small
+  glassSound: impact_glass
+  metalSound: impact_metal
+  woodSound: impact_wood
+  smallScale: 0.6
   minImpactSpeed: 1.5
   fullVolumeSpeed: 6
+  cooldown: 0.12
   silentWhileHeld: 1
+  startupGrace: 2.5
+  stillSpeed: 0.1
+  stillTime: 0.3
 --- !u!1 &7078188989781847073
 GameObject:
   m_ObjectHideFlags: 0
@@ -266,7 +279,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 1
   m_IsActive: 1
 --- !u!4 &149635102103281932
 Transform:
@@ -437,9 +450,41 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7530272835013362622, guid: 70d95208d42d612428e4ecce4b6b9574, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7086513544773640765, guid: 70d95208d42d612428e4ecce4b6b9574, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -5980354111227430246, guid: 70d95208d42d612428e4ecce4b6b9574, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -5865208175083663500, guid: 70d95208d42d612428e4ecce4b6b9574, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 70d95208d42d612428e4ecce4b6b9574, type: 3}
       propertyPath: m_Name
       value: HandLamp
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 70d95208d42d612428e4ecce4b6b9574, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 982869883202083168, guid: 70d95208d42d612428e4ecce4b6b9574, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5162820104835090806, guid: 70d95208d42d612428e4ecce4b6b9574, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5707545499749616341, guid: 70d95208d42d612428e4ecce4b6b9574, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

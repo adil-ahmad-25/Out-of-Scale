@@ -25,7 +25,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 1
   m_IsActive: 1
 --- !u!4 &6012501420260629343
 Transform:
@@ -4489,6 +4489,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faf5679b7813ebc4983af56f344c0943, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ResizableObject
+  allowScaling: 1
   minScale: 0.5
   maxScale: 5
   scaleSpeed: 2
@@ -4558,10 +4559,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b7e5c1a9d2f4e68a1c0f4d7b8e29a56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfScale.ContainerDropSound
+  surface: 0
   sound: container_drop
+  smallSound: drop_small
+  glassSound: impact_glass
+  metalSound: impact_metal
+  woodSound: impact_wood
+  smallScale: 0.6
   minImpactSpeed: 1.5
   fullVolumeSpeed: 6
+  cooldown: 0.12
   silentWhileHeld: 1
+  startupGrace: 2.5
+  stillSpeed: 0.1
+  stillTime: 0.3
 --- !u!1 &5454186357008004636
 GameObject:
   m_ObjectHideFlags: 0
@@ -4581,7 +4592,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 1
   m_IsActive: 1
 --- !u!4 &5409293419506840913
 Transform:
@@ -4938,7 +4949,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 1
   m_IsActive: 1
 --- !u!4 &6396161866979470717
 Transform:
