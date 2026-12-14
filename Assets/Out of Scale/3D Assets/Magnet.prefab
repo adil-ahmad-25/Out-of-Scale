@@ -4847,7 +4847,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 198548540166702388}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b33c14c6e4f224e46ac71058ded67f92, type: 3}
+  m_Script: {fileID: 11500000, guid: aa33665910afcd64792166008a148cf1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FixedChildScale
 --- !u!1 &206166730374297610
@@ -11272,7 +11272,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1978413834269396058}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b33c14c6e4f224e46ac71058ded67f92, type: 3}
+  m_Script: {fileID: 11500000, guid: aa33665910afcd64792166008a148cf1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FixedChildScale
 --- !u!1 &5082132726113804203
@@ -16326,6 +16326,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 911d3ac4ddf60f7449b333112b560b19, type: 3}
       propertyPath: m_Name
       value: Magnet (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 911d3ac4ddf60f7449b333112b560b19, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

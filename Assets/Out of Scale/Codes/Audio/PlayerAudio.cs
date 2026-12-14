@@ -117,7 +117,7 @@ namespace OutOfScale
 
         void Update()
         {
-            if (PauseMenu.IsPaused) return;
+            if (PauseMenu.IsPaused || PauseMenu.InCutscene) return;
 
             bool grounded = controller.IsGrounded;
 

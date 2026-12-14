@@ -61,7 +61,7 @@ namespace OutOfScale
 
         private void Update()
         {
-            if (PauseMenu.IsPaused) return;
+            if (PauseMenu.IsPaused || PauseMenu.InCutscene) return;
 
             HandleLook();
 
