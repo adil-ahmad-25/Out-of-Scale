@@ -20,7 +20,7 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Out of Scale/TongVisualWeek09.unity
     guid: 34fb80252a0b9c74990193329bd7a135
-  - enabled: 1
+  - enabled: 0
     path: Assets/Out of Scale/OutOfScale Final Lit.unity
     guid: f4e5c14f6d8cf374f822ae1d566051a0
   - enabled: 1
