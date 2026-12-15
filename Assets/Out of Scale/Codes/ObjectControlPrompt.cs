@@ -7,6 +7,7 @@ namespace OutOfScale
     // Hovering control prompt drawn above the object the player is aiming at (Magnify/Shrink, Grab)
     // or holding (Distance, Rotate, Tilt, Release). Screen-space, so it stays the same size for any object.
     // Created at runtime by SizeGun, so no scene wiring is needed.
+    [DefaultExecutionOrder(200)] // after PlayerHeadBob (100): place the prompt with the camera pose that gets drawn
     public class ObjectControlPrompt : MonoBehaviour
     {
         [Tooltip("Optional. Falls back to the TextMeshPro default font.")]
@@ -14,7 +15,6 @@ namespace OutOfScale
         public float gapAboveObject = 10f;
         public float gapBesideObject = 28f;
         public float screenMargin = 24f;
-        public float followSpeed = 20f;
         public float fadeSpeed = 12f;
 
         static readonly Color Cream = new Color32(0xF3, 0xE6, 0xCF, 0xFF);
@@ -24,6 +24,7 @@ namespace OutOfScale
 
         SizeGun gun;
         UltraGlove glove;
+        float nextGloveSearch;
         Camera cam;
         RectTransform canvasRect, root, holdLeft, holdRight;
         RectTransform[] lookRows; // indexed by LookMode
@@ -49,7 +50,6 @@ namespace OutOfScale
 
         void Start()
         {
-            glove = FindAnyObjectByType<UltraGlove>();
             if (font == null) font = TMP_Settings.defaultFontAsset;
 
             var canvas = gameObject.AddComponent<Canvas>();
@@ -118,6 +118,14 @@ namespace OutOfScale
         {
             if (root == null || cam == null) return;
 
+            // The glove is switched on when the player picks it up, usually after the gun made this prompt.
+            // Searching the scene is slow, so look twice a second until it turns up.
+            if (glove == null && Time.unscaledTime >= nextGloveSearch)
+            {
+                nextGloveSearch = Time.unscaledTime + 0.5f;
+                glove = FindAnyObjectByType<UltraGlove>();
+            }
+
             Collider target = null;
             bool held = glove != null && glove.HeldCollider != null;
             int look = LookBoth;
@@ -153,11 +161,11 @@ namespace OutOfScale
             lastHeld = held;
 
             Vector2 half = canvasRect.rect.size * 0.5f;
-            float follow = changed ? 1f : 1f - Mathf.Exp(-followSpeed * Time.unscaledDeltaTime);
+            // No smoothing: the prompt is tied to the object, and trailing behind it on screen reads as jitter
             if (held)
             {
-                PlaceBeside(holdLeft, obj.xMin - gapBesideObject, obj.center.y, half, follow);
-                PlaceBeside(holdRight, obj.xMax + gapBesideObject, obj.center.y, half, follow);
+                PlaceBeside(holdLeft, obj.xMin - gapBesideObject, obj.center.y, half);
+                PlaceBeside(holdRight, obj.xMax + gapBesideObject, obj.center.y, half);
                 return;
             }
 
@@ -180,44 +188,70 @@ namespace OutOfScale
             tip.x = Mathf.Clamp(tip.x, -maxX, maxX);
             connector.enabled = !clamped;
 
-            root.anchoredPosition = Vector2.Lerp(root.anchoredPosition, tip, follow);
+            root.anchoredPosition = tip;
         }
 
         // Side panel pivots sit on the edge facing the object; clamp so the panel stays fully on screen
-        void PlaceBeside(RectTransform panel, float x, float y, Vector2 half, float follow)
+        void PlaceBeside(RectTransform panel, float x, float y, Vector2 half)
         {
             Vector2 size = panel.rect.size;
             float minX = -half.x + screenMargin + size.x * panel.pivot.x;
             float maxX = half.x - screenMargin - size.x * (1f - panel.pivot.x);
             float maxY = half.y - screenMargin - size.y * 0.5f;
-            var target = new Vector2(Mathf.Clamp(x, minX, maxX), Mathf.Clamp(y, -maxY, maxY));
-            panel.anchoredPosition = Vector2.Lerp(panel.anchoredPosition, target, follow);
+            panel.anchoredPosition = new Vector2(Mathf.Clamp(x, minX, maxX), Mathf.Clamp(y, -maxY, maxY));
         }
 
-        // On-screen rectangle of the collider's bounds, in canvas space
+        // On-screen rectangle of the part of the collider's bounds the player can see, in canvas space.
+        // Close to a big object some corners are beside or behind the camera, where projecting them gives huge,
+        // flipping values. So the box's edges are cut at a plane just ahead of the camera and kept to the screen.
         bool ObjectRect(Collider c, out UnityEngine.Rect local)
         {
             local = default;
             Bounds b = c.bounds;
-            Vector2 min = new Vector2(float.MaxValue, float.MaxValue), max = new Vector2(float.MinValue, float.MinValue);
+            // collider bounds move in physics steps; shift them to where the interpolated object is drawn
+            Rigidbody body = c.attachedRigidbody;
+            if (body != null) b.center += body.transform.position - body.position;
+
+            Transform eye = cam.transform;
+            float near = cam.nearClipPlane + 0.01f;
             for (int i = 0; i < 8; i++)
-            {
-                Vector3 corner = new Vector3(
+                corners[i] = eye.InverseTransformPoint(new Vector3(
                     (i & 1) == 0 ? b.min.x : b.max.x,
                     (i & 2) == 0 ? b.min.y : b.max.y,
-                    (i & 4) == 0 ? b.min.z : b.max.z);
-                Vector3 s = cam.WorldToScreenPoint(corner);
-                if (s.z <= 0f) continue;
-                min = Vector2.Min(min, s);
-                max = Vector2.Max(max, s);
+                    (i & 4) == 0 ? b.min.z : b.max.z));
+
+            Vector2 min = new Vector2(float.MaxValue, float.MaxValue), max = new Vector2(float.MinValue, float.MinValue);
+            for (int i = 0; i < 8; i++)
+            for (int axis = 1; axis <= 4; axis <<= 1)
+            {
+                if ((i & axis) != 0) continue; // each of the 12 edges once
+                Vector3 p = corners[i], q = corners[i | axis];
+                if (p.z < near && q.z < near) continue;
+                if (p.z < near) p = Vector3.Lerp(p, q, (near - p.z) / (q.z - p.z));
+                else if (q.z < near) q = Vector3.Lerp(q, p, (near - q.z) / (p.z - q.z));
+                Include(eye.TransformPoint(p), ref min, ref max);
+                Include(eye.TransformPoint(q), ref min, ref max);
             }
-            if (cam.WorldToScreenPoint(b.center).z <= 0f || min.x == float.MaxValue) return false;
+            if (min.x > max.x) return false; // all of it is behind the camera
 
             if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, min, null, out Vector2 lmin) ||
                 !RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, max, null, out Vector2 lmax))
                 return false;
             local = UnityEngine.Rect.MinMaxRect(lmin.x, lmin.y, lmax.x, lmax.y);
             return true;
+        }
+
+        readonly Vector3[] corners = new Vector3[8]; // in camera space
+
+        void Include(Vector3 world, ref Vector2 min, ref Vector2 max)
+        {
+            Vector2 s = cam.WorldToScreenPoint(world);
+            UnityEngine.Rect screen = cam.pixelRect;
+            s.x = Mathf.Clamp(s.x, screen.xMin, screen.xMax);
+            // the top may run a little past the screen, so the prompt still knows the object's top is out of view
+            s.y = Mathf.Clamp(s.y, screen.yMin, screen.yMax + screen.height * 0.1f);
+            min = Vector2.Min(min, s);
+            max = Vector2.Max(max, s);
         }
 
         // ---------- UI building ----------

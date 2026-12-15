@@ -25,6 +25,11 @@ namespace OutOfScale
             if (player == null) player = GetComponent<FPSController>();
             if (player == null || player.cameraHolder == null) { enabled = false; return; }
             cam = player.cameraHolder;
+
+            // The player prefab still carries the first head bob. Its movement never showed (this script overwrites it
+            // before the frame is drawn) but it shook the aim of the gun and the glove and the prompts that follow them.
+            var old = cam.GetComponent<HeadBob>();
+            if (old != null) old.enabled = false;
         }
 
         bool measured;
