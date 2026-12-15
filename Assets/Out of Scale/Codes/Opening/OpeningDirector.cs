@@ -57,7 +57,8 @@ namespace OutOfScale
 
         static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            if (mode != LoadSceneMode.Single) return;
+            // Not "!= Single": a build reports its first scene (the menu) with another mode, and it must be recorded
+            if (mode == LoadSceneMode.Additive) return;
             previousScene = currentScene;
             currentScene = scene.name;
         }
