@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace OutOfScale
 {
-    public class TagShapeSocket : MonoBehaviour
+    public class TagShapeSocket : MonoBehaviour, IRoomState
     {
         [Header("Required Tag")]
         public string requiredTag = "Puzzle";
@@ -21,6 +21,11 @@ namespace OutOfScale
         public bool IsSolved { get; private set; }
 
         private GameObject snappedObject;
+
+        // Room reset on Restart (RoomReset)
+        public object SaveState() => (IsSolved, snappedObject);
+        public void LoadState(object state) => (IsSolved, snappedObject) = ((bool, GameObject))state;
+        public System.Collections.Generic.IEnumerable<Transform> Moves => System.Array.Empty<Transform>();
 
         private void Update()
         {

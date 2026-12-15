@@ -16,6 +16,8 @@ public class CheckpointManager : MonoBehaviour
     // straight below or above, on another floor
     private const float HeightWeight = 3f;
 
+    private RoomReset rooms;
+
     // One per scene, not DontDestroyOnLoad: respawning no longer reloads the scene, and a manager that outlived it
     // carried the old checkpoint into a new game from the main menu (which also skipped the opening).
     private void Awake()
@@ -24,6 +26,13 @@ public class CheckpointManager : MonoBehaviour
             Instance = this;
         else
             Destroy(gameObject);
+    }
+
+    // Once every script has started, remember how the level stands
+    private System.Collections.IEnumerator Start()
+    {
+        yield return null;
+        rooms ??= new RoomReset();
     }
 
     private void OnDestroy()
@@ -36,6 +45,9 @@ public class CheckpointManager : MonoBehaviour
 
     public void SetCheckpoint(Vector3 position, Quaternion rotation)
     {
+        rooms ??= new RoomReset();
+        rooms.Enter(position);
+
         if (reached.Exists(c => c.position == position))
             return;
 
@@ -73,6 +85,18 @@ public class CheckpointManager : MonoBehaviour
             Debug.LogError("Player not found!");
             return;
         }
+
+        // Let go of what the player holds, then put the room back
+        UltraGlove glove = FindAnyObjectByType<UltraGlove>();
+        if (glove != null && glove.IsHolding)
+            glove.ForceRelease();
+
+        SizeGun gun = FindAnyObjectByType<SizeGun>();
+        if (gun != null)
+            gun.StopBeam();
+
+        if (rooms != null)
+            Debug.Log("Room reset: " + rooms.ResetCurrent() + " objects put back");
 
         Vector3 respawnPosition;
         Quaternion respawnRotation;

@@ -4,7 +4,7 @@ namespace OutOfScale
 {
     [RequireComponent(typeof(Collider))]
     [RequireComponent(typeof(Rigidbody))]
-    public class ResizableObject : MonoBehaviour
+    public class ResizableObject : MonoBehaviour, IRoomState
     {
         public bool allowScaling = true;
         [Header("Scaling")]
@@ -61,6 +61,17 @@ namespace OutOfScale
             originalMass = rb.mass;
         }
         
+        // Room reset on Restart (RoomReset)
+        public object SaveState() => (allowScaling, scaleMultiplier);
+        public void LoadState(object state)
+        {
+            (allowScaling, scaleMultiplier) = ((bool, float))state;
+            StopAllCoroutines(); // a size pulse in progress would put its own scale back
+            pulseRunning = false;
+            ScaleLimitReached = false;
+        }
+        public System.Collections.Generic.IEnumerable<Transform> Moves => System.Array.Empty<Transform>();
+
         private void UpdateMass()
         {
             rb.mass = originalMass * Mathf.Pow(scaleMultiplier, 2);

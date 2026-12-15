@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace OutOfScale
 {
-    public class WeightPlate : MonoBehaviour
+    public class WeightPlate : MonoBehaviour, IRoomState
     {
         [Header("Mass Range")]
         public float minimumMass = 40f;
@@ -74,6 +74,15 @@ namespace OutOfScale
         private float currentAngle;
 
         public float CurrentMass { get; private set; }
+
+        // Room reset on Restart (RoomReset)
+        public object SaveState() => (open, locked, currentAngle);
+        public void LoadState(object state)
+        {
+            (open, locked, currentAngle) = ((bool, bool, float))state;
+            inRangeFor = 0f;
+        }
+        public System.Collections.Generic.IEnumerable<Transform> Moves => new[] { door };
 
         private void Start()
         {

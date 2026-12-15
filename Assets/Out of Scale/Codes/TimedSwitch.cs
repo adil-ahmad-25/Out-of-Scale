@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace OutOfScale
 {
-    public class TimedSwitch : MonoBehaviour
+    public class TimedSwitch : MonoBehaviour, IRoomState
     {
         public Vector3 sensorOffset = new Vector3(0, 1, 0);
         public Vector3 sensorSize = new Vector3(1, 1, 1);
@@ -26,6 +26,11 @@ namespace OutOfScale
         public float CurrentMass { get; private set; }
 
         public bool IsPressed { get; private set; }
+
+        // Room reset on Restart (RoomReset)
+        public object SaveState() => IsPressed;
+        public void LoadState(object state) => IsPressed = (bool)state;
+        public System.Collections.Generic.IEnumerable<Transform> Moves => System.Array.Empty<Transform>();
 
         private void Start()
         {

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace OutOfScale
 {
-    public class PhysicsWeightSwitch : MonoBehaviour
+    public class PhysicsWeightSwitch : MonoBehaviour, IRoomState
     {
         [Header("Mass Range")]
         public float minimumMass = 40f;
@@ -34,6 +34,11 @@ namespace OutOfScale
         private bool activated;
 
         public float CurrentMass { get; private set; }
+
+        // Room reset on Restart (RoomReset)
+        public object SaveState() => (activated, CurrentMass);
+        public void LoadState(object state) => (activated, CurrentMass) = ((bool, float))state;
+        public System.Collections.Generic.IEnumerable<Transform> Moves => System.Array.Empty<Transform>();
 
         private void Start()
         {

@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace OutOfScale
 {
-    public class LiftObjectsWhenSocketsSolved : MonoBehaviour
+    public class LiftObjectsWhenSocketsSolved : MonoBehaviour, IRoomState
     {
         [Header("Required Sockets")]
         public List<TagShapeSocket> sockets = new List<TagShapeSocket>();
@@ -17,6 +17,23 @@ namespace OutOfScale
         public float liftDuration = 2f;
 
         private bool hasActivated;
+
+        // Room reset on Restart (RoomReset)
+        public object SaveState() => (hasActivated, lifting);
+        public void LoadState(object state)
+        {
+            StopAllCoroutines();
+            (hasActivated, lifting) = ((bool, int))state;
+            // Saved while the objects were on their way up: put them at the top
+            if (lifting > 0)
+                foreach (var pair in targets)
+                    if (pair.Key != null) pair.Key.position = pair.Value;
+            lifting = 0;
+        }
+        public IEnumerable<Transform> Moves => objectsToLift;
+
+        private int lifting;
+        private readonly Dictionary<Transform, Vector3> targets = new Dictionary<Transform, Vector3>();
 
         private void Update()
         {
@@ -53,6 +70,8 @@ namespace OutOfScale
         {
             Vector3 startPos = obj.position;
             Vector3 targetPos = startPos + Vector3.up * liftHeight;
+            targets[obj] = targetPos;
+            lifting++;
 
             float elapsed = 0f;
 
@@ -69,6 +88,7 @@ namespace OutOfScale
             }
 
             obj.position = targetPos;
+            lifting--;
         }
     }
 }

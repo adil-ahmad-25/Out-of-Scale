@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class TriggerDoorController : MonoBehaviour
+public class TriggerDoorController : MonoBehaviour, OutOfScale.IRoomState
 {
     public enum RotationAxis
     {
@@ -49,6 +49,16 @@ public class TriggerDoorController : MonoBehaviour
 
         openRotation = closedRotation * Quaternion.Euler(rotationOffset);
     }
+
+    // Room reset on Restart (RoomReset)
+    public object SaveState() => opened;
+    public void LoadState(object state)
+    {
+        opened = (bool)state;
+        StopAllCoroutines();
+        if (opened) StartCoroutine(RotateDoor(openRotation)); // finish a swing that was under way
+    }
+    public System.Collections.Generic.IEnumerable<Transform> Moves => new[] { door };
 
     private void OnTriggerEnter(Collider other)
     {

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace OutOfScale
 {
-    public class ObjectSwitch : MonoBehaviour
+    public class ObjectSwitch : MonoBehaviour, IRoomState
     {
         [Header("Required Object")]
         public string requiredObjectID;
@@ -43,6 +43,15 @@ namespace OutOfScale
 
         private readonly HashSet<Rigidbody> bodies =
             new HashSet<Rigidbody>();
+
+        // Room reset on Restart (RoomReset)
+        public object SaveState() => (IsSolved, pressed);
+        public void LoadState(object state)
+        {
+            (IsSolved, pressed) = ((bool, bool))state;
+            bodies.Clear();
+        }
+        public System.Collections.Generic.IEnumerable<Transform> Moves => System.Array.Empty<Transform>();
 
         private void Start()
         {

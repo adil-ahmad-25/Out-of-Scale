@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace OutOfScale
 {
-    public class MultiPlateDoor : MonoBehaviour
+    public class MultiPlateDoor : MonoBehaviour, IRoomState
     {
         [Header("Switches")]
         public TimedSwitch[] switches;
@@ -27,6 +27,11 @@ namespace OutOfScale
         private float currentAngle;
         private bool open;
         private bool locked;
+
+        // Room reset on Restart (RoomReset)
+        public object SaveState() => (open, locked, currentAngle);
+        public void LoadState(object state) => (open, locked, currentAngle) = ((bool, bool, float))state;
+        public System.Collections.Generic.IEnumerable<Transform> Moves => new[] { door };
 
         private void Update()
         {

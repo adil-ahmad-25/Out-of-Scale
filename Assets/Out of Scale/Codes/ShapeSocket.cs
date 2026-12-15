@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace OutOfScale
 {
-    public class ShapeSocket : MonoBehaviour
+    public class ShapeSocket : MonoBehaviour, IRoomState
     {
         [Header("Required Object")]
         public PuzzleObject requiredObject;
@@ -28,6 +28,11 @@ namespace OutOfScale
         private bool alignPlayed;
 
         public bool IsSolved { get; private set; }
+
+        // Room reset on Restart (RoomReset)
+        public object SaveState() => (IsSolved, alignPlayed);
+        public void LoadState(object state) => (IsSolved, alignPlayed) = ((bool, bool))state;
+        public System.Collections.Generic.IEnumerable<Transform> Moves => System.Array.Empty<Transform>();
 
         private void Update()
         {
