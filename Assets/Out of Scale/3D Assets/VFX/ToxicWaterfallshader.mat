@@ -61,10 +61,10 @@ Material:
     - _VoronoiAgitation: 3.18
     - _VoronoiPower: 4.35
     - _VoronoiScale: 3.92
-    - _WobbleAmount: 0.01
-    - _WobbleFrenuency: 1
-    - _WobbleHeight: 0.5
-    - _WobbleSpeed: 0.5
+    - _WobbleAmount: 0.03
+    - _WobbleFrenuency: 5
+    - _WobbleHeight: 0.2
+    - _WobbleSpeed: 4
     m_Colors:
     - _BaseColor: {r: 0.3147248, g: 1, b: 0, a: 0}
     - _NormalsSpeed: {r: 0, g: -0.75, b: 0, a: 0}
