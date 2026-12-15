@@ -60,10 +60,13 @@ namespace OutOfScale
         // Never leave the game frozen if this is switched off while it is up
         void OnDisable() => PauseMenu.ReleasePrompt();
 
+        // Longest step the fade takes in one frame: a hitch as the prompt opens (e.g. picking up the gun) must not skip it
+        const float MaxFadeStep = 1f / 30f;
+
         // The game is frozen while the pop-up is up, so the fades run on unscaled time
         IEnumerator Fade(float from, float to)
         {
-            for (float t = 0f; t < fadeSeconds; t += Time.unscaledDeltaTime)
+            for (float t = 0f; t < fadeSeconds; t += Mathf.Min(Time.unscaledDeltaTime, MaxFadeStep))
             {
                 SetAlpha(Mathf.Lerp(from, to, t / fadeSeconds));
                 yield return null;

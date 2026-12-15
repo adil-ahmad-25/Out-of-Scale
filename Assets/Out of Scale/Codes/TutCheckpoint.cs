@@ -78,10 +78,13 @@ public class TutCheckpoint : MonoBehaviour
         gameObject.SetActive(false);
     }
 
+    // Longest step the fade takes in one frame: a hitch as the prompt opens (e.g. picking up the gun) must not skip it
+    const float MaxFadeStep = 1f / 30f;
+
     // The game is frozen while the prompt is up, so the fades run on unscaled time
     private IEnumerator Fade(float from, float to)
     {
-        for (float t = 0f; t < fadeSeconds; t += Time.unscaledDeltaTime)
+        for (float t = 0f; t < fadeSeconds; t += Mathf.Min(Time.unscaledDeltaTime, MaxFadeStep))
         {
             SetAlpha(Mathf.Lerp(from, to, t / fadeSeconds));
             yield return null;

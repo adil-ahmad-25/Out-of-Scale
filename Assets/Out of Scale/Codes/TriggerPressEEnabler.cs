@@ -22,6 +22,12 @@ public class TriggerPressEEnabler : MonoBehaviour
     [Tooltip("What pressing E does, shown after the key. Leave empty to work it out: \"Pick up the Size Gun\" / \"Put back the Ultra Glove\".")]
     [SerializeField] private string promptText = "";
 
+    [Header("Sound")]
+    [Tooltip("Played when this podium hands the player the Size Gun. Empty = silent.")]
+    [SerializeField, OutOfScale.SoundId] private string gunPickupSound = "gun_equip";
+    [Tooltip("Played when this podium hands the player the Ultra Glove. Empty = silent.")]
+    [SerializeField, OutOfScale.SoundId] private string glovePickupSound = "glove_equip";
+
     // the player has more than one Player-tagged collider: count them, so leaving with one doesn't end it
     private int playerColliders;
     private bool activated;
@@ -87,8 +93,19 @@ public class TriggerPressEEnabler : MonoBehaviour
             if (objectToDisable != null)
                 objectToDisable.SetActive(false);
 
+            PlayPickupSound();
             activated = true;
         }
+    }
+
+    // Only for taking the item: put-back podiums switch on their own display model, which is not a pick-up
+    private void PlayPickupSound()
+    {
+        if (targetObject == null || TakesFromPlayer) return;
+        string id = null;
+        if (targetObject.GetComponentInChildren<OutOfScale.SizeGun>(true) != null) id = gunPickupSound;
+        else if (targetObject.GetComponentInChildren<OutOfScale.UltraGlove>(true) != null) id = glovePickupSound;
+        if (!string.IsNullOrEmpty(id)) OutOfScale.AudioManager.Play(id);
     }
 
     private void OnTriggerEnter(Collider other)
