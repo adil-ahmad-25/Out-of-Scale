@@ -203,7 +203,10 @@ namespace OutOfScale
             }
         }
 
-        public void Restart() => LoadScene(SceneManager.GetActiveScene().name);
+        public void Restart()
+        {
+            CheckpointManager.Instance.RespawnPlayer();
+        }
         public void MainMenu() => LoadScene(mainMenuScene);
 
         void OnDestroy()

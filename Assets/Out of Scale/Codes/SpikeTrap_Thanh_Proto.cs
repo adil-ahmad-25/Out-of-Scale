@@ -6,7 +6,7 @@ public class SpikeTrap_Thanh_Proto : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            CheckpointManager.Instance.ReloadFromCheckpoint();
+            CheckpointManager.Instance.RespawnPlayer();
         }
     }
 }
