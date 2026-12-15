@@ -13,16 +13,9 @@ public class Checkpoint : MonoBehaviour
     public AudioClip checkpointSound;
     [Range(0f, 1f)] public float checkpointVolume = 0.45f;
 
-    // Checkpoints whose sound has played this session. Static, so it survives the scene reload on respawn:
-    // the chime plays the first time the player reaches a checkpoint, never again on later passes.
-    private static readonly System.Collections.Generic.HashSet<string> chimed =
-        new System.Collections.Generic.HashSet<string>();
-
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetChimed() => chimed.Clear();
-
-    // Same checkpoint after a scene reload = same scene and same spot
-    private string Key => gameObject.scene.name + "|" + transform.position.ToString("F2");
+    // The chime plays the first time the player reaches this checkpoint, never again on later passes.
+    // Respawning does not reload the scene, so this resets only when a new game starts.
+    private bool chimed;
 
     private void Start()
     {
@@ -57,8 +50,10 @@ public class Checkpoint : MonoBehaviour
                 spawnDirection.rotation
             );
 
-            if (checkpointSound != null && chimed.Add(Key))
+            if (checkpointSound != null && !chimed)
             {
+                chimed = true;
+
                 // Through the AudioManager so the SFX slider applies
                 OutOfScale.AudioManager.PlayAt(
                     checkpointSound,

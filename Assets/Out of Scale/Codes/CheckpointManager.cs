@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using OutOfScale;
 using UnityEngine;
 
@@ -8,36 +9,59 @@ public class CheckpointManager : MonoBehaviour
     [Header("Starting Spawn Point")]
     [SerializeField] private Transform spawnPoint;
 
-    private Vector3 lastCheckpointPosition;
-    private Quaternion lastCheckpointRotation;
-    private bool checkpointSaved;
+    // Every checkpoint the player has reached in this game, each one once
+    private readonly List<Pose> reached = new List<Pose>();
 
+    // Floors are only about 4 m apart, so height counts extra: otherwise the "nearest" checkpoint is often the one
+    // straight below or above, on another floor
+    private const float HeightWeight = 3f;
+
+    // One per scene, not DontDestroyOnLoad: respawning no longer reloads the scene, and a manager that outlived it
+    // carried the old checkpoint into a new game from the main menu (which also skipped the opening).
     private void Awake()
     {
         if (Instance == null)
-        {
             Instance = this;
-
-            if (transform.parent != null)
-                transform.SetParent(null);
-
-            DontDestroyOnLoad(gameObject);
-        }
         else
-        {
             Destroy(gameObject);
-        }
     }
 
-    public bool HasCheckpoint => checkpointSaved;
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
+    }
+
+    public bool HasCheckpoint => reached.Count > 0;
 
     public void SetCheckpoint(Vector3 position, Quaternion rotation)
     {
-        lastCheckpointPosition = position;
-        lastCheckpointRotation = rotation;
-        checkpointSaved = true;
+        if (reached.Exists(c => c.position == position))
+            return;
+
+        reached.Add(new Pose(position, rotation));
 
         Debug.Log("Checkpoint Saved: " + position);
+    }
+
+    private Pose NearestReached(Vector3 from)
+    {
+        Pose nearest = reached[0];
+        float best = float.PositiveInfinity;
+
+        foreach (Pose c in reached)
+        {
+            Vector3 offset = c.position - from;
+            offset.y *= HeightWeight;
+
+            if (offset.sqrMagnitude < best)
+            {
+                best = offset.sqrMagnitude;
+                nearest = c;
+            }
+        }
+
+        return nearest;
     }
 
     public void RespawnPlayer()
@@ -53,11 +77,12 @@ public class CheckpointManager : MonoBehaviour
         Vector3 respawnPosition;
         Quaternion respawnRotation;
 
-        // Use last checkpoint if one exists
-        if (checkpointSaved)
+        // Use the nearest checkpoint the player has reached, if there is one
+        if (HasCheckpoint)
         {
-            respawnPosition = lastCheckpointPosition;
-            respawnRotation = lastCheckpointRotation;
+            Pose checkpoint = NearestReached(player.transform.position);
+            respawnPosition = checkpoint.position;
+            respawnRotation = checkpoint.rotation;
         }
         // Otherwise use the original spawn point
         else
@@ -87,13 +112,12 @@ public class CheckpointManager : MonoBehaviour
             rb.position = respawnPosition;
             rb.rotation = respawnRotation;
         }
-        else
-        {
-            player.transform.SetPositionAndRotation(
-                respawnPosition,
-                respawnRotation
-            );
-        }
+
+        // The transform too: SetLookRotation below turns it, and with its old position that could undo the move
+        player.transform.SetPositionAndRotation(
+            respawnPosition,
+            respawnRotation
+        );
 
         if (cc != null)
             cc.enabled = true;

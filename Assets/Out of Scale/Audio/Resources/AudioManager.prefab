@@ -1297,6 +1297,20 @@ MonoBehaviour:
     minDistance: 1
     maxDistance: 30
     initialised: 1
+  - id: acid_pool
+    category: 1
+    clips:
+    - {fileID: 8300000, guid: eca1bba52aa02e64da0008480f4a0d54, type: 3}
+    volume: 0.6
+    volumeVariation: 0
+    pitch: {x: 0.95, y: 1.05}
+    channel: 0
+    loop: 1
+    cooldown: 0
+    ignorePause: 0
+    minDistance: 2
+    maxDistance: 14
+    initialised: 1
   startVoices: 16
   maxVoices: 48
   musicVolume: 1

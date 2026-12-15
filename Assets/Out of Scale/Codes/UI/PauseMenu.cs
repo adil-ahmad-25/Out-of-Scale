@@ -187,6 +187,14 @@ namespace OutOfScale
 
         public void Resume()
         {
+            Unfreeze();
+            AudioManager.PlayUI("ui_pause_close");
+        }
+
+        // Back to gameplay from the pause or You Died page: time, sound, cursor and backdrop
+        void Unfreeze()
+        {
+            IsDead = false;
             IsPaused = false;
             Time.timeScale = 1f;
             AudioListener.pause = false;
@@ -195,18 +203,29 @@ namespace OutOfScale
             Cursor.visible = false;
 
             CloseAll();
-            AudioManager.PlayUI("ui_pause_close");
             if (dim != null)
             {
                 dim.DOKill();
-                dim.DOFade(0f, 0.2f).SetUpdate(true).OnComplete(() => dim.gameObject.SetActive(false));
+                dim.DOFade(0f, 0.2f).SetUpdate(true).OnComplete(() =>
+                {
+                    dim.color = new Color(0f, 0f, 0f, 0f); // drop the red death tint
+                    dim.gameObject.SetActive(false);
+                });
             }
         }
 
+        // Moves the player to the nearest checkpoint they have reached. The scene is not reloaded, so the game has to be unfrozen here.
         public void Restart()
         {
+            if (CheckpointManager.Instance == null)
+            {
+                LoadScene(SceneManager.GetActiveScene().name);
+                return;
+            }
+            Unfreeze();
             CheckpointManager.Instance.RespawnPlayer();
         }
+
         public void MainMenu() => LoadScene(mainMenuScene);
 
         void OnDestroy()
